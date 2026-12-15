@@ -41,4 +41,4 @@ if (shouldEnsureCss) {
 }
 
 const runtimeScript = useWatch ? "runtime:dev" : "runtime:start";
-await run("npm.cmd", ["run", runtimeScript], { cwd: repoRoot, env: dashboardEnv });
+await run(process.platform === "win32" ? "npm.cmd" : "npm", ["run", runtimeScript], { cwd: repoRoot, env: dashboardEnv });

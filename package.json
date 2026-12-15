@@ -98,6 +98,8 @@
     "big-files": "node scripts/big-files.mjs"
   },
   "dependencies": {
+    "bootstrap-icons": "1.13.1",
+    "three": "0.170.0",
     "tsx": "^4.20.5"
   },
   "devDependencies": {
@@ -105,14 +107,12 @@
     "@types/node": "^24.3.0",
     "@types/qrcode": "^1.5.6",
     "bootstrap": "^5.3.0",
-    "bootstrap-icons": "1.13.1",
     "dompurify": "^3.3.3",
     "dotenv": "^16.6.1",
     "marked": "^17.0.4",
     "playwright": "^1.58.2",
     "sass": "^1.98.0",
     "sharp": "^0.35.4",
-    "three": "0.170.0",
     "typescript": "^5.9.2"
   }
 }

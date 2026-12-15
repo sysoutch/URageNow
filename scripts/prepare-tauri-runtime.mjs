@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cp, copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -101,8 +102,9 @@ for (const relativePath of [
   "dashboard",
   "server",
   "shared",
-  "tools",
-  "comfyui-workflows"
+  "comfyui-workflows",
+  // The tools catalogue lives in an independent checkout.
+  ...(existsSync(path.join(workspaceRoot, "tools")) ? ["tools"] : [])
 ]) {
   await copyRuntimeSource(relativePath);
 }
@@ -166,7 +168,7 @@ for (const brokerInput of brokerInputs) {
 if (brokerNeedsBuild) {
   const brokerBuild = spawnSync(
     "cargo",
-    ["build", "--release", "-p", "native-application-broker"],
+    ["build", "--locked", "--release", "-p", "native-application-broker"],
     {cwd: rustWorkersRoot, encoding: "utf8", shell: process.platform === "win32"}
   );
   if (brokerBuild.status !== 0) {

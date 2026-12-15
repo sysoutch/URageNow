@@ -1,0 +1,159 @@
+name: URage NOW releases
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'scripts/*release*.mjs'
+      - 'scripts/package-web.mjs'
+      - 'scripts/prepare-tauri-runtime.mjs'
+      - 'src-tauri/**'
+      - 'package*.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - id: version
+        name: Resolve release version
+        shell: bash
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            version=${GITHUB_REF_NAME#v}
+          fi
+          if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Use a stable vMAJOR.MINOR.PATCH tag"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm run build:dashboard
+      - run: node scripts/package-web.mjs
+      - name: Start an isolated production install
+        run: |
+          site=$(mktemp -d)
+          tar -xzf release/URage-NOW-web.tar.gz -C "$site"
+          (cd "$site" && npm ci --omit=dev)
+          node scripts/smoke-release.mjs "$site"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-web
+          path: release/URage-NOW-web.tar.gz
+          if-no-files-found: error
+
+  desktop:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: windows-x64
+            bundles: nsis
+          - os: ubuntu-24.04
+            platform: linux-x64
+            bundles: deb,rpm
+          - os: macos-15
+            platform: macos-arm64
+            bundles: app
+          - os: macos-15-intel
+            platform: macos-x64
+            bundles: app
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Linux packaging dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf rpm
+      - run: rustup default stable
+      - run: npm ci
+      - name: Build native shell, runtime and broker
+        env:
+          VERSION: ${{ needs.web.outputs.version }}
+          BUNDLES: ${{ matrix.bundles }}
+        run: |
+          printf '{"version":"%s"}\n' "$VERSION" > release.json
+          npm run desktop:build -- --config release.json --bundles "$BUNDLES" -- --locked
+      - name: Test staged runtime using bundled Node
+        run: |
+          site=$(mktemp -d)
+          cp -R src-tauri/runtime-bundle/. "$site/"
+          node scripts/smoke-release.mjs "$site" src-tauri/binaries/urage-dashboard-runtime-*
+      - name: Collect packages
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          mkdir release
+          base=release/URage-NOW-$PLATFORM
+          bundle=src-tauri/target/release/bundle
+          case "$RUNNER_OS" in
+            Windows) cp "$bundle"/nsis/*.exe "$base.exe" ;;
+            Linux)
+              cp "$bundle"/deb/*.deb "$base.deb"
+              cp "$bundle"/rpm/*.rpm "$base.rpm"
+              ;;
+            macOS) ditto -c -k --keepParent "$bundle"/macos/*.app "$base.zip" ;;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-${{ matrix.platform }}
+          path: release/*
+          if-no-files-found: error
+
+  publish:
+    needs: [web, desktop]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - name: Verify assets and publish together
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          assets=(URage-NOW-{web.tar.gz,windows-x64.exe,linux-x64.deb,linux-x64.rpm,macos-arm64.zip,macos-x64.zip})
+          for asset in "${assets[@]}"; do test -s "$asset"; done
+          sha256sum "${assets[@]}" > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "URage NOW $GITHUB_REF_NAME" "${assets[@]}" SHA256SUMS

@@ -5,6 +5,9 @@ Audio, Music, Video, tools, and optional messenger integrations. Run it in a
 browser or desktop shell; workers, bots, and remote-machine support stay
 optional.
 
+See [Release builds](docs/releases.md) for desktop downloads, self-hosted web
+setup, and the GitHub Actions release process.
+
 ## Current Screens
 
 | LazyDev Home | Chat Studio |
