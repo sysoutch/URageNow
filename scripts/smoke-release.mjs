@@ -8,7 +8,8 @@ const port = "24782";
 for (const file of ["dashboard/src/generated.css", "node_modules/three/build/three.module.js", "node_modules/tsx/package.json"]) {
   await access(resolve(cwd, file));
 }
-const child = spawn(process.argv[3] || process.execPath, ["--import", "tsx", "runtime/dashboardRuntime.ts"], {
+const executable = resolve(process.argv[3] || process.execPath);
+const child = spawn(executable, ["--import", "tsx", "runtime/dashboardRuntime.ts"], {
   cwd,
   stdio: "inherit",
   env: { ...process.env, DASHBOARD_BIND_HOST: "127.0.0.1", DASHBOARD_PORT: port, DASHBOARD_ENABLED: "true" }

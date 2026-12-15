@@ -1,6 +1,6 @@
 [package]
 name = "urage-now-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "URage NOW desktop shell"
 authors = ["URage NOW"]
 edition = "2021"
