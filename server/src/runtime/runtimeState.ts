@@ -220,6 +220,7 @@ export class RuntimeState implements DashboardRuntimeState {
       lmStudioApiKey: appConfig.lmStudioApiKey === "lm-studio" ? storedGlobalLmStudioApiKey || appConfig.lmStudioApiKey : appConfig.lmStudioApiKey,
       lmStudioContextLength: 0,
       lmStudioTextModelReasoningEnabled: true,
+      strataBaseUrl: appConfig.strataBaseUrl,
       imageLlmProvider: appConfig.llmProvider,
       imageOllamaUrl: "",
       imageLmStudioBaseUrl: "",
@@ -585,15 +586,19 @@ export class RuntimeState implements DashboardRuntimeState {
   }
 
   updateLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp";
+    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
     lmStudioContextLength?: number;
     lmStudioTextModelReasoningEnabled?: boolean;
+    strataBaseUrl?: string;
   }): GlobalDashboardSettings {
-    if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp") {
+    if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp" || input.llmProvider === "strata") {
       this.globalSettings.llmProvider = input.llmProvider;
+    }
+    if (typeof input.strataBaseUrl === "string" && input.strataBaseUrl.trim().length > 0) {
+      this.globalSettings.strataBaseUrl = input.strataBaseUrl.trim();
     }
     if (typeof input.ollamaUrl === "string" && input.ollamaUrl.trim().length > 0) {
       this.globalSettings.ollamaUrl = input.ollamaUrl.trim();
@@ -613,14 +618,14 @@ export class RuntimeState implements DashboardRuntimeState {
     return this.getGlobalDashboardSettings();
   }
   updateImageLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp";
+    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
     textModel?: string;
     visionModel?: string;
   }): GlobalDashboardSettings {
-    if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp") {
+    if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp" || input.llmProvider === "strata") {
       this.globalSettings.imageLlmProvider = input.llmProvider;
     }
     if (typeof input.ollamaUrl === "string") {
@@ -641,14 +646,14 @@ export class RuntimeState implements DashboardRuntimeState {
     return this.getGlobalDashboardSettings();
   }
   updateModel3dLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp";
+    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
     textModel?: string;
     visionModel?: string;
   }): GlobalDashboardSettings {
-    if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp") {
+    if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp" || input.llmProvider === "strata") {
       this.globalSettings.model3dLlmProvider = input.llmProvider;
     }
     if (typeof input.ollamaUrl === "string") {

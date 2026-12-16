@@ -220,7 +220,7 @@ export interface DashboardCommandSettings {
   guildDisabledInheritedCommands: string[];
 }
 
-export type DashboardLlmProvider = "ollama" | "lmstudio" | "llamacpp";
+export type DashboardLlmProvider = "ollama" | "lmstudio" | "llamacpp" | "strata";
 
 export interface DashboardLlmModelProviderCatalog {
   provider: DashboardLlmProvider;
@@ -319,6 +319,7 @@ export interface DashboardDependencies {
     lmStudioApiKey?: string;
     lmStudioContextLength?: number;
     lmStudioTextModelReasoningEnabled?: boolean;
+    strataBaseUrl?: string;
   }) => void;
   getMessengerRuntimeSnapshot: () => {
     runtimes: DashboardMessengerRuntimeRecord[];

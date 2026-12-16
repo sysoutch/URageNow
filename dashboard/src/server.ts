@@ -407,8 +407,11 @@ async function getActiveLlmReadiness(settings: GlobalDashboardSettings): Promise
       model: result.status !== "ready" ? "unavailable" : configuredModel ? hasConfiguredModel(models, configuredModel) ? "ready" : "unavailable" : "not-configured"
     };
   }
-  const baseUrl = settings.lmStudioBaseUrl.trim().replace(/\/+$/, "");
-  const headers = settings.lmStudioApiKey ? {authorization: `Bearer ${settings.lmStudioApiKey}`} : undefined;
+  // Strata has its own server; it accepts any API key.
+  const baseUrl = (settings.llmProvider === "strata" ? settings.strataBaseUrl : settings.lmStudioBaseUrl).trim().replace(/\/+$/, "");
+  const headers = settings.llmProvider === "strata"
+    ? undefined
+    : settings.lmStudioApiKey ? {authorization: `Bearer ${settings.lmStudioApiKey}`} : undefined;
   const result = await getJsonReadiness(`${baseUrl}/models`, headers);
   const models = result.payload && typeof result.payload === "object" && Array.isArray((result.payload as {data?: unknown[]}).data)
     ? (result.payload as {data: unknown[]}).data

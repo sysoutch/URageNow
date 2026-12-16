@@ -1,19 +1,21 @@
 export interface GlobalDashboardSettings {
   requireConfirmationForLlmSend: boolean;
   ffmpegExecutablePath: string;
-  llmProvider: "ollama" | "lmstudio" | "llamacpp";
+  llmProvider: "ollama" | "lmstudio" | "llamacpp" | "strata";
   ollamaUrl: string;
   lmStudioBaseUrl: string;
   lmStudioApiKey: string;
   lmStudioContextLength: number;
   lmStudioTextModelReasoningEnabled: boolean;
-  imageLlmProvider: "ollama" | "lmstudio" | "llamacpp";
+  /** Strata local LLM server (OpenAI-compatible), e.g. http://127.0.0.1:8080/v1. */
+  strataBaseUrl: string;
+  imageLlmProvider: "ollama" | "lmstudio" | "llamacpp" | "strata";
   imageOllamaUrl: string;
   imageLmStudioBaseUrl: string;
   imageLmStudioApiKey: string;
   imageLlmTextModel: string;
   imageLlmVisionModel: string;
-  model3dLlmProvider: "ollama" | "lmstudio" | "llamacpp";
+  model3dLlmProvider: "ollama" | "lmstudio" | "llamacpp" | "strata";
   model3dOllamaUrl: string;
   model3dLmStudioBaseUrl: string;
   model3dLmStudioApiKey: string;
@@ -221,15 +223,16 @@ export interface DashboardRuntimeState {
   setRequireConfirmationForLlmSend(enabled: boolean): GlobalDashboardSettings;
   updateFfmpegSettings(input: { ffmpegExecutablePath?: string }): GlobalDashboardSettings;
   updateLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp";
+    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
     lmStudioContextLength?: number;
     lmStudioTextModelReasoningEnabled?: boolean;
+    strataBaseUrl?: string;
   }): GlobalDashboardSettings;
   updateImageLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp";
+    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
@@ -237,7 +240,7 @@ export interface DashboardRuntimeState {
     visionModel?: string;
   }): GlobalDashboardSettings;
   updateModel3dLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp";
+    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;

@@ -14,7 +14,8 @@ export function applyRuntimeLlmSettings(runtimeState: RuntimeState): void {
     lmStudioBaseUrl: globalSettings.lmStudioBaseUrl,
     lmStudioApiKey: globalSettings.lmStudioApiKey,
     lmStudioContextLength: globalSettings.lmStudioContextLength,
-    lmStudioTextModelReasoningEnabled: globalSettings.lmStudioTextModelReasoningEnabled
+    lmStudioTextModelReasoningEnabled: globalSettings.lmStudioTextModelReasoningEnabled,
+    strataBaseUrl: globalSettings.strataBaseUrl
   });
   setActiveOllamaModels({
     textModel: globalSettings.ollamaTextModel,

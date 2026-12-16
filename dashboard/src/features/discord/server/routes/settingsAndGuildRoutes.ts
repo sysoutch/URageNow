@@ -69,9 +69,10 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
     || "lmStudioApiKey" in body
     || "lmStudioContextLength" in body
     || "lmStudioTextModelReasoningEnabled" in body
+    || "strataBaseUrl" in body
   ) {
     try {
-      const llmProvider = body.llmProvider === "lmstudio" || body.llmProvider === "llamacpp"
+      const llmProvider = body.llmProvider === "lmstudio" || body.llmProvider === "llamacpp" || body.llmProvider === "strata"
         ? body.llmProvider
         : body.llmProvider === "ollama" ? "ollama" : settings.llmProvider;
       const ollamaUrl = typeof body.ollamaUrl === "string"
@@ -93,13 +94,17 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
       const lmStudioTextModelReasoningEnabled = typeof body.lmStudioTextModelReasoningEnabled === "boolean"
         ? body.lmStudioTextModelReasoningEnabled
         : settings.lmStudioTextModelReasoningEnabled;
+      const strataBaseUrl = typeof body.strataBaseUrl === "string" && body.strataBaseUrl.trim()
+        ? normalizeHttpUrl(body.strataBaseUrl, "Strata Base URL")
+        : settings.strataBaseUrl;
       dependencies.setLlmConnectionSettings({
         llmProvider,
         ollamaUrl,
         lmStudioBaseUrl,
         lmStudioApiKey,
         lmStudioContextLength,
-        lmStudioTextModelReasoningEnabled
+        lmStudioTextModelReasoningEnabled,
+        strataBaseUrl
       });
       settings = dependencies.runtimeState.updateLlmConnectionSettings({
         llmProvider,
@@ -107,7 +112,8 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         lmStudioBaseUrl,
         lmStudioApiKey,
         lmStudioContextLength,
-        lmStudioTextModelReasoningEnabled
+        lmStudioTextModelReasoningEnabled,
+        strataBaseUrl
       });
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
@@ -131,7 +137,7 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         setNativeSecret(imageOpenAiCompatibleApiKeySecretName, submittedImageLmStudioApiKey);
       }
       settings = dependencies.runtimeState.updateImageLlmConnectionSettings({
-        llmProvider: body.imageLlmProvider === "lmstudio" || body.imageLlmProvider === "llamacpp"
+        llmProvider: body.imageLlmProvider === "lmstudio" || body.imageLlmProvider === "llamacpp" || body.imageLlmProvider === "strata"
           ? body.imageLlmProvider
           : body.imageLlmProvider === "ollama"
             ? "ollama"
@@ -172,7 +178,7 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         setNativeSecret(model3dOpenAiCompatibleApiKeySecretName, submittedModel3dLmStudioApiKey);
       }
       settings = dependencies.runtimeState.updateModel3dLlmConnectionSettings({
-        llmProvider: body.model3dLlmProvider === "lmstudio" || body.model3dLlmProvider === "llamacpp"
+        llmProvider: body.model3dLlmProvider === "lmstudio" || body.model3dLlmProvider === "llamacpp" || body.model3dLlmProvider === "strata"
           ? body.model3dLlmProvider
           : body.model3dLlmProvider === "ollama"
             ? "ollama"

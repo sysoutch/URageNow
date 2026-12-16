@@ -133,6 +133,7 @@ function renderWorkflowSettingsOverlay(): string {
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
+                    <option value="strata">Strata</option>
                   </select>
                 </div>
                 <div class="field">
@@ -142,6 +143,11 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="field">
                   <label for="lmstudio-base-url-input">OpenAI-compatible Base URL</label>
                   <input id="lmstudio-base-url-input" placeholder="http://127.0.0.1:1234/v1">
+                </div>
+                <div class="field">
+                  <label for="strata-base-url-input">Strata Base URL</label>
+                  <input id="strata-base-url-input" placeholder="http://127.0.0.1:8080/v1">
+                  <div class="hint">Strata runs its own local server (START-HERE.bat). Its models appear in the model lists while it runs.</div>
                 </div>
                 <div class="field">
                   <label for="lmstudio-api-key-input">OpenAI-compatible API Key</label>
@@ -196,6 +202,7 @@ function renderWorkflowSettingsOverlay(): string {
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
+                    <option value="strata">Strata</option>
                   </select>
                 </div>
                 <div class="field">
@@ -265,6 +272,7 @@ function renderWorkflowSettingsOverlay(): string {
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
+                    <option value="strata">Strata</option>
                   </select>
                 </div>
                 <div class="field">

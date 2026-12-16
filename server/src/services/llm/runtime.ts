@@ -1,6 +1,6 @@
 import { appConfig } from "../../config/appConfig.js";
 
-export type LlmProvider = "ollama" | "lmstudio" | "llamacpp";
+export type LlmProvider = "ollama" | "lmstudio" | "llamacpp" | "strata";
 export interface ProviderModelSelection {
   provider: LlmProvider;
   model: string;
@@ -64,11 +64,13 @@ export interface LlmConnectionSettings {
   lmStudioApiKey?: string;
   lmStudioContextLength?: number;
   lmStudioTextModelReasoningEnabled?: boolean;
+  strataBaseUrl?: string;
   textModel?: string;
   visionModel?: string;
 }
 export interface ResolvedLlmConnectionSettings {
   ollamaUrl: string;
+  strataBaseUrl: string;
   lmStudioBaseUrl: string;
   lmStudioApiKey: string;
   lmStudioContextLength: number;
@@ -78,6 +80,9 @@ export interface ResolvedLlmConnectionSettings {
 let defaultProvider: LlmProvider = appConfig.llmProvider;
 let runtimeOllamaUrl = appConfig.ollamaUrl;
 let runtimeLmStudioBaseUrl = appConfig.lmStudioBaseUrl;
+// Strata (github.com/niko1221/strata) is its own OpenAI-compatible server, so
+// it keeps a separate URL and can run next to LM Studio or llama.cpp.
+let runtimeStrataBaseUrl = appConfig.strataBaseUrl;
 let runtimeLmStudioApiKey = appConfig.lmStudioApiKey;
 let runtimeLmStudioContextLength = 0;
 let runtimeLmStudioTextModelReasoningEnabled = true;
@@ -99,7 +104,7 @@ export const lmStudioStatefulSessionLimit = 512;
 export const providerModelListTimeoutMs = 2_500;
 
 export function getProviderLabel(provider: LlmProvider): string {
-  return provider === "lmstudio" ? "LM Studio" : provider === "llamacpp" ? "llama.cpp" : "Ollama";
+  return provider === "lmstudio" ? "LM Studio" : provider === "llamacpp" ? "llama.cpp" : provider === "strata" ? "Strata" : "Ollama";
 }
 
 export function fetchActiveTextSelection(): { provider: LlmProvider; model: string } {
@@ -134,7 +139,7 @@ export function normalizeHttpUrl(input: string, label: string): string {
 }
 
 export function setLlmConnectionSettings(input: LlmConnectionSettings): void {
-  if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp") {
+  if (input.llmProvider === "ollama" || input.llmProvider === "lmstudio" || input.llmProvider === "llamacpp" || input.llmProvider === "strata") {
     defaultProvider = input.llmProvider;
   }
   if (typeof input.ollamaUrl === "string") {
@@ -145,6 +150,9 @@ export function setLlmConnectionSettings(input: LlmConnectionSettings): void {
   }
   if (typeof input.lmStudioApiKey === "string") {
     runtimeLmStudioApiKey = input.lmStudioApiKey.trim();
+  }
+  if (typeof input.strataBaseUrl === "string" && input.strataBaseUrl.trim().length > 0) {
+    runtimeStrataBaseUrl = normalizeHttpUrl(input.strataBaseUrl, "Strata Base URL");
   }
   if (typeof input.lmStudioContextLength === "number" && Number.isFinite(input.lmStudioContextLength)) {
     runtimeLmStudioContextLength = Math.max(0, Math.round(input.lmStudioContextLength));
@@ -167,10 +175,10 @@ export function parseModelSelectionValue(value: string | undefined | null, fallb
   if (!raw) {
     return { provider: fallbackProvider, model: "" };
   }
-  const matched = raw.match(/^(ollama|lmstudio|llamacpp)::(.+)$/i);
+  const matched = raw.match(/^(ollama|lmstudio|llamacpp|strata)::(.+)$/i);
   if (matched) {
     const normalizedProvider = matched[1]?.toLowerCase();
-    const providerToken: LlmProvider = normalizedProvider === "lmstudio" || normalizedProvider === "llamacpp" ? normalizedProvider : "ollama";
+    const providerToken: LlmProvider = normalizedProvider === "lmstudio" || normalizedProvider === "llamacpp" || normalizedProvider === "strata" ? normalizedProvider : "ollama";
     const modelName = matched[2]?.trim() ?? "";
     if (modelName) {
       return { provider: providerToken, model: modelName };
@@ -180,7 +188,7 @@ export function parseModelSelectionValue(value: string | undefined | null, fallb
 }
 
 export function resolveTextSelectionForRequest(connectionSettings?: LlmConnectionSettings): ProviderModelSelection {
-  const fallbackProvider = connectionSettings?.llmProvider === "lmstudio" || connectionSettings?.llmProvider === "llamacpp" || connectionSettings?.llmProvider === "ollama"
+  const fallbackProvider = connectionSettings?.llmProvider === "lmstudio" || connectionSettings?.llmProvider === "llamacpp" || connectionSettings?.llmProvider === "strata" || connectionSettings?.llmProvider === "ollama"
     ? connectionSettings.llmProvider
     : activeTextSelection.provider;
   const requested = parseModelSelectionValue(connectionSettings?.textModel, fallbackProvider);
@@ -191,7 +199,7 @@ export function resolveTextSelectionForRequest(connectionSettings?: LlmConnectio
 }
 
 export function resolveVisionSelectionForRequest(connectionSettings?: LlmConnectionSettings): ProviderModelSelection {
-  const fallbackProvider = connectionSettings?.llmProvider === "lmstudio" || connectionSettings?.llmProvider === "llamacpp" || connectionSettings?.llmProvider === "ollama"
+  const fallbackProvider = connectionSettings?.llmProvider === "lmstudio" || connectionSettings?.llmProvider === "llamacpp" || connectionSettings?.llmProvider === "strata" || connectionSettings?.llmProvider === "ollama"
     ? connectionSettings.llmProvider
     : activeVisionSelection.provider;
   const requestedVision = parseModelSelectionValue(connectionSettings?.visionModel, fallbackProvider);
@@ -218,6 +226,7 @@ function buildUrlWithPathPrefix(baseUrl: URL, pathPrefix: string, pathname: stri
 export function resolveLlmConnectionSettings(input?: LlmConnectionSettings): ResolvedLlmConnectionSettings {
   const resolved: ResolvedLlmConnectionSettings = {
     ollamaUrl: runtimeOllamaUrl,
+    strataBaseUrl: runtimeStrataBaseUrl,
     lmStudioBaseUrl: runtimeLmStudioBaseUrl,
     lmStudioApiKey: runtimeLmStudioApiKey,
     lmStudioContextLength: runtimeLmStudioContextLength,
@@ -231,6 +240,9 @@ export function resolveLlmConnectionSettings(input?: LlmConnectionSettings): Res
   }
   if (typeof input?.lmStudioApiKey === "string") {
     resolved.lmStudioApiKey = input.lmStudioApiKey.trim();
+  }
+  if (typeof input?.strataBaseUrl === "string" && input.strataBaseUrl.trim().length > 0) {
+    resolved.strataBaseUrl = normalizeHttpUrl(input.strataBaseUrl, "Strata Base URL");
   }
   if (typeof input?.lmStudioContextLength === "number" && Number.isFinite(input.lmStudioContextLength)) {
     resolved.lmStudioContextLength = Math.max(0, Math.round(input.lmStudioContextLength));
@@ -321,9 +333,10 @@ export function getUniqueActiveModelSelections(): Array<{ provider: LlmProvider;
 }
 
 export function getProviderPriority(primary: LlmProvider): LlmProvider[] {
-  if (primary === "lmstudio") return ["lmstudio", "ollama", "llamacpp"];
-  if (primary === "llamacpp") return ["llamacpp", "ollama", "lmstudio"];
-  return ["ollama", "lmstudio", "llamacpp"];
+  if (primary === "lmstudio") return ["lmstudio", "ollama", "llamacpp", "strata"];
+  if (primary === "llamacpp") return ["llamacpp", "ollama", "lmstudio", "strata"];
+  if (primary === "strata") return ["strata", "ollama", "lmstudio", "llamacpp"];
+  return ["ollama", "lmstudio", "llamacpp", "strata"];
 }
 
 export function getActiveLlmProvider(): LlmProvider {
@@ -364,4 +377,26 @@ export function trimLmStudioSessionCache(): void {
 
 export function getDefaultProvider(): LlmProvider {
   return defaultProvider;
+}
+
+/** The OpenAI-compatible providers that share the LM Studio request code. */
+export function isOpenAiCompatibleProvider(provider: LlmProvider): boolean {
+  return provider !== "ollama";
+}
+
+/**
+ * Settings for an OpenAI-compatible request to this provider. Strata has its
+ * own server and URL; its API accepts any key.
+ */
+export function resolveOpenAiCompatibleSettings(provider: LlmProvider, settings: ResolvedLlmConnectionSettings): ResolvedLlmConnectionSettings {
+  if (provider !== "strata") return settings;
+  return {
+    ...settings,
+    lmStudioBaseUrl: settings.strataBaseUrl,
+    lmStudioApiKey: "strata"
+  };
+}
+
+export function getStrataBaseUrl(connectionSettings?: ResolvedLlmConnectionSettings): string {
+  return connectionSettings?.strataBaseUrl ?? runtimeStrataBaseUrl;
 }

@@ -83,6 +83,8 @@ OPENAI_COMPATIBLE_MODEL=your-loaded-model-id
 
 llama.cpp owns model loading and context size when its server process starts. Dashboard load/unload actions are therefore not sent to llama.cpp.
 
+Strata ([niko1221/strata](https://github.com/niko1221/strata)) is a local OpenAI-compatible server with its own URL, so it can run next to LM Studio or llama.cpp. Start it with `START-HERE.bat`, then pick **Strata** as the provider or choose one of its models (listed as `strata::<model>`). The URL is `STRATA_BASE_URL`, default `http://127.0.0.1:8080/v1`, also editable in AI settings. Strata accepts any API key and loads its model itself, so load/unload actions are not sent to it.
+
 Example (root `.env.main.local`):
 
 ```env

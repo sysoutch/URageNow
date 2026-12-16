@@ -18,7 +18,7 @@ function createDashboardSettingsRuntimeHelpers(input) {
     return value ? new Date(value).toLocaleTimeString() : "Never";
   }
   function normalizeLlmProvider(value) {
-    return value === "lmstudio" || value === "llamacpp" ? value : "ollama";
+    return value === "lmstudio" || value === "llamacpp" || value === "strata" ? value : "ollama";
   }
   function setRefreshStatus(id, label, value) {
     const node = document.getElementById(id);
@@ -131,6 +131,7 @@ function createDashboardSettingsRuntimeHelpers(input) {
     setElementValue("llm-provider-select", normalizeLlmProvider(settings.llmProvider));
     setTextInputValue("ollama-url-input", settings.ollamaUrl || "");
     setTextInputValue("lmstudio-base-url-input", settings.lmStudioBaseUrl || "");
+    setTextInputValue("strata-base-url-input", settings.strataBaseUrl || "");
     setTextInputValue("lmstudio-api-key-input", settings.lmStudioApiKey || "");
     setTextInputValue("lmstudio-context-length-input", settings.lmStudioContextLength || "");
     setElementChecked("lmstudio-text-reasoning-enabled", settings.lmStudioTextModelReasoningEnabled !== false);
@@ -228,6 +229,7 @@ function createDashboardSettingsRuntimeHelpers(input) {
       llmProvider: normalizeLlmProvider(document.getElementById("llm-provider-select")?.value),
       ollamaUrl: readTextInputValue("ollama-url-input"),
       lmStudioBaseUrl: readTextInputValue("lmstudio-base-url-input"),
+      strataBaseUrl: readTextInputValue("strata-base-url-input"),
       lmStudioApiKey: readTextInputValue("lmstudio-api-key-input"),
       lmStudioContextLength: lmStudioContextLengthValue ? Math.max(0, Number.parseInt(lmStudioContextLengthValue, 10) || 0) : 0,
       lmStudioTextModelReasoningEnabled: document.getElementById("lmstudio-text-reasoning-enabled")?.checked !== false
@@ -238,7 +240,10 @@ function createDashboardSettingsRuntimeHelpers(input) {
     if (payload.llmProvider === "ollama" && !payload.ollamaUrl) {
       throw new Error("Fill Ollama URL before saving.");
     }
-    if (payload.llmProvider !== "ollama" && !payload.lmStudioBaseUrl) {
+    if (payload.llmProvider === "strata" && !payload.strataBaseUrl) {
+      throw new Error("Fill the Strata Base URL before saving.");
+    }
+    if (payload.llmProvider !== "ollama" && payload.llmProvider !== "strata" && !payload.lmStudioBaseUrl) {
       throw new Error("Fill the OpenAI-compatible Base URL before saving.");
     }
     const requestPayload = {
@@ -254,6 +259,9 @@ function createDashboardSettingsRuntimeHelpers(input) {
     }
     if (payload.lmStudioBaseUrl) {
       requestPayload.lmStudioBaseUrl = payload.lmStudioBaseUrl;
+    }
+    if (payload.strataBaseUrl) {
+      requestPayload.strataBaseUrl = payload.strataBaseUrl;
     }
     const saved = await request("/api/settings", requestPayload);
     applyGlobalSettingsToUi(saved);

@@ -59,6 +59,7 @@ import {
   parseModelSelectionValue,
   providerModelListTimeoutMs,
   resolveLlmConnectionSettings,
+  resolveOpenAiCompatibleSettings,
   resolveTextSelectionForRequest,
   resolveVisionSelectionForRequest,
   setActiveOllamaModels,
@@ -968,7 +969,7 @@ async function runGenerateRequestDetailed(
         images: options?.images,
         systemPrompt: options?.systemPrompt,
         ...statefulOptions
-      }, resolvedConnectionSettings);
+      }, resolveOpenAiCompatibleSettings(provider, resolvedConnectionSettings));
     } else {
       output = await runOllamaGenerateRequestDetailed(model, prompt, {
         think: options?.think,
@@ -1029,7 +1030,7 @@ async function runGenerateRequestStreamDetailed(
         images: options?.images,
         systemPrompt: options?.systemPrompt,
         ...statefulOptions
-      }, resolvedConnectionSettings);
+      }, resolveOpenAiCompatibleSettings(provider, resolvedConnectionSettings));
     } else {
       output = await runOllamaGenerateRequestStreamDetailed(model, prompt, callbacks, {
         think: options?.think,
@@ -1263,13 +1264,14 @@ export async function analyzeImagesWithLlava(imageUrls: string[]): Promise<Llava
 
 async function listProviderModels(provider: LlmProvider): Promise<string[]> {
   if (provider !== "ollama") {
+    const settings = resolveOpenAiCompatibleSettings(provider, resolveLlmConnectionSettings());
     const headers: Record<string, string> = {};
-    const apiKey = getLmStudioApiKey().trim();
+    const apiKey = getLmStudioApiKey(settings).trim();
     if (apiKey.length > 0) {
       headers.authorization = `Bearer ${apiKey}`;
     }
 
-    const response = await fetchWithTimeout(buildLmStudioUrl("/models"), {
+    const response = await fetchWithTimeout(buildLmStudioUrl("/models", settings), {
       headers
     }, providerModelListTimeoutMs);
     if (!response.ok) {
@@ -1538,8 +1540,8 @@ export async function ejectActiveOllamaModels(): Promise<LlmEjectResult> {
     try {
       if (target.provider === "lmstudio") {
         await unloadLmStudioModel(target.model);
-      } else if (target.provider === "llamacpp") {
-        throw new Error("llama.cpp model lifecycle is controlled by the llama.cpp server process.");
+      } else if (target.provider === "llamacpp" || target.provider === "strata") {
+        throw new Error(`${getProviderLabel(target.provider)} model lifecycle is controlled by its own server process.`);
       } else {
         await unloadOllamaModel(target.model);
       }
@@ -1568,8 +1570,8 @@ export async function loadActiveOllamaModels(
     try {
       if (target.provider === "lmstudio") {
         await loadLmStudioModel(target.model, resolvedConnectionSettings);
-      } else if (target.provider === "llamacpp") {
-        // llama.cpp loads its model when the server starts.
+      } else if (target.provider === "llamacpp" || target.provider === "strata") {
+        // llama.cpp and Strata load their model when their server starts.
       } else {
         await loadOllamaModel(target.model);
       }
@@ -1631,6 +1633,11 @@ function toCatalog(providers: Record<LlmProvider, string[]>): LlmModelCatalog {
       provider: "llamacpp",
       label: getProviderLabel("llamacpp"),
       models: providers.llamacpp
+    },
+    {
+      provider: "strata",
+      label: getProviderLabel("strata"),
+      models: providers.strata
     }
   ];
   return {
@@ -1642,31 +1649,35 @@ function toCatalog(providers: Record<LlmProvider, string[]>): LlmModelCatalog {
 
 export async function listOllamaModels(): Promise<LlmModelCatalog> {
   const openAiProvider: LlmProvider = getActiveLlmProvider() === "llamacpp" ? "llamacpp" : "lmstudio";
-  const [ollamaModels, openAiModels] = await Promise.all([
+  const [ollamaModels, openAiModels, strataModels] = await Promise.all([
     listProviderModelsSafely("ollama"),
-    listProviderModelsSafely(openAiProvider)
+    listProviderModelsSafely(openAiProvider),
+    listProviderModelsSafely("strata")
   ]);
   const providers: Record<LlmProvider, string[]> = {
     ollama: ollamaModels,
     lmstudio: openAiProvider === "lmstudio" ? openAiModels : [],
-    llamacpp: openAiProvider === "llamacpp" ? openAiModels : []
+    llamacpp: openAiProvider === "llamacpp" ? openAiModels : [],
+    strata: strataModels
   };
   return toCatalog(providers);
 }
 
 export async function ensureAvailableOllamaModels(shouldApply: () => boolean = () => true): Promise<ActiveOllamaModels> {
   const openAiProvider: LlmProvider = getActiveLlmProvider() === "llamacpp" ? "llamacpp" : "lmstudio";
-  const [ollamaModels, openAiModels] = await Promise.all([
+  const [ollamaModels, openAiModels, strataModels] = await Promise.all([
     listProviderModelsSafely("ollama"),
-    listProviderModelsSafely(openAiProvider)
+    listProviderModelsSafely(openAiProvider),
+    listProviderModelsSafely("strata")
   ]);
   if (!shouldApply()) return getActiveOllamaModels();
   const providers: Record<LlmProvider, string[]> = {
     ollama: ollamaModels,
     lmstudio: openAiProvider === "lmstudio" ? openAiModels : [],
-    llamacpp: openAiProvider === "llamacpp" ? openAiModels : []
+    llamacpp: openAiProvider === "llamacpp" ? openAiModels : [],
+    strata: strataModels
   };
-  if (providers.ollama.length === 0 && providers.lmstudio.length === 0 && providers.llamacpp.length === 0) {
+  if (providers.ollama.length === 0 && providers.lmstudio.length === 0 && providers.llamacpp.length === 0 && providers.strata.length === 0) {
     return getActiveOllamaModels();
   }
   const activeTextSelection = resolveTextSelectionForRequest();
