@@ -718,14 +718,78 @@ function createDashboardAiStudioLayoutHelpers(input) {
   function applyStudioHomeSearch(searchInput) {
     const scope = String(searchInput?.getAttribute("data-studio-home-search") || "studio").trim();
     const query = String(searchInput?.value || "").trim().toLocaleLowerCase();
-    getStudioHomeSearchTargets(scope).forEach(target => {
+    const targets = [...getStudioHomeSearchTargets(scope)];
+    targets.forEach(target => {
       const searchableText = String(target.textContent || "").toLocaleLowerCase();
       target.hidden = Boolean(query) && !searchableText.includes(query);
+    });
+    const result = searchInput.closest("label")?.nextElementSibling;
+    if (!result?.classList.contains("studio-search-results")) return;
+    const count = targets.filter(target => !target.hidden).length;
+    result.hidden = !query;
+    result.textContent = query ? (count ? count + (count === 1 ? " match" : " matches") : "No matches. Try another search.") : "";
+  }
+
+  function bindStudioAppbar(kind) {
+    const bar = document.querySelector("." + kind + "-appbar-actions");
+    const prompt = document.getElementById(kind + "gen-prompt");
+    if (!bar || !prompt || bar.dataset.actionsBound) return;
+    bar.dataset.actionsBound = "true";
+    const action = name => bar.querySelector('[data-studio-action="' + name + '"]');
+    const undo = action("undo");
+    const redo = action("redo");
+    const history = [prompt.value];
+    let position = 0;
+    const update = () => {
+      undo.disabled = position === 0;
+      redo.disabled = position === history.length - 1;
+    };
+    const record = () => {
+      if (prompt.value === history[position]) return;
+      history.splice(position + 1, Infinity, prompt.value);
+      if (history.length > 100) history.shift();
+      position = history.length - 1;
+      update();
+    };
+    prompt.addEventListener("beforeinput", record);
+    prompt.addEventListener("input", record);
+    const move = offset => {
+      record();
+      if (history[position + offset] === undefined) return;
+      position += offset;
+      prompt.value = history[position];
+      prompt.dispatchEvent(new Event("input", {bubbles: true}));
+      prompt.focus();
+      update();
+    };
+    undo.addEventListener("click", () => move(-1));
+    redo.addEventListener("click", () => move(1));
+    action("help").addEventListener("click", () => window.dashboardInfo({
+      title: kind === "image" ? "Image Studio" : "Video Studio",
+      message: kind === "image"
+        ? "Describe an image in Prompt or upload a reference. Choose Generate Image, then select a recent image to edit, download or send it."
+        : "Choose Text or Image + Text, describe the scene and select a camera motion. Generate the video, then choose a clip to export."
+    }));
+    action("share").addEventListener("click", () => {
+      const send = document.getElementById("image-send-menu-toggle");
+      if (kind === "image" && send && !send.disabled) return send.click();
+      if (kind === "video" && document.getElementById("videogen-preview")?.currentSrc) {
+        const exportTools = document.querySelector(".video-preview-export-tools");
+        exportTools.scrollIntoView({block: "center"});
+        exportTools.querySelector("button:not(:disabled)")?.focus();
+        return;
+      }
+      window.dashboardInfo({title: "Select an output", message: "Generate or select " + (kind === "image" ? "an image" : "a video") + " before sharing."});
     });
   }
 
   function bindStudioHomeSearch() {
     document.querySelectorAll("[data-studio-home-search]").forEach(searchInput => {
+      const result = document.createElement("span");
+      result.className = "studio-search-results";
+      result.setAttribute("role", "status");
+      result.hidden = true;
+      searchInput.closest("label")?.after(result);
       searchInput.addEventListener("input", () => applyStudioHomeSearch(searchInput));
       searchInput.addEventListener("keydown", event => {
         if (event.key !== "Escape" || !searchInput.value) return;
@@ -738,8 +802,8 @@ function createDashboardAiStudioLayoutHelpers(input) {
   function renderStudioHome() {
     const records = buildHomeMediaRecords();
     const emptyText = "No generated projects yet. Open a workflow and create media to populate this list.";
-    renderHomeProjectList("studio-home-recent-projects", "studio-home-recent-projects-empty", records, 4, emptyText);
-    renderHomeCurrentProject("studio-home-current-project", "studio-home-current-project-empty", records, emptyText);
+    renderHomeProjectList("studio-home-recent-projects", "studio-home-recent-projects-empty", records, 4, "Your latest images, models, audio and videos will appear here.");
+    renderHomeCurrentProject("studio-home-current-project", "studio-home-current-project-empty", records, "Choose a workflow to start your first project.");
     renderLazydevHomeContinue(records, emptyText);
     renderHomeActivity(records);
     renderHomeUsageOverview(records);
@@ -1182,6 +1246,8 @@ function createDashboardAiStudioLayoutHelpers(input) {
   function bindAllStudioTabs() {
     bindLazyDevHomeFilters();
     bindStudioHomeSearch();
+    bindStudioAppbar("image");
+    bindStudioAppbar("video");
     bindModel3dStudioTabs();
     bindImageStudioTabs();
     bindAudioStudioTabs();

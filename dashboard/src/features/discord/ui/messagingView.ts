@@ -5,7 +5,7 @@ export function renderDashboardMessagingView(): string {
           <article class="panel-card feature-card chat-header-card">
             <div class="chat-header-topline">
               <div class="chat-header-copy">
-                <div class="chat-channel-title" id="messaging-selected-channel-chip"># no-channel-selected</div>
+                <div class="chat-channel-title" id="messaging-selected-channel-chip">No channel selected</div>
                 <div class="chat-channel-subtitle" id="bot-message-time-chip">Pick a recent bot message to edit</div>
               </div>
               <div class="chat-header-actions">

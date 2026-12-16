@@ -32,6 +32,15 @@ $m3d-primary-height: 38px;
 
 // ---------------------------------------------------------------- shared shape
 
+#{$m3d-card} .model3d-action-panels {
+  grid-template-columns: minmax(0, 1fr) !important;
+  > .studio-primary-tabs, > #model3d-generate-workflow-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
 #{$m3d-card} .model3d-generate-workflow-field {
   margin-top: 12px !important;
 }

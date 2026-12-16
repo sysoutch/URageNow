@@ -1,0 +1,61 @@
+.shell-edge-toggle {
+  position: absolute;
+  top: 118px;
+  z-index: 5;
+  min-height: 54px;
+  padding: max(10px, var(--dashboard-buttons-padding, 0px)) max(12px, var(--dashboard-buttons-padding, 0px));
+  border-radius: var(--dashboard-buttons-radius, var(--dashboard-control-radius, 18px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 66%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(26, 34, 49, 0.92);
+  color: #eef2fb;
+  box-shadow: 0 16px 30px rgba(2, 6, 12, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.shell-edge-toggle:hover {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--studio-accent-soft, var(--accent-soft)) 72%, transparent) 0%, color-mix(in srgb, var(--studio-accent-soft, var(--accent-soft)) 24%, transparent) 100%),
+    rgba(26, 34, 49, 0.98);
+}
+
+.shell-edge-toggle-left {
+  left: 18px;
+  transform: translateX(-6px);
+}
+
+.shell-edge-toggle-right {
+  right: 18px;
+  transform: translateX(6px);
+}
+
+body.workspace-collapsed .shell-edge-toggle-left,
+body.details-collapsed .shell-edge-toggle-right,
+body.shell-overlay-mode .shell-edge-toggle {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.shell-edge-toggle-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+}
+
+.shell-edge-toggle-label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

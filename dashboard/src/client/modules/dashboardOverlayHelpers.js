@@ -307,10 +307,10 @@ function createDashboardOverlayHelpers(input) {
 
   function switchSettingsTab(tab) {
     const settingsTabs = {
-      setup: "Setup And Paths",
-      network: "Network And Devices",
+      setup: "Setup and paths",
+      network: "Network and devices",
       ui: "Interface",
-      themes: "Themes And Appearance"
+      themes: "Themes and appearance"
     };
     const nextTab = Object.hasOwn(settingsTabs, tab) ? tab : "setup";
     document.querySelectorAll("[data-settings-tab]").forEach(button => {
@@ -1345,6 +1345,19 @@ function createDashboardOverlayHelpers(input) {
     document.getElementById("workflow-settings-overlay-backdrop")?.addEventListener("click", () => {
       setWorkflowSettingsOverlayOpen(false);
     });
+    document.querySelectorAll("#settings-overlay .dashboard-tabs[role=tablist]").forEach(list => {
+      list.addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        const tabs = [...list.querySelectorAll("button[role=tab]:not(:disabled)")];
+        const index = tabs.indexOf(event.target);
+        if (index < 0) return;
+        event.preventDefault();
+        const offset = event.key === "ArrowRight" ? 1 : -1;
+        const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + offset + tabs.length) % tabs.length;
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    });
     bindClick("rail-settings-button", () => {
       input.applyQuickComfyPathSettingsToUi?.(state.globalSettings || {});
       input.applyQuickFfmpegSettingsToUi?.(state.globalSettings || {});
@@ -2016,6 +2029,19 @@ function createDashboardOverlayHelpers(input) {
         setOutput("Studio theme set to " + getDashboardThemeLabel(nextTheme) + ".");
       });
     });
+    const utilities = document.getElementById("rail-utilities");
+    if (utilities && typeof utilities.hidePopover === "function") {
+      const phone = window.matchMedia("(max-width: 980px)");
+      const syncUtilities = () => {
+        if (phone.matches) utilities.setAttribute("popover", "auto");
+        else utilities.removeAttribute("popover");
+      };
+      syncUtilities();
+      phone.addEventListener("change", syncUtilities);
+      utilities.addEventListener("click", event => {
+        if (event.target.closest("button, a") && utilities.matches(":popover-open")) utilities.hidePopover();
+      });
+    }
     bindClick("rail-workflow-expand-button", event => {
       event.preventDefault();
       const nextExpanded = !(state.studioRailExpanded === true);

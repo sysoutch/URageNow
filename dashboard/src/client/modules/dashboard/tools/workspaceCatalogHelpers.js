@@ -113,11 +113,32 @@ function syncToolsWorkspaceCollections(entries) {
   writeStoredToolsWorkspaceIds(toolsWorkspaceStorageKeys.favorites, toolsWorkspaceState.favoriteToolIds);
   writeStoredToolsWorkspaceIds(toolsWorkspaceStorageKeys.recent, toolsWorkspaceState.recentToolIds);
 }
+// Only local daily totals are kept. Record no tool names or user content.
+function getLocalToolOpens(increment = false) {
+  const storageKey = "urage-tool-opens-by-day";
+  const today = new Date();
+  const keys = Array.from({length: 30}, (_, index) => {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29 + index);
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join("-");
+  });
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const values = keys.map(key => Number.isSafeInteger(saved?.[key]) && saved[key] > 0 ? saved[key] : 0);
+    if (increment) {
+      values[values.length - 1] += 1;
+      localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(keys.map((key, index) => [key, values[index]]))));
+    }
+    return values;
+  } catch {
+    return null;
+  }
+}
 function rememberRecentTool(toolId) {
   const normalizedId = String(toolId || "").trim();
   if (!normalizedId) {
     return;
   }
+  getLocalToolOpens(true);
   const next = [normalizedId].concat(toolsWorkspaceState.recentToolIds.filter(entry => entry !== normalizedId)).slice(0, 8);
   toolsWorkspaceState.recentToolIds = next;
   writeStoredToolsWorkspaceIds(toolsWorkspaceStorageKeys.recent, next);

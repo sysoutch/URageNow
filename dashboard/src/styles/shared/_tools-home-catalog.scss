@@ -70,3 +70,31 @@ $tools-scope: "body.view-tools-active";
 #{$tools-scope} .tools-home-catalog-toggle[hidden] {
   display: none !important;
 }
+
+body.view-tools-active #tools-home-metrics {
+  .tools-home-metric {
+    grid-template-areas: "icon label value";
+    grid-template-rows: auto;
+    min-height: 62px;
+    > span { align-self: center; }
+    .bi { font-size: 17px; }
+  }
+  @media (max-width: 700px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .tools-home-metric {
+      display: grid;
+      grid-template-areas: "icon value" "label label";
+      grid-template-columns: auto 1fr;
+      gap: 5px;
+      padding: 9px;
+    }
+  }
+}
+body.view-tools-active #tools-home-analytics {
+  .tools-home-activity-stat small { color: var(--muted); }
+  @media (max-width: 700px) {
+    .tools-home-activity-axis { grid-column: 1; }
+    .tools-home-activity-stat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tools-home-category-chart { display: grid; }
+  }
+}

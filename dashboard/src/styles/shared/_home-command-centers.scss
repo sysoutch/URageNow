@@ -633,3 +633,31 @@ body.view-ai-active.studio-home-active .studio-home-feature-art :is(.button-icon
     display: none;
   }
 }
+
+body.view-blender-addons-active #blender-github-addon-enable {
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 0 !important;
+  flex: none;
+  accent-color: var(--accent);
+}
+body.view-ai-active.studio-home-active {
+  .studio-home-feature-art .bi { font-size: clamp(32px, 3.2vw, 52px) !important; }
+  .studio-workflow-quick-tile[hidden], .studio-home-feature-card[hidden],
+  .studio-home-current-project-card[hidden], .studio-home-project-card[hidden] { display: none !important; }
+}
+@media (max-width: 700px) {
+  body:is(.view-assets-active, .view-blender-addons-active) .resource-hub-command-center .resource-hub-command-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px;
+    article {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-areas: "label" "value" "detail" !important;
+      padding: 8px !important;
+      min-height: 0;
+      > :is(span, strong, small) { grid-area: auto !important; overflow-wrap: anywhere; }
+      > strong { font-size: 16px !important; }
+      .resource-hub-command-icon { display: none; }
+    }
+  }
+}

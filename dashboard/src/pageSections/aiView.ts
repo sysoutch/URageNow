@@ -435,7 +435,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             </div>
             <label class="studio-home-search" aria-label="Search Studio">
               <span class="button-icon" aria-hidden="true">${renderToolsSearchIcon()}</span>
-              <input data-studio-home-search="studio" type="search" placeholder="Search workflows and recent work..." autocomplete="off">
+              <input data-studio-home-search="studio" type="search" aria-label="Search workflows and recent work" placeholder="Search your workspace" autocomplete="off">
             </label>
             <div class="studio-home-profile-pill"><span>LD</span></div>
           </div>
@@ -562,7 +562,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               </div>
               <label class="studio-home-search" aria-label="Search LazyDev">
                 <span class="button-icon" aria-hidden="true">${renderToolsSearchIcon()}</span>
-                <input data-studio-home-search="workflow" type="search" placeholder="Search workflows and recent work..." autocomplete="off">
+                <input data-studio-home-search="workflow" type="search" aria-label="Search workflows and recent work" placeholder="Search your workspace" autocomplete="off">
               </label>
             </div>
             <div class="lazydev-home-create-panel">
@@ -982,13 +982,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <span class="model3d-app-title">3D Model Studio</span>
                 <span class="model3d-beta-pill">Beta</span>
               </div>
-              <button class="secondary model3d-project-dropdown" type="button"><span>Project: Crystal Totem</span>${renderButtonIcon("expand")}</button>
+              <button class="secondary model3d-project-dropdown" type="button" data-ai-scroll-target="model3d-history-list"><span>Recent models</span>${renderButtonIcon("history")}</button>
               <div class="model3d-appbar-actions">
-                <span class="model3d-autosave-status"><span aria-hidden="true"></span>Auto-save</span>
+                <span class="model3d-autosave-status">Local workspace</span>
                 <button class="secondary mini-button" data-ai-scroll-target="model3d-history-list" type="button" title="History" aria-label="History">${renderButtonIcon("history")}</button>
                 <button class="secondary mini-button" data-workflow-settings-open="model3d-comfy" data-workflow-settings-title="3D Model Settings" data-workflow-settings-kicker="3D Model Studio" type="button" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
                 <button class="secondary mini-button model3d-share-button" id="model3d-share-button" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
-                <span class="model3d-user-avatar">JD</span>
+                <span class="model3d-user-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
               </div>
             </div>
             <div class="studio-card-header model3d-card-header">
@@ -2089,15 +2089,15 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <span class="image-app-title">Image Studio</span>
                 <span class="model3d-beta-pill">Beta</span>
               </div>
-              <button class="secondary image-project-dropdown" type="button"><span>Project: Fantasy Characters</span>${renderButtonIcon("expand")}</button>
+              <button class="secondary image-project-dropdown" type="button" data-ai-scroll-target="image-bottom-filmstrip"><span>Recent images</span>${renderButtonIcon("history")}</button>
               <div class="image-appbar-actions">
-                <span class="image-autosave-status"><span aria-hidden="true"></span>Auto-save</span>
-                <button class="secondary mini-button" type="button" title="Undo" aria-label="Undo">${renderButtonIcon("refresh")}</button>
-                <button class="secondary mini-button" type="button" title="Redo" aria-label="Redo">${renderButtonIcon("refresh")}</button>
-                <button class="secondary mini-button" type="button" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
-                <button class="secondary mini-button" type="button" title="Help" aria-label="Help">${renderButtonIcon("history")}</button>
-                <button class="secondary mini-button image-share-button" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
-                <span class="image-user-avatar">JD</span>
+                <span class="image-autosave-status">Local workspace</span>
+                <button class="secondary mini-button" type="button" disabled data-studio-action="undo" title="Undo prompt edit" aria-label="Undo prompt edit"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                <button class="secondary mini-button" type="button" disabled data-studio-action="redo" title="Redo prompt edit" aria-label="Redo prompt edit"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+                <button class="secondary mini-button" type="button" data-workflow-settings-open="image-comfy" data-workflow-settings-title="Image Studio settings" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
+                <button class="secondary mini-button" type="button" data-studio-action="help" title="Help" aria-label="Help"><i class="bi bi-question-circle" aria-hidden="true"></i></button>
+                <button class="secondary mini-button image-share-button" data-studio-action="share" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
+                <span class="image-user-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
               </div>
             </div>
             <div class="studio-card-header">
@@ -2139,6 +2139,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <span id="image-preview-metadata-cfg">CFG: unknown</span>
                     <span id="image-preview-metadata-seed">Seed: unknown</span>
                   </div>
+                  <div class="image-preview-empty"><i class="bi bi-image" aria-hidden="true"></i><span>Generate an image or select one from history.</span></div>
                   <img id="imagegen-preview" alt="Generated preview">
                   <video class="hidden" id="imagegen-preview-video" playsinline muted preload="metadata"></video>
                   <canvas class="hidden" id="imagegen-preview-canvas" aria-label="GIF frame preview"></canvas>
@@ -3240,15 +3241,15 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <span class="video-app-title">Video Studio</span>
                 <span class="model3d-beta-pill">Beta</span>
               </div>
-              <button class="secondary video-project-dropdown" type="button"><span>Project: Fantasy Characters</span>${renderButtonIcon("expand")}</button>
+              <button class="secondary video-project-dropdown" type="button" data-ai-scroll-target="video-bottom-filmstrip"><span>Recent videos</span>${renderButtonIcon("history")}</button>
               <div class="video-appbar-actions">
-                <span class="video-autosave-status"><span aria-hidden="true"></span>Auto-save</span>
-                <button class="secondary mini-button" type="button" title="Undo" aria-label="Undo">${renderButtonIcon("refresh")}</button>
-                <button class="secondary mini-button" type="button" title="Redo" aria-label="Redo">${renderButtonIcon("refresh")}</button>
-                <button class="secondary mini-button" type="button" title="Help" aria-label="Help">${renderButtonIcon("history")}</button>
-                <button class="secondary mini-button" type="button" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
-                <button class="secondary mini-button video-share-button" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
-                <span class="video-user-avatar">JD</span>
+                <span class="video-autosave-status">Local workspace</span>
+                <button class="secondary mini-button" type="button" disabled data-studio-action="undo" title="Undo prompt edit" aria-label="Undo prompt edit"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                <button class="secondary mini-button" type="button" disabled data-studio-action="redo" title="Redo prompt edit" aria-label="Redo prompt edit"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+                <button class="secondary mini-button" type="button" data-studio-action="help" title="Help" aria-label="Help"><i class="bi bi-question-circle" aria-hidden="true"></i></button>
+                <button class="secondary mini-button" type="button" data-workflow-settings-open="video-comfy" data-workflow-settings-title="Video Studio settings" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
+                <button class="secondary mini-button video-share-button" data-studio-action="share" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
+                <span class="video-user-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
               </div>
             </div>
             <div class="studio-card-header">

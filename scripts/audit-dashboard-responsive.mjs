@@ -37,6 +37,11 @@ try {
       await page.locator(`[data-tools-tool="${viewport.toolId}"]`).first().evaluate(button => button.click());
       await page.waitForTimeout(500);
     }
+    if (viewport.view === "messaging") {
+      await page.frameLocator("#bots-dashboard-frame").locator('[data-view-panel="messaging"].active')
+        .waitFor({state: "visible", timeout: 8000});
+    }
+    await page.locator(".content-shell > .view.active").first().waitFor({state: "visible", timeout: 8000});
     const metrics = await page.evaluate(() => {
       const shell = document.querySelector(".app-shell");
       const nav = document.querySelector(".mobile-bottom-nav");

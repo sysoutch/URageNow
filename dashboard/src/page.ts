@@ -189,7 +189,7 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
     <div class="shell-scrim" id="workspace-scrim"></div>
     <div class="shell-scrim" id="details-scrim"></div>
 
-    <aside class="server-rail side-nav">
+    <aside class="server-rail side-nav" aria-label="Workspace navigation">
       <button class="nav-link rail-settings-button" id="rail-workflow-expand-button" type="button" title="Expand workflow rail" aria-label="Expand workflow rail">
         <span aria-hidden="true">&#8646;</span>
       </button>
@@ -283,7 +283,8 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
         </div>
       </details>
 
-      <div class="rail-bottom">
+      <button id="rail-more" type="button" popovertarget="rail-utilities" aria-label="More workspace actions" title="More workspace actions"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+      <div class="rail-bottom" id="rail-utilities">
         <button class="nav-link rail-settings-button rail-about-button" id="rail-about-button" type="button" title="About" aria-label="Open About">
           <span aria-hidden="true">
             ${renderDashboardNavigationIcon("about")}
@@ -859,23 +860,23 @@ ${renderDashboardMobileNav()}
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
             <div class="panel-kicker">Studio Settings</div>
-            <h3 id="settings-overlay-title">Setup And Paths</h3>
+            <h3 id="settings-overlay-title">Setup and paths</h3>
           </div>
           <button class="ghost compact" id="close-settings-overlay-button" aria-label="Close settings">&#10005;</button>
         </div>
         <div class="dashboard-tabs settings-overlay-tabs" role="tablist" aria-label="Settings tabs">
-          <button class="ghost active" data-settings-tab="setup" type="button">Setup</button>
-          <button class="ghost" data-settings-tab="network" type="button">Network</button>
-          <button class="ghost" data-settings-tab="ui" type="button">UI</button>
-          <button class="ghost" data-settings-tab="themes" type="button">Themes</button>
+          <button role="tab" class="ghost active" data-settings-tab="setup" type="button">Setup</button>
+          <button role="tab" class="ghost" data-settings-tab="network" type="button">Network</button>
+          <button role="tab" class="ghost" data-settings-tab="ui" type="button">UI</button>
+          <button role="tab" class="ghost" data-settings-tab="themes" type="button">Themes</button>
         </div>
         <section class="settings-overlay-tab-panel active" data-settings-panel="setup">
         <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Setup sections">
-          <button class="ghost active" data-settings-subtab="install" type="button">Install</button>
-          <button class="ghost" data-settings-subtab="comfyui" type="button">ComfyUI</button>
-          <button class="ghost" data-settings-subtab="ffmpeg" type="button">FFmpeg</button>
-          <button class="ghost" data-settings-subtab="workflows" type="button">Workflows</button>
-          <button class="ghost" data-settings-subtab="messengers" type="button">Messengers</button>
+          <button role="tab" class="ghost active" data-settings-subtab="install" type="button">Install</button>
+          <button role="tab" class="ghost" data-settings-subtab="comfyui" type="button">ComfyUI</button>
+          <button role="tab" class="ghost" data-settings-subtab="ffmpeg" type="button">FFmpeg</button>
+          <button role="tab" class="ghost" data-settings-subtab="workflows" type="button">Workflows</button>
+          <button role="tab" class="ghost" data-settings-subtab="messengers" type="button">Messengers</button>
         </div>
         <div class="settings-overlay-subpanel active" data-settings-subpanel="install">
           <article class="status-card settings-overlay-card settings-subtab-card">
@@ -1024,9 +1025,9 @@ ${renderDashboardMobileNav()}
         </section>
         <section class="settings-overlay-tab-panel" data-settings-panel="network">
           <div class="dashboard-tabs settings-overlay-subtabs network-settings-subtabs" role="tablist" aria-label="Network settings sections">
-            <button class="ghost active" data-network-settings-subtab="connection" type="button">Connection</button>
-            <button class="ghost" data-network-settings-subtab="remote-access" type="button">Remote Access</button>
-            <button class="ghost" data-network-settings-subtab="devices" type="button">Devices</button>
+            <button role="tab" class="ghost active" data-network-settings-subtab="connection" type="button">Connection</button>
+            <button role="tab" class="ghost" data-network-settings-subtab="remote-access" type="button">Remote Access</button>
+            <button role="tab" class="ghost" data-network-settings-subtab="devices" type="button">Devices</button>
           </div>
           <div class="network-settings-subpanel active" data-network-settings-subpanel="connection">
           <article class="status-card settings-overlay-card settings-subtab-card">
@@ -1181,7 +1182,7 @@ ${renderDashboardMobileNav()}
             <article class="status-card settings-overlay-card overlay-manager-sidebar-card theme-manager-sidebar-card">
               <h4>Theme Manager</h4>
               <div class="dashboard-tabs theme-manager-group-tabs" role="tablist" aria-label="Theme groups">
-                ${dashboardThemeGroups.map((group, index) => `<button class="ghost${index === 0 ? " active" : ""}" data-theme-manager-group="${group.id}" type="button">${group.label}</button>`).join("")}
+                ${dashboardThemeGroups.map((group, index) => `<button role="tab" class="ghost${index === 0 ? " active" : ""}" data-theme-manager-group="${group.id}" type="button">${group.label}</button>`).join("")}
               </div>
               <div class="theme-manager-meta-list">
                 <div><strong>Total Themes</strong><span>${dashboardThemes.length}</span></div>

@@ -10,7 +10,7 @@ export function renderDashboardProfileView(port: number): string {
               </div>
               <div class="profile-hero-copy">
                 <div class="stage-kicker">Bot Profile</div>
-                <h3 id="profile-bot-tag">Discrod Bot</h3>
+                <h3 id="profile-bot-tag">Discord Bot</h3>
                 <div class="panel-subtitle" id="profile-bot-id">No bot ID yet.</div>
               </div>
             </div>

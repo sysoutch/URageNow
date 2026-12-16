@@ -29,8 +29,49 @@ const workflows = [
 ] as const;
 const viewports = [
   {name: "desktop", width: 1440, height: 900},
+  {name: "laptop", width: 1366, height: 768},
   {name: "narrow", width: 430, height: 900}
 ] as const;
+
+async function checkWorkspaceHome(page: Page, width: number) {
+  const search = page.locator('[data-studio-home-search="workflow"]');
+  await search.waitFor({state: "visible"});
+  await search.fill("no-such-workflow-98");
+  assert.equal(await page.locator(".lazydev-home-workflow-button:visible").count(), 0);
+  assert.match(await page.locator(".studio-search-results:visible").innerText(), /No matches/);
+  await search.press("Escape");
+  assert.equal(await page.locator(".lazydev-home-workflow-button:visible").count(), 6);
+  const ticks = await page.locator(".lazydev-home-chart-grid text[text-anchor=end]").allTextContents();
+  assert.ok(ticks.length >= 2 && new Set(ticks).size === ticks.length, "Chart ticks must be distinct");
+  const panel = page.locator(".lazydev-home-usage-panel");
+  assert.ok(await panel.evaluate(node => node.scrollWidth <= node.clientWidth + 2), "Usage panel must fit the workspace");
+  if (width < 981) {
+    await page.locator("#rail-more").click();
+    assert.equal(await page.locator("#rail-utilities .rail-settings-button:visible").count(), 6);
+    await page.keyboard.press("Escape");
+    await page.locator("#rail-utilities").waitFor({state: "hidden"});
+  } else {
+    const bottom = await page.locator(".rail-profile-button").boundingBox();
+    const rail = await page.locator(".rail-home-wrap").boundingBox();
+    assert.ok(bottom && rail && bottom.y + bottom.height <= rail.y + rail.height + 1,
+      "The Bots destination must fit the compact workspace rail");
+  }
+}
+
+async function checkPromptHistory(page: Page, kind: "image" | "video") {
+  const prompt = page.locator(`#${kind}gen-prompt`);
+  const actions = page.locator(`.${kind}-appbar-actions`);
+  await prompt.fill("First draft");
+  await prompt.fill("Revised draft");
+  await actions.locator('[data-studio-action="undo"]').click();
+  assert.equal(await prompt.inputValue(), "First draft");
+  await actions.locator('[data-studio-action="redo"]').click();
+  assert.equal(await prompt.inputValue(), "Revised draft");
+  await actions.locator('[data-studio-action="help"]').click();
+  await page.getByText(kind === "image" ? "Describe an image in Prompt" : "Choose Text or Image + Text").waitFor({state: "visible"});
+  await page.keyboard.press("Escape");
+  await page.locator(".dashboard-popup-overlay").waitFor({state: "detached", timeout: 2000});
+}
 
 async function openWorkflow(page: Page, cardId: string) {
   await page.evaluate(targetId => {
@@ -58,6 +99,7 @@ try {
     const page = await browser.newPage({viewport});
     await page.route("**/api/**", route => route.fulfill({status: 200, contentType: "application/json", body: "{}"}));
     await page.goto(dashboardUrl, {waitUntil: "domcontentloaded"});
+    await checkWorkspaceHome(page, viewport.width);
     for (const workflow of workflows) {
       const card = await openWorkflow(page, workflow.cardId);
       const contract = await card.evaluate(element => {
@@ -108,6 +150,9 @@ try {
         path: path.join(screenshotRoot, `${viewport.name}-${workflow.name}.png`),
         animations: "disabled"
       });
+      if (viewport.width >= 981 && (workflow.name === "image" || workflow.name === "video")) {
+        await checkPromptHistory(page, workflow.name);
+      }
     }
     await page.close();
   }

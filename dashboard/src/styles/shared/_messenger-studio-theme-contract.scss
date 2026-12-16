@@ -300,3 +300,44 @@ body.view-messenger-active #matrix-workflow-allow-all-members {
     min-height: 0 !important;
   }
 }
+
+// Keep drawer triggers outside the tab and runtime hit regions.
+body:is(#{$messenger-views}, .view-profile-active, .view-games-active) .content-shell {
+  > .shell-edge-toggle {
+    top: 8px !important;
+    width: 40px !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    justify-content: center;
+    background: var(--panel) !important;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    .shell-edge-toggle-label { display: none; }
+  }
+  > .shell-edge-toggle-left { left: 6px !important; }
+  > .shell-edge-toggle-right { right: 6px !important; }
+  > .content-header {
+    padding: 8px 54px !important;
+    gap: 10px !important;
+    .content-header-main { min-width: 0; gap: 6px; }
+    .content-header-side {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 8px;
+      .runtime-launcher { min-width: 0; padding: 6px; }
+      .header-side-restart-button { width: auto; min-width: 0; padding: 8px; font-size: 12px; }
+    }
+  }
+  @media (max-width: 980px) {
+    > .content-header {
+      padding: 8px !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      .content-header-messenger-row { margin-inline: 44px; min-width: 0; }
+      .content-header-side > * { flex: 1; }
+      .content-header-view-row .dashboard-tabs { flex-wrap: nowrap; overflow-x: auto; }
+    }
+  }
+}

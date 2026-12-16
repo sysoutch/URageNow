@@ -25,7 +25,7 @@ function resolveDashboardRequestedViewForMessenger(view, state, helpers) {
 }
 
 function getDashboardBotShortLabel(tag) {
-  const value = String(tag || "Discrod").trim();
+  const value = String(tag || "Discord").trim();
   const stem = value.split("#")[0] || value;
   return (stem.slice(0, 2) || "DR").toUpperCase();
 }

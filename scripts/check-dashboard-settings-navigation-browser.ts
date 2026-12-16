@@ -47,7 +47,7 @@ try {
   await page.goto(`http://${address.address}:${address.port}`, {waitUntil: "domcontentloaded"});
   await page.locator("#rail-settings-button").click();
   await page.locator('[data-settings-tab="network"]').click();
-  assert.equal(await page.locator("#settings-overlay-title").textContent(), "Network And Devices");
+  assert.equal(await page.locator("#settings-overlay-title").textContent(), "Network and devices");
 
   for (const tab of ["connection", "remote-access", "devices"]) {
     await page.locator(`[data-network-settings-subtab="${tab}"]`).click();

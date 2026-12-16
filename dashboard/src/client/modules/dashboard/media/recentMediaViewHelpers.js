@@ -61,6 +61,7 @@ function createDashboardRecentMediaViewHelpers() {
     button.className = "secondary compact recent-media-options-button";
     button.type = "button";
     button.dataset.recentMediaOptionsButton = "true";
+    button.title = "Group or filter recent media";
     button.textContent = activeOptionCount > 0 ? "Group / Filter (" + activeOptionCount + ")" : "Group / Filter";
     button.classList.toggle("active", activeOptionCount > 0);
     button.setAttribute("aria-label", "Open recent media grouping and filter options");

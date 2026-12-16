@@ -1,7 +1,6 @@
 // Video Studio: left sidebar, preview tool rows and bottom dock.
 //
-// - Camera motion is a 3x2 grid of compact single-line buttons (they were tall
-//   blocks that wrapped "Pan Right" / "Tilt Down" onto two lines).
+// - Camera motion uses two columns when long labels need more room.
 // - Style presets are a 2x2 grid (four items left "Anime" alone on a row).
 // - Shot presets and settings use even grids; Generate stays pinned at the bottom.
 // - The bottom dock shows recent videos and the queue side by side, like Image;
@@ -86,7 +85,7 @@ $vid-primary-height: 40px;
 
 #{$vid-form} .video-motion-grid {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 98px), 1fr)) !important;
   gap: 6px !important;
 }
 
@@ -174,15 +173,17 @@ $vid-primary-height: 40px;
   display: none !important;
 }
 
-// Recent videos | queue, side by side with full-height thumbnails.
-body.view-ai-active.studio-workflow-focused #video-studio-card .video-bottom-dock.video-bottom-dock {
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 34%) !important;
-  grid-template-rows: minmax(0, 1fr) !important;
-  align-items: stretch !important;
-}
+// Only force a shared row when the dock has room for both panels.
+@media (min-width: 981px) {
+  body.view-ai-active.studio-workflow-focused #video-studio-card .video-bottom-dock.video-bottom-dock {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 34%) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+  }
 
-body.view-ai-active.studio-workflow-focused #video-studio-card .video-bottom-dock.video-bottom-dock > .video-dock-panel {
-  grid-row: 1 !important;
-  min-height: 0 !important;
-  height: 100% !important;
+  body.view-ai-active.studio-workflow-focused #video-studio-card .video-bottom-dock.video-bottom-dock > .video-dock-panel {
+    grid-row: 1 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+  }
 }

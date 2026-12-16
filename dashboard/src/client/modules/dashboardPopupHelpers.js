@@ -139,12 +139,8 @@ function createDashboardPopupHelpers() {
     popupState.active = { ...entry, overlay };
     document.body.appendChild(overlay);
     document.body.classList.add("dashboard-popup-open");
-    window.setTimeout(() => {
-      const focusTarget = overlay.querySelector(".dashboard-popup-confirm") || overlay.querySelector(".dashboard-popup-panel");
-      if (focusTarget && typeof focusTarget.focus === "function") {
-        focusTarget.focus();
-      }
-    }, 0);
+    const focusTarget = overlay.querySelector(".dashboard-popup-confirm") || overlay.querySelector(".dashboard-popup-panel");
+    focusTarget?.focus({preventScroll: true});
   }
 
   function showPopup(options) {

@@ -86,7 +86,15 @@ function createDashboardShellViewRoutingHelpers(input) {
   }
 
   function switchView(view) {
-    const selected = input.resolveRequestedViewForMessenger(view);
+    const requested = input.resolveRequestedViewForMessenger(view);
+    const frame = document.getElementById("bots-dashboard-frame");
+    const embedded = frame && ["messaging", "messenger", "guild", "moderation", "games", "activity"].includes(requested);
+    const selected = embedded ? "dashboard" : requested;
+    if (embedded) {
+      frame.dispatchEvent(new CustomEvent("urage:open-bot-view", {
+        detail: {messenger: input.state.selectedMessenger, view: requested}
+      }));
+    }
     const focusedId = getFocusedStudioWorkflowId(selected);
     syncBodyViewState(selected, focusedId);
     unloadInactivePreviews(selected, focusedId);

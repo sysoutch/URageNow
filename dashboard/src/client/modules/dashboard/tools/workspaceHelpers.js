@@ -1685,21 +1685,33 @@ function getToolQuickActionUi(kind) {
       const metricsNode = document.getElementById("tools-home-metrics");
       const chartNode = document.getElementById("tools-home-category-chart");
       homeActivityNode?.classList.toggle("hidden", !showActivity);
+      const plot = homeActivityNode?.querySelector(".tools-home-activity-plot");
+      if (showActivity && plot) {
+        const opens = getLocalToolOpens();
+        const total = opens?.reduce((sum, count) => sum + count, 0);
+        plot.querySelector("strong").textContent = total?.toLocaleString() ?? "—";
+        plot.querySelector("small").textContent = !opens ? "Storage unavailable" : total ? opens.at(-1) + " today" : "No opens yet";
+        const peak = Math.max(1, ...(opens || []));
+        const points = opens?.map((count, index) => Math.round(index * 640 / 29) + "," + Math.round(120 - count * 92 / peak));
+        plot.querySelector("polyline").setAttribute("points", points?.join(" ") || "");
+        plot.querySelector(".tools-home-activity-area").setAttribute("d", points ? "M" + points.join(" L") + " L640 150 L0 150 Z" : "");
+      }
       if (showActivity && metricsNode) {
         clearChildren(metricsNode);
-        [["Installed", entries.length, "IN"], ["Favorites", toolsWorkspaceState.favoriteToolIds.length, "FV"], ["Recently used", toolsWorkspaceState.recentToolIds.length, "RC"], ["Categories", categories.size, "CT"]].forEach(([label, value, iconText]) => {
+        [["Installed", entries.length, "grid"], ["Favorites", toolsWorkspaceState.favoriteToolIds.length, "star"], ["Recently used", toolsWorkspaceState.recentToolIds.length, "clock-history"], ["Categories", categories.size, "collection"]].forEach(([label, value, iconText]) => {
           const metric = document.createElement("div");
           metric.className = "tools-home-metric";
           const icon = document.createElement("span");
           icon.className = "tools-home-metric-icon";
-          icon.textContent = iconText;
+          icon.setAttribute("aria-hidden", "true");
+          const glyph = document.createElement("i");
+          glyph.className = "bi bi-" + iconText;
+          icon.appendChild(glyph);
           const valueNode = document.createElement("strong");
           valueNode.textContent = String(value);
           const labelNode = document.createElement("span");
           labelNode.textContent = label;
-          const trend = document.createElement("small");
-          trend.textContent = label === "Installed" || label === "Recently used" ? "+ this week" : "Workspace total";
-          metric.append(icon, labelNode, valueNode, trend);
+          metric.append(icon, labelNode, valueNode);
           metricsNode.appendChild(metric);
         });
       }

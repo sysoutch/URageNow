@@ -147,7 +147,10 @@ function createDashboardAppBootstrapHelpers(input) {
       setModel3dPreviewStatus("Select a generated model to preview it here.");
       setModel3dThreeStatus("Select a generated model to preview it here.");
     }
-    switchView("ai");
+    // Startup can finish after a user has already chosen another workspace.
+    if (!document.querySelector('.view.active:not([data-view-panel="ai"])')) {
+      switchView("ai");
+    }
     applyStudioRailExpandedState();
     renderMessengerRuntimePanel();
     renderTelegramChats();

@@ -79,7 +79,9 @@
     byId("messenger-dashboard-message-subtitle").textContent = "Recent runtime events";
   }
   async function refresh() {
-    state.snapshot = await api("/api/messenger-runtimes");
+    const snapshot = await api("/api/messenger-runtimes");
+    if (!Array.isArray(snapshot?.runtimes)) throw new Error("Runtime status unavailable. Choose Refresh to try again.");
+    state.snapshot = {...snapshot, events: Array.isArray(snapshot.events) ? snapshot.events : []};
     renderSnapshot();
     if (state.messenger === "discord") {
       // Only the scoped bot servers expose this route; the Studio-embedded
@@ -136,7 +138,13 @@
   window.addEventListener("message", event => {
     if (event.origin !== window.location.origin) return;
     const messenger = event.data?.type === "urage:select-bot" ? event.data.messenger : "";
-    if (names[messenger]) setMessenger(messenger);
+    if (event.source !== window.parent || !Object.hasOwn(names, messenger)) return;
+    setMessenger(messenger);
+    const requested = event.data.view;
+    if (["messaging", "messenger", "activity"].includes(requested)
+      || (messenger === "discord" && ["guild", "moderation", "games"].includes(requested))) {
+      showView(requested);
+    }
   });
   document.querySelectorAll(".messenger-dashboard-view [data-view]").forEach(button => button.addEventListener("click", () => {
     const view = button.dataset.view;

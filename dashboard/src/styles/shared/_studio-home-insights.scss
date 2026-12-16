@@ -89,7 +89,7 @@ body.view-ai-active .lazydev-home-range-label {
 body.view-ai-active .lazydev-home-usage-content {
   display: grid;
   min-height: 0;
-  grid-template-columns: minmax(520px, 1.4fr) minmax(440px, 0.85fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(355px, 1fr);
   gap: 14px;
 }
 
@@ -209,7 +209,9 @@ body.view-ai-active :is(.lazydev-home-chart-legend span, .lazydev-home-chart-ser
 body.view-ai-active .lazydev-home-activity-chart-svg {
   width: 100%;
   height: 100%;
-  min-height: 220px;
+  min-height: 0;
+  max-height: 290px;
+  align-self: center;
   overflow: visible;
 }
 
@@ -352,9 +354,9 @@ body.view-ai-active .lazydev-home-mix-bars > .is-music { background: var(--rail-
 body.view-ai-active .lazydev-home-mix-bars > .is-video { background: var(--rail-icon-video) !important; }
 body.view-ai-active .lazydev-home-mix-bars > .is-empty { background: var(--line) !important; }
 
-@media (max-width: 1500px) {
+@media (max-width: 1150px) {
   body.view-ai-active .lazydev-home-usage-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body.view-ai-active .lazydev-home-usage-grid {
@@ -386,11 +388,36 @@ body.view-ai-active .lazydev-home-mix-bars > .is-empty { background: var(--line)
   }
 
   body.view-ai-active .lazydev-home-usage-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)) !important;
     grid-template-rows: none;
   }
 
   body.view-ai-active .lazydev-home-usage-card {
-    min-height: 132px !important;
+    min-height: 120px !important;
+  }
+}
+
+body.view-ai-active.studio-workflow-home-active {
+  .lazydev-home-chart-heading .lazydev-home-chart-range-select {
+    width: auto !important;
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .lazydev-home-chart-heading { flex-wrap: wrap; gap: 6px; }
+  .lazydev-home-chart-legend span, .lazydev-home-chart-heading small { font-size: 11px; }
+  .lazydev-home-activity-chart { min-height: 210px; }
+  .lazydev-home-usage-head, .lazydev-home-usage-content, .lazydev-home-usage-controls { min-width: 0; }
+  .lazydev-home-usage-head, .lazydev-home-usage-controls { flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .lazydev-home-usage-panel { padding: 10px !important; }
+    .lazydev-home-usage-controls { width: 100%; }
+    .lazydev-home-usage-filters[role="tablist"] {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-radius: 10px !important;
+      button { min-width: 0 !important; min-height: 36px !important; font-size: 10px !important; }
+    }
+    .lazydev-home-chart-legend { justify-content: flex-start; }
+    .lazydev-home-activity-chart-card { padding: 10px; }
   }
 }

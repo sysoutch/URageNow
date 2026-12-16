@@ -155,3 +155,122 @@
     display: none;
   }
 }
+
+@media (min-width: 981px) {
+  body:not(.studio-rail-expanded) .server-rail {
+    --rail-row: clamp(44px, calc((100dvh - 233px) / 13), 62px);
+    #rail-workflow-expand-button, .rail-theme-picker-summary {
+      min-height: 36px !important;
+      height: 36px !important;
+      padding: 0 !important;
+      grid-template-rows: 1fr !important;
+      place-items: center;
+    }
+    .rail-theme-picker-summary {
+      grid-template-columns: auto auto;
+      justify-content: center;
+      gap: 6px;
+    }
+    .rail-home-wrap {
+      scrollbar-width: thin !important;
+      scrollbar-color: var(--line) transparent;
+      overscroll-behavior: contain;
+    }
+    .rail-home-wrap .rail-nav-button {
+      height: var(--rail-row) !important;
+      min-height: var(--rail-row) !important;
+      padding: 2px !important;
+      gap: 2px !important;
+      grid-template-rows: 23px auto !important;
+      align-items: center !important;
+    }
+    .rail-home-wrap .rail-app-button {
+      height: 62px !important;
+      grid-template-rows: 36px auto !important;
+    }
+    .rail-home-wrap .rail-nav-button:not(.rail-app-button) :is(.rail-home-mark, .rail-tools-category-icon, .rail-studio-workflow-icon, .rail-resource-section-icon) {
+      height: 23px !important;
+      width: 24px !important;
+    }
+    .rail-bottom {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-template-rows: repeat(3, 40px) !important;
+      height: auto !important;
+    }
+    .rail-bottom .rail-settings-button {
+      grid-template-rows: 1fr !important;
+      padding: 0 !important;
+      height: 40px !important;
+      min-height: 0 !important;
+      place-items: center !important;
+      > span:first-child { width: 24px !important; height: 24px !important; }
+      .rail-bottom-label { display: none !important; }
+    }
+    .rail-bottom .rail-settings-button:is(:hover, :focus-visible), .rail-theme-picker-summary:hover {
+      color: var(--accent) !important;
+      background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+    }
+  }
+}
+@media (max-width: 980px) {
+  .server-rail .rail-theme-picker { width: 100%; }
+  body:not(.studio-rail-expanded) .server-rail .rail-home-wrap .rail-nav-button {
+    min-width: 0 !important;
+    padding-inline: 0 !important;
+    justify-items: center !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+#rail-more { display: none; }
+
+@media (max-width: 980px) {
+  .server-rail:has(#rail-utilities[popover]) #rail-more {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 20px;
+  }
+  .server-rail #rail-utilities[popover]:not(:popover-open) { display: none !important; }
+  .server-rail #rail-utilities:popover-open {
+    position: fixed !important;
+    inset: auto auto calc(88px + env(safe-area-inset-bottom)) 62px !important;
+    display: grid !important;
+    width: min(220px, calc(100vw - 74px)) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 120px);
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: 44px;
+    overflow: auto;
+    padding: 6px !important;
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 32px rgb(0 0 0 / 40%);
+    .rail-settings-button {
+      display: grid !important;
+      grid-template-columns: 30px 1fr !important;
+      grid-template-rows: 1fr !important;
+      align-items: center !important;
+      justify-items: start !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      height: 44px !important;
+      gap: 8px;
+      padding: 4px 10px !important;
+      .rail-bottom-label { display: block !important; font-size: 14px; color: var(--ink); }
+    }
+  }
+  body:has(.mobile-bottom-nav) .server-rail:has(#rail-utilities[popover]) {
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto auto !important;
+  }
+}

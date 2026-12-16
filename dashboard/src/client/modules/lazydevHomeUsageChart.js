@@ -4,13 +4,15 @@ function renderLazydevHomeUsageChart(container, input = {}) {
   }
 
   const namespace = "http://www.w3.org/2000/svg";
-  const width = 760;
-  const height = 286;
-  const plot = { left: 42, right: 16, top: 20, bottom: 34 };
+  const width = Math.max(250, container.clientWidth || 680);
+  const height = 230;
+  const plot = { left: 42, right: 32, top: 20, bottom: 34 };
   const series = Array.isArray(input.series) ? input.series : [];
   const labels = Array.isArray(input.labels) ? input.labels : [];
   const values = series.flatMap(entry => Array.isArray(entry.values) ? entry.values : []);
-  const maximum = Math.max(1, ...values.map(value => Number.isFinite(value) ? Math.max(0, value) : 0));
+  const peak = Math.max(1, ...values.map(value => Number.isFinite(value) ? Math.max(0, value) : 0));
+  const intervals = Math.min(4, Math.ceil(peak));
+  const maximum = Math.ceil(peak / intervals) * intervals;
   const plotWidth = width - plot.left - plot.right;
   const plotHeight = height - plot.top - plot.bottom;
   const createSvgNode = (tagName, attributes = {}) => {
@@ -41,16 +43,16 @@ function renderLazydevHomeUsageChart(container, input = {}) {
     "aria-label": input.accessibleLabel || "Generation activity by media type for the selected range"
   });
   const grid = createSvgNode("g", { class: "lazydev-home-chart-grid" });
-  for (let index = 0; index <= 4; index += 1) {
-    const y = plot.top + (index / 4) * plotHeight;
+  for (let index = 0; index <= intervals; index += 1) {
+    const y = plot.top + (index / intervals) * plotHeight;
     grid.appendChild(createSvgNode("line", { x1: plot.left, x2: width - plot.right, y1: y, y2: y }));
     const valueLabel = createSvgNode("text", { x: plot.left - 8, y: y + 4, "text-anchor": "end" });
-    valueLabel.textContent = Math.round(maximum * (1 - index / 4)).toLocaleString();
+    valueLabel.textContent = Math.round(maximum * (1 - index / intervals)).toLocaleString();
     grid.appendChild(valueLabel);
   }
-  const labelStep = Math.max(1, Math.ceil(labels.length / 12));
+  const labelStep = Math.max(1, Math.ceil(labels.length / Math.max(2, Math.floor(plotWidth / 68))));
   labels.forEach((label, index) => {
-    if (index % labelStep !== 0 && index + 1 < labels.length) return;
+    if (index && index < labels.length - 1 && (index % labelStep !== 0 || labels.length - 1 - index < labelStep)) return;
     const x = getX(index);
     const dayLabel = createSvgNode("text", { x, y: height - 9, "text-anchor": "middle" });
     dayLabel.textContent = label;

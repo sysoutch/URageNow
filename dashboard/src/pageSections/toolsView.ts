@@ -480,15 +480,15 @@ ${renderDashboardLayoutSwitcher("tools-home")}
                 </section>
                 <section class="tools-home-metric-strip" id="tools-home-metrics" aria-label="Tools workspace summary"></section>
                 <section class="tools-home-analytics" id="tools-home-analytics" aria-labelledby="tools-home-analytics-title">
-                  <div class="tools-home-section-head"><div><h3 id="tools-home-analytics-title">Activity &amp; category usage</h3><p>Workspace momentum and the shape of your local catalog.</p></div><span class="tools-home-period">Last 30 days</span></div>
+                  <div class="tools-home-section-head"><div><h3 id="tools-home-analytics-title">Tool activity</h3><p>Opens on this device and installed tools by category.</p></div><span class="tools-home-period">Last 30 days</span></div>
                   <div class="tools-home-activity-plot" aria-label="Recent tool activity">
-                    <div class="tools-home-activity-stat"><span>Tool runs</span><strong>1,248</strong><small>+18.6%</small></div>
+                    <div class="tools-home-activity-stat"><span>Tool opens</span><strong>0</strong><small></small></div>
                     <svg viewBox="0 0 640 150" role="img" aria-label="Tool usage trend over the last 30 days" preserveAspectRatio="none">
                       <path class="tools-home-activity-grid" d="M0 28H640M0 74H640M0 120H640" />
-                      <path class="tools-home-activity-area" d="M0 118 L48 104 L96 76 L144 91 L192 82 L240 58 L288 86 L336 48 L384 72 L432 42 L480 66 L528 52 L576 77 L640 44 L640 150 L0 150 Z" />
-                      <polyline class="tools-home-activity-line" points="0,118 48,104 96,76 144,91 192,82 240,58 288,86 336,48 384,72 432,42 480,66 528,52 576,77 640,44" />
+                      <path class="tools-home-activity-area" />
+                      <polyline class="tools-home-activity-line" />
                     </svg>
-                    <div class="tools-home-activity-axis"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Today</span></div>
+                    <div class="tools-home-activity-axis"><span>29 days ago</span><span>15 days ago</span><span>Today</span></div>
                   </div>
                   <div class="tools-home-category-chart" id="tools-home-category-chart" aria-label="Tools by category"></div>
                 </section>

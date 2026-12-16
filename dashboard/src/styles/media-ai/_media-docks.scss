@@ -284,6 +284,8 @@
 
   .recent-media-controls-host {
     position: relative;
+    container-type: inline-size;
+    container-name: media-history;
   }
 
   .recent-media-options-button {
@@ -406,3 +408,34 @@
     scrollbar-gutter: stable;
     align-content: start;
   }
+
+@container media-history (max-width: 380px) {
+  .recent-media-controls-host > .studio-tabs {
+    max-width: calc(100% - 52px) !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+  }
+  .recent-media-controls-host .recent-media-controls button.recent-media-options-button {
+    position: relative;
+    width: 36px !important;
+    min-width: 36px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    font-size: 0 !important;
+    &::before {
+      content: "\f56b";
+      font: 16px bootstrap-icons;
+    }
+    &.active::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+}
