@@ -49,6 +49,24 @@ assert.match(rustSource, /Looked for:/);
 assert.match(rustSource, /ERROR_PAGE_TAIL: &str = "%3C%2Fpre%3E%3C%2Fmain%3E"/);
 assert.match(rustSource, /replace\('<', "&lt;"\)/);
 assert.match(rustSource, /Command::new\("taskkill"\)/);
+// The dashboard is a remote origin for Tauri (it loads from 127.0.0.1:4782 after
+// the bundled startup page), so every app command it invokes needs a generated
+// permission in build.rs and a grant in the capability, or the title bar dies.
+{
+  const [buildScript, capabilitySource] = await Promise.all([
+    readFile(path.join(repoRoot, "src-tauri", "build.rs"), "utf8"),
+    readFile(path.join(repoRoot, "src-tauri", "capabilities", "default.json"), "utf8")
+  ]);
+  const capability = JSON.parse(capabilitySource);
+  const handlerBlock = rustSource.match(/generate_handler!\[([\s\S]*?)\]/)?.[1] || "";
+  const commands = handlerBlock.split(",").map(name => name.trim()).filter(Boolean);
+  assert.ok(commands.length >= 5, "Expected the desktop window commands in generate_handler!");
+  assert.ok(capability.remote?.urls?.includes("http://127.0.0.1:4782/*"));
+  for (const command of commands) {
+    assert.ok(buildScript.includes(`"${command}"`), `build.rs must generate a permission for ${command}`);
+    assert.ok(capability.permissions.includes(`allow-${command.replaceAll("_", "-")}`), `capability must allow ${command}`);
+  }
+}
 // No console windows: the shell is a GUI app and hides its console children.
 assert.match(rustSource, /windows_subsystem = "windows"/);
 assert.match(rustSource, /CREATE_NO_WINDOW: u32 = 0x0800_0000/);

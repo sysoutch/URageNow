@@ -177,6 +177,66 @@
       "description": "Permission identifier",
       "oneOf": [
         {
+          "description": "Enables the desktop_hide command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-desktop-hide",
+          "markdownDescription": "Enables the desktop_hide command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the desktop_minimize command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-desktop-minimize",
+          "markdownDescription": "Enables the desktop_minimize command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the desktop_open_discord command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-desktop-open-discord",
+          "markdownDescription": "Enables the desktop_open_discord command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the desktop_start_dragging command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-desktop-start-dragging",
+          "markdownDescription": "Enables the desktop_start_dragging command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the desktop_toggle_maximize command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-desktop-toggle-maximize",
+          "markdownDescription": "Enables the desktop_toggle_maximize command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the desktop_hide command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-desktop-hide",
+          "markdownDescription": "Denies the desktop_hide command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the desktop_minimize command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-desktop-minimize",
+          "markdownDescription": "Denies the desktop_minimize command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the desktop_open_discord command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-desktop-open-discord",
+          "markdownDescription": "Denies the desktop_open_discord command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the desktop_start_dragging command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-desktop-start-dragging",
+          "markdownDescription": "Denies the desktop_start_dragging command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the desktop_toggle_maximize command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-desktop-toggle-maximize",
+          "markdownDescription": "Denies the desktop_toggle_maximize command without any pre-configured scope."
+        },
+        {
           "description": "Default core plugins set.\n#### This default permission set includes:\n\n- `core:path:default`\n- `core:event:default`\n- `core:window:default`\n- `core:webview:default`\n- `core:app:default`\n- `core:image:default`\n- `core:resources:default`\n- `core:menu:default`\n- `core:tray:default`",
           "type": "string",
           "const": "core:default",

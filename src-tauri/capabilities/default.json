@@ -1,10 +1,17 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capability for the URage NOW desktop window.",
+  "description": "Default capability for the URage NOW desktop window. The dashboard is served from 127.0.0.1:4782, a remote origin, so the title bar commands must be granted explicitly.",
   "windows": ["main"],
   "remote": {
     "urls": ["http://127.0.0.1:4782/*"]
   },
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    "allow-desktop-minimize",
+    "allow-desktop-start-dragging",
+    "allow-desktop-toggle-maximize",
+    "allow-desktop-hide",
+    "allow-desktop-open-discord"
+  ]
 }

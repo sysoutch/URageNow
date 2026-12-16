@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-open-discord"
+description = "Enables the desktop_open_discord command without any pre-configured scope."
+commands.allow = ["desktop_open_discord"]
+
+[[permission]]
+identifier = "deny-desktop-open-discord"
+description = "Denies the desktop_open_discord command without any pre-configured scope."
+commands.deny = ["desktop_open_discord"]
