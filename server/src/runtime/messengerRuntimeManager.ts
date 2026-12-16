@@ -1,6 +1,7 @@
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import path from "node:path";
 import type { DashboardMessengerRuntimeLaunchConfig } from "@urage/shared/dashboard/types";
+import { prepareMessengerBotLaunch } from "./messengerBotDependencies.js";
 
 export type MessengerRuntimeKey = "discord" | "telegram" | "matrix" | "whatsapp";
 export type MessengerRuntimeStatus = "running" | "stopped" | "starting" | "stopping" | "error";
@@ -471,9 +472,16 @@ export class MessengerRuntimeManager {
     });
     this.pushEvent(key, "info", `Starting ${current.label} runtime via ${credentialSourceLabel} with command: ${toDisplayCommand(config.entryPath)}`);
     try {
+      // Release builds ship bots without node_modules: the first start installs them.
+      const launch = await prepareMessengerBotLaunch(config.entryPath, workingDirectory, current.label, (level, message) => {
+        if (message.startsWith("Installing ") || message.startsWith("Downloading ")) {
+          this.updateRecord(key, {status: "starting", message});
+        }
+        this.pushEvent(key, level, message);
+      });
       const sharedEnvironment = this.resolveSharedEnvironment();
-      const nextProcess = spawn(process.execPath, [config.entryPath], {
-        cwd: workingDirectory || process.cwd(),
+      const nextProcess = spawn(process.execPath, [launch.entryPath], {
+        cwd: launch.workingDirectory || process.cwd(),
         env: {
           ...process.env,
           ...sharedEnvironment,
