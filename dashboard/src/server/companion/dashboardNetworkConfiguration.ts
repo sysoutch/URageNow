@@ -3,7 +3,7 @@ import {networkInterfaces} from "node:os";
 import {readFile, rename, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {appConfig} from "@urage/server/config/appConfig";
-import {repoRoot} from "@urage/server/config/repositoryPaths";
+import {configRoot} from "@urage/server/config/repositoryPaths";
 import {dashboardAccessTokenSecretName, setNativeSecret} from "@urage/server/security/nativeSecretStore";
 
 export type DashboardNetworkRuntimeConfig = {
@@ -23,7 +23,8 @@ type NetworkAddress = {
   recommendedAllowedClients: string;
 };
 
-const envPath = path.resolve(repoRoot, ".env.main.local");
+// Saved with the user's other settings, outside the replaceable install folder.
+const envPath = path.resolve(configRoot, ".env.main.local");
 const managedKeys = [
   "DASHBOARD_BIND_HOST",
   "DASHBOARD_PUBLIC_BASE_URL",

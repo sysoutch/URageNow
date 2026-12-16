@@ -19,6 +19,7 @@ const DASHBOARD_READY_TIMEOUT: Duration = Duration::from_secs(180);
 const DASHBOARD_READY_POLL: Duration = Duration::from_millis(250);
 const SIDECAR_APPEAR_TIMEOUT: Duration = Duration::from_secs(15);
 const SIDECAR_APPEAR_POLL: Duration = Duration::from_millis(500);
+const BUNDLED_RUNTIME_ENTRYPOINT: &str = "runtime/dashboardRuntime.bundle.mjs";
 
 /// Win32 CREATE_NO_WINDOW: start a console program without a console window.
 #[cfg(windows)]
@@ -82,8 +83,9 @@ fn spawn_packaged_runtime(
         .resource_dir()
         .map_err(|error| format!("Could not resolve packaged resources: {error}"))?;
     let runtime_root = resource_root.join("runtime-bundle");
-    let entrypoint = runtime_root.join("runtime").join("dashboardRuntime.ts");
-
+    // The runtime ships prebuilt as one file (scripts/bundle-dashboard-runtime.mjs):
+    // it starts in about a second instead of compiling ~1,400 TypeScript files.
+    let entrypoint = runtime_root.join(BUNDLED_RUNTIME_ENTRYPOINT);
     if !entrypoint.is_file() {
         return Err(format!(
             "The packaged dashboard entrypoint is missing at {}.",
@@ -102,17 +104,25 @@ fn spawn_packaged_runtime(
     // Tools live with user data so downloads and edits survive app updates.
     let tools_root = data_root.join("tools");
 
+    // The app data folder also holds the user's .env overrides: nothing
+    // private may live in the install folder, which updates replace.
+    let config_root = data_root.parent().unwrap_or(&data_root).to_path_buf();
+    let compile_cache_root = config_root.join("node-compile-cache");
+
     let (stdout, stderr) = runtime_log_streams(log_path)?;
     let mut command = Command::new(sidecar);
 
     hide_console_window(&mut command)
-        .args(["--import", "tsx", "runtime/dashboardRuntime.ts"])
+        .arg(BUNDLED_RUNTIME_ENTRYPOINT)
         // Workspace packages are copied into node_modules/@urage in the
         // bundle, so they cannot find the runtime root from their own path.
         .env("URAGE_RUNTIME_ROOT", &runtime_root)
         .env("URAGE_TOOLS_ROOT", tools_root)
+        .env("URAGE_CONFIG_ROOT", &config_root)
         .current_dir(runtime_root)
-        .env("DASHBOARD_DATA_DIR", data_root)
+        .env("DASHBOARD_DATA_DIR", &data_root)
+        // Node keeps compiled code here, so later starts skip parsing the bundle.
+        .env("NODE_COMPILE_CACHE", compile_cache_root)
         .stdin(Stdio::null())
         .stdout(stdout)
         .stderr(stderr);

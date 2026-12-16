@@ -21,6 +21,11 @@ function resolveTargetTriple() {
   return host;
 }
 
+function isPrivateEnvironmentFile(normalizedPath) {
+  const name = normalizedPath.slice(normalizedPath.lastIndexOf("/") + 1);
+  return /^\.env(?:\.|$)/.test(name) && !name.endsWith(".example");
+}
+
 async function copyRuntimeSource(relativePath, filter = () => true) {
   await cp(path.join(workspaceRoot, relativePath), path.join(runtimeBundle, relativePath), {
     recursive: true,
@@ -31,9 +36,62 @@ async function copyRuntimeSource(relativePath, filter = () => true) {
         && !normalized.includes("/generated-media/")
         && !/(^|\/)\.git(?:\/|$)/.test(normalized)
         && !(relativePath === "tools" && /(^|\/)node_modules(?:\/|$)/.test(normalized))
+        // Messenger bots install their own dependencies on first start
+        // (server/src/runtime/messengerBotDependencies.ts), saving ~55 MB.
+        && !(relativePath === "bots" && /\/bots\/(?!discord-bot\/)[^/]+\/node_modules(?:\/|$)/.test(normalized))
+        // Never ship real credentials: bots keep tokens in .env files next to
+        // their code. Only the committed *.example templates belong in a build.
+        && !isPrivateEnvironmentFile(normalized)
         && filter(source);
     }
   });
+}
+
+// The dashboard serves three.js to the browser from /vendor/three: the core
+// module plus a few addons (loaders, controls). Ship only those files and the
+// files they import, instead of the whole 26 MB package.
+async function pruneThreeToServedFiles() {
+  const sourceThree = path.join(workspaceRoot, "node_modules", "three");
+  const bundledThree = path.join(runtimeBundle, "node_modules", "three");
+  if (!existsSync(bundledThree)) return;
+  const wanted = new Set(["package.json", "LICENSE", "build/three.module.js"]);
+  const sourceFiles = [];
+  async function collect(directory) {
+    for (const entry of await readdir(directory, {withFileTypes: true})) {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) await collect(entryPath);
+      else if (/\.(?:[cm]?[jt]s|html)$/.test(entry.name)) sourceFiles.push(entryPath);
+    }
+  }
+  await collect(path.join(workspaceRoot, "dashboard", "src"));
+  for (const file of sourceFiles) {
+    const text = await readFile(file, "utf8");
+    for (const match of text.matchAll(/three\/addons\/([A-Za-z0-9_./-]+\.js)/g)) wanted.add(`examples/jsm/${match[1]}`);
+    for (const match of text.matchAll(/\/vendor\/three\/([A-Za-z0-9_./-]+\.js)/g)) wanted.add(match[1]);
+  }
+  // Follow relative imports (an addon pulls in its helpers and libs).
+  const queue = [...wanted].filter(file => file.endsWith(".js"));
+  while (queue.length) {
+    const relative = queue.pop();
+    const absolute = path.join(sourceThree, relative);
+    if (!existsSync(absolute)) continue;
+    const text = await readFile(absolute, "utf8");
+    for (const match of text.matchAll(/(?:import|export)[^'"]*?from\s*['"](\.{1,2}\/[^'"]+)['"]|import\s*\(\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      const target = path.posix.normalize(path.posix.join(path.posix.dirname(relative), match[1] || match[2]));
+      if (!wanted.has(target)) {
+        wanted.add(target);
+        queue.push(target);
+      }
+    }
+  }
+  await rm(bundledThree, {recursive: true, force: true});
+  for (const relative of wanted) {
+    const source = path.join(sourceThree, relative);
+    if (!existsSync(source)) continue;
+    await mkdir(path.dirname(path.join(bundledThree, relative)), {recursive: true});
+    await copyFile(source, path.join(bundledThree, relative));
+  }
+  console.log(`Kept ${wanted.size} three.js files the dashboard serves.`);
 }
 
 async function directorySize(root) {
@@ -64,6 +122,12 @@ async function copyFileIfChanged(source, destination) {
 }
 
 await rm(runtimeBundle, { recursive: true, force: true });
+// Tauri copies resources into target/<profile>/ without deleting files that
+// are no longer bundled, so a local run could still see old .env files or bot
+// modules. Start those copies clean as well.
+for (const profile of ["debug", "release"]) {
+  await rm(path.join(tauriRoot, "target", profile, "runtime-bundle"), { recursive: true, force: true });
+}
 await mkdir(runtimeBundle, { recursive: true });
 await mkdir(binariesRoot, { recursive: true });
 
@@ -86,7 +150,6 @@ function collectProductionDependencyPaths(node) {
   Object.values(node.dependencies || {}).forEach(collectProductionDependencyPaths);
 }
 collectProductionDependencyPaths(productionTree);
-productionDependencyRoots.add(path.join(workspaceRoot, "node_modules", "@urage"));
 const productionRoots = [...productionDependencyRoots];
 const shouldCopyProductionDependency = source => {
   const resolvedSource = path.resolve(source);
@@ -104,9 +167,9 @@ for (const relativePath of [
   "dashboard",
   "server",
   "shared",
-  "comfyui-workflows",
-  // The tools catalogue lives in an independent checkout.
-  ...(existsSync(path.join(workspaceRoot, "tools")) ? ["tools"] : [])
+  "comfyui-workflows"
+  // The tools catalogue (~170 MB) is not bundled: users download it from the
+  // URageTools repository with "Get Tools" (toolCatalogDownloadManager.ts).
 ]) {
   await copyRuntimeSource(relativePath);
 }
@@ -120,16 +183,16 @@ const runtimePackage = JSON.parse(await readFile(runtimePackagePath, "utf8"));
 delete runtimePackage.scripts;
 await writeFile(runtimePackagePath, `${JSON.stringify(runtimePackage, null, 2)}\n`, "utf8");
 
-const prunedNodeModulesSize = await directorySize(path.join(runtimeBundle, "node_modules"));
-for (const requiredPackage of ["tsx"]) {
-  const requiredPath = path.join(runtimeBundle, "node_modules", requiredPackage);
-  try {
-    await stat(requiredPath);
-  } catch {
-    throw new Error(`Production runtime dependency "${requiredPackage}" was removed during pruning.`);
-  }
+// The runtime ships as one prebuilt file (bundle-dashboard-runtime.mjs), so
+// the TypeScript toolchain, type definitions and the second copy of the
+// workspace packages are dead weight in a release.
+for (const unusedAtRuntime of ["tsx", "esbuild", "@esbuild", "@types", "@urage", "get-tsconfig", "resolve-pkg-maps"]) {
+  await rm(path.join(runtimeBundle, "node_modules", ...unusedAtRuntime.split("/")), {recursive: true, force: true});
 }
-for (const developmentOnlyPackage of ["@tauri-apps/cli", "sass", "typescript"]) {
+await pruneThreeToServedFiles();
+
+const prunedNodeModulesSize = await directorySize(path.join(runtimeBundle, "node_modules"));
+for (const developmentOnlyPackage of ["@tauri-apps/cli", "sass", "typescript", "tsx", "@types/node"]) {
   const developmentPath = path.join(runtimeBundle, "node_modules", ...developmentOnlyPackage.split("/"));
   try {
     await stat(developmentPath);
@@ -139,6 +202,18 @@ for (const developmentOnlyPackage of ["@tauri-apps/cli", "sass", "typescript"]) 
       throw error;
     }
   }
+}
+
+// One prebuilt file instead of ~1,400 TypeScript modules compiled by tsx at
+// every start: see scripts/bundle-dashboard-runtime.mjs.
+const runtimeBundleEntrypoint = path.join("runtime", "dashboardRuntime.bundle.mjs");
+const bundleRuntime = spawnSync(
+  process.execPath,
+  [path.join(scriptRoot, "bundle-dashboard-runtime.mjs"), path.join(runtimeBundle, runtimeBundleEntrypoint), "--no-sourcemap"],
+  {cwd: workspaceRoot, stdio: "inherit"}
+);
+if (bundleRuntime.status !== 0) {
+  throw new Error("Bundling the dashboard runtime failed.");
 }
 
 const targetTriple = resolveTargetTriple();
@@ -187,7 +262,8 @@ const manifest = {
   builtAt: new Date().toISOString(),
   nodeVersion: process.version,
   targetTriple,
-  entrypoint: "runtime/dashboardRuntime.ts",
+  entrypoint: runtimeBundleEntrypoint.replaceAll("\\", "/"),
+  sourceEntrypoint: "runtime/dashboardRuntime.ts",
   nativeApplicationBroker: packagedBrokerName,
   dependencyBytes: {
     beforePrune: unprunedNodeModulesSize,

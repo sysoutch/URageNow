@@ -43,6 +43,12 @@ export const dashboardSourceRoot = path.join(dashboardRoot, "src");
 export const dashboardChatSkillsRoot = path.join(dashboardRoot, "chat-skills");
 export const sharedConfigRoot = path.join(repoRoot, "shared");
 export const repositoryRootCandidates = [repoRoot] as const;
+// Where the user's .env overrides live. Packaged builds set URAGE_CONFIG_ROOT
+// to the app data folder: the install folder is replaced on every update and
+// must never carry anyone's credentials. Development keeps them in the repo.
+export const configRoot = path.resolve(process.env.URAGE_CONFIG_ROOT?.trim() || repoRoot);
+// Env files are read from the runtime root first, then from the config root.
+export const configRootCandidates: readonly string[] = configRoot === repoRoot ? [repoRoot] : [repoRoot, configRoot];
 
 export function resolveRepoPath(...segments: string[]): string {
   return path.resolve(repoRoot, ...segments);

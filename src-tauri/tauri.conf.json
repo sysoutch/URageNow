@@ -28,7 +28,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "externalBin": [
       "binaries/urage-dashboard-runtime",
       "binaries/urage-native-application-broker"
@@ -47,6 +49,9 @@
       "webviewInstallMode": {
         "type": "downloadBootstrapper",
         "silent": true
+      },
+      "nsis": {
+        "installerHooks": "windows/installer-hooks.nsh"
       }
     }
   }

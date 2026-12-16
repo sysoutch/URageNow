@@ -76,3 +76,4 @@ src-tauri/runtime-bundle/
 
 # Personal notes about the user for the chat (shared/USER.md): local only. Missing means the template text is used.
 /shared/USER.md
+runtime/dashboardRuntime.bundle.mjs*

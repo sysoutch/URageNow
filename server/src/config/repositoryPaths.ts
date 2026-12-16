@@ -1,5 +1,7 @@
 export {
   bundledToolsRoot,
+  configRoot,
+  configRootCandidates,
   dashboardChatSkillsRoot,
   dashboardRoot,
   dashboardSourceRoot,

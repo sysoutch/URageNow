@@ -67,6 +67,28 @@ assert.match(rustSource, /Command::new\("taskkill"\)/);
     assert.ok(capability.permissions.includes(`allow-${command.replaceAll("_", "-")}`), `capability must allow ${command}`);
   }
 }
+// Fast start: the shell prefers the prebuilt runtime bundle and a compile cache.
+assert.match(rustSource, /BUNDLED_RUNTIME_ENTRYPOINT: &str = "runtime\/dashboardRuntime\.bundle\.mjs"/);
+assert.match(rustSource, /\.env\("NODE_COMPILE_CACHE"/);
+assert.match(rustSource, /\.env\("URAGE_CONFIG_ROOT"/);
+assert.match(packagerSource, /bundle-dashboard-runtime\.mjs/);
+// Release size and privacy: no private .env files, no messenger bot modules.
+assert.match(packagerSource, /isPrivateEnvironmentFile\(normalized\)/);
+assert.ok(packagerSource.includes('relativePath === "bots" && /\\/bots\\/(?!discord-bot\\/)'), "Messenger bot node_modules must stay out of the bundle");
+// Release size: no tools catalogue, no TypeScript toolchain, trimmed three.js.
+assert.ok(!/^\s*"tools"\s*,?$/m.test(packagerSource) && !packagerSource.includes('? ["tools"]'), "The tools catalogue must not be bundled");
+assert.match(packagerSource, /for \(const unusedAtRuntime of \["tsx", "esbuild", "@esbuild", "@types", "@urage"/);
+assert.match(packagerSource, /await pruneThreeToServedFiles\(\);/);
+assert.doesNotMatch(rustSource, /"--import", "tsx"/, "The packaged runtime must start from the prebuilt bundle");
+// Updates move old .env settings to app data and clear the old runtime folder.
+assert.equal(config.bundle?.windows?.nsis?.installerHooks, "windows/installer-hooks.nsh");
+{
+  const hooks = await readFile(path.join(repoRoot, "src-tauri", "windows", "installer-hooks.nsh"), "utf8");
+  assert.match(hooks, /!macro NSIS_HOOK_PREINSTALL/);
+  assert.match(hooks, /\$APPDATA\\com\.uragestudio\.dashboard/);
+  assert.ok(hooks.includes(`"\\${config.identifier}"`) || hooks.includes(config.identifier), "The hook must use the app identifier");
+  assert.match(hooks, /RMDir \/r "\$UrageOldRuntime"/);
+}
 // No console windows: the shell is a GUI app and hides its console children.
 assert.match(rustSource, /windows_subsystem = "windows"/);
 assert.match(rustSource, /CREATE_NO_WINDOW: u32 = 0x0800_0000/);

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { config as loadEnv } from "dotenv";
-import { dataRoot, repositoryRootCandidates, resolveRepoPath } from "./repositoryPaths.js";
+import { configRootCandidates, dataRoot, repoRoot, repositoryRootCandidates, resolveRepoPath } from "./repositoryPaths.js";
 import {
   dashboardAccessTokenSecretName,
   discordTokenSecretName,
@@ -28,8 +28,12 @@ export const appConfigEnvFiles: readonly AppConfigEnvFile[] = [
 ];
 
 function loadEnvFromCandidates(relativePath: string, override = false): void {
-  for (const root of repositoryRootCandidates) {
-    const candidatePath = path.resolve(root, relativePath);
+  for (const root of configRootCandidates) {
+    // The packaged app's config folder (app data) is flat: .env.public and
+    // .env.main.local sit at its top, whatever repo folder they came from.
+    const candidatePath = root === repoRoot
+      ? path.resolve(root, relativePath)
+      : path.resolve(root, path.basename(relativePath));
     if (!existsSync(candidatePath)) {
       continue;
     }

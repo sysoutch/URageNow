@@ -16,9 +16,9 @@ const packagedFile = path.join(packagedDirectory, "repositoryPaths.ts");
 
 function resolvePaths(env) {
   const script = `const paths = await import(${JSON.stringify(pathToFileURL(packagedFile).href)});
-console.log(JSON.stringify({repoRoot: paths.repoRoot, dataRoot: paths.dataRoot, toolsRoot: paths.toolsRoot, bundledToolsRoot: paths.bundledToolsRoot}));`;
+console.log(JSON.stringify({repoRoot: paths.repoRoot, dataRoot: paths.dataRoot, toolsRoot: paths.toolsRoot, bundledToolsRoot: paths.bundledToolsRoot, configRoot: paths.configRoot, configRootCandidates: paths.configRootCandidates}));`;
   const cleanEnv = {...process.env};
-  for (const key of ["URAGE_RUNTIME_ROOT", "URAGE_TOOLS_ROOT", "DASHBOARD_DATA_DIR"]) delete cleanEnv[key];
+  for (const key of ["URAGE_RUNTIME_ROOT", "URAGE_TOOLS_ROOT", "DASHBOARD_DATA_DIR", "URAGE_CONFIG_ROOT"]) delete cleanEnv[key];
   const output = execFileSync(process.execPath, ["--import", "tsx", "--input-type=module", "-e", script], {
     cwd: repoRoot,
     env: {...cleanEnv, ...env},
@@ -37,13 +37,18 @@ try {
   assert.equal(detected.repoRoot, runtimeRoot, "A copy inside node_modules/@urage must resolve to the runtime root");
   assert.equal(detected.toolsRoot, path.join(runtimeRoot, "tools"));
   assert.equal(detected.dataRoot, path.join(runtimeRoot, "data"));
+  assert.equal(detected.configRoot, runtimeRoot, "Development keeps .env files in the repository");
+  assert.deepEqual(detected.configRootCandidates, [runtimeRoot]);
 
   const appData = path.join(runtimeRoot, "app-data");
   const overridden = resolvePaths({
     URAGE_RUNTIME_ROOT: runtimeRoot,
     DASHBOARD_DATA_DIR: appData,
-    URAGE_TOOLS_ROOT: path.join(appData, "tools")
+    URAGE_TOOLS_ROOT: path.join(appData, "tools"),
+    URAGE_CONFIG_ROOT: path.join(appData, "config")
   });
+  assert.equal(overridden.configRoot, path.join(appData, "config"), "Packaged .env overrides live in app data");
+  assert.deepEqual(overridden.configRootCandidates, [runtimeRoot, path.join(appData, "config")]);
   assert.equal(overridden.repoRoot, runtimeRoot);
   assert.equal(overridden.dataRoot, appData, "User data must follow DASHBOARD_DATA_DIR");
   assert.equal(overridden.toolsRoot, path.join(appData, "tools"), "Tools must follow URAGE_TOOLS_ROOT");
