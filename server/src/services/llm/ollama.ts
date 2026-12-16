@@ -1654,12 +1654,13 @@ export async function listOllamaModels(): Promise<LlmModelCatalog> {
   return toCatalog(providers);
 }
 
-export async function ensureAvailableOllamaModels(): Promise<ActiveOllamaModels> {
+export async function ensureAvailableOllamaModels(shouldApply: () => boolean = () => true): Promise<ActiveOllamaModels> {
   const openAiProvider: LlmProvider = getActiveLlmProvider() === "llamacpp" ? "llamacpp" : "lmstudio";
   const [ollamaModels, openAiModels] = await Promise.all([
     listProviderModelsSafely("ollama"),
     listProviderModelsSafely(openAiProvider)
   ]);
+  if (!shouldApply()) return getActiveOllamaModels();
   const providers: Record<LlmProvider, string[]> = {
     ollama: ollamaModels,
     lmstudio: openAiProvider === "lmstudio" ? openAiModels : [],

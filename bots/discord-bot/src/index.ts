@@ -475,15 +475,6 @@ async function readImageAssetDataUrlForRemoteWorker(assetPath: string, fileName:
   return `data:${getImageMimeTypeFromFileName(fileName)};base64,${data.toString("base64")}`;
 }
 
-if (!scopedBotDashboard) {
-  await ensureAvailableOllamaModels();
-  syncValidatedActiveModelsToRuntimeState(runtimeState);
-}
-try {
-  await saveDashboardSettings(runtimeState.getStoredDashboardSettings());
-} catch (error) {
-  console.warn("Failed to persist dashboard settings during startup. Continuing with in-memory settings.", error);
-}
 let commandSettings = await loadCommandSettings();
 const commandRest = new REST({ version: "10" }).setToken(appConfig.discordToken);
 
@@ -2676,6 +2667,16 @@ const dashboardServer = startDashboardServer({
   deleteJoinAutomation
 }, { scope: discordOnlyDashboard ? "discord" : botsDashboard ? "bots" : "full" });
 if (scopedBotDashboard) await dashboardServer.ready;
+void dashboardServer.ready.then(async () => {
+  if (!scopedBotDashboard) {
+    const initialModels = JSON.stringify(getActiveOllamaModels());
+    await ensureAvailableOllamaModels(() => JSON.stringify(getActiveOllamaModels()) === initialModels);
+    syncValidatedActiveModelsToRuntimeState(runtimeState);
+  }
+  await saveDashboardSettings(runtimeState.getStoredDashboardSettings());
+}).catch(error => {
+  console.warn("Failed to discover models or persist dashboard settings during startup.", error);
+});
 
 const isComfyUiReachable = async (): Promise<boolean> => {
   const configuredBaseUrl = runtimeState.getGlobalDashboardSettings().comfyUiBaseUrl.trim();
