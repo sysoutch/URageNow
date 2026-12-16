@@ -8,14 +8,17 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Manager};
 
 use crate::paths::{
-    find_packaged_native_application_broker, find_packaged_sidecar, resolve_repo_root,
+    find_packaged_native_application_broker, find_packaged_sidecar, packaged_sidecar_candidates,
+    resolve_repo_root,
 };
 use crate::window::{navigate_to_dashboard, show_startup_error};
 
 const DASHBOARD_HOST: &str = "127.0.0.1";
 const DASHBOARD_PORT: u16 = 4782;
-const DASHBOARD_READY_TIMEOUT: Duration = Duration::from_secs(30);
+const DASHBOARD_READY_TIMEOUT: Duration = Duration::from_secs(180);
 const DASHBOARD_READY_POLL: Duration = Duration::from_millis(250);
+const SIDECAR_APPEAR_TIMEOUT: Duration = Duration::from_secs(15);
+const SIDECAR_APPEAR_POLL: Duration = Duration::from_millis(500);
 
 pub(crate) struct DashboardRuntimeState {
     pub(crate) child: Mutex<Option<Child>>,
@@ -123,11 +126,48 @@ fn spawn_development_runtime(log_path: &Path) -> Result<Child, String> {
         .map_err(|error| format!("Failed to start the development dashboard runtime: {error}"))
 }
 
+/// Waits a short while for the sidecar to appear. An installer, an update or a
+/// virus scanner can still be writing it when the app is opened, and a few
+/// seconds of patience beats a "reinstall" error page.
+fn wait_for_packaged_sidecar(app: &AppHandle) -> Option<PathBuf> {
+    let started_at = Instant::now();
+
+    loop {
+        if let Some(sidecar) = find_packaged_sidecar(app) {
+            return Some(sidecar);
+        }
+
+        if started_at.elapsed() >= SIDECAR_APPEAR_TIMEOUT {
+            return None;
+        }
+
+        thread::sleep(SIDECAR_APPEAR_POLL);
+    }
+}
+
+fn missing_sidecar_message(app: &AppHandle) -> String {
+    let searched = packaged_sidecar_candidates(app)
+        .iter()
+        .map(|candidate| candidate.display().to_string())
+        .collect::<Vec<_>>()
+        .join("\n");
+
+    format!(
+        "The packaged dashboard runtime sidecar is missing. If URage NOW is being installed or updated, wait for it to finish and use Restart Runtime in the tray menu. Otherwise reinstall URage NOW.\n\nLooked for:\n{searched}"
+    )
+}
+
 fn spawn_dashboard_runtime(app: &AppHandle, log_path: &Path) -> Result<Child, String> {
-    match find_packaged_sidecar(app) {
+    if cfg!(dev) {
+        return match find_packaged_sidecar(app) {
+            Some(sidecar) => spawn_packaged_runtime(app, sidecar, log_path),
+            None => spawn_development_runtime(log_path),
+        };
+    }
+
+    match wait_for_packaged_sidecar(app) {
         Some(sidecar) => spawn_packaged_runtime(app, sidecar, log_path),
-        None if cfg!(dev) => spawn_development_runtime(log_path),
-        None => Err("The packaged dashboard runtime sidecar is missing. Reinstall URage NOW.".into()),
+        None => Err(missing_sidecar_message(app)),
     }
 }
 

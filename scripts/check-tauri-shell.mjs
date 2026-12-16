@@ -22,7 +22,8 @@ const [bootstrapIconCss, bootstrapIconWoff2] = await Promise.all([
 ]);
 
 assert.equal(config.build.devUrl, "http://127.0.0.1:4782");
-assert.equal(config.build.frontendDist, "http://127.0.0.1:4782");
+assert.equal(config.build.frontendDist, "startup");
+assert.match(await readFile(path.join(repoRoot, "src-tauri", "startup", "index.html"), "utf8"), /Starting your workspace/);
 assert.equal(config.bundle.windows.webviewInstallMode.type, "downloadBootstrapper");
 assert.equal(config.bundle.windows.webviewInstallMode.silent, true);
 assert.equal(config.app.windows[0].decorations, false);
@@ -40,6 +41,13 @@ assert.match(rustSource, /URAGE_NATIVE_APPLICATION_BROKER_PATH/);
 assert.match(rustSource, /find_packaged_native_application_broker/);
 assert.match(rustSource, /window\s*\.navigate\(dashboard_url\)/);
 assert.match(rustSource, /fn show_startup_error/);
+// A sidecar still being written by an installer must not fail startup at once.
+assert.match(rustSource, /fn wait_for_packaged_sidecar/);
+assert.match(rustSource, /SIDECAR_APPEAR_TIMEOUT/);
+assert.match(rustSource, /Looked for:/);
+// The error text sits inside the card, escaped as plain text.
+assert.match(rustSource, /ERROR_PAGE_TAIL: &str = "%3C%2Fpre%3E%3C%2Fmain%3E"/);
+assert.match(rustSource, /replace\('<', "&lt;"\)/);
 assert.match(rustSource, /Command::new\("taskkill"\)/);
 assert.match(rustSource, /TrayIconBuilder/);
 for (const item of ["Open Dashboard", "Restart Runtime", "View Logs", "Quit"]) {

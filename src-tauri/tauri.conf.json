@@ -7,7 +7,7 @@
     "beforeDevCommand": "npm run dev:dashboard:local",
     "beforeBuildCommand": "npm run build:dashboard && npm run desktop:runtime",
     "devUrl": "http://127.0.0.1:4782",
-    "frontendDist": "http://127.0.0.1:4782"
+    "frontendDist": "startup"
   },
   "app": {
     "windows": [

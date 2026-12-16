@@ -32,40 +32,58 @@ pub(crate) fn resolve_repo_root() -> Result<PathBuf, String> {
         .ok_or_else(|| "Could not locate the URage NOW development checkout.".to_string())
 }
 
-pub(crate) fn find_packaged_sidecar(app: &AppHandle) -> Option<PathBuf> {
-    let executable_name = if cfg!(windows) {
-        "urage-dashboard-runtime.exe"
-    } else {
-        "urage-dashboard-runtime"
-    };
+const SIDECAR_BASE_NAME: &str = "urage-dashboard-runtime";
+const BROKER_BASE_NAME: &str = "urage-native-application-broker";
+
+/// Every place a bundled binary may live: next to the app executable first,
+/// then in the resource directory. Tauri places external binaries beside the
+/// executable on Windows and Linux, and in the resource folder on some setups.
+fn packaged_binary_candidates(app: &AppHandle, base_name: &str) -> Vec<PathBuf> {
+    let executable_name = format!("{base_name}{}", std::env::consts::EXE_SUFFIX);
 
     let executable_directory = std::env::current_exe()
         .ok()
         .and_then(|path| path.parent().map(Path::to_path_buf));
     let resource_directory = app.path().resource_dir().ok();
 
-    executable_directory
+    let mut candidates: Vec<PathBuf> = executable_directory
         .into_iter()
         .chain(resource_directory)
-        .map(|directory| directory.join(executable_name))
+        .map(|directory| without_verbatim_prefix(directory.join(&executable_name)))
+        .collect();
+    candidates.dedup();
+    candidates
+}
+
+/// Tauri's resource_dir() returns a Windows verbatim path (\\?\C:\...), while
+/// current_exe() does not. Strip the prefix from plain drive paths so the same
+/// folder is not listed twice and error messages stay readable.
+fn without_verbatim_prefix(path: PathBuf) -> PathBuf {
+    const VERBATIM_PREFIX: &str = r"\\?\";
+
+    match path.to_str() {
+        Some(text)
+            if text.starts_with(VERBATIM_PREFIX)
+                && text[VERBATIM_PREFIX.len()..].chars().nth(1) == Some(':') =>
+        {
+            PathBuf::from(&text[VERBATIM_PREFIX.len()..])
+        }
+        _ => path,
+    }
+}
+
+pub(crate) fn packaged_sidecar_candidates(app: &AppHandle) -> Vec<PathBuf> {
+    packaged_binary_candidates(app, SIDECAR_BASE_NAME)
+}
+
+pub(crate) fn find_packaged_sidecar(app: &AppHandle) -> Option<PathBuf> {
+    packaged_sidecar_candidates(app)
+        .into_iter()
         .find(|candidate| candidate.is_file())
 }
 
 pub(crate) fn find_packaged_native_application_broker(app: &AppHandle) -> Option<PathBuf> {
-    let executable_name = if cfg!(windows) {
-        "urage-native-application-broker.exe"
-    } else {
-        "urage-native-application-broker"
-    };
-
-    let executable_directory = std::env::current_exe()
-        .ok()
-        .and_then(|path| path.parent().map(Path::to_path_buf));
-    let resource_directory = app.path().resource_dir().ok();
-
-    executable_directory
+    packaged_binary_candidates(app, BROKER_BASE_NAME)
         .into_iter()
-        .chain(resource_directory)
-        .map(|directory| directory.join(executable_name))
         .find(|candidate| candidate.is_file())
 }

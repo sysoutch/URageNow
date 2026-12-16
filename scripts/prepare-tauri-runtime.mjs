@@ -29,6 +29,8 @@ async function copyRuntimeSource(relativePath, filter = () => true) {
       const normalized = source.replaceAll("\\", "/");
       return !normalized.includes("/target/")
         && !normalized.includes("/generated-media/")
+        && !/(^|\/)\.git(?:\/|$)/.test(normalized)
+        && !(relativePath === "tools" && /(^|\/)node_modules(?:\/|$)/.test(normalized))
         && filter(source);
     }
   });
