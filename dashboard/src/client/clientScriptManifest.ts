@@ -145,6 +145,7 @@ export const dashboardClientScriptParts: DashboardClientScriptPart[] = [
   { relativePath: "client/modules/dashboard/gameEngines/helpers.js", required: false },
     { relativePath: "client/modules/dashboard/tools/workspaceCatalogHelpers.js", required: false },
     { relativePath: "client/modules/dashboard/tools/toolScaffoldController.js", required: false },
+    { relativePath: "client/modules/dashboard/tools/toolCatalogDownloadController.js", required: false },
     { relativePath: "client/modules/dashboard/tools/toolCatalogMetadataController.js", required: false },
   { relativePath: "client/modules/dashboard/tools/desktopToolApiHelpers.js", required: false },
   { relativePath: "client/modules/dashboard/tools/desktopToolDropzoneHelpers.js", required: false },

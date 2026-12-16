@@ -683,7 +683,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <button class="secondary studio-workflow-quick-open-all" data-view="tools" type="button">${renderButtonIcon("expand")}<span>Open Tools Workspace</span></button>
             </div>
             <div class="studio-workflow-quick-grid studio-tools-quick-grid" id="studio-tools-quick-grid">
-              <div class="hint" id="studio-tools-quick-empty">No local tools with <code>index.html</code> detected yet.</div>
+              <div class="hint" id="studio-tools-quick-empty"><span>No tools installed yet.</span> <button class="secondary compact tools-catalog-download-inline" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download URage Tools</span></button></div>
             </div>
           </article>
         </div>

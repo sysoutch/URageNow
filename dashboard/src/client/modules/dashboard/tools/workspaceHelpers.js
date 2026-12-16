@@ -351,7 +351,7 @@ function getToolQuickActionUi(kind) {
       const empty = document.createElement("div");
       empty.className = "hint";
       empty.id = "studio-tools-quick-empty";
-      empty.innerHTML = "No local tools with <code>index.html</code> detected yet.";
+      empty.innerHTML = "<span>No tools installed yet.</span> <button class=\"secondary compact tools-catalog-download-inline\" type=\"button\" data-tools-catalog-download title=\"Download the URage tool catalog\"><span data-tools-catalog-download-label>Download URage Tools</span></button>";
       gridNode.appendChild(empty);
       return;
     }
@@ -1891,7 +1891,7 @@ function getToolQuickActionUi(kind) {
       if (entries.length === 0) {
         const empty = document.createElement("div");
         empty.className = "hint";
-        empty.innerHTML = "No local tools with <code>index.html</code> detected yet.";
+        empty.innerHTML = "<span>No tools installed yet.</span> <button class=\"secondary compact tools-catalog-download-inline\" type=\"button\" data-tools-catalog-download title=\"Download the URage tool catalog\"><span data-tools-catalog-download-label>Download URage Tools</span></button>";
         homeContent.appendChild(empty);
         homeGridNode.appendChild(homeContent);
         return;

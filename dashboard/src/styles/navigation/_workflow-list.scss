@@ -567,3 +567,32 @@ body.view-profile-active .rail-home-wrap {
   align-content: start;
   overflow: hidden;
 }
+
+// Shown under Tools when no tool catalogue is installed: a link that starts
+// the download instead of bare text spilling into the rail.
+.rail-tools-category-empty {
+  justify-self: stretch;
+  margin: 2px 6px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--studio-panel-border, var(--line)) 84%, transparent);
+  background: color-mix(in srgb, var(--studio-panel-bg, var(--panel-alt)) 84%, black 16%);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--studio-accent-1, var(--accent));
+    color: var(--ink, #fff);
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+}

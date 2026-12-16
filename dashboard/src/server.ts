@@ -3,9 +3,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import { extname, resolve } from "node:path";
-import { repositoryRootCandidates } from "@urage/server/config/repositoryPaths";
+import { repositoryRootCandidates, toolsRoot } from "@urage/server/config/repositoryPaths";
 import { createRequestId, redactLogText } from "@urage/server/security/logRedaction";
 import { resolveContainedStaticFilePath } from "@urage/server/security/staticFilePath";
+import { seedBundledToolCatalog } from "./server/resourceHub/toolCatalogDownloadManager.js";
 import { recordRuntimeFailure } from "@urage/server/services/failureLogStore";
 import type { GlobalDashboardSettings } from "@urage/shared/dashboard/runtimeContracts";
 import { appConfig, applyDashboardNetworkRuntimeConfig, type DashboardDependencies } from "./server/runtime/botBridge.js";
@@ -447,7 +448,7 @@ function serveStaticFile(url: URL, response: any): boolean {
   }
   for (const workspaceRoot of repositoryRootCandidates) {
     const staticRoot = servesToolFile
-      ? resolve(workspaceRoot, "tools")
+      ? toolsRoot
       : servesMessengerAsset || servesGameEngineAsset || servesDashboardVendorAsset
       ? resolve(workspaceRoot, "dashboard", "assets")
       : servesThreeModule
@@ -884,6 +885,7 @@ export function startDashboardServer(dependencies: DashboardDependencies, option
     console.log(`${botsOnly ? "Bots dashboard" : discordOnly ? "Discord bot dashboard" : appConfig.dashboardUiEnabled ? "Dashboard" : "API"} listening on ${getServerUrl(initialServer)}`);
     if (!scopedBotDashboard) {
       void startLanDiscovery();
+      void seedBundledToolCatalog();
       void startComfyUiRuntimeWhenConfigured().catch(error => {
         console.error(`Configured ComfyUI startup failed: ${error instanceof Error ? error.message : String(error)}`);
       });

@@ -56,6 +56,7 @@ import {
   upsertToolCategory
 } from "../resourceHub/toolCatalogMetadataStore.js";
 import {moveToolToCategory} from "../resourceHub/toolCategoryMoveTransaction.js";
+import {getToolCatalogStatus, startToolCatalogDownload} from "../resourceHub/toolCatalogDownloadManager.js";
 import {
   downloadImportedAssetRelease,
   importAssetRepositoryFromGithub,
@@ -151,6 +152,14 @@ async function handlePostApiToolScaffoldCreate(request: IncomingMessage, respons
   } catch (error) {
     sendJson(response, 400, {error: error instanceof Error ? error.message : "Failed to create the tool."});
   }
+}
+
+async function handleGetApiToolCatalogStatus(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 200, await getToolCatalogStatus());
+}
+
+async function handlePostApiToolCatalogDownload(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 202, await startToolCatalogDownload());
 }
 
 async function handleGetApiToolCatalogMetadata(_request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -717,6 +726,8 @@ const dashboardResourceHubRouteTable = createDashboardRouteTable([
   postRoute("/api/tools/scaffold/plan", handlePostApiToolScaffoldPlan),
   postRoute("/api/tools/scaffold/create", handlePostApiToolScaffoldCreate),
   getRoute("/api/tools/catalog/metadata", handleGetApiToolCatalogMetadata),
+  getRoute("/api/tools/catalog/status", handleGetApiToolCatalogStatus),
+  postRoute("/api/tools/catalog/download", handlePostApiToolCatalogDownload),
   postRoute("/api/tools/categories/save", handlePostApiToolCategory),
   postRoute("/api/tools/categories/visibility", handlePostApiToolCategoryVisibility),
   postRoute("/api/tools/categories/delete", handlePostApiToolCategoryDelete),

@@ -1,0 +1,10 @@
+// "Download URage Tools" inside the empty Tools and Studio home states.
+.tools-catalog-download-inline {
+  width: auto;
+  margin-left: 8px;
+  vertical-align: middle;
+
+  &:disabled {
+    cursor: progress;
+  }
+}

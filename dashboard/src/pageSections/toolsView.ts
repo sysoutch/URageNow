@@ -351,7 +351,7 @@ export function renderDashboardToolsRailCategories(catalogEntries: ToolsCatalogE
     .join("\n");
   return `
         <div class="rail-tools-categories" data-tools-category-rail="true" aria-label="Tool categories">
-${buttons || '          <div class="rail-tools-category-empty">No tools</div>'}
+${buttons || '          <button class="rail-tools-category-empty" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download tools</span></button>'}
         </div>`;
 }
 
@@ -397,6 +397,7 @@ ${entries.map(entry => renderToolsCatalogButton(entry, false)).join("\n")}
                 <div class="panel-subtitle" id="tools-active-description">Your workspace for practical creative tools.</div>
               </div>
               <div class="tools-workspace-actions" aria-label="Tool catalogue actions">
+                <button class="secondary tools-workspace-action" id="tools-download-catalog-button" type="button" data-tools-catalog-download title="Download or update the URage tool catalog" aria-label="Download or update the URage tool catalog">${renderButtonIcon("download")}<span class="tools-workspace-action-label" data-tools-catalog-download-label>Get Tools</span></button>
                 <button class="secondary tools-workspace-action" id="tools-add-tool-button" type="button" title="Add Tool" aria-label="Add Tool">${renderButtonIcon("plus")}<span class="tools-workspace-action-label">Add Tool</span></button>
                 <button class="secondary tools-workspace-action" id="tools-edit-tool-button" type="button" title="Edit Tool" aria-label="Edit Tool">${renderButtonIcon("settings")}<span class="tools-workspace-action-label">Edit Tool</span></button>
                 <button class="secondary tools-workspace-action" id="tools-manage-metadata-button" type="button" title="Categories and Tags" aria-label="Categories and Tags">${renderButtonIcon("tags")}<span class="tools-workspace-action-label">Categories & Tags</span></button>
@@ -460,7 +461,7 @@ ${catalogEntries.length > 0 ? Array.from(groups.entries()).map(([groupLabel, ent
                     <div class="tools-catalog-table-header" aria-hidden="true"><span></span><span>Tool</span><span>Description</span><span>Open</span></div>
 ${entries.map(entry => renderToolsCatalogButton(entry, false)).join("\n")}
                   </div>
-                </section>`).join("\n") : '              <div class="tools-catalog-hint">No local tools found.</div>'}
+                </section>`).join("\n") : '              <div class="tools-catalog-hint">No tools installed yet. <button class="secondary compact tools-catalog-download-inline" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download URage Tools</span></button></div>'}
             </div>
             <!-- Hidden workspace frame (shown when a tool is selected) -->
             <div class="tools-workspace-frame-wrap hidden" data-tools-mode-panel="browser">
