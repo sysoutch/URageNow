@@ -18,7 +18,7 @@
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 0;
   width: min(720px, calc(100vw - 40px));
-  max-height: min(640px, calc(100vh - 40px));
+  max-height: min(640px, calc(var(--app-viewport-height) - 40px));
   min-width: 0;
   padding: 0;
   overflow: hidden;
@@ -329,7 +329,7 @@ body .studio-send-destination-panel .studio-send-destination-tabs.studio-send-de
 @media (max-width: 760px) {
   .studio-send-destination-panel {
     width: calc(100vw - 16px);
-    max-height: calc(100vh - 16px);
+    max-height: calc(var(--app-viewport-height) - 16px);
   }
 
   body .studio-send-destination-panel .studio-send-destination-tabs.studio-send-destination-tabs {

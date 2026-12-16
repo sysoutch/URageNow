@@ -109,7 +109,7 @@
 
     .app-shell {
       width: calc(100vw - 20px);
-      height: calc(100vh - 20px);
+      height: calc(var(--app-viewport-height) - 20px);
       grid-template-columns: 1fr !important;
       border-radius: 24px;
       overflow: hidden;
@@ -275,7 +275,7 @@
 
     .app-shell {
       height: auto;
-      min-height: calc(100vh - 20px);
+      min-height: calc(var(--app-viewport-height) - 20px);
     }
 
     .content-header {
@@ -424,7 +424,7 @@
 
     .app-shell {
       width: calc(100vw - 12px);
-      min-height: calc(100vh - 12px);
+      min-height: calc(var(--app-viewport-height) - 12px);
       border-radius: 18px;
     }
 

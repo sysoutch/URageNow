@@ -447,7 +447,7 @@ body.view-ai-active.studio-workflow-focused #image-studio-card #image-preview-re
   max-width: 100% !important;
   height: auto !important;
   min-height: min(420px, 54vh) !important;
-  max-height: calc(100vh - 390px) !important;
+  max-height: calc(var(--app-viewport-height) - 390px) !important;
   object-fit: contain !important;
   border-radius: 12px !important;
   border: 1px solid var(--editor-border) !important;
@@ -769,7 +769,7 @@ body.view-ai-active.studio-workflow-focused #video-studio-card #videogen-preview
   justify-self: center !important;
   width: min(100%, 960px) !important;
   aspect-ratio: var(--video-preview-aspect, 16 / 9) !important;
-  max-height: calc(100vh - 380px) !important;
+  max-height: calc(var(--app-viewport-height) - 380px) !important;
   min-height: 360px !important;
   border-radius: 12px !important;
   border: 1px solid var(--editor-border) !important;

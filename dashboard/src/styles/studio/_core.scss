@@ -63,7 +63,7 @@
 
   .app-shell {
     width: 100vw;
-    height: 100vh;
+    height: var(--app-viewport-height);
     margin: 0;
     border-radius: 0;
     border: 0;

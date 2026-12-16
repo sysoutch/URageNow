@@ -6,6 +6,7 @@ html {
 
 body {
   min-width: 280px;
+  // The body holds the desktop title bar padding too, so it fills the window.
   min-height: 100vh;
   min-height: 100dvh;
   overscroll-behavior: none;
@@ -60,7 +61,7 @@ body {
 
 .runtime-overlay-panel,
 .settings-overlay-panel {
-  max-block-size: calc(100dvh - 24px);
+  max-block-size: calc(var(--app-viewport-height) - 24px);
   overscroll-behavior: contain;
 }
 

@@ -12,7 +12,7 @@
 .tools-readme-panel {
   position: fixed;
   width: min(920px, calc(100vw - 32px));
-  height: min(760px, calc(100vh - 112px));
+  height: min(760px, calc(var(--app-viewport-height) - 112px));
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;

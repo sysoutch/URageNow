@@ -1589,7 +1589,7 @@
 
   .tools-workspace-export-panel {
     width: min(820px, calc(100vw - 32px));
-    max-height: min(760px, calc(100vh - 36px));
+    max-height: min(760px, calc(var(--app-viewport-height) - 36px));
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     gap: 0;

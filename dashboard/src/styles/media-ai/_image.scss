@@ -717,7 +717,7 @@
 
   .game-engine-send-panel {
     width: min(760px, calc(100vw - 32px));
-    max-height: min(720px, calc(100vh - 36px));
+    max-height: min(720px, calc(var(--app-viewport-height) - 36px));
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 0;
@@ -851,7 +851,7 @@
 
   .image-quick-action-dialog {
     width: min(880px, 100%);
-    max-height: min(760px, calc(100vh - 36px));
+    max-height: min(760px, calc(var(--app-viewport-height) - 36px));
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     overflow: hidden;
@@ -1745,7 +1745,7 @@
 
   .pasted-image-panel {
     width: min(540px, 100%);
-    max-height: min(720px, calc(100vh - 36px));
+    max-height: min(720px, calc(var(--app-viewport-height) - 36px));
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     overflow: hidden;

@@ -1316,7 +1316,7 @@
     position: relative;
     z-index: 1;
     width: min(760px, 100%);
-    max-height: min(760px, calc(100vh - 36px));
+    max-height: min(760px, calc(var(--app-viewport-height) - 36px));
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     overflow: hidden;
@@ -1498,7 +1498,7 @@
 
   .model3d-gif-export-dialog {
     width: min(760px, 100%);
-    max-height: min(720px, calc(100vh - 36px));
+    max-height: min(720px, calc(var(--app-viewport-height) - 36px));
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     overflow: hidden;

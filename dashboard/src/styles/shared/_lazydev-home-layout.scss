@@ -3,7 +3,7 @@
 // max-width so ultrawide space is used by the user's data.
 body.view-ai-active.studio-workflow-home-active .lazydev-home-card {
   width: 100%;
-  min-height: calc(100dvh - 28px);
+  min-height: calc(var(--app-viewport-height) - 28px);
   grid-template-rows: auto auto minmax(0, 1fr);
   align-content: stretch;
   gap: clamp(12px, 1vw, 18px) !important;

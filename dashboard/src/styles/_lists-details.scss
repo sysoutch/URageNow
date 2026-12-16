@@ -227,7 +227,7 @@
 
   .messenger-layout {
     grid-template-columns: 320px minmax(0, 1fr);
-    height: calc(100vh - 182px);
+    height: calc(var(--app-viewport-height) - 182px);
   }
 
   .thread-sidebar,

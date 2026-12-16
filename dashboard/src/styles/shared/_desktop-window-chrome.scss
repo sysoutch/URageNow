@@ -1,9 +1,24 @@
+// Height available to the app below any window chrome. Use this instead of
+// 100vh / 100dvh: in the desktop shell the title bar takes the top of the
+// window, and full-viewport panels would push the rail's last row (Settings)
+// off-screen.
+:root {
+  --app-viewport-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-viewport-height: 100dvh;
+  }
+}
+
 .desktop-window-titlebar {
   display: none;
 }
 
 body.tauri-desktop-shell {
   --desktop-titlebar-height: 38px;
+  --app-viewport-height: calc(100dvh - var(--desktop-titlebar-height));
   padding-top: var(--desktop-titlebar-height);
 }
 

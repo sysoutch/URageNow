@@ -64,7 +64,7 @@
   body.view-ai-active.studio-workflow-focused #video-studio-card #videogen-preview {
     width: min(100%, 820px) !important;
     min-height: 0 !important;
-    max-height: calc(100vh - 220px) !important;
+    max-height: calc(var(--app-viewport-height) - 220px) !important;
   }
 
   body.view-ai-active.studio-workflow-focused :is(#image-studio-card .image-studio-preview-tools, #video-studio-card .video-studio-preview-tools, #model3d-studio-card .model3d-preview-quick-actions) {
@@ -201,14 +201,14 @@
   body.view-ai-active.studio-workflow-focused #image-studio-card #imagegen-preview {
     width: min(100%, calc(var(--image-preview-workflow-width, 1024) * 1px)) !important;
     max-width: 100% !important;
-    max-height: calc(100vh - 140px) !important;
+    max-height: calc(var(--app-viewport-height) - 140px) !important;
     object-fit: contain !important;
   }
 
   body.view-ai-active.studio-workflow-focused #video-studio-card #videogen-preview {
     width: 100% !important;
     min-height: 0 !important;
-    max-height: calc(100vh - 150px) !important;
+    max-height: calc(var(--app-viewport-height) - 150px) !important;
     aspect-ratio: 16 / 9 !important;
   }
 
