@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [configSource, rustModules, runtimeSource, packagerSource, chromeSource, pageSource, serverSource] = await Promise.all([
   readFile(path.join(repoRoot, "src-tauri", "tauri.conf.json"), "utf8"),
-  Promise.all(["lib.rs", "paths.rs", "runtime.rs", "tray.rs", "window.rs"].map(file =>
+  Promise.all(["main.rs", "lib.rs", "paths.rs", "runtime.rs", "tray.rs", "window.rs"].map(file =>
     readFile(path.join(repoRoot, "src-tauri", "src", file), "utf8"))),
   readFile(path.join(repoRoot, "runtime", "dashboardRuntime.ts"), "utf8"),
   readFile(path.join(repoRoot, "scripts", "prepare-tauri-runtime.mjs"), "utf8"),
@@ -49,6 +49,13 @@ assert.match(rustSource, /Looked for:/);
 assert.match(rustSource, /ERROR_PAGE_TAIL: &str = "%3C%2Fpre%3E%3C%2Fmain%3E"/);
 assert.match(rustSource, /replace\('<', "&lt;"\)/);
 assert.match(rustSource, /Command::new\("taskkill"\)/);
+// No console windows: the shell is a GUI app and hides its console children.
+assert.match(rustSource, /windows_subsystem = "windows"/);
+assert.match(rustSource, /CREATE_NO_WINDOW: u32 = 0x0800_0000/);
+assert.equal((rustSource.match(/hide_console_window\(&mut /g) || []).length, 3, "Sidecar, npm and taskkill must hide their console");
+// Packaged runtimes resolve their root and keep tools with user data.
+assert.match(rustSource, /\.env\("URAGE_RUNTIME_ROOT"/);
+assert.match(rustSource, /\.env\("URAGE_TOOLS_ROOT"/);
 assert.match(rustSource, /TrayIconBuilder/);
 for (const item of ["Open Dashboard", "Restart Runtime", "View Logs", "Quit"]) {
   assert.match(rustSource, new RegExp(item));

@@ -20,6 +20,23 @@ const DASHBOARD_READY_POLL: Duration = Duration::from_millis(250);
 const SIDECAR_APPEAR_TIMEOUT: Duration = Duration::from_secs(15);
 const SIDECAR_APPEAR_POLL: Duration = Duration::from_millis(500);
 
+/// Win32 CREATE_NO_WINDOW: start a console program without a console window.
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+/// The shell is a GUI app, so every console child (Node, npm, taskkill)
+/// would otherwise open its own terminal window. Its output goes to the
+/// runtime log instead.
+fn hide_console_window(command: &mut Command) -> &mut Command {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+
+    command
+}
+
 pub(crate) struct DashboardRuntimeState {
     pub(crate) child: Mutex<Option<Child>>,
     pub(crate) log_path: PathBuf,
@@ -82,12 +99,18 @@ fn spawn_packaged_runtime(
 
     std::fs::create_dir_all(&data_root)
         .map_err(|error| format!("Could not create the application data directory: {error}"))?;
+    // Tools live with user data so downloads and edits survive app updates.
+    let tools_root = data_root.join("tools");
 
     let (stdout, stderr) = runtime_log_streams(log_path)?;
     let mut command = Command::new(sidecar);
 
-    command
+    hide_console_window(&mut command)
         .args(["--import", "tsx", "runtime/dashboardRuntime.ts"])
+        // Workspace packages are copied into node_modules/@urage in the
+        // bundle, so they cannot find the runtime root from their own path.
+        .env("URAGE_RUNTIME_ROOT", &runtime_root)
+        .env("URAGE_TOOLS_ROOT", tools_root)
         .current_dir(runtime_root)
         .env("DASHBOARD_DATA_DIR", data_root)
         .stdin(Stdio::null())
@@ -117,7 +140,7 @@ fn spawn_development_runtime(log_path: &Path) -> Result<Child, String> {
         command
     };
 
-    command
+    hide_console_window(&mut command)
         .current_dir(repo_root)
         .stdin(Stdio::null())
         .stdout(stdout)
@@ -236,7 +259,7 @@ pub(crate) fn start_dashboard_runtime(app: AppHandle) {
 fn stop_owned_child(child: &mut Child) {
     let process_id = child.id().to_string();
 
-    let _ = Command::new("taskkill")
+    let _ = hide_console_window(&mut Command::new("taskkill"))
         .args(["/PID", &process_id, "/T", "/F"])
         .stdin(Stdio::null())
         .stdout(Stdio::null())
