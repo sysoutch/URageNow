@@ -190,10 +190,27 @@ $scope: "body.view-ai-active :is(#{$cards}).ai-detail-card.panel-card";
   color: var(--rf-ink) !important;
 }
 
+// Selected: a lifted segment with a hairline ring. No underline: a line
+// along the bottom of a rounded segment bends around its corners.
 #{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button:is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) {
-  background: var(--rf-surface-raised) !important;
-  box-shadow: inset 0 -2px 0 var(--rf-workflow) !important;
+  background: var(--rf-surface-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--rf-line-strong), 0 1px 2px rgba(0, 0, 0, .35) !important;
   color: var(--rf-ink) !important;
+  font-weight: 600 !important;
+}
+
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button:is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) :is(i, svg, .bi) {
+  color: var(--rf-workflow) !important;
+}
+
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button::after {
+  content: none !important;
+  display: none !important;
+}
+
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button:focus-visible {
+  outline: 2px solid var(--rf-workflow) !important;
+  outline-offset: 1px !important;
 }
 
 // Toggle rows: a plain row, not a boxed card.

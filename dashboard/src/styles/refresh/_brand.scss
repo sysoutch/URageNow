@@ -1,0 +1,78 @@
+// Window title bar and rail header: the brand appears once (logo and
+// wordmark in the title bar); the rail's top entry is simply "Home".
+
+// Title bar: real logo, a wordmark sized for a 36px bar, quiet descriptor.
+.desktop-window-titlebar .desktop-window-drag-region {
+  gap: 8px !important;
+}
+
+.desktop-window-titlebar .desktop-window-title.dashboard-wordmark {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 0 !important;
+}
+
+.desktop-window-titlebar .desktop-window-title.dashboard-wordmark :is(.dashboard-wordmark-u, .dashboard-wordmark-rage, .dashboard-wordmark-now) {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.desktop-window-titlebar .desktop-window-title .dashboard-wordmark-descriptor {
+  margin-left: 8px !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+}
+
+// Rail home entry: same type as the other rail entries.
+body .rail-app-button .rail-home-label.rail-app-home-label {
+  color: var(--rf-ink) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.1 !important;
+  text-transform: none !important;
+}
+
+body:not(.studio-rail-expanded) .rail-app-button .rail-app-home-label {
+  display: none !important;
+}
+
+// Rail collapse/expand toggle: an icon button, no active bar, no rotation.
+#rail-workflow-expand-button.rail-settings-button {
+  display: grid;
+  place-items: center;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-3) !important;
+}
+
+#rail-workflow-expand-button.rail-settings-button::before,
+#rail-workflow-expand-button.rail-settings-button::after {
+  content: none !important;
+  display: none !important;
+}
+
+#rail-workflow-expand-button.rail-settings-button:hover {
+  background: var(--rf-surface-hover) !important;
+  color: var(--rf-ink) !important;
+}
+
+#rail-workflow-expand-button.rail-settings-button:focus-visible {
+  outline: 2px solid var(--rf-workflow) !important;
+  outline-offset: 1px !important;
+}
+
+#rail-workflow-expand-button .bi {
+  font-size: 16px;
+  line-height: 1;
+  transform: none !important;
+}

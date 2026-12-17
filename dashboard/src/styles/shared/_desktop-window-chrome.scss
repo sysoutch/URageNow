@@ -52,6 +52,17 @@ body.tauri-desktop-shell {
   font-size: 15px;
 }
 
+// The real logo, following the theme like the rail logo does.
+img.desktop-window-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 22px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
 .desktop-window-title {
   color: var(--text-color, #f6edf2);
   font-size: 12px;

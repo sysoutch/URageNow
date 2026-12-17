@@ -174,7 +174,7 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
 <body class="messenger-discord view-ai-active" data-dashboard-theme="${defaultDashboardTheme}">
   <header class="desktop-window-titlebar" id="desktop-window-titlebar" hidden>
     <div class="desktop-window-drag-region" data-tauri-drag-region>
-      <i class="bi bi-stars desktop-window-mark" aria-hidden="true"></i>
+      <img class="desktop-window-mark desktop-window-logo" data-dashboard-theme-logo="studio" src="/assets/dashboard-theme-logo.png?theme=${defaultDashboardTheme}" alt="" aria-hidden="true" draggable="false">
       <span class="desktop-window-title dashboard-wordmark" data-tauri-drag-region aria-label="URage Now"><span class="dashboard-wordmark-u">U</span><span class="dashboard-wordmark-rage">RAGE</span><span class="dashboard-wordmark-now">Now</span><span class="dashboard-wordmark-descriptor">Studio</span></span>
     </div>
     <a class="desktop-window-community-link" href="${urageDiscordUrl}" target="_blank" rel="noopener noreferrer" data-desktop-external-link="discord" title="Join the URage Discord" aria-label="Join the URage Discord"><i class="bi bi-discord" aria-hidden="true"></i><span>Discord</span></a>
@@ -191,14 +191,14 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
 
     <aside class="server-rail side-nav" aria-label="Workspace navigation">
       <button class="nav-link rail-settings-button" id="rail-workflow-expand-button" type="button" title="Expand workflow rail" aria-label="Expand workflow rail">
-        <span aria-hidden="true">&#8646;</span>
+        <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
       </button>
       <div class="rail-home-wrap">
         <button class="nav-link rail-nav-button rail-app-button active" data-rail-category="studio" data-view="ai" data-studio-home-view="studio" title="URage Now Home" aria-label="Open URage Now Home">
           <span class="rail-home-mark">
             <img class="rail-home-mark-logo" data-dashboard-theme-logo="studio" src="/assets/dashboard-theme-logo.png?theme=${defaultDashboardTheme}" alt="URage Now">
           </span>
-          <span class="rail-home-label dashboard-wordmark" aria-label="URage Now"><span class="dashboard-wordmark-u">U</span><span class="dashboard-wordmark-rage">RAGE</span><span class="dashboard-wordmark-now">Now</span><span class="dashboard-wordmark-descriptor">Studio</span></span>
+          <span class="rail-home-label rail-app-home-label">Home</span>
         </button>
         <button class="nav-link rail-nav-button rail-home" data-rail-category="workflow" data-view="ai" data-studio-home-view="workflow" type="button" title="LazyDev Home" aria-label="Open LazyDev Home">
           <span class="rail-home-mark rail-lazydev-mark" aria-hidden="true">
