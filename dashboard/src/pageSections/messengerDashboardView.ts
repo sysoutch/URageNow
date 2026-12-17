@@ -61,7 +61,7 @@ export function renderDashboardMessengerDashboardView(): string {
               <div class="panel-subtitle" id="messenger-dashboard-channel-subtitle">Text: 0 | Voice: 0</div>
             </article>
             <article class="panel-card messenger-dashboard-stat-card">
-              <div class="panel-kicker">Messages (24h)</div>
+              <div class="panel-kicker">Runtime events</div>
               <div class="messenger-dashboard-stat-value" id="messenger-dashboard-message-count">0</div>
               <div class="panel-subtitle" id="messenger-dashboard-message-subtitle">No activity yet</div>
             </article>
@@ -69,7 +69,7 @@ export function renderDashboardMessengerDashboardView(): string {
 
           <div class="messenger-dashboard-main-grid">
             <article class="panel-card messenger-dashboard-feed-card">
-              <h3 id="messenger-dashboard-recent-title">Recent Messages</h3>
+              <h3 id="messenger-dashboard-recent-title">Recent events</h3>
               <div class="messenger-dashboard-message-list" id="messenger-dashboard-recent-list"></div>
             </article>
             <article class="panel-card messenger-dashboard-activity-card">

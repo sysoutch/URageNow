@@ -1,7 +1,14 @@
 (() => {
   const names = { discord: "Discord", telegram: "Telegram", matrix: "Matrix", whatsapp: "WhatsApp" };
+  const subtitles = {
+    discord: "Servers, channels and bot runtime",
+    telegram: "Chats and bot runtime",
+    matrix: "Rooms and bot runtime",
+    whatsapp: "Phone messaging runtime"
+  };
+  const statusLabels = { running: "Running", starting: "Starting", stopping: "Stopping", stopped: "Stopped", error: "Error" };
   const byId = id => document.getElementById(id);
-  const state = { messenger: "discord", view: "dashboard", snapshot: { runtimes: [], events: [] } };
+  const state = { messenger: "discord", view: "dashboard", activityScope: "messenger", snapshot: { runtimes: [], events: [] } };
   const notice = message => { byId("bots-notice").textContent = message; };
 
   async function api(path, body) {
@@ -27,6 +34,37 @@
     document.querySelectorAll(".messenger-dashboard-view [data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
     document.querySelectorAll("[data-bots-view]").forEach(button => button.classList.toggle("active", button.dataset.botsView === view));
   }
+  function renderEventItem(event, className, showMessenger = false) {
+    const item = document.createElement(className === "bots-activity-item" ? "li" : "div");
+    item.className = `${className} is-${event.level === "error" ? "error" : "info"}`;
+    const time = document.createElement("time");
+    time.dateTime = event.createdAt;
+    time.textContent = new Date(event.createdAt).toLocaleString();
+    const message = document.createElement("span");
+    message.className = "bots-event-message";
+    message.textContent = event.message;
+    item.append(time);
+    if (showMessenger) {
+      const tag = document.createElement("span");
+      tag.className = "bots-event-messenger";
+      tag.textContent = names[event.messenger] || event.messenger;
+      item.append(tag);
+    }
+    item.append(message);
+    return item;
+  }
+  function renderActivity() {
+    const all = state.activityScope === "all";
+    const events = state.snapshot.events
+      .filter(event => all || event.messenger === state.messenger)
+      .slice(-100)
+      .reverse();
+    byId("bots-activity-list").replaceChildren(...events.map(event => renderEventItem(event, "bots-activity-item", all)));
+    byId("bots-activity-empty").hidden = events.length > 0;
+    byId("bots-activity-subtitle").textContent = all
+      ? "Starts, stops, connection changes and errors for every messenger."
+      : `Starts, stops, connection changes and errors for ${names[state.messenger]}.`;
+  }
   function setMessenger(messenger) {
     state.messenger = messenger;
     document.body.className = `messenger-${messenger} view-dashboard-active`;
@@ -34,6 +72,9 @@
     document.querySelectorAll("[data-messenger-panel]").forEach(panel => panel.classList.toggle("active", panel.dataset.messengerPanel === messenger));
     document.querySelectorAll("[data-discord-only]").forEach(element => { element.hidden = messenger !== "discord"; });
     document.querySelectorAll("[data-non-discord-only]").forEach(element => { element.hidden = messenger === "discord"; });
+    byId("bots-host-title").textContent = names[messenger];
+    byId("bots-host-subtitle").textContent = subtitles[messenger];
+    byId("bots-host-logo").src = `/assets/messengers/${messenger}/logo.svg`;
     byId("messenger-dashboard-title").textContent = names[messenger];
     byId("messenger-dashboard-icon-badge").textContent = names[messenger][0];
     byId("messenger-dashboard-subtitle").textContent = `Manage your ${names[messenger]} bot and messages.`;
@@ -49,6 +90,10 @@
     byId("messenger-dashboard-server-name-label").textContent = `${nouns[0].replace(/s$/, "")} Name`;
     byId("messenger-dashboard-server-id-label").textContent = `${nouns[0].replace(/s$/, "")} ID`;
     byId("messenger-dashboard-server-members-label").textContent = nouns[1];
+    byId("messenger-dashboard-space-subtitle").textContent = messenger === "discord"
+      ? "Servers the bot has joined" : "Counted while the bot runs";
+    byId("messenger-dashboard-member-subtitle").textContent = "Counted while the bot runs";
+    byId("messenger-dashboard-channel-subtitle").textContent = "Counted while the bot runs";
     showView("dashboard");
     renderSnapshot();
   }
@@ -61,8 +106,12 @@
     byId("messenger-dashboard-runtime-meta").textContent = runtime?.message || "Runtime is not connected.";
     byId("messenger-dashboard-bot-name").textContent = runtime?.label || names[state.messenger];
     byId("messenger-dashboard-bot-id").textContent = runtime?.pid ? `PID ${runtime.pid}` : "No process";
-    byId("messenger-dashboard-connected-since").textContent = runtime?.startedAt || "Not connected";
+    byId("messenger-dashboard-connected-since").textContent = runtime?.startedAt
+      ? new Date(runtime.startedAt).toLocaleString() : "Not connected";
     byId("messenger-dashboard-permissions").textContent = runtime?.configured ? "Configured" : "Credentials needed";
+    const hostStatus = byId("bots-host-status");
+    hostStatus.textContent = statusLabels[status] || status;
+    hostStatus.className = `bots-host-status is-${status}`;
     const statusPill = byId("messenger-dashboard-enabled-pill");
     statusPill.textContent = status === "running" ? "Running" : status;
     statusPill.className = `messenger-dashboard-enabled is-${status}`;
@@ -72,15 +121,11 @@
     byId("bots-restart").disabled = status === "stopped";
     const events = state.snapshot.events.filter(event => event.messenger === state.messenger).slice(-8).reverse();
     const list = byId("messenger-dashboard-recent-list");
-    list.replaceChildren(...events.map(event => {
-      const item = document.createElement("div");
-      item.className = "messenger-dashboard-message-item";
-      item.textContent = `${new Date(event.createdAt).toLocaleString()} · ${event.message}`;
-      return item;
-    }));
-    if (!events.length) list.textContent = "No recent runtime events.";
+    list.replaceChildren(...events.map(event => renderEventItem(event, "messenger-dashboard-message-item")));
+    if (!events.length) list.textContent = "No runtime events yet.";
     byId("messenger-dashboard-message-count").textContent = String(events.length);
-    byId("messenger-dashboard-message-subtitle").textContent = "Recent runtime events";
+    byId("messenger-dashboard-message-subtitle").textContent = events.length ? "Starts, stops and errors" : "None yet";
+    renderActivity();
   }
   async function refresh() {
     const snapshot = await api("/api/messenger-runtimes");
@@ -153,6 +198,15 @@
   document.querySelectorAll(".messenger-dashboard-view [data-view]").forEach(button => button.addEventListener("click", () => {
     const view = button.dataset.view;
     showView(view);
+  }));
+  document.querySelectorAll("[data-activity-scope]").forEach(button => button.addEventListener("click", () => {
+    state.activityScope = button.dataset.activityScope;
+    document.querySelectorAll("[data-activity-scope]").forEach(entry => {
+      const active = entry === button;
+      entry.classList.toggle("active", active);
+      entry.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    renderActivity();
   }));
   document.querySelectorAll("[data-bots-view]").forEach(button => button.addEventListener("click", () => {
     const view = button.dataset.botsView;

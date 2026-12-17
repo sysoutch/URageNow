@@ -1,0 +1,966 @@
+// Bots: the Studio Bots view and the /bots-dashboard page it embeds.
+// One header with the messenger's identity and runtime controls, one
+// segmented tab strip, then calm hairline cards. Loaded last, so it beats
+// the legacy messenger layers and the page's own inline <style>.
+
+// The rail already lists the messengers (with running indicators), so the
+// app shell's "Messenger switcher" column is not shown in the Bots view.
+@media (min-width: 761px) {
+  body.view-dashboard-active .app-shell.app-shell {
+    grid-template-columns: var(--server-rail-width, 84px) minmax(0, 1fr) !important;
+  }
+
+  body.view-dashboard-active .app-shell > .workspace-sidebar {
+    display: none !important;
+  }
+
+  body.view-dashboard-active .app-shell > .content-shell {
+    grid-column: 2 !important;
+  }
+}
+
+// Embedded in Studio, the rail switches messengers; the page's own
+// messenger row is only for the standalone bots page.
+html[data-embedded="true"] body[data-dashboard-scope="bots"] .bots-host .bots-host-nav {
+  display: none !important;
+}
+
+$page: 'body[data-dashboard-scope="bots"]';
+$b: '#{$page} .bots-host';
+$switch-off: color-mix(in srgb, var(--rf-ink) 22%, transparent);
+
+// Beats the studio-shell gradient (body[data-dashboard-theme]:is(.view-…)).
+html > #{$page}[data-dashboard-scope] {
+  background: var(--editor-bg, #0e0f11) !important;
+  color: var(--rf-ink);
+  font-size: var(--rf-font-size-body);
+}
+
+#{$b} {
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 20px 28px 40px !important;
+}
+
+// Header: logo, name and status on the left, runtime controls on the right.
+#{$b} .bots-host-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 20px !important;
+  margin: 0 0 16px !important;
+}
+
+#{$b} .bots-host-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+#{$b} .bots-host-logo {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-bench);
+  background: var(--rf-surface-raised);
+  object-fit: contain;
+}
+
+#{$b} .bots-host-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+#{$b} .bots-host-header h1 {
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: var(--rf-font-size-title) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+
+#{$b} .bots-host-header p {
+  margin: 2px 0 0 !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+// Status pill: neutral when stopped, green when running, amber in between.
+#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  min-height: 22px !important;
+  padding: 0 9px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: capitalize !important;
+}
+
+#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .7;
+}
+
+#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state).is-running {
+  border-color: rgba(87, 201, 120, .45) !important;
+  color: #8fe2a6 !important;
+}
+
+#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state):is(.is-starting, .is-stopping) {
+  border-color: rgba(240, 180, 80, .45) !important;
+  color: #f2c879 !important;
+}
+
+#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state).is-error {
+  border-color: rgba(240, 100, 110, .5) !important;
+  color: #ff9aa2 !important;
+}
+
+// Buttons: auto width everywhere; Start is the one filled action.
+#{$b} button {
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+#{$b} button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--rf-ink) 30%, transparent) !important;
+  background: var(--rf-surface-hover) !important;
+}
+
+#{$b} button:focus-visible {
+  outline: 2px solid var(--rf-workflow) !important;
+  outline-offset: 1px !important;
+}
+
+#{$b} button:disabled {
+  opacity: .4 !important;
+}
+
+#{$b} #bots-start:not(:disabled) {
+  border-color: transparent !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+  font-weight: 600 !important;
+}
+
+#{$b} #bots-start:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+#{$b} .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+#{$b} .row > :is(input, select) {
+  flex: 1 1 200px;
+}
+
+// Tabs: one segmented control style for every strip on the page.
+#{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  gap: 2px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 0 16px !important;
+  padding: 3px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: calc(var(--rf-radius-control) + 2px) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+#{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) > button {
+  min-height: 28px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) > button::after {
+  content: none !important;
+}
+
+#{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) > button:hover:not(.active) {
+  background: transparent !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) > button:is(.active, [aria-pressed="true"]) {
+  background: var(--rf-surface-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--rf-line-strong), 0 1px 2px rgba(0, 0, 0, .35) !important;
+  color: var(--rf-ink) !important;
+  font-weight: 600 !important;
+}
+
+#{$b} .bots-workspace-tabs {
+  display: flex !important;
+  margin-bottom: 20px !important;
+}
+
+// Cards: hairline, flat, consistent padding.
+#{$b} .panel-card {
+  margin: 0 0 12px !important;
+  padding: 18px 20px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#{$b} .panel-card .panel-card {
+  padding: 14px 16px !important;
+  background: transparent !important;
+}
+
+// The intro card at the top of each workspace is a plain page heading.
+#{$b} .panel-card.feature-card {
+  padding: 0 0 4px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .panel-card.feature-card > .panel-kicker {
+  display: none !important;
+}
+
+#{$b} .panel-card.feature-card h3 {
+  font-size: 17px !important;
+}
+
+// Type: section titles at 15px, eyebrows as quiet meta, labels sentence case.
+#{$b} :is(h2, h3) {
+  margin: 0 0 4px !important;
+  color: var(--rf-ink) !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3 !important;
+  text-transform: none !important;
+}
+
+#{$b} h4 {
+  margin: 0 0 4px !important;
+  color: var(--rf-ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+#{$b} :is(.panel-kicker, .section-label) {
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--rf-ink-3) !important;
+  font-size: var(--rf-font-size-meta) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$b} :is(p, .hint, .panel-subtitle, small) {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+
+#{$b} label {
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$b} .field {
+  display: grid !important;
+  gap: 6px !important;
+  margin: 0 0 12px !important;
+}
+
+// Inputs.
+#{$b} :is(input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])), select, textarea) {
+  width: 100% !important;
+  min-height: 36px !important;
+  padding: 7px 10px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: var(--editor-bg, #0e0f11) !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+}
+
+#{$b} textarea {
+  min-height: 84px !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+}
+
+#{$b} :is(input, select, textarea):focus {
+  border-color: var(--rf-workflow) !important;
+  outline: none !important;
+}
+
+#{$b} :is(input, textarea)::placeholder {
+  color: var(--rf-ink-3) !important;
+}
+
+// Toggle rows: label on the left, a switch right after it, hairline rows.
+#{$b} .toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  max-width: 560px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 6px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  background: transparent !important;
+}
+
+#{$b} .toggle > span {
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+#{$b} :is(.toggle, label) > input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+  border: 0 !important;
+  background: $switch-off !important;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+#{$b} :is(.toggle, label) > input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .15s ease;
+}
+
+#{$b} :is(.toggle, label) > input[type="checkbox"]:checked {
+  background: var(--rf-workflow) !important;
+}
+
+#{$b} :is(.toggle, label) > input[type="checkbox"]:checked::after {
+  transform: translateX(14px);
+}
+
+#{$b} :is(.toggle, label) > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--rf-workflow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #{$b} :is(.toggle, label) > input[type="checkbox"],
+  #{$b} :is(.toggle, label) > input[type="checkbox"]::after {
+    transition: none;
+  }
+}
+
+// Overview: the page header already names the messenger and its status.
+#{$b} .messenger-dashboard-header-card {
+  display: none !important;
+}
+
+#{$b} .messenger-dashboard-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 12px !important;
+}
+
+#{$b} .messenger-dashboard-stat-grid > .panel-card {
+  margin: 0 !important;
+}
+
+#{$b} .messenger-dashboard-stat-value {
+  color: var(--rf-ink) !important;
+  font-size: 26px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+}
+
+#{$b} .messenger-dashboard-card-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px 12px !important;
+  margin: 0 0 10px !important;
+}
+
+// Event lists (Overview recent list and Activity).
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item) {
+  display: grid;
+  grid-template-columns: max-content auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rf-line);
+  color: var(--rf-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item) > time {
+  color: var(--rf-ink-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item).is-error .bots-event-message {
+  color: #ff9aa2;
+}
+
+#{$b} .bots-event-messenger {
+  padding: 1px 7px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 999px;
+  color: var(--rf-ink-2);
+  font-size: 11px;
+}
+
+#{$b} .bots-activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 8px;
+}
+
+#{$b} .bots-activity-head .dashboard-tabs {
+  margin: 0 !important;
+}
+
+#{$b} .bots-activity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{$b} .bots-empty-state {
+  margin: 0 !important;
+  padding: 28px 0 !important;
+  color: var(--rf-ink-3) !important;
+  text-align: center;
+}
+
+#{$b} .bots-empty-state[hidden] {
+  display: none !important;
+}
+
+// Lists and outputs.
+#{$b} :is(.list, .output, pre) {
+  border-color: var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} :is(.list, .output, pre):empty {
+  display: none !important;
+}
+
+// Games: runtime availability as small chips, not full-width buttons.
+#{$b} .games-package-card {
+  padding: 14px 16px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: transparent !important;
+}
+
+#{$b} .bots-host-notice {
+  margin: -6px 0 14px !important;
+  color: #f2c879 !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} ::-webkit-scrollbar { width: 8px; height: 8px; }
+#{$b} ::-webkit-scrollbar-thumb { border-radius: 99px; background: color-mix(in srgb, var(--rf-ink) 20%, transparent); }
+
+#{$page} { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--rf-ink) 20%, transparent) transparent; }
+
+@media (max-width: 700px) {
+  #{$b} {
+    padding: 14px 14px 32px !important;
+  }
+
+  #{$b} .bots-host-controls {
+    width: 100%;
+  }
+}
+
+// Overview: the 24h activity and top-command charts are never filled on
+// this page, so they are not shown; recent events take the full row.
+#{$b} :is(.messenger-dashboard-activity-card, .messenger-dashboard-commands-card) {
+  display: none !important;
+}
+
+#{$b} .messenger-dashboard-main-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#{$b} .messenger-dashboard-stat-card .messenger-dashboard-runtime-state {
+  justify-self: start !important;
+  margin: 2px 0 8px !important;
+}
+
+#{$b} .messenger-dashboard-stat-card {
+  display: grid !important;
+  align-content: start !important;
+  gap: 4px !important;
+}
+
+// Detail lists: label and value on one hairline row.
+#{$b} .messenger-dashboard-detail-list {
+  display: grid !important;
+  gap: 0 !important;
+}
+
+#{$b} .messenger-dashboard-detail-row {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 9px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .messenger-dashboard-detail-row:last-child {
+  border-bottom: 0 !important;
+}
+
+#{$b} .messenger-dashboard-detail-row > span {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$b} .messenger-dashboard-detail-row > strong {
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-align: right !important;
+}
+
+#{$b} .chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-height: 22px !important;
+  padding: 0 9px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+
+// Intro eyebrows ("Guild Workspace", "Safety Workspace"...) repeat the tab name.
+#{$b} .feature-card .panel-kicker {
+  display: none !important;
+}
+
+// Messages: channel title at section size, empty feed says what to do.
+#{$b} .chat-channel-title {
+  color: var(--rf-ink) !important;
+  font-size: 17px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+}
+
+#{$b} .chat-feed {
+  min-height: 120px !important;
+  max-height: 420px !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .chat-feed:empty {
+  display: grid !important;
+  place-items: center !important;
+}
+
+#{$b} .chat-feed:empty::before {
+  content: "No bot messages loaded. Pick a channel or DM, then refresh.";
+  color: var(--rf-ink-3);
+  font-size: 12.5px;
+}
+
+#{$b} .chat-preview-output {
+  min-height: 72px !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--rf-line) !important;
+  background: var(--editor-bg, #0e0f11) !important;
+}
+
+#{$b} .chat-header-card .chip,
+#{$b} .chat-header-card [class*="-chip"]:not(.chat-channel-title) {
+  margin-top: 6px !important;
+}
+
+// Breathing room between a control and the next field label.
+#{$b} :is(.panel-card, .field) > label:not(:first-child),
+#{$b} .panel-card > :is(.row, textarea, select, input, .hint) + :is(label, .field) {
+  display: block !important;
+  margin-top: 14px !important;
+}
+
+#{$b} :is(.panel-card, .field) > label + :is(input, select, textarea, .row) {
+  margin-top: 6px !important;
+}
+
+// Games: name and description, runtime toggles as chips, actions on the right.
+#{$b} .games-package-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
+  grid-template-areas: "copy edit delete" "runtimes runtimes runtimes" !important;
+  align-items: start !important;
+  gap: 10px 8px !important;
+  margin: 0 0 8px !important;
+}
+
+#{$b} .games-package-copy { grid-area: copy; min-width: 0; }
+#{$b} .games-package-card > button:not(.danger) { grid-area: edit; }
+#{$b} .games-package-card > button.danger { grid-area: delete; }
+
+#{$b} .games-package-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 2px !important;
+}
+
+#{$b} .games-package-heading strong {
+  color: var(--rf-ink) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+}
+
+#{$b} .games-runtime-controls {
+  grid-area: runtimes;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+#{$b} .games-runtime-controls > button {
+  min-height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+}
+
+#{$b} .games-runtime-controls > button.is-enabled {
+  border-color: color-mix(in srgb, var(--rf-workflow) 55%, transparent) !important;
+  background: color-mix(in srgb, var(--rf-workflow) 14%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$b} .games-runtime-controls > button:disabled {
+  border-style: dashed !important;
+  opacity: .45 !important;
+}
+
+#{$b} button.danger:not(:disabled) {
+  color: #ff9aa2 !important;
+}
+
+#{$b} button.danger:not(:disabled):hover {
+  border-color: rgba(240, 100, 110, .5) !important;
+  background: rgba(240, 100, 110, .1) !important;
+}
+
+@media (max-width: 700px) {
+  #{$b} .games-package-card {
+    grid-template-columns: auto auto 1fr !important;
+    grid-template-areas: "copy copy copy" "runtimes runtimes runtimes" "edit delete ." !important;
+  }
+}
+
+// Games intro reads like the other workspace headings.
+#{$b} .panel-card.games-dashboard-intro {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: start !important;
+  gap: 8px 20px !important;
+  padding: 0 0 4px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .games-dashboard-intro .panel-kicker { display: none !important; }
+#{$b} .games-dashboard-intro h3 { font-size: 17px !important; }
+#{$b} .games-dashboard-intro > .hint { grid-column: 1 / -1; margin: 0 !important; }
+
+#{$b} .games-import-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+#{$b} .games-import-file-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  color: var(--rf-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+#{$b} .games-import-file-label:hover { background: var(--rf-surface-hover) !important; }
+
+// A chip that holds a sentence is a hint, not a pill.
+#{$b} .chip[id$="-chip"]:not(.messenger-active-chip) {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+// Fold cards (details/summary).
+#{$b} details.fold-card {
+  margin: 10px 0 0 !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+}
+
+#{$b} details.fold-card > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  list-style: none;
+}
+
+#{$b} details.fold-card > summary::-webkit-details-marker { display: none; }
+
+#{$b} details.fold-card > summary::after {
+  content: "" !important;
+  width: 7px;
+  height: 7px;
+  margin: -3px 2px 0 0;
+  border-right: 1.5px solid var(--rf-ink-3);
+  border-bottom: 1.5px solid var(--rf-ink-3);
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+
+#{$b} details.fold-card[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
+#{$b} details.fold-card > .fold-content { padding: 0 12px 12px !important; }
+
+#{$b} .messenger-dashboard-message-item {
+  margin: 0 !important;
+  padding: 8px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .messenger-dashboard-message-item:last-child,
+#{$b} .bots-activity-item:last-child {
+  border-bottom: 0 !important;
+}
+
+#{$b} .bots-composer-actions {
+  justify-content: flex-end !important;
+}
+
+#{$b} :is(.bots-composer-actions, .chat-composer-grid) > button:not(:disabled) {
+  border-color: transparent !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+  font-weight: 600 !important;
+}
+
+// Space between consecutive cards' inner blocks and a button row after folds.
+#{$b} details.fold-card + .row,
+#{$b} .panel-card > .row + .row {
+  margin-top: 10px !important;
+}
+
+#{$b} .chat-workspace {
+  display: block !important;
+  padding: 0 !important;
+}
+
+// The Matrix wordmark is drawn in black.
+#{$b} .bots-host-logo[src*="/matrix/"] {
+  filter: invert(1);
+  background: color-mix(in srgb, #fff 4%, transparent);
+}
+
+#{$b} .row > button,
+#{$b} .row > .chip {
+  flex: 0 0 auto !important;
+}
+
+// Checkbox labels: switch and text on one line.
+#{$b} label:has(> input[type="checkbox"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+#{$b} .row:has(> label > input[type="checkbox"]) {
+  gap: 10px 18px !important;
+  margin: 10px 0 !important;
+}
+
+#{$b} label.row:has(> input[type="checkbox"]) {
+  display: flex !important;
+  margin: 10px 0 !important;
+}
+
+#{$b} .chat-channel-subtitle {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .chat-chip-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 16px !important;
+  margin: 8px 0 0 !important;
+}
+
+#{$b} .chat-header-card .hint,
+#{$b} #bot-messages-refresh-status {
+  margin: 4px 0 0 !important;
+  color: var(--rf-ink-3) !important;
+}
+
+#{$b} .chat-header-topline {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 10px 16px !important;
+}
+
+#{$b} .chat-header-actions {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+#{$b} .dm-conversation-list:empty,
+#{$b} .list:empty {
+  display: none !important;
+}
+
+#{$b} .dm-conversation-card,
+#{$b} .chat-feed-card {
+  min-height: 0 !important;
+}
+
+#{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) > button {
+  transition: none !important;
+}
+
+#{$b} .chat-composer-grid {
+  display: block !important;
+}
+
+#{$b} .chat-composer-grid > button {
+  display: block;
+  margin: 0 0 0 auto !important;
+}
+
+@media (max-width: 700px) {
+  #{$b} .panel-card.games-dashboard-intro {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

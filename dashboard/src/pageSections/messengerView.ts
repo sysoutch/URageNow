@@ -2,18 +2,7 @@ export function renderDashboardMessengerView(): string {
   return `
       <section class="view" data-view-panel="messenger" data-non-discord-only="true">
         <div class="chat-workspace messenger-chat-workspace">
-          <article class="panel-card feature-card chat-header-card">
-            <div class="chat-header-topline">
-              <div class="chat-header-copy">
-                <div class="panel-kicker">Messenger Workspace</div>
-                <h3 id="messenger-active-chip">Telegram</h3>
-                <div class="panel-subtitle" id="messenger-chat-hint">Select Telegram for chat lists, WhatsApp for phone messaging, or Matrix for runtime room controls.</div>
-              </div>
-              <div class="chat-header-actions">
-                <button class="secondary chat-new-button" id="messenger-new-chat-button">New Chat</button>
-              </div>
-            </div>
-          </article>
+          <span id="messenger-active-chip" hidden>Telegram</span>
 
           <article class="panel-card tool-card chat-feed-card" data-messenger-panel="telegram">
             <div class="chat-header-topline messenger-specific-chat-head">
@@ -27,16 +16,16 @@ export function renderDashboardMessengerView(): string {
           </article>
 
           <article class="panel-card tool-card chat-composer-card" data-messenger-panel="telegram">
-            <div class="chat-composer-grid">
-              <div class="field">
-                <label for="telegram-chat-id-input">Chat ID</label>
-                <input id="telegram-chat-id-input" type="text" placeholder="Telegram chat ID">
-              </div>
-              <button id="telegram-send-message-button">Send</button>
+            <div class="field">
+              <label for="telegram-chat-id-input">Chat ID</label>
+              <input id="telegram-chat-id-input" type="text" placeholder="Telegram chat ID">
             </div>
             <div class="field">
               <label for="telegram-message-text">Message</label>
               <textarea id="telegram-message-text" placeholder="Message selected Telegram chat"></textarea>
+            </div>
+            <div class="row bots-composer-actions">
+              <button type="button" id="telegram-send-message-button">Send</button>
             </div>
           </article>
 
@@ -56,16 +45,16 @@ export function renderDashboardMessengerView(): string {
           </article>
 
           <article class="panel-card tool-card chat-composer-card" data-messenger-panel="matrix">
-            <div class="chat-composer-grid">
-              <div class="field">
-                <label for="matrix-room-id-input">Room ID</label>
-                <input id="matrix-room-id-input" type="text" placeholder="!room:example.com">
-              </div>
-              <button id="matrix-send-message-button" type="button">Send</button>
+            <div class="field">
+              <label for="matrix-room-id-input">Room ID</label>
+              <input id="matrix-room-id-input" type="text" placeholder="!room:example.com">
             </div>
             <div class="field">
               <label for="matrix-message-text">Message</label>
               <textarea id="matrix-message-text" placeholder="Message selected Matrix room"></textarea>
+            </div>
+            <div class="row bots-composer-actions">
+              <button id="matrix-send-message-button" type="button">Send</button>
             </div>
           </article>
 
@@ -97,16 +86,16 @@ export function renderDashboardMessengerView(): string {
           </article>
 
           <article class="panel-card tool-card chat-composer-card" data-messenger-panel="whatsapp">
-            <div class="chat-composer-grid">
-              <div class="field">
-                <label for="whatsapp-to-input">Recipient (E.164)</label>
-                <input id="whatsapp-to-input" type="text" placeholder="+15551234567">
-              </div>
-              <button id="whatsapp-send-message-button">Send</button>
+            <div class="field">
+              <label for="whatsapp-to-input">Recipient (E.164)</label>
+              <input id="whatsapp-to-input" type="text" placeholder="+15551234567">
             </div>
             <div class="field">
               <label for="whatsapp-message-text">Message</label>
               <textarea id="whatsapp-message-text" placeholder="Message WhatsApp recipient"></textarea>
+            </div>
+            <div class="row bots-composer-actions">
+              <button type="button" id="whatsapp-send-message-button">Send</button>
             </div>
           </article>
         </div>
