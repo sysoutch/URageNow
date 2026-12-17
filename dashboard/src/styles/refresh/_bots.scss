@@ -37,8 +37,8 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 #{$b} {
-  max-width: 1180px !important;
-  margin: 0 auto !important;
+  max-width: none !important;
+  margin: 0 !important;
   padding: 20px 28px 40px !important;
 }
 
@@ -868,15 +868,15 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 #{$b} .chat-workspace {
-  display: block !important;
   padding: 0 !important;
 }
 
-// The Matrix wordmark is drawn in black.
-#{$b} .bots-host-logo[src*="/matrix/"] {
-  filter: invert(1);
-  background: color-mix(in srgb, #fff 4%, transparent);
+@media (max-width: 1199px) {
+  #{$b} .chat-workspace {
+    display: block !important;
+  }
 }
+
 
 #{$b} .row > button,
 #{$b} .row > .chip {
@@ -963,4 +963,162 @@ html > #{$page}[data-dashboard-scope] {
   #{$b} .panel-card.games-dashboard-intro {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+}
+
+
+// Sub-tabs (Guild, Moderation) show one group of cards at a time.
+#{$b} .bots-subview-hidden {
+  display: none !important;
+}
+
+// Full width: groups of cards flow into as many columns as fit, so forms
+// never stretch across the whole window.
+#{$b} .content-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)) !important;
+  align-items: start !important;
+  gap: 12px !important;
+}
+
+#{$b} .content-grid > .panel-card {
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+#{$b} .games-package-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)) !important;
+  align-items: start !important;
+  gap: 8px !important;
+}
+
+#{$b} .games-package-list > .games-package-card {
+  margin: 0 !important;
+}
+
+#{$b} .messenger-dashboard-detail-grid,
+#{$b} .messenger-dashboard-bottom-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)) !important;
+  gap: 12px !important;
+}
+
+#{$b} :is(.messenger-dashboard-detail-grid, .messenger-dashboard-bottom-grid) > .panel-card {
+  margin: 0 !important;
+}
+
+@media (min-width: 1200px) {
+  // Automation: job library beside the editor.
+  #{$b} .automation-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  #{$b} .automation-workspace > .panel-card {
+    margin: 0 !important;
+  }
+
+  // Discord messages: conversation on the left, composer on the right.
+  #{$b} [data-view-panel="messaging"] .chat-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto 1fr !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  #{$b} .chat-workspace > * {
+    grid-area: auto !important;
+  }
+
+  #{$b} [data-view-panel="messaging"] .chat-workspace > * {
+    align-self: start !important;
+    height: auto !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+
+  #{$b} [data-view-panel="messaging"] .chat-workspace > .chat-header-card {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+
+  #{$b} [data-view-panel="messaging"] .chat-workspace > .chat-feed-card {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  #{$b} [data-view-panel="messaging"] .chat-workspace > .dm-conversation-card {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+
+  #{$b} [data-view-panel="messaging"] .chat-workspace > .chat-composer-card {
+    grid-column: 2 !important;
+    grid-row: 2 / span 2 !important;
+  }
+
+  // Telegram, Matrix, WhatsApp: the panels sit side by side.
+  #{$b} [data-view-panel="messenger"] .chat-workspace {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)) !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  #{$b} [data-view-panel="messenger"] .chat-workspace > .panel-card {
+    margin: 0 !important;
+  }
+}
+
+// A block of many switches (Bot Mode's task safety list) becomes a grid.
+#{$b} .field:has(> label.toggle ~ label.toggle ~ label.toggle ~ label.toggle) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  gap: 0 24px !important;
+}
+
+#{$b} .field:has(> label.toggle ~ label.toggle ~ label.toggle ~ label.toggle) > :not(.toggle) {
+  grid-column: 1 / -1;
+}
+
+#{$b} .field > label.toggle {
+  max-width: none !important;
+}
+
+// The two longest cards span the row and split into two columns.
+@media (min-width: 1400px) {
+  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) {
+    grid-column: 1 / -1 !important;
+    columns: 2;
+    column-gap: 48px;
+  }
+
+  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > :first-child {
+    column-span: all;
+  }
+
+  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > :is(.toggle, .row, .hint, .field) {
+    break-inside: avoid;
+  }
+
+  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > h3 {
+    break-after: avoid;
+  }
+
+  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > .field:has(> label.toggle ~ label.toggle ~ label.toggle ~ label.toggle) {
+    break-inside: auto;
+  }
+}
+
+// Switch rows keep the label left and the switch right, whatever the markup.
+#{$b} label.toggle:has(> input[type="checkbox"]) {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  width: 100% !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  padding: 6px 0 !important;
 }

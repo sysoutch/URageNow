@@ -6,6 +6,9 @@
     matrix: "Rooms and bot runtime",
     whatsapp: "Phone messaging runtime"
   };
+  // Matrix ships only a wide black wordmark; the header uses the rail's square mark.
+  const matrixMark = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#ffffff" d="M4 4h3v2H6v12h1v2H4V4Zm16 0v16h-3v-2h1V6h-1V4h3Zm-11 4h2l1 2 1-2h2v8h-2v-4l-1 2-1-2v4H9V8Z"/></svg>');
+  const logoFor = messenger => messenger === "matrix" ? matrixMark : `/assets/messengers/${messenger}/logo.svg`;
   const statusLabels = { running: "Running", starting: "Starting", stopping: "Stopping", stopped: "Stopped", error: "Error" };
   const byId = id => document.getElementById(id);
   const state = { messenger: "discord", view: "dashboard", activityScope: "messenger", snapshot: { runtimes: [], events: [] } };
@@ -74,7 +77,7 @@
     document.querySelectorAll("[data-non-discord-only]").forEach(element => { element.hidden = messenger === "discord"; });
     byId("bots-host-title").textContent = names[messenger];
     byId("bots-host-subtitle").textContent = subtitles[messenger];
-    byId("bots-host-logo").src = `/assets/messengers/${messenger}/logo.svg`;
+    byId("bots-host-logo").src = logoFor(messenger);
     byId("messenger-dashboard-title").textContent = names[messenger];
     byId("messenger-dashboard-icon-badge").textContent = names[messenger][0];
     byId("messenger-dashboard-subtitle").textContent = `Manage your ${names[messenger]} bot and messages.`;
@@ -198,6 +201,40 @@
   document.querySelectorAll(".messenger-dashboard-view [data-view]").forEach(button => button.addEventListener("click", () => {
     const view = button.dataset.view;
     showView(view);
+  }));
+  // Tab strips inside a workspace: each button shows only its own cards.
+  function selectSubview(button) {
+    const view = button.closest("[data-view-panel]");
+    const target = button.dataset.subview;
+    view.querySelectorAll("[data-subview]").forEach(entry => entry.classList.toggle("active", entry === button));
+    view.querySelectorAll("[data-subview-panel]").forEach(panel => {
+      panel.classList.toggle("bots-subview-hidden", panel.dataset.subviewPanel !== target);
+    });
+  }
+  document.querySelectorAll("[data-view-panel]").forEach(view => {
+    const buttons = [...view.querySelectorAll("[data-subview]")];
+    buttons.forEach(button => button.addEventListener("click", () => selectSubview(button)));
+    const first = buttons.find(button => button.classList.contains("active")) || buttons[0];
+    if (first) selectSubview(first);
+  });
+  function bindModeToggle(attribute, panels) {
+    const buttons = [...document.querySelectorAll(`[${attribute}]`)];
+    const select = mode => {
+      buttons.forEach(button => button.classList.toggle("active", button.getAttribute(attribute) === mode));
+      for (const [panelMode, id] of Object.entries(panels)) byId(id)?.classList.toggle("hidden", panelMode !== mode);
+    };
+    buttons.forEach(button => button.addEventListener("click", () => select(button.getAttribute(attribute))));
+    const first = buttons.find(button => button.classList.contains("active")) || buttons[0];
+    if (first) select(first.getAttribute(attribute));
+  }
+  bindModeToggle("data-scheduled-trigger-mode", { cron: "scheduled-cron-panels", interval: "scheduled-interval-panel" });
+  bindModeToggle("data-schedule-mode", { basic: "scheduled-basic-panel", advanced: "scheduled-advanced-panel" });
+  bindModeToggle("data-channel-settings-tab", { discord: "channel-settings-panel-discord", quick: "channel-settings-panel-quick" });
+  document.querySelectorAll("[data-automation-panel]").forEach(button => button.addEventListener("click", () => {
+    const panel = button.dataset.automationPanel === "join" && state.messenger === "discord" ? "join" : "scheduled";
+    document.querySelectorAll("[data-automation-panel]").forEach(entry => entry.classList.toggle("active", entry.dataset.automationPanel === panel));
+    byId("automation-panel-scheduled").classList.toggle("active", panel === "scheduled");
+    byId("automation-panel-join").classList.toggle("active", panel === "join");
   }));
   document.querySelectorAll("[data-activity-scope]").forEach(button => button.addEventListener("click", () => {
     state.activityScope = button.dataset.activityScope;
