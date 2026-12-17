@@ -5,24 +5,275 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>URage NOW</title>
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101116; color: #f7f3ef; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
-    main { width: min(380px, calc(100vw - 64px)); text-align: center; }
-    .mark { color: #ff9b55; font-size: 15px; font-weight: 750; letter-spacing: .12em; }
-    h1 { font-size: 26px; margin: 16px 0 8px; }
-    p { color: #b8b3ae; line-height: 1.5; margin: 0; }
-    .progress { margin: 28px auto 0; height: 3px; max-width: 200px; overflow: hidden; background: #383139; border-radius: 4px; }
-    .progress::after { content: ""; display: block; width: 40%; height: 100%; background: #ff9b55; animation: loading 1.4s ease-in-out infinite alternate; }
-    @keyframes loading { to { transform: translateX(150%); } }
-    @media (prefers-reduced-motion: reduce) { .progress::after { animation: none; width: 100%; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0d0a0c;
+      --ink: #f6efe9;
+      --ink-2: #b9aea7;
+      --ink-3: #7d726c;
+      --ember-1: #ffd36b;
+      --ember-2: #ff7a2f;
+      --ember-3: #d8321f;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 46% 42% at 50% 44%, rgba(255, 110, 40, .16), transparent 70%),
+        radial-gradient(ellipse 90% 70% at 50% 110%, rgba(216, 50, 31, .14), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Title bar: the window has no system frame, so the loading screen
+       brings its own drag area plus minimize and close. */
+    .titlebar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      height: 36px;
+    }
+
+    .drag { flex: 1; height: 100%; }
+
+    .titlebar button {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 36px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      cursor: default;
+    }
+
+    .titlebar button:hover { background: rgba(255, 255, 255, .08); color: var(--ink); }
+    .titlebar button.close:hover { background: #c42b1c; color: #fff; }
+    .titlebar button:focus-visible { outline: 2px solid var(--ember-2); outline-offset: -2px; }
+    .titlebar svg { width: 10px; height: 10px; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 0;
+      height: 100%;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 168px;
+      height: 196px;
+      margin-bottom: 28px;
+    }
+
+    /* A slow glow that breathes behind the mask. */
+    .logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8% 0 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 122, 47, .45), rgba(216, 50, 31, .12) 55%, transparent 72%);
+      filter: blur(18px);
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+
+    .logo {
+      position: relative;
+      width: 132px;
+      height: auto;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55));
+      animation: rise .9s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .wordmark {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.01em;
+      animation: fade .9s .15s ease-out both;
+    }
+
+    .wordmark .u {
+      background: linear-gradient(150deg, #f4f6fa 0%, #8d97a8 50%, #e3e8ef 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .wordmark .rage {
+      background: linear-gradient(100deg, var(--ember-1) 0%, var(--ember-2) 48%, var(--ember-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .wordmark .now { margin-left: .14em; font-weight: 700; color: var(--ink); }
+
+    .tagline {
+      margin: 10px 0 0;
+      color: var(--ink-3);
+      font-size: 13px;
+      font-weight: 500;
+      animation: fade .9s .25s ease-out both;
+    }
+
+    .status {
+      margin: 40px 0 0;
+      min-height: 20px;
+      color: var(--ink-2);
+      font-size: 14px;
+      animation: fade .9s .35s ease-out both;
+    }
+
+    .progress {
+      position: relative;
+      width: 220px;
+      height: 3px;
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, .08);
+      animation: fade .9s .35s ease-out both;
+    }
+
+    .progress::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 38%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent, var(--ember-2) 40%, var(--ember-1));
+      animation: sweep 1.5s cubic-bezier(.45, 0, .55, 1) infinite;
+    }
+
+    .hint {
+      margin: 18px 0 0;
+      max-width: 340px;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity .6s ease;
+    }
+
+    .hint.is-visible { opacity: 1; }
+
+    /* A few embers drifting up from the bottom edge. */
+    .embers { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    .embers span {
+      position: absolute;
+      bottom: -12px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ember-1);
+      box-shadow: 0 0 8px 2px rgba(255, 122, 47, .7);
+      opacity: 0;
+      animation: ember linear infinite;
+    }
+
+    .embers span:nth-child(1) { left: 18%; animation-duration: 9s; animation-delay: .2s; }
+    .embers span:nth-child(2) { left: 31%; animation-duration: 11s; animation-delay: 3.1s; transform: scale(.7); }
+    .embers span:nth-child(3) { left: 44%; animation-duration: 8s; animation-delay: 1.4s; }
+    .embers span:nth-child(4) { left: 57%; animation-duration: 12s; animation-delay: 5.2s; transform: scale(.6); }
+    .embers span:nth-child(5) { left: 66%; animation-duration: 10s; animation-delay: 2.3s; }
+    .embers span:nth-child(6) { left: 79%; animation-duration: 9.5s; animation-delay: 4.4s; transform: scale(.8); }
+    .embers span:nth-child(7) { left: 88%; animation-duration: 13s; animation-delay: .9s; transform: scale(.5); }
+
+    @keyframes breathe { 0%, 100% { opacity: .65; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(265%); } }
+    @keyframes ember {
+      0% { opacity: 0; translate: 0 0; }
+      12% { opacity: .9; }
+      70% { opacity: .5; }
+      100% { opacity: 0; translate: 24px -78vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-wrap::before, .logo, .wordmark, .tagline, .status, .progress { animation: none; }
+      .progress::after { animation: none; width: 100%; opacity: .6; }
+      .embers { display: none; }
+    }
+
+    @media (max-height: 560px) {
+      .logo-wrap { width: 120px; height: 140px; margin-bottom: 16px; }
+      .logo { width: 92px; }
+      .status { margin-top: 24px; }
+    }
   </style>
 </head>
 <body>
-  <main role="status" aria-live="polite">
-    <div class="mark">URAGE NOW</div>
-    <h1>Starting your workspace</h1>
-    <p>Preparing the local dashboard. This may take a moment.</p>
+  <header class="titlebar">
+    <div class="drag" id="drag-region"></div>
+    <button type="button" id="minimize-button" aria-label="Minimize" title="Minimize">
+      <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg>
+    </button>
+    <button type="button" class="close" id="close-button" aria-label="Close to tray" title="Close to tray">
+      <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1"/></svg>
+    </button>
+  </header>
+
+  <div class="embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <main>
+    <div class="logo-wrap">
+      <img class="logo" src="logo.png" alt="" width="206" height="320">
+    </div>
+    <h1 class="wordmark" aria-label="URage Now"><span class="u">U</span><span class="rage">RAGE</span><span class="now">Now</span></h1>
+    <p class="tagline">Studio</p>
+    <p class="status" role="status" aria-live="polite" id="status">Starting your workspace</p>
     <div class="progress" aria-hidden="true"></div>
+    <p class="hint" id="hint">The first start after installing or updating takes a little longer.</p>
   </main>
+
+  <script>
+    (() => {
+      const invoke = window.__TAURI__?.core?.invoke || window.__TAURI_INTERNALS__?.invoke;
+      const run = command => {
+        if (typeof invoke === "function") {
+          Promise.resolve(invoke(command)).catch(error => console.error(`Desktop command ${command} failed.`, error));
+        }
+      };
+
+      const drag = document.getElementById("drag-region");
+      drag.addEventListener("mousedown", event => { if (event.button === 0) run("desktop_start_dragging"); });
+      drag.addEventListener("dblclick", () => run("desktop_toggle_maximize"));
+      document.getElementById("minimize-button").addEventListener("click", () => run("desktop_minimize"));
+      document.getElementById("close-button").addEventListener("click", () => run("desktop_hide"));
+
+      // Status lines follow how long startup has taken, so a slow first start
+      // does not look stuck.
+      const status = document.getElementById("status");
+      const steps = [
+        [4000, "Starting the local dashboard"],
+        [10000, "Loading your studios and tools"]
+      ];
+      for (const [delay, text] of steps) {
+        setTimeout(() => { status.textContent = text; }, delay);
+      }
+      setTimeout(() => document.getElementById("hint").classList.add("is-visible"), 12000);
+    })();
+  </script>
 </body>
 </html>
