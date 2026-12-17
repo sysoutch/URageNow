@@ -129,36 +129,36 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="ollama-models-refresh-status">Rod models not loaded yet.</div>
                 <div class="field">
                   <label for="llm-provider-select">LLM Provider</label>
-                  <select id="llm-provider-select">
+                  <select id="llm-provider-select" data-llm-provider-select>
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
                     <option value="strata">Strata</option>
                   </select>
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="ollama">
                   <label for="ollama-url-input">Ollama URL</label>
                   <input id="ollama-url-input" placeholder="http://127.0.0.1:11434">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="lmstudio-base-url-input">OpenAI-compatible Base URL</label>
                   <input id="lmstudio-base-url-input" placeholder="http://127.0.0.1:1234/v1">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="strata">
                   <label for="strata-base-url-input">Strata Base URL</label>
                   <input id="strata-base-url-input" placeholder="http://127.0.0.1:8080/v1">
                   <div class="hint">Strata runs its own local server (START-HERE.bat). Its models appear in the model lists while it runs.</div>
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="lmstudio-api-key-input">OpenAI-compatible API Key</label>
                   <input id="lmstudio-api-key-input" placeholder="lm-studio">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio">
                   <label for="lmstudio-context-length-input">LM Studio Context Length</label>
                   <input id="lmstudio-context-length-input" type="number" min="0" step="1" placeholder="0 = LM Studio default">
                   <div class="hint">Used when loading models from the dashboard. Set 0 to keep LM Studio's default context length.</div>
                 </div>
-                <div class="toggle">
+                <div class="toggle" data-llm-providers="lmstudio">
                   <span>Enable LM Studio reasoning for text model requests</span>
                   <input id="lmstudio-text-reasoning-enabled" type="checkbox" checked>
                 </div>
@@ -198,7 +198,7 @@ function renderWorkflowSettingsOverlay(): string {
                 <h4>3D LLM Connection Settings (Prompt + Filename)</h4>
                 <div class="field">
                   <label for="model3d-llm-provider-select">3D LLM Provider</label>
-                  <select id="model3d-llm-provider-select">
+                  <select id="model3d-llm-provider-select" data-llm-provider-select>
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
@@ -213,18 +213,19 @@ function renderWorkflowSettingsOverlay(): string {
                   <label for="model3d-llm-vision-model-select">3D LLM Vision Model</label>
                   <select id="model3d-llm-vision-model-select"></select>
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="ollama">
                   <label for="model3d-ollama-url-input">3D Ollama URL</label>
                   <input id="model3d-ollama-url-input" placeholder="Leave empty to use Ask LazyDev global Ollama URL">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="model3d-lmstudio-base-url-input">3D LM Studio Base URL</label>
                   <input id="model3d-lmstudio-base-url-input" placeholder="Leave empty to use Ask LazyDev global LM Studio URL">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="model3d-lmstudio-api-key-input">3D LM Studio API Key</label>
                   <input id="model3d-lmstudio-api-key-input" placeholder="Leave empty to use Ask LazyDev global API key">
                 </div>
+                <div class="hint" data-llm-providers="strata">Strata uses the Strata Base URL from Model + Connection Settings.</div>
                 <div class="row">
                   <button id="save-model3d-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save 3D LLM Connection</span></button>
                   <button class="secondary" id="reload-model3d-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved 3D LLM Connection</span></button>
@@ -268,7 +269,7 @@ function renderWorkflowSettingsOverlay(): string {
                 <h4>Image LLM Connection Settings (Prompt + Filename)</h4>
                 <div class="field">
                   <label for="image-llm-provider-select">Image LLM Provider</label>
-                  <select id="image-llm-provider-select">
+                  <select id="image-llm-provider-select" data-llm-provider-select>
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
@@ -283,18 +284,19 @@ function renderWorkflowSettingsOverlay(): string {
                   <label for="image-llm-vision-model-select">Image LLM Vision Model</label>
                   <select id="image-llm-vision-model-select"></select>
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="ollama">
                   <label for="image-ollama-url-input">Image Ollama URL</label>
                   <input id="image-ollama-url-input" placeholder="Leave empty to use Ask LazyDev global Ollama URL">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="image-lmstudio-base-url-input">Image LM Studio Base URL</label>
                   <input id="image-lmstudio-base-url-input" placeholder="Leave empty to use Ask LazyDev global LM Studio URL">
                 </div>
-                <div class="field">
+                <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="image-lmstudio-api-key-input">Image LM Studio API Key</label>
                   <input id="image-lmstudio-api-key-input" placeholder="Leave empty to use Ask LazyDev global API key">
                 </div>
+                <div class="hint" data-llm-providers="strata">Strata uses the Strata Base URL from Model + Connection Settings.</div>
                 <div class="row">
                   <button id="save-image-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save Image LLM Connection</span></button>
                   <button class="secondary" id="reload-image-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Image LLM Connection</span></button>

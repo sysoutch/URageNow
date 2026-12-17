@@ -20,6 +20,30 @@ function createDashboardSettingsRuntimeHelpers(input) {
   function normalizeLlmProvider(value) {
     return value === "lmstudio" || value === "llamacpp" || value === "strata" ? value : "ollama";
   }
+  // Show only the connection fields that belong to the provider chosen in
+  // the same settings panel (fields carry data-llm-providers="a b").
+  function syncLlmProviderFieldVisibility(select) {
+    const panel = select.closest("[data-workflow-settings-panel]") || select.closest("article") || document;
+    const provider = normalizeLlmProvider(select.value);
+    panel.querySelectorAll("[data-llm-providers]").forEach(node => {
+      const providers = (node.getAttribute("data-llm-providers") || "").split(/\s+/);
+      // !important: some field styles (e.g. .toggle) force their display.
+      if (providers.includes(provider)) {
+        node.style.removeProperty("display");
+      } else {
+        node.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+  function syncAllLlmProviderFieldVisibility() {
+    document.querySelectorAll("select[data-llm-provider-select]").forEach(syncLlmProviderFieldVisibility);
+  }
+  document.addEventListener("change", event => {
+    const target = event.target;
+    if (target instanceof HTMLSelectElement && target.hasAttribute("data-llm-provider-select")) {
+      syncLlmProviderFieldVisibility(target);
+    }
+  });
   function setRefreshStatus(id, label, value) {
     const node = document.getElementById(id);
     if (!node) {
@@ -147,6 +171,7 @@ function createDashboardSettingsRuntimeHelpers(input) {
     setTextInputValue("model3d-lmstudio-api-key-input", settings.model3dLmStudioApiKey || "");
     setElementValue("model3d-llm-text-model-select", settings.model3dLlmTextModel || settings.ollamaTextModel || "");
     setElementValue("model3d-llm-vision-model-select", settings.model3dLlmVisionModel || settings.ollamaVisionModel || "");
+    syncAllLlmProviderFieldVisibility();
     setTextInputValue("comfy-base-url-input", settings.comfyUiBaseUrl || "");
     setTextInputValue("comfy-model-base-url-input", settings.comfyUiModelBaseUrl || "");
     setTextInputValue("comfy-image-base-url-input", settings.comfyUiImageBaseUrl || "");
