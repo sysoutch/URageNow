@@ -2124,7 +2124,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="studio-workflow-main studio-component-form image-studio-main">
                 <div class="image-studio-preview-panel image-studio-preview-panel-main studio-component-preview-card" id="image-studio-preview-panel">
                   <div class="image-canvas-toolbar">
-                    <button class="secondary mini-button" type="button">${renderButtonIcon("image")}<span>Current Image</span></button>
+                    <button class="secondary mini-button image-canvas-current-button" type="button" title="Current image" aria-label="Current image">${renderButtonIcon("image")}<span>Current Image</span></button>
                     <span class="image-canvas-toolbar-spacer"></span>
                     <button class="secondary mini-button" type="button"><span>100%</span></button>
                     <button class="secondary mini-button" type="button" title="Zoom out" aria-label="Zoom out"><span>-</span></button>

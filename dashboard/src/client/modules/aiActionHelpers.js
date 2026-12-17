@@ -3220,7 +3220,7 @@ function createDashboardAiActionHelpers(input) {
         : document.createElement("div");
       if (!empty.className) {
         empty.className = "ask-chat-empty";
-        empty.textContent = "Wow, such empty!";
+        empty.textContent = "Ask LazyDev anything.";
       }
       messageList.appendChild(empty);
       return;

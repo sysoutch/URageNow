@@ -11,19 +11,6 @@ body.view-ai-active.studio-workflow-focused {
   --editor-glow: color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
-body[data-dashboard-theme="light"].view-ai-active.studio-workflow-focused {
-  --editor-bg: #f5f8fc;
-  --editor-bg-deep: #e7eef7;
-  --editor-panel-bg: #ffffff;
-  --editor-panel-bg-soft: #eef4fa;
-  --editor-border: rgba(61, 99, 140, 0.28);
-  --editor-border-strong: rgba(35, 100, 160, 0.58);
-  --editor-accent: #2e70ad;
-  --editor-accent-strong: #1f598d;
-  --editor-accent-soft: rgba(46, 112, 173, 0.16);
-  --editor-glow: rgba(46, 112, 173, 0.18);
-}
-
 body.view-ai-active.studio-workflow-focused :is(#image-studio-card .image-editor-appbar, #video-studio-card .video-editor-appbar, #model3d-studio-card .model3d-editor-appbar) {
   background: linear-gradient(180deg, var(--editor-panel-bg) 0%, var(--editor-bg-deep) 100%) !important;
   border-bottom: 1px solid var(--editor-border) !important;

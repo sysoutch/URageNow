@@ -1,0 +1,523 @@
+@use "tokens" as rf;
+
+// Ask LazyDev (Chat): page header, conversation list, starter screen,
+// composer bench and inspector. Loaded last, so it restates geometry that
+// older layers pin with !important.
+
+$focused: "body.view-ai-active.studio-workflow-focused";
+// Older layers scope with body classes plus #ask-rod-card; this scope is one
+// class stronger so the refresh wins without stacking more !important.
+$scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
+
+#{$scope} {
+  // Header: aligned to the content gutter instead of touching the rail.
+  .chat-header-topline {
+    align-items: center !important;
+    gap: var(--rf-space-4) !important;
+    margin: 0 !important;
+    padding: 14px var(--rf-space-6) 12px !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+  }
+
+  .chat-header-copy h3 {
+    margin: 0 !important;
+    font-size: var(--rf-font-size-title) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.2 !important;
+  }
+
+  .chat-header-copy .panel-subtitle {
+    margin-top: 2px !important;
+    color: var(--rf-ink-2) !important;
+    font-size: var(--rf-font-size-body) !important;
+  }
+
+  .chat-header-actions {
+    gap: var(--rf-space-2) !important;
+  }
+
+  .chat-header-actions > button {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: var(--rf-font-size-control) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .chat-header-actions > button:hover {
+    background: var(--rf-surface-hover) !important;
+  }
+
+  // Columns are separated by hairlines, not gaps between floating boxes.
+  .ask-rod-workspace {
+    gap: 0 !important;
+  }
+
+  // Conversation list: a real list with titles instead of square tiles.
+  .ask-chat-tabs {
+    align-content: start !important;
+    gap: 2px !important;
+    padding: var(--rf-space-3) var(--rf-space-2) !important;
+    border-right: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+    overflow-y: auto !important;
+  }
+
+  .ask-chat-tab {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    place-items: center start !important;
+    justify-content: flex-start !important;
+    gap: var(--rf-space-2) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    aspect-ratio: auto !important;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: var(--rf-font-size-control) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    text-transform: none !important;
+  }
+
+  .ask-chat-tab:hover {
+    background: var(--rf-surface-hover) !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .ask-chat-tab.is-active {
+    background: var(--rf-workflow-soft) !important;
+    box-shadow: inset 2px 0 0 var(--rf-workflow) !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .ask-chat-tab-label {
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    min-width: 0 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+    transform: none !important;
+  }
+
+  .ask-chat-tab-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    color: var(--rf-ink-3);
+    font-size: 12px;
+    opacity: 0;
+  }
+
+  .ask-chat-tab:is(:hover, :focus-visible, .is-active) .ask-chat-tab-close {
+    opacity: 1;
+  }
+
+  .ask-chat-tab-close:hover {
+    background: var(--rf-line-strong);
+    color: var(--rf-ink);
+  }
+
+  // Feed and composer share one centred reading column.
+  .ask-rod-main {
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ask-rod-feed,
+  .ask-rod-composer,
+  #ask-think-foldout {
+    width: min(100% - 2 * var(--rf-space-6), 820px) !important;
+    margin-inline: auto !important;
+  }
+
+  .ask-rod-feed {
+    flex: 1 1 auto !important;
+    padding-block: var(--rf-space-5) !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  // Starter screen for an empty conversation.
+  .ask-chat-message-list.is-empty {
+    display: grid !important;
+    min-height: 100% !important;
+    place-content: center !important;
+  }
+
+  .ask-chat-empty {
+    display: grid !important;
+    justify-items: start !important;
+    gap: var(--rf-space-2) !important;
+    width: min(100%, 520px) !important;
+    padding: var(--rf-space-6) 0 !important;
+    color: var(--rf-ink-2) !important;
+    text-align: left !important;
+  }
+
+  .ask-chat-empty-title {
+    margin: 0 !important;
+    color: var(--rf-ink) !important;
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.2 !important;
+  }
+
+  .ask-chat-empty-intro {
+    margin: 0 0 var(--rf-space-3) !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 14px !important;
+  }
+
+  .ask-chat-empty-starters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rf-space-2);
+    width: 100%;
+  }
+
+  .ask-chat-empty-starter {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: var(--rf-font-size-control) !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .ask-chat-empty-starter i {
+    color: var(--rf-workflow);
+    font-size: 15px;
+  }
+
+  .ask-chat-empty-starter:hover {
+    border-color: color-mix(in srgb, var(--rf-workflow) 55%, transparent) !important;
+    background: var(--rf-surface-hover) !important;
+  }
+
+  .ask-chat-empty-hint {
+    margin: var(--rf-space-3) 0 0 !important;
+    color: var(--rf-ink-3) !important;
+    font-size: 12px !important;
+  }
+
+  // Composer bench: the one raised, workflow-coloured area of the view.
+  .ask-rod-composer {
+    flex: none !important;
+    margin-bottom: var(--rf-space-5) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .ask-composer-field {
+    display: grid !important;
+    gap: var(--rf-space-2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  // "Message" is announced by the textarea placeholder and its label stays
+  // for screen readers only.
+  .ask-composer-field > label[for="ask-prompt"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+
+  .ask-composer-message-row {
+    order: 1;
+    align-items: end !important;
+    padding: 6px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-bench) !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--rf-workflow) 70%, transparent) !important;
+  }
+
+  .ask-composer-message-row:focus-within {
+    border-color: color-mix(in srgb, var(--rf-workflow) 60%, transparent) !important;
+    box-shadow: inset 0 2px 0 var(--rf-workflow), 0 0 0 3px var(--rf-workflow-soft) !important;
+  }
+
+  .ask-composer-message-row #ask-prompt,
+  .ask-rod-composer .ask-prompt-command-anchor > textarea {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-height: 76px !important;
+    max-height: 40vh !important;
+    padding: 10px 6px !important;
+    color: var(--rf-ink) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    resize: none !important;
+  }
+
+  .ask-composer-message-row #ask-prompt::placeholder {
+    color: var(--rf-ink-3) !important;
+  }
+
+  .ask-composer-message-row :is(.ask-upload-menu > summary, .ask-composer-icon-button) {
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    color: var(--rf-ink-2) !important;
+  }
+
+  .ask-composer-message-row :is(.ask-upload-menu > summary, .ask-composer-icon-button):hover {
+    background: var(--rf-surface-hover) !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .ask-composer-message-row .ask-composer-send-actions {
+    gap: 2px !important;
+  }
+
+  .ask-composer-message-row .ask-composer-send-actions > * {
+    height: 38px !important;
+  }
+
+  // The composer sits at the bottom of the screen: open attachments upwards.
+  .ask-upload-menu-panel {
+    top: auto !important;
+    bottom: calc(100% + 8px) !important;
+    border-color: var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-bench) !important;
+    background: var(--rf-surface-panel) !important;
+  }
+
+  // Personality and reply style sit under the box as quiet context.
+  .ask-composer-context {
+    order: 2;
+    gap: var(--rf-space-2) !important;
+    padding-inline: 2px !important;
+  }
+
+  .ask-composer-context-badge {
+    padding: 3px 8px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--rf-ink-2) !important;
+    font-size: var(--rf-font-size-meta) !important;
+  }
+
+  .ask-composer-context-badge.is-overridden {
+    border-color: color-mix(in srgb, var(--rf-workflow) 55%, transparent) !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .ask-composer-reply-override {
+    color: var(--rf-ink-3) !important;
+    font-size: var(--rf-font-size-meta) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .ask-composer-reply-override select {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding-block: 0 !important;
+    border-color: var(--rf-line) !important;
+    font-size: 12px !important;
+  }
+
+  .ask-composer-attachment-tray,
+  .ask-recording-status {
+    order: 0;
+  }
+
+  .ask-prompt-presets-foldout {
+    order: 3;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .ask-prompt-presets-foldout > summary {
+    @include rf.label;
+    display: inline-flex !important;
+    width: auto !important;
+    min-height: 24px !important;
+    padding: 0 2px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--rf-ink-3) !important;
+    font-size: 12px !important;
+  }
+
+  .ask-prompt-presets-foldout > summary::after {
+    content: none !important;
+  }
+
+  .ask-prompt-presets-foldout > summary::before {
+    content: "\F285" !important;
+    margin-right: 6px;
+    font-family: "bootstrap-icons" !important;
+    font-size: 10px;
+    transition: transform 0.15s ease;
+  }
+
+  .ask-prompt-presets-foldout[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  .ask-prompt-presets-foldout > summary:hover {
+    color: var(--rf-ink) !important;
+  }
+
+  // Inspector: one quiet column with sentence-case section headers.
+  .ask-rod-side {
+    border-left: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout > summary,
+  .ask-rod-side > .studio-side-foldout > summary > span {
+    @include rf.label;
+    color: var(--rf-ink) !important;
+    font-size: var(--rf-font-size-section) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout > summary {
+    min-height: 44px !important;
+    padding: 0 var(--rf-space-4) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+    font-weight: 600 !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout > summary:hover {
+    background: var(--rf-surface-hover) !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout > summary > small {
+    color: var(--rf-ink-3) !important;
+    font-size: var(--rf-font-size-meta) !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout[open] > summary {
+    border-bottom-color: transparent !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout > .studio-side-foldout-content {
+    padding: 0 var(--rf-space-4) var(--rf-space-4) !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+  }
+
+  .ask-rod-side .ai-dropzone {
+    padding: var(--rf-space-4) !important;
+    border: 1px dashed var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-bench) !important;
+    background: transparent !important;
+  }
+
+  .ask-rod-side .ai-dropzone:is(:hover, :focus-visible, .is-dragging, .dragover) {
+    border-color: var(--rf-workflow) !important;
+    background: var(--rf-workflow-soft) !important;
+  }
+
+  .ask-rod-side .ai-dropzone-title {
+    color: var(--rf-ink) !important;
+    font-size: var(--rf-font-size-body) !important;
+    font-weight: 600 !important;
+  }
+
+  .ask-rod-side .ai-dropzone .panel-subtitle {
+    color: var(--rf-ink-3) !important;
+    font-size: 12px !important;
+  }
+}
+
+// Conversation list width: titles fit from 1281px, narrower screens keep
+// the compact strip so the feed keeps its room.
+@media (min-width: 1521px) {
+  #{$focused} #ask-rod-card .ask-rod-workspace {
+    grid-template-columns: 200px minmax(0, 1fr) 10px minmax(280px, var(--workflow-side-width)) !important;
+  }
+
+  #{$focused} #ask-rod-card .ask-rod-workspace.workflow-side-collapsed {
+    grid-template-columns: 200px minmax(0, 1fr) !important;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1520px) {
+  #{$focused} #ask-rod-card .ask-rod-workspace {
+    grid-template-columns: 184px minmax(0, 1fr) minmax(280px, 320px) !important;
+  }
+
+  #{$focused} #ask-rod-card .ask-rod-workspace.workflow-side-collapsed {
+    grid-template-columns: 184px minmax(0, 1fr) !important;
+  }
+
+  #{$focused} #ask-rod-card .ask-chat-tabs {
+    width: 184px !important;
+    min-width: 184px !important;
+  }
+}
+
+@media (max-width: 1280px) {
+  #{$scope} .ask-chat-tab {
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  #{$scope} .ask-chat-tab-close {
+    display: none;
+  }
+
+  #{$scope} .ask-chat-empty-starters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

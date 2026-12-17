@@ -11,6 +11,9 @@ The root `styles.scss` is only a loading map. Keep new CSS in the smallest respo
 - `studio/`: LazyDev, Tools, Assets, 3D Suites, focused workflow, and theme-specific Studio surfaces.
 - `messenger/`: messenger dashboard/channels/workspace structure only, not custom theme colors.
 - `shared/`: late shared overrides that intentionally apply across multiple dashboard views.
+- `refresh/`: the Studio visual refresh, loaded last. `_tokens.scss` defines the `--rf-*` tokens (type scale, spacing, neutral hairlines and surfaces mixed from `--ink`, the workflow colour, and the primary button colour with a readable label per theme). `_studio-shell.scss` styles what all six Studio cards share (headers and app bars, footer, inspector foldouts, buttons, fields, tabs, dock panels, the Generate button). `_chat.scss` and `_image.scss` hold the Ask LazyDev and Image Studio layouts. Selectors are scoped to `body.view-ai-active #<card>.ai-detail-card.panel-card` so they beat the legacy Studio rules; extend this layer instead of adding more `!important` rules to the legacy files.
+
+Colour roles in the refresh: neutral hairlines and surfaces for structure, the workflow colour (`--studio-control-accent`) for the prompt bench and selected tabs, and the theme accent only for the one Generate or Send action per view. Labels are sentence case.
 
 The shared production baseline lives in `shared/_production-foundation.scss`. It owns cross-dashboard viewport resilience, keyboard focus, reduced-motion behavior, safe-area handling, and minimum mobile interaction behavior. Feature-specific layout still belongs in its feature layer.
 

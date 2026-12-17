@@ -43,7 +43,7 @@ assert.match(railCategoryStyles, /is-chat \{ --rail-icon-color: var\(--rail-icon
 assert.match(railCategoryStyles, /data-resource-rail-group="bots"\] \{[\s\S]*border: 0 !important/, "Bots must share the same borderless child-list treatment.");
 assert.match(railCategoryStyles, /data-resource-rail-group="bots"\]\s*\.rail-resource-section-button::before[\s\S]*content: none !important/, "Bots must not render tree connectors between flat messenger entries.");
 assert.match(railCategoryStyles, /data-dashboard-theme="light"\]:is\(#\{\$rail-category-views\}\)\.studio-rail-expanded \[data-rail-category\]/, "The light-theme rail must have an explicit category treatment.");
-assert.match(railCategoryStyles, /var\(--rail-category-color\) 8%, #ffffff 92%/, "Light-theme category cards should be restrained rather than dark slabs.");
+assert.match(railCategoryStyles, /var\(--rail-category-color\) 12%, var\(--studio-rail-bg/, "Light-theme category rows should be a restrained tint over the dark rail, not white cards or heavy slabs.");
 assert.match(railCategoryStyles, /rail-bottom::before/, "Secondary rail actions must be visually separated.");
 
 console.log("Studio shell navigation validation passed.");

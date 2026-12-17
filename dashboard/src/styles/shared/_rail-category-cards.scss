@@ -279,26 +279,16 @@ body:is(#{$rail-category-views}) [data-rail-category="bots"] { --rail-category-c
     transform: none !important;
   }
 
-  // The dark rail uses a metallic near-black base. Reusing that base in the
-  // light theme turned every category into a heavy grey slab, so light gets a
-  // quiet paper surface with color reserved for the edge and icon.
+  // The light theme now has a dark, blue-grey rail. Paper-white category
+  // cards clashed with it, so light gets a restrained tint of the category
+  // colour over the rail instead of a heavy slab or a white card.
   body[data-dashboard-theme="light"]:is(#{$rail-category-views}).studio-rail-expanded [data-rail-category] {
-    --category-edge: color-mix(in srgb, var(--rail-category-color) 44%, #94a9bf 56%);
     background: linear-gradient(
       105deg,
-      color-mix(in srgb, var(--rail-category-color) 8%, #ffffff 92%),
-      color-mix(in srgb, var(--studio-rail-bg) 48%, #ffffff 52%)
+      color-mix(in srgb, var(--rail-category-color) 12%, var(--studio-rail-bg, #0b0f16) 88%),
+      color-mix(in srgb, var(--rail-category-color) 3%, var(--studio-rail-bg, #0b0f16) 97%)
     ) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .94), 0 2px 7px rgba(37, 67, 97, .08) !important;
-    color: color-mix(in srgb, var(--rail-category-color) 62%, #172b40 38%) !important;
-  }
-
-  body[data-dashboard-theme="light"]:is(#{$rail-category-views}).studio-rail-expanded [data-rail-category]::before {
-    box-shadow: 0 0 6px color-mix(in srgb, var(--rail-category-color) 34%, transparent);
-  }
-
-  body[data-dashboard-theme="light"]:is(#{$rail-category-views}).studio-rail-expanded [data-rail-category]::after {
-    color: color-mix(in srgb, var(--rail-category-color) 68%, #31465d 32%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
   }
 
   body[data-dashboard-theme="light"]:is(#{$rail-category-views}).studio-rail-expanded :is(.rail-studio-workflow-button, .rail-tools-category-button, .rail-resource-section-button):hover {

@@ -1,0 +1,356 @@
+@use "tokens" as rf;
+
+// Parts every studio shares (Chat, Image, 3D, Audio, Music, Video): the
+// workflow settings bar, the app bar and the inspector's section headers.
+
+$cards: "#ask-rod-card, #image-studio-card, #model3d-studio-card, #audio-studio-card, #music-studio-card, #video-studio-card";
+$scope: "body.view-ai-active :is(#{$cards}).ai-detail-card.panel-card";
+
+// Workflow settings bar: one calm row, no sideways scrolling.
+#{$scope} > .studio-workflow-settings-footer {
+  gap: var(--rf-space-4) !important;
+  min-height: 44px !important;
+  padding: 6px var(--rf-space-4) 6px var(--rf-space-6) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+#{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-label {
+  @include rf.label;
+  color: var(--rf-ink) !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-hint {
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+}
+
+#{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-actions {
+  flex-wrap: nowrap !important;
+  gap: var(--rf-space-1) !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+#{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-actions > button {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-actions > button:hover {
+  background: var(--rf-surface-hover) !important;
+  color: var(--rf-ink) !important;
+}
+
+@media (max-width: 1360px) {
+  #{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-hint {
+    display: none !important;
+  }
+}
+
+// Inspector section headers in every studio: sentence case, one size.
+#{$scope} :is(.studio-side-foldout, .studio-sidebar-foldout) > summary {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$scope} :is(.studio-side-foldout, .studio-sidebar-foldout) > summary > :is(span, strong) {
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$scope} :is(.studio-side-foldout, .studio-sidebar-foldout) > summary > small {
+  color: var(--rf-ink-3) !important;
+  font-size: var(--rf-font-size-meta) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+// ---------------------------------------------------------------------------
+// Controls inside every studio. Labels are sentence case, secondary buttons
+// are neutral, and only the primary action carries the theme colour.
+
+#{$scope} :is(label, button, summary, span, strong, small, h3, h4, .hint, .studio-tabs, .dashboard-tab, [class*="-label"], [class*="-title"], [class*="-subtitle"]) {
+  text-transform: none !important;
+}
+
+#{$scope} :is(label, button, summary, small, .dashboard-tab, .studio-tabs button, [class*="-label"], [class*="-subtitle"]) {
+  letter-spacing: 0 !important;
+}
+
+#{$scope} .field > label,
+#{$scope} label > span:first-child,
+#{$scope} :is(.studio-prompt-preset-label, .image-creative-subtitle) {
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+// Secondary and mini buttons: neutral outline, quiet until hovered.
+#{$scope} :is(button.secondary, .mini-button.secondary, .secondary.compact):not(:disabled) {
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-weight: 500 !important;
+}
+
+#{$scope} :is(button.secondary, .mini-button.secondary, .secondary.compact):not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--rf-ink) 30%, transparent) !important;
+  background: var(--rf-surface-hover) !important;
+}
+
+#{$scope} :is(button.secondary, .mini-button):disabled {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-3) !important;
+  opacity: 1 !important;
+}
+
+#{$scope} :is(button.secondary, .mini-button) i.bi,
+#{$scope} :is(button.secondary, .mini-button) .button-icon {
+  color: var(--rf-ink-2) !important;
+}
+
+// Text fields: darker wells with a workflow-coloured focus ring.
+#{$scope} :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: var(--rf-font-size-control) !important;
+}
+
+#{$scope} :is(input, select, textarea):focus-visible {
+  border-color: color-mix(in srgb, var(--rf-workflow) 65%, transparent) !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px var(--rf-workflow-soft) !important;
+}
+
+#{$scope} :is(input, textarea)::placeholder {
+  color: var(--rf-ink-3) !important;
+}
+
+// Tabs and segmented controls: a recessed track, the selected option lifts
+// and is underlined in the workflow colour.
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) {
+  gap: 2px !important;
+  padding: 3px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: calc(var(--rf-radius-control) + 2px) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button {
+  min-height: 28px !important;
+  height: auto !important;
+  padding: 4px 10px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button:hover {
+  color: var(--rf-ink) !important;
+}
+
+#{$scope} :is(.studio-tabs, .studio-segmented-control, .workspace-tabs-new) > button:is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--rf-surface-raised) !important;
+  box-shadow: inset 0 -2px 0 var(--rf-workflow) !important;
+  color: var(--rf-ink) !important;
+}
+
+// Toggle rows: a plain row, not a boxed card.
+#{$scope} label.toggle {
+  min-height: 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#{$scope} label.toggle > span {
+  color: var(--rf-ink) !important;
+  font-size: var(--rf-font-size-body) !important;
+  font-weight: 500 !important;
+}
+
+// Control sections inside the left column: separated by hairlines,
+// not each wrapped in its own bordered box.
+#{$scope} :is(.studio-control-section, .image-control-section) {
+  margin: 0 !important;
+  padding: var(--rf-space-4) var(--rf-space-4) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#{$scope} :is(.studio-sidebar-section-title, .image-sidebar-section-title) > strong,
+#{$scope} .image-prompt-interpret-head strong {
+  color: var(--rf-ink) !important;
+  font-size: var(--rf-font-size-section) !important;
+  font-weight: 600 !important;
+}
+
+#{$scope} .hint {
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+}
+
+// Inspector tabs wrap instead of running off the side.
+#{$scope} .studio-inspector-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+#{$scope} .studio-inspector-tabs > button {
+  flex: 1 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+// Dock panels (recent media, queue): one hairline frame, no white border.
+#{$scope} :is(.image-dock-panel, .studio-component-queue) {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$scope} .studio-generation-queue-title {
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+// ---------------------------------------------------------------------------
+// App bars (Image, 3D, Video) and plain headers (Audio, Music) share one
+// header style: a 52px row on a hairline, frameless icon buttons.
+
+#{$scope} > :is(.image-editor-appbar, .model3d-editor-appbar, .video-editor-appbar) {
+  min-height: 52px !important;
+  padding: 0 var(--rf-space-4) 0 var(--rf-space-5) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#{$scope} > :is(.image-editor-appbar, .model3d-editor-appbar, .video-editor-appbar) :is(h2, h3, strong[class*="title"], [class*="app-title"]) {
+  color: var(--rf-ink) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#{$scope} > :is(.image-editor-appbar, .model3d-editor-appbar, .video-editor-appbar) :is([class*="appbar-actions"] > button, [class*="project-dropdown"], [class*="recent-button"]) {
+  height: 32px !important;
+  min-height: 32px !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+}
+
+#{$scope} > :is(.image-editor-appbar, .model3d-editor-appbar, .video-editor-appbar) :is([class*="appbar-actions"] > button, [class*="project-dropdown"], [class*="recent-button"]):hover {
+  border-color: var(--rf-line-strong) !important;
+  background: var(--rf-surface-hover) !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$scope} > .studio-card-header {
+  padding: 14px var(--rf-space-5) 12px !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+}
+
+#{$scope} > .studio-card-header h3 {
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: var(--rf-font-size-title) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#{$scope} > .studio-card-header :is(p, .panel-subtitle, .hint) {
+  margin: 2px 0 0 !important;
+  color: var(--rf-ink-2) !important;
+  font-size: var(--rf-font-size-body) !important;
+}
+
+#{$scope} > .studio-card-header button {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+
+// The one filled button per studio: Generate.
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button) {
+  min-height: 42px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-primary) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--rf-primary-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button):not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button):disabled {
+  background: color-mix(in srgb, var(--rf-primary) 30%, var(--rf-surface)) !important;
+  color: var(--rf-ink-2) !important;
+  cursor: not-allowed !important;
+}
+
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button) :is(i, .button-icon, span) {
+  color: inherit !important;
+}
+
+// Dock tabs (Recent / Favorites) stay on one line.
+#{$scope} :is([class*="dock-panel"], [class*="filmstrip-panel"]) .studio-tabs > button {
+  white-space: nowrap !important;
+}

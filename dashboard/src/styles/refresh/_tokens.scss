@@ -1,0 +1,64 @@
+// Refresh layer tokens: a neutral surface ramp and type scale derived from
+// whatever theme is active, so every theme (fire, nature, light, ...) keeps its
+// own colours while the studio views share one hierarchy.
+//
+// Colour roles
+// - hairlines and surfaces are neutral (ink mixed into the panel colour);
+// - the workflow colour (--studio-control-accent: Chat, Image, 3D, ...) marks
+//   the prompt area, the selected tab and the active item;
+// - the theme accent stays for the one primary action of a view.
+
+body {
+  --rf-font-size-meta: 11.5px;
+  --rf-font-size-body: 13px;
+  --rf-font-size-control: 13px;
+  --rf-font-size-section: 14px;
+  --rf-font-size-title: 19px;
+  --rf-line-height: 1.45;
+
+  --rf-space-1: 4px;
+  --rf-space-2: 8px;
+  --rf-space-3: 12px;
+  --rf-space-4: 16px;
+  --rf-space-5: 20px;
+  --rf-space-6: 24px;
+
+  --rf-radius-control: 6px;
+  --rf-radius-bench: 10px;
+
+  --rf-ink: var(--ink, #f4efe7);
+  --rf-ink-2: color-mix(in srgb, var(--rf-ink) 66%, transparent);
+  --rf-ink-3: color-mix(in srgb, var(--rf-ink) 44%, transparent);
+  --rf-surface: var(--studio-surface-bg, var(--panel-alt, #0c0d10));
+  --rf-surface-panel: var(--studio-panel-bg, var(--panel, #111214));
+  --rf-surface-raised: color-mix(in srgb, var(--rf-surface-panel) 94%, var(--rf-ink) 6%);
+  --rf-surface-hover: color-mix(in srgb, var(--rf-surface-panel) 90%, var(--rf-ink) 10%);
+  --rf-line: color-mix(in srgb, var(--rf-ink) 10%, transparent);
+  --rf-line-strong: color-mix(in srgb, var(--rf-ink) 18%, transparent);
+  --rf-workflow: var(--studio-control-accent, var(--accent, #ff6a35));
+  --rf-workflow-soft: color-mix(in srgb, var(--rf-workflow) 14%, transparent);
+  --rf-primary: var(--studio-accent-2, var(--accent, #ff6a35));
+  // Label colour on the primary button, chosen per theme for at least 4.5:1:
+  // most theme accents are bright, so dark text is the default.
+  --rf-primary-ink: #111316;
+}
+
+body:is([data-dashboard-theme="blood"], [data-dashboard-theme="crystal"]) {
+  --rf-primary-ink: #fff;
+}
+
+// The light theme needs darker hairlines to keep the same separation.
+body[data-dashboard-theme="light"] {
+  --rf-line: color-mix(in srgb, var(--rf-ink) 13%, transparent);
+  --rf-line-strong: color-mix(in srgb, var(--rf-ink) 22%, transparent);
+  --rf-surface-raised: color-mix(in srgb, var(--rf-surface-panel) 96%, var(--rf-ink) 4%);
+}
+
+// Sentence-case section label, used instead of tracked all-caps labels.
+@mixin label {
+  color: var(--rf-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}

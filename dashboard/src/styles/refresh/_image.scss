@@ -1,0 +1,244 @@
+@use "tokens" as rf;
+
+// Image Studio: the prompt comes first, the canvas stays quiet and the
+// Generate button is the one coloured action.
+
+$scope: "body.view-ai-active #image-studio-card.ai-detail-card.panel-card";
+
+#{$scope} {
+  // Left column: the prompt first, then style and settings, then the
+  // helper that writes a prompt from an image.
+  .image-studio-left-sidebar {
+    border-right: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+  }
+
+  .image-sidebar-tabs {
+    margin: var(--rf-space-3) var(--rf-space-4) 0 !important;
+  }
+
+  .image-prompt-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .image-prompt-card > .image-prompt-fields-section {
+    order: 1;
+    border-top: 0 !important;
+  }
+
+  .image-prompt-card > .image-creative-control-stack {
+    order: 2;
+  }
+
+  .image-prompt-card > .image-prompt-interpret-panel {
+    order: 3;
+  }
+
+  // Generate stays pinned to the bottom of the column.
+  .image-prompt-card > .image-studio-prompt-action-row {
+    order: 9;
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 5 !important;
+    margin: 0 !important;
+  }
+
+  .image-prompt-fields-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--rf-space-2) !important;
+  }
+
+  .image-prompt-fields-section > .image-sidebar-section-title {
+    order: 0;
+  }
+
+  .image-prompt-fields-section > label[for="imagegen-prompt"] {
+    order: 1;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+  }
+
+  .image-prompt-fields-section > #imagegen-prompt {
+    order: 2;
+    min-height: 150px !important;
+    padding: 12px !important;
+    border-color: var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-bench) !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--rf-workflow) 70%, transparent) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .image-prompt-fields-section > #imagegen-prompt:focus-visible {
+    box-shadow: inset 0 2px 0 var(--rf-workflow), 0 0 0 3px var(--rf-workflow-soft) !important;
+  }
+
+  .image-prompt-fields-section > .image-prompt-action-row {
+    order: 3;
+  }
+
+  .image-prompt-fields-section > .field {
+    order: 4;
+    margin-top: var(--rf-space-2) !important;
+  }
+
+  .image-prompt-fields-section > .image-object-prompt-editor {
+    order: 5;
+    margin-top: var(--rf-space-2) !important;
+    padding-top: var(--rf-space-3) !important;
+    border-top: 1px dashed var(--rf-line) !important;
+  }
+
+  .image-object-prompt-editor-head strong {
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+
+  .image-creative-control-stack {
+    gap: 0 !important;
+  }
+
+  .image-creative-subgroup {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .image-creative-group > label,
+  .image-creative-field > label {
+    color: var(--rf-ink) !important;
+    font-size: var(--rf-font-size-section) !important;
+    font-weight: 600 !important;
+  }
+
+  .studio-chip-grid {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .studio-chip-grid > button {
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    color: var(--rf-ink-2) !important;
+    font-weight: 500 !important;
+  }
+
+  .studio-chip-grid > button.active {
+    border-color: color-mix(in srgb, var(--rf-workflow) 65%, transparent) !important;
+    background: var(--rf-workflow-soft) !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .image-creative-grid {
+    gap: 0 !important;
+  }
+
+  // Generate: the only filled button in the view.
+  .image-studio-prompt-action-row {
+    box-sizing: border-box !important;
+    width: auto !important;
+    max-width: 100% !important;
+    padding: var(--rf-space-3) var(--rf-space-4) !important;
+    border-top: 1px solid var(--rf-line) !important;
+    background: var(--rf-surface) !important;
+    box-shadow: none !important;
+  }
+
+  // Canvas column: no frame around the canvas, toolbars as quiet rows.
+  .image-studio-preview-panel {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .image-canvas-toolbar > button.mini-button {
+    border-color: transparent !important;
+    color: var(--rf-ink-2) !important;
+  }
+
+  .image-canvas-toolbar > button.mini-button:hover {
+    border-color: var(--rf-line-strong) !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .image-preview-metadata-badge {
+    border: 1px solid var(--rf-line) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: color-mix(in srgb, var(--rf-surface) 82%, transparent) !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 11.5px !important;
+  }
+
+  .image-studio-preview-tools.studio-component-toolbar {
+    padding: var(--rf-space-2) 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .studio-quick-action-group > :is(span, strong, label):first-child,
+  .studio-quick-action-group::before {
+    color: var(--rf-ink-3) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+
+  // "Send to" is a menu, not the view's primary action: keep it neutral.
+  #image-send-menu-toggle:not(:disabled) {
+    border: 1px solid var(--rf-line-strong) !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+  }
+
+  .image-filmstrip > article {
+    border: 1px solid var(--rf-line) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+  }
+
+  .image-filmstrip > article.selected {
+    border-color: var(--rf-workflow) !important;
+    box-shadow: 0 0 0 1px var(--rf-workflow) !important;
+  }
+
+  .image-studio-side {
+    border-left: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+  }
+}
+
+// Narrower windows: the canvas toolbar keeps its icons and drops the text
+// labels (each button has a tooltip and an accessible name), so nothing wraps.
+#{$scope} .image-canvas-toolbar > button {
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1440px) {
+  #{$scope} .image-canvas-toolbar > button:is(.image-canvas-current-button, #image-preview-reveal-button) > span:not(.button-icon) {
+    display: none !important;
+  }
+
+  #{$scope} .image-canvas-toolbar > button:is(.image-canvas-current-button, #image-preview-reveal-button) {
+    min-width: 34px !important;
+    padding: 0 8px !important;
+  }
+}
