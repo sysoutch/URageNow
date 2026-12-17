@@ -167,7 +167,9 @@ for (const relativePath of [
   "dashboard",
   "server",
   "shared",
-  "comfyui-workflows"
+  "comfyui-workflows",
+  // The default ComfyUI launcher (Settings > ComfyUI runtime).
+  "scripts/comfyui"
   // The tools catalogue (~170 MB) is not bundled: users download it from the
   // URageTools repository with "Get Tools" (toolCatalogDownloadManager.ts).
 ]) {

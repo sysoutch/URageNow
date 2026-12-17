@@ -331,7 +331,7 @@ function createDashboardOverlayHelpers(input) {
   }
 
   function switchSettingsSubtab(tab) {
-    const allowedTabs = new Set(["install", "comfyui", "ffmpeg", "workflows", "messengers"]);
+    const allowedTabs = new Set(["install", "comfyui", "local-ai", "ffmpeg", "workflows", "messengers"]);
     const nextTab = allowedTabs.has(tab) ? tab : "install";
     document.querySelectorAll("[data-settings-subtab]").forEach(button => {
       button.classList.toggle("active", button.getAttribute("data-settings-subtab") === nextTab);
@@ -1449,6 +1449,71 @@ function createDashboardOverlayHelpers(input) {
     bindClick("comfy-runtime-stop-button", () => void request("/api/comfyui/runtime/stop", {}).then(runtime => { setComfyRuntimeStatus(runtime); setOutput("Stopped ComfyUI."); }).catch(error => setComfyRuntimeStatus({error: describeClientError(error, "Failed to stop ComfyUI.")})));
     void loadComfyRuntime().catch(() => {});
     window.setInterval(() => void loadComfyRuntime(false).catch(() => {}), 1500);
+    // Settings > Setup > Local AI: Ollama, LM Studio, llama.cpp and Strata.
+    const localServerCards = () => [...document.querySelectorAll("[data-local-server]")];
+    const localServerCard = id => document.querySelector(`[data-local-server="${id}"]`);
+    const renderLocalServer = (server, syncFields) => {
+      const card = localServerCard(server.id);
+      if (!card) return;
+      if (syncFields) {
+        card.querySelector("[data-local-server-command]").value = server.command || "";
+        card.querySelector("[data-local-server-args]").value = server.args || "";
+        card.querySelector("[data-local-server-cwd]").value = server.workingDirectory || "";
+      }
+      const state = card.querySelector("[data-local-server-state]");
+      state.textContent = server.reachable ? "Running" : server.startedHere ? "Starting..." : "Stopped";
+      state.classList.toggle("is-running", server.reachable);
+      state.classList.toggle("is-starting", !server.reachable && server.startedHere);
+      state.title = server.statusUrl ? `Checks ${server.statusUrl}` : "";
+      card.querySelector("[data-local-server-start]").disabled = server.reachable;
+      const message = card.querySelector("[data-local-server-message]");
+      if (server.message) message.textContent = server.message;
+      else if (!server.command) message.textContent = `${server.label} was not found on this PC. Choose its program with Browse.`;
+    };
+    const showLocalServerError = (id, error, fallback) => {
+      const message = localServerCard(id)?.querySelector("[data-local-server-message]");
+      if (message) message.textContent = describeClientError(error, fallback);
+    };
+    const loadLocalServers = async (syncFields = true) => {
+      const result = await request("/api/local-model-servers");
+      for (const server of result.servers || []) {
+        renderLocalServer(server, syncFields);
+        const args = localServerCard(server.id)?.querySelector("[data-local-server-args]");
+        if (args && result.argsHints?.[server.id]) args.placeholder = result.argsHints[server.id];
+      }
+    };
+    const localServerFields = card => ({
+      command: card.querySelector("[data-local-server-command]").value.trim(),
+      args: card.querySelector("[data-local-server-args]").value.trim(),
+      workingDirectory: card.querySelector("[data-local-server-cwd]").value.trim()
+    });
+    for (const card of localServerCards()) {
+      const id = card.getAttribute("data-local-server");
+      const label = card.querySelector("h4")?.textContent || id;
+      const save = () => request("/api/local-model-servers/save", {id, ...localServerFields(card)});
+      card.querySelector("[data-local-server-save]")?.addEventListener("click", () => void save()
+        .then(server => renderLocalServer(server, true))
+        .catch(error => showLocalServerError(id, error, `Failed to save ${label}.`)));
+      // Start saves first, so what is in the fields is what runs.
+      card.querySelector("[data-local-server-start]")?.addEventListener("click", () => void save()
+        .then(() => request("/api/local-model-servers/start", {id}))
+        .then(server => renderLocalServer(server, false))
+        .catch(error => showLocalServerError(id, error, `Failed to start ${label}.`)));
+      card.querySelector("[data-local-server-stop]")?.addEventListener("click", () => void request("/api/local-model-servers/stop", {id})
+        .then(server => renderLocalServer(server, false))
+        .catch(error => showLocalServerError(id, error, `Failed to stop ${label}.`)));
+      card.querySelector("[data-local-server-browse]")?.addEventListener("click", () => void request("/api/local-model-servers/browse", {id, label})
+        .then(result => { if (!result.canceled) card.querySelector("[data-local-server-command]").value = result.command || ""; })
+        .catch(error => showLocalServerError(id, error, "Failed to open the file picker.")));
+    }
+    if (localServerCards().length > 0) {
+      void loadLocalServers().catch(() => {});
+      // Refresh the status while the Local AI tab is open.
+      window.setInterval(() => {
+        const panel = document.querySelector("[data-settings-subpanel=\"local-ai\"]");
+        if (panel?.classList.contains("active") && panel.offsetParent !== null) void loadLocalServers(false).catch(() => {});
+      }, 3000);
+    }
     bindClick("quick-reload-comfy-path-settings-button", async () => {
       try {
         await input.loadGlobalSettingsFromState?.();

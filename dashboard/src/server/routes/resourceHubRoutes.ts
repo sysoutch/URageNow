@@ -79,6 +79,7 @@ import {
 } from "../resourceHub/remoteAssetCatalogManager.js";
 import {getRemoteBlenderScriptCatalog, prepareRemoteBlenderScriptPackage} from "../resourceHub/remoteBlenderScriptCatalogManager.js";
 import {isThreeDSuiteKey, listThreeDSuiteInstalls} from "../resourceHub/threeDSuiteInstallManager.js";
+import {browseForLocalModelServerProgram, isLocalModelServerId, listLocalModelServers, saveLocalModelServer, startLocalModelServer, stopLocalModelServer} from "../localModelServers/localModelServerManager.js";
 import {browseForComfyUiLauncherBatch, browseForComfyUiLauncherFolder, createComfyUiLauncherBatches, getComfyUiRuntimeStatus, saveComfyUiRuntimeConfiguration, startComfyUiRuntime, stopComfyUiRuntime} from "../comfyUi/comfyUiRuntimeManager.js";
 
 function readString(value: unknown): string {
@@ -99,6 +100,28 @@ function readImportedAssetPlatform(value: unknown): "unity" | "godot" | "unreal"
   return isImportedAssetPlatform(value) ? value : null;
 }
 
+async function readLocalModelServerId(request: IncomingMessage): Promise<{id: Parameters<typeof startLocalModelServer>[0]; body: Record<string, unknown>}> {
+  const body = await parseJsonBody(request) as Record<string, unknown>;
+  if (!isLocalModelServerId(body.id)) throw new Error("Unknown local model server.");
+  return {id: body.id, body};
+}
+async function handleGetLocalModelServers(_request: IncomingMessage, response: ServerResponse): Promise<void> { sendJson(response, 200, await listLocalModelServers()); }
+async function handlePostLocalModelServerSave(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  try { const {id, body} = await readLocalModelServerId(request); sendJson(response, 200, await saveLocalModelServer(id, {command: typeof body.command === "string" ? body.command : undefined, args: typeof body.args === "string" ? body.args : undefined, workingDirectory: typeof body.workingDirectory === "string" ? body.workingDirectory : undefined})); }
+  catch (error) { sendJson(response, 400, {error: error instanceof Error ? error.message : "Failed to save the local model server."}); }
+}
+async function handlePostLocalModelServerStart(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  try { const {id} = await readLocalModelServerId(request); sendJson(response, 200, await startLocalModelServer(id)); }
+  catch (error) { sendJson(response, 400, {error: error instanceof Error ? error.message : "Failed to start the local model server."}); }
+}
+async function handlePostLocalModelServerStop(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  try { const {id} = await readLocalModelServerId(request); sendJson(response, 200, await stopLocalModelServer(id)); }
+  catch (error) { sendJson(response, 400, {error: error instanceof Error ? error.message : "Failed to stop the local model server."}); }
+}
+async function handlePostLocalModelServerBrowse(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  try { const {body} = await readLocalModelServerId(request); const command = await browseForLocalModelServerProgram(typeof body.label === "string" ? body.label : "server"); sendJson(response, 200, command ? {command} : {canceled: true}); }
+  catch (error) { sendJson(response, 400, {error: error instanceof Error ? error.message : "Failed to browse for a program."}); }
+}
 async function handleGetComfyUiRuntime(_request: IncomingMessage, response: ServerResponse): Promise<void> { sendJson(response, 200, await getComfyUiRuntimeStatus()); }
 async function handlePostComfyUiRuntime(request: IncomingMessage, response: ServerResponse): Promise<void> {
   try { const body = await parseJsonBody(request) as Record<string, unknown>; sendJson(response, 200, await saveComfyUiRuntimeConfiguration({launcherPath: readString(body.launcherPath), workingDirectory: readString(body.workingDirectory), autoStart: typeof body.autoStart === "boolean" ? body.autoStart : undefined})); }
@@ -702,6 +725,11 @@ async function handlePostApiGameEngineProjectsScan(request: IncomingMessage, res
 }
 
 const dashboardResourceHubRouteTable = createDashboardRouteTable([
+  getRoute("/api/local-model-servers", handleGetLocalModelServers),
+  postRoute("/api/local-model-servers/save", handlePostLocalModelServerSave),
+  postRoute("/api/local-model-servers/start", handlePostLocalModelServerStart),
+  postRoute("/api/local-model-servers/stop", handlePostLocalModelServerStop),
+  postRoute("/api/local-model-servers/browse", handlePostLocalModelServerBrowse),
   getRoute("/api/comfyui/runtime", handleGetComfyUiRuntime),
   postRoute("/api/comfyui/runtime", handlePostComfyUiRuntime),
   postRoute("/api/comfyui/runtime/start", handlePostComfyUiRuntimeStart),

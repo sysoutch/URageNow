@@ -20,7 +20,13 @@ type RuntimeStatus = {
   output: string[];
 };
 
-const configPath = path.resolve("data", "comfyui-runtime.json");
+// Kept with the other runtime settings in the data folder. The installed app
+// runs from its install folder, so a path relative to the working directory
+// pointed at an empty install-folder copy and the saved launcher was lost.
+const configPath = path.join(path.resolve(appConfig.dataDirectory), "comfyui-runtime.json");
+// Where earlier versions saved it: read once if the new file does not exist.
+const legacyConfigPaths = [path.resolve("data", "comfyui-runtime.json"), resolveRepoPath("data/comfyui-runtime.json")]
+  .filter(candidate => candidate !== configPath);
 const bundledLauncherPath = "scripts/comfyui/run-comfyui.bat";
 const processExitTimeoutMs = 10_000;
 const maxRuntimeOutputLines = 160;
@@ -66,9 +72,16 @@ async function isComfyUiAlreadyRunning(): Promise<boolean> {
   }
 }
 
+async function readConfigText(): Promise<string> {
+  for (const candidate of [configPath, ...legacyConfigPaths]) {
+    if (existsSync(candidate)) return readFile(candidate, "utf8");
+  }
+  throw new Error("No ComfyUI runtime configuration saved yet.");
+}
+
 async function readConfig(): Promise<ComfyUiRuntimeConfiguration> {
   try {
-    const parsed = JSON.parse(await readFile(configPath, "utf8")) as Partial<ComfyUiRuntimeConfiguration>;
+    const parsed = JSON.parse(await readConfigText()) as Partial<ComfyUiRuntimeConfiguration>;
     return {
       launcherPath: clean(parsed.launcherPath) || bundledLauncherPath,
       workingDirectory: clean(parsed.workingDirectory),

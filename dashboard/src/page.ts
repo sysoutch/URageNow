@@ -26,6 +26,7 @@ import {
 } from "@urage/shared/model3d.postText";
 import { renderDashboardAiView } from "./pageSections/aiView.js";
 import { renderDashboardAutomationView } from "./pageSections/automationView.js";
+import { renderLocalModelServersSettingsPanel } from "./pageSections/localModelServersSettings.js";
 import { renderDashboardProfileView } from "./pageSections/profileView.js";
 import { renderBotsDashboardHostView } from "./botsDashboardPage.js";
 import { renderDashboardDetailsPane } from "./pageSections/detailsPane.js";
@@ -874,6 +875,7 @@ ${renderDashboardMobileNav()}
         <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Setup sections">
           <button role="tab" class="ghost active" data-settings-subtab="install" type="button">Install</button>
           <button role="tab" class="ghost" data-settings-subtab="comfyui" type="button">ComfyUI</button>
+          <button role="tab" class="ghost" data-settings-subtab="local-ai" type="button">Local AI</button>
           <button role="tab" class="ghost" data-settings-subtab="ffmpeg" type="button">FFmpeg</button>
           <button role="tab" class="ghost" data-settings-subtab="workflows" type="button">Workflows</button>
           <button role="tab" class="ghost" data-settings-subtab="messengers" type="button">Messengers</button>
@@ -932,6 +934,7 @@ ${renderDashboardMobileNav()}
             <pre class="comfy-runtime-progress" id="comfy-installer-log-output">No ComfyUI installer log yet.</pre>
           </article>
         </div>
+${renderLocalModelServersSettingsPanel()}
         <div class="settings-overlay-subpanel" data-settings-subpanel="ffmpeg">
           <article class="status-card settings-overlay-card settings-subtab-card">
             <h4>FFmpeg Path</h4>
