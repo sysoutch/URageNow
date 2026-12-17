@@ -251,7 +251,32 @@ html > #{$page}[data-dashboard-scope] {
 
 #{$b} .bots-workspace-tabs {
   display: flex !important;
+  gap: 22px !important;
   margin-bottom: 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .bots-workspace-tabs > button {
+  min-height: 40px !important;
+  margin-bottom: -1px !important;
+  padding: 0 2px !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+}
+
+#{$b} .bots-workspace-tabs > button:is(.active, [aria-pressed="true"]) {
+  border-bottom-color: var(--rf-primary) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+// The view tabs already name the page: the intro heading blocks repeat it.
+#{$b} :is(.moderation-overview-card, .guild-overview-card, .automation-overview-card) {
+  display: none !important;
 }
 
 // Cards: hairline, flat, consistent padding.
@@ -299,7 +324,7 @@ html > #{$page}[data-dashboard-scope] {
 #{$b} h4 {
   margin: 0 0 4px !important;
   color: var(--rf-ink) !important;
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
 }
 
@@ -323,8 +348,8 @@ html > #{$page}[data-dashboard-scope] {
 
 #{$b} label {
   color: var(--rf-ink-2) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
@@ -342,7 +367,7 @@ html > #{$page}[data-dashboard-scope] {
   padding: 7px 10px !important;
   border: 1px solid var(--rf-line) !important;
   border-radius: var(--rf-radius-control) !important;
-  background: var(--editor-bg, #0e0f11) !important;
+  background: color-mix(in srgb, var(--rf-ink) 4%, var(--editor-bg, #0e0f11)) !important;
   box-shadow: none !important;
   color: var(--rf-ink) !important;
   font-size: 13px !important;
@@ -378,10 +403,11 @@ html > #{$page}[data-dashboard-scope] {
   background: transparent !important;
 }
 
-#{$b} .toggle > span {
+#{$b} .toggle > span,
+#{$b} label.toggle {
   color: var(--rf-ink) !important;
   font-size: 13px !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
 }
 
 #{$b} :is(.toggle, label) > input[type="checkbox"] {
@@ -436,15 +462,34 @@ html > #{$page}[data-dashboard-scope] {
   display: none !important;
 }
 
+// Stats: one strip of figures split by hairlines, not a row of boxes.
+// The status figure is already the pill in the page header.
 #{$b} .messenger-dashboard-stat-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
-  gap: 12px !important;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+  gap: 0 !important;
   margin: 0 0 12px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  overflow: hidden;
 }
 
 #{$b} .messenger-dashboard-stat-grid > .panel-card {
+  grid-column: auto !important;
   margin: 0 !important;
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#{$b} .messenger-dashboard-stat-grid > .panel-card:nth-child(2) {
+  border-left: 0 !important;
+}
+
+#{$b} .messenger-dashboard-stat-card:has(#messenger-dashboard-runtime-state) {
+  display: none !important;
 }
 
 #{$b} .messenger-dashboard-stat-value {
@@ -808,8 +853,15 @@ html > #{$page}[data-dashboard-scope] {
   min-height: 0 !important;
   padding: 0 !important;
   border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
   color: var(--rf-ink-3) !important;
   font-size: 12.5px !important;
+}
+
+// A status line on its own belongs to the control above it.
+#{$b} .panel-card > .chip[id$="-chip"] {
+  margin: -6px 0 14px !important;
 }
 
 // Fold cards (details/summary).
@@ -1152,12 +1204,20 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 #{$b} .bots-host-top .bots-workspace-tabs {
-  margin: 0 0 12px !important;
+  margin: 0 !important;
 }
 
-// Long settings cards: one card, one save button, titled sections in columns.
-#{$b} .bots-form-card {
+#{$b} .bots-host-top {
+  margin-bottom: 20px !important;
+}
+
+// Long settings forms: the page is the surface. A title row with the one
+// Save button, then titled sections flowing in balanced columns.
+#{$b} .panel-card.bots-form-card {
   grid-column: 1 / -1 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
 }
 
 #{$b} .bots-form-card-head {
@@ -1165,8 +1225,12 @@ html > #{$page}[data-dashboard-scope] {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px 20px;
-  margin-bottom: 14px;
+  gap: 8px 24px;
+  margin-bottom: 8px;
+}
+
+#{$b} .bots-form-card-head h3 {
+  font-size: 18px !important;
 }
 
 #{$b} .bots-form-card-head .hint {
@@ -1175,6 +1239,8 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 #{$b} .bots-form-card-head > button {
+  min-height: 34px !important;
+  padding: 0 16px !important;
   border-color: transparent !important;
   background: var(--rf-primary) !important;
   color: var(--rf-primary-ink) !important;
@@ -1182,71 +1248,83 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 #{$b} .bots-form-sections {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-  align-items: start;
-  gap: 12px;
+  columns: 400px auto;
+  column-gap: 56px;
 }
 
 #{$b} .bots-form-section {
+  break-inside: avoid;
   min-width: 0;
-  padding: 14px 16px 16px;
-  border: 1px solid var(--rf-line);
-  border-radius: var(--rf-radius-bench);
-  background: color-mix(in srgb, var(--rf-ink) 2%, transparent);
+  margin: 0 0 36px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rf-line-strong);
 }
 
 #{$b} .bots-form-section-wide {
-  grid-column: 1 / -1;
+  column-span: all;
 }
 
 #{$b} .bots-form-section > h4 {
   margin: 0 0 2px !important;
-  font-size: 14px !important;
+  font-size: 14.5px !important;
 }
 
 #{$b} .bots-form-section-copy {
-  margin: 0 0 10px !important;
+  margin: 0 0 8px !important;
 }
 
 #{$b} .bots-form-section > :is(.field, .toggle, .row, .hint):first-of-type,
 #{$b} .bots-form-section > h4 + :is(.field, .toggle) {
-  margin-top: 6px !important;
+  margin-top: 8px !important;
 }
 
-// "Current value" fields: label left, value right, the buttons right below.
+// Inside a section, secondary actions are quiet chips, not outlined boxes.
+#{$b} .bots-form-section .row > button,
+#{$b} .panel-card .field:has(> label + .chip:last-child) + .row > button {
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border-color: transparent !important;
+  background: color-mix(in srgb, var(--rf-ink) 7%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+}
+
+#{$b} .bots-form-section .row > button:hover:not(:disabled),
+#{$b} .panel-card .field:has(> label + .chip:last-child) + .row > button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rf-ink) 12%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+// "Current value" fields: label left, value right, the actions right below.
 #{$b} .field:has(> label + .chip:last-child) {
   display: flex !important;
   align-items: baseline !important;
   justify-content: space-between !important;
   gap: 12px !important;
-  margin: 12px 0 6px !important;
+  margin: 14px 0 6px !important;
 }
 
 #{$b} .field:has(> label + .chip:last-child) > label {
   margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
 }
 
 #{$b} .field:has(> label + .chip:last-child) > .chip {
   display: inline-flex !important;
   width: auto !important;
-  min-height: 22px !important;
-  padding: 0 9px !important;
-  border: 1px solid var(--rf-line-strong) !important;
-  border-radius: 999px !important;
-  color: var(--rf-ink-2) !important;
-  font-size: 12px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
   text-align: right;
 }
 
 #{$b} .field:has(> label + .chip:last-child) + .row {
   margin-top: 0 !important;
-}
-
-#{$b} .field:has(> label + .chip:last-child) + .row > button {
-  min-height: 28px !important;
-  padding: 0 10px !important;
-  font-size: 12px !important;
 }
 
 #{$b} .row + .hint,
@@ -1275,4 +1353,41 @@ html > #{$page}[data-dashboard-scope] {
   min-height: 0 !important;
   max-height: 180px !important;
   overflow: auto !important;
+}
+
+// A number needs a short field, not the full column.
+#{$b} input[type="number"] {
+  max-width: 180px !important;
+}
+
+// Saving is the card's main action: the one filled button in it.
+#{$b} :is(button[id^="save-"]:not(#save-temp-block-role-button, #save-investigation-role-button), #simulate-moderation-button):not(:disabled) {
+  border-color: transparent !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+  font-weight: 600 !important;
+}
+
+#{$b} :is(button[id^="save-"]:not(#save-temp-block-role-button, #save-investigation-role-button), #simulate-moderation-button):not(:disabled):hover {
+  background: var(--rf-primary) !important;
+  filter: brightness(1.08);
+}
+
+// A description and the first field under it need room between them.
+#{$b} :is(.hint, .panel-subtitle, .panel-heading) + :is(.field, label:not(.toggle), .row) {
+  margin-top: 14px !important;
+}
+
+// Drop zones: a calm dashed target in the page's own colours.
+#{$b} .ai-dropzone {
+  padding: 18px !important;
+  border: 1px dashed var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: color-mix(in srgb, var(--rf-ink) 3%, transparent) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#{$b} .ai-dropzone:is(:hover, :focus-visible, .is-dragging, .dragover) {
+  border-color: var(--rf-primary) !important;
 }
