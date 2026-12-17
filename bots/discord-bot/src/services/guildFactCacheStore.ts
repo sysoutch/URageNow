@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readJsonFile, writeJsonFile } from "@urage/shared/runtime/jsonFileStore";
 import path from "node:path";
 import { appConfig } from "@urage/server/config/appConfig";
 
@@ -17,29 +17,15 @@ const dataDirectory = path.resolve(appConfig.dataDirectory);
 const storePath = path.join(dataDirectory, "guild-fact-cache.json");
 let guildFactCacheMutationQueue: Promise<unknown> = Promise.resolve();
 
-async function ensureStoreFile(): Promise<void> {
-  await mkdir(dataDirectory, { recursive: true });
-
-  try {
-    await readFile(storePath, "utf8");
-  } catch {
-    const initial: StoredGuildFactCache = { guilds: {} };
-    await writeFile(storePath, JSON.stringify(initial, null, 2), "utf8");
-  }
-}
-
 async function readStore(): Promise<StoredGuildFactCache> {
-  await ensureStoreFile();
-  const raw = await readFile(storePath, "utf8");
-  const parsed = JSON.parse(raw) as Partial<StoredGuildFactCache>;
+  const parsed = await readJsonFile<Partial<StoredGuildFactCache>>(storePath, (): StoredGuildFactCache => ({ guilds: {} }));
   return {
     guilds: parsed.guilds ?? {}
   };
 }
 
 async function writeStore(store: StoredGuildFactCache): Promise<void> {
-  await ensureStoreFile();
-  await writeFile(storePath, JSON.stringify(store, null, 2), "utf8");
+  await writeJsonFile(storePath, store);
 }
 
 export async function getCachedGuildFact(

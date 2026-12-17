@@ -2723,7 +2723,9 @@ installInteractiveShutdownPrompt({
 });
 
 client.once(Events.ClientReady, readyClient => {
-  void discordEventRuntime.handleClientReady(readyClient);
+  void discordEventRuntime.handleClientReady(readyClient).catch(error => {
+    console.error("Discord ready handler failed", error);
+  });
   setInterval(() => {
     void runAutonomousHeartbeatPass().catch(error => {
       console.error("Failed autonomous heartbeat pass", error);
@@ -2737,19 +2739,31 @@ client.once(Events.ClientReady, readyClient => {
 });
 
 client.on(Events.GuildMemberAdd, async member => {
-  await discordEventRuntime.handleGuildMemberAdd(member);
+  // An error in one event must not crash the whole runtime.
+  await discordEventRuntime.handleGuildMemberAdd(member).catch(error => {
+    console.error("Discord GuildMemberAdd handler failed", error);
+  });
 });
 
 client.on(Events.GuildMemberRemove, async member => {
-  await discordEventRuntime.handleGuildMemberRemove(member);
+  // An error in one event must not crash the whole runtime.
+  await discordEventRuntime.handleGuildMemberRemove(member).catch(error => {
+    console.error("Discord GuildMemberRemove handler failed", error);
+  });
 });
 
 client.on(Events.InteractionCreate, async interaction => {
-  await discordEventRuntime.handleInteractionCreate(interaction);
+  // An error in one event must not crash the whole runtime.
+  await discordEventRuntime.handleInteractionCreate(interaction).catch(error => {
+    console.error("Discord InteractionCreate handler failed", error);
+  });
 });
 
 client.on(Events.MessageCreate, async message => {
-  await discordEventRuntime.handleMessageCreate(message);
+  // An error in one event must not crash the whole runtime.
+  await discordEventRuntime.handleMessageCreate(message).catch(error => {
+    console.error("Discord MessageCreate handler failed", error);
+  });
 });
 
 if (!messengerAutostartDisabled && runtimeState.getGlobalDashboardSettings().discordRuntimeAutostart && canStartDiscordRuntime) {

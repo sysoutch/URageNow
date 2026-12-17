@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readJsonFile, writeJsonFile } from "@urage/shared/runtime/jsonFileStore";
 import path from "node:path";
 import { appConfig } from "@urage/server/config/appConfig";
 
@@ -18,29 +18,15 @@ interface StoredUserCache {
 const dataDirectory = path.resolve(appConfig.dataDirectory);
 const storePath = path.join(dataDirectory, "user-cache.json");
 
-async function ensureStoreFile(): Promise<void> {
-  await mkdir(dataDirectory, { recursive: true });
-
-  try {
-    await readFile(storePath, "utf8");
-  } catch {
-    const initial: StoredUserCache = { guilds: {} };
-    await writeFile(storePath, JSON.stringify(initial, null, 2), "utf8");
-  }
-}
-
 async function readStore(): Promise<StoredUserCache> {
-  await ensureStoreFile();
-  const raw = await readFile(storePath, "utf8");
-  const parsed = JSON.parse(raw) as Partial<StoredUserCache>;
+  const parsed = await readJsonFile<Partial<StoredUserCache>>(storePath, (): StoredUserCache => ({ guilds: {} }));
   return {
     guilds: parsed.guilds ?? {}
   };
 }
 
 async function writeStore(store: StoredUserCache): Promise<void> {
-  await ensureStoreFile();
-  await writeFile(storePath, JSON.stringify(store, null, 2), "utf8");
+  await writeJsonFile(storePath, store);
 }
 
 function normalizeCachedUser(input: CachedGuildUser): CachedGuildUser {

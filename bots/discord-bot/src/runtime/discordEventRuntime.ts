@@ -63,8 +63,17 @@ export function createDiscordEventRuntime(input: DiscordEventRuntimeInput) {
   async function handleClientReady(readyClient: { user: { tag: string; }; }) {
     input.runtimeState.recordAction("system", `Logged in as ${readyClient.user.tag}.`);
     console.log(`Node migration bot logged in as ${readyClient.user.tag}`);
-    await input.refreshConfiguredMemberCounters();
-    await input.runAutonomousHeartbeatPass();
+    // A failure here must not take the whole dashboard runtime down with it.
+    try {
+      await input.refreshConfiguredMemberCounters();
+    } catch (error) {
+      console.error("Failed to refresh member counters on ready", error);
+    }
+    try {
+      await input.runAutonomousHeartbeatPass();
+    } catch (error) {
+      console.error("Failed autonomous heartbeat pass on ready", error);
+    }
   }
 
   async function handleGuildMemberAdd(member: any) {

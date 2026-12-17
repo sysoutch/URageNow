@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readJsonFile, writeJsonFile } from "@urage/shared/runtime/jsonFileStore";
 import path from "node:path";
 import type { ImagePool } from "@urage/shared/resourcePools/imagePoolContracts";
 import { appConfig } from "../config/appConfig.js";
@@ -43,20 +43,8 @@ function normalizePool(input: Partial<ImagePool>): ImagePool | null {
   return { id, name, images, createdAt, updatedAt };
 }
 
-async function ensureStoreFile(): Promise<void> {
-  await mkdir(dataDirectory, { recursive: true });
-  try {
-    await readFile(storePath, "utf8");
-  } catch {
-    const initial: StoredImagePools = { pools: [] };
-    await writeFile(storePath, JSON.stringify(initial, null, 2), "utf8");
-  }
-}
-
 async function readStore(): Promise<StoredImagePools> {
-  await ensureStoreFile();
-  const raw = await readFile(storePath, "utf8");
-  const parsed = JSON.parse(raw) as Partial<StoredImagePools>;
+  const parsed = await readJsonFile<Partial<StoredImagePools>>(storePath, (): StoredImagePools => ({ pools: [] }));
   const pools = Array.isArray(parsed.pools)
     ? parsed.pools.map(normalizePool).filter((entry): entry is ImagePool => Boolean(entry))
     : [];
@@ -64,8 +52,7 @@ async function readStore(): Promise<StoredImagePools> {
 }
 
 async function writeStore(store: StoredImagePools): Promise<void> {
-  await ensureStoreFile();
-  await writeFile(storePath, JSON.stringify(store, null, 2), "utf8");
+  await writeJsonFile(storePath, store);
 }
 
 export async function listImagePools(): Promise<ImagePool[]> {

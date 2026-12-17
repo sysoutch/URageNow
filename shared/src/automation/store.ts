@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readJsonFile, writeJsonFile } from "../runtime/jsonFileStore.js";
 import path from "node:path";
 import { dataRoot } from "../runtime/repositoryPaths.js";
 import { normalizeAction, normalizeScheduledAutomation, normalizeTargetMessenger } from "./defaults.js";
@@ -16,20 +16,8 @@ function createId(): string {
   return `${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
 }
 
-async function ensureStoreFile(): Promise<void> {
-  await mkdir(dataDirectory, { recursive: true });
-  try {
-    await readFile(storePath, "utf8");
-  } catch {
-    const initial: StoredAutomations = { scheduled: [], joinFollowUps: [] };
-    await writeFile(storePath, JSON.stringify(initial, null, 2), "utf8");
-  }
-}
-
 async function readStore(): Promise<StoredAutomations> {
-  await ensureStoreFile();
-  const raw = await readFile(storePath, "utf8");
-  const parsed = JSON.parse(raw) as Partial<StoredAutomations>;
+  const parsed = await readJsonFile<Partial<StoredAutomations>>(storePath, (): StoredAutomations => ({ scheduled: [], joinFollowUps: [] }));
   return {
     scheduled: parsed.scheduled ?? [],
     joinFollowUps: parsed.joinFollowUps ?? []
@@ -37,8 +25,7 @@ async function readStore(): Promise<StoredAutomations> {
 }
 
 async function writeStore(store: StoredAutomations): Promise<void> {
-  await ensureStoreFile();
-  await writeFile(storePath, JSON.stringify(store, null, 2), "utf8");
+  await writeJsonFile(storePath, store);
 }
 
 export async function listScheduledAutomations(guildId: string): Promise<ScheduledAutomation[]> {
