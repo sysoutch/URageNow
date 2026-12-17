@@ -30,7 +30,13 @@ $b: '#{$page} .bots-host';
 $switch-off: color-mix(in srgb, var(--rf-ink) 22%, transparent);
 
 // Beats the studio-shell gradient (body[data-dashboard-theme]:is(.view-…)).
+// The page inherits the Studio's view-dashboard-active body rules, which pin
+// the body to the window with overflow hidden: the wheel could not scroll it.
 html > #{$page}[data-dashboard-scope] {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
   background: var(--editor-bg, #0e0f11) !important;
   color: var(--rf-ink);
   font-size: var(--rf-font-size-body);
@@ -38,8 +44,15 @@ html > #{$page}[data-dashboard-scope] {
 
 #{$b} {
   max-width: none !important;
+  --bots-gutter: 28px;
   margin: 0 !important;
-  padding: 20px 28px 40px !important;
+  padding: 0 var(--bots-gutter) 40px !important;
+}
+
+@media (max-width: 700px) {
+  #{$b} {
+    --bots-gutter: 14px;
+  }
 }
 
 // Header: logo, name and status on the left, runtime controls on the right.
@@ -674,7 +687,7 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 // Breathing room between a control and the next field label.
-#{$b} :is(.panel-card, .field) > label:not(:first-child),
+#{$b} :is(.panel-card, .field) > label:not(:first-child):not(.toggle),
 #{$b} .panel-card > :is(.row, textarea, select, input, .hint) + :is(label, .field) {
   display: block !important;
   margin-top: 14px !important;
@@ -936,9 +949,23 @@ html > #{$page}[data-dashboard-scope] {
   gap: 8px !important;
 }
 
-#{$b} .dm-conversation-list:empty,
-#{$b} .list:empty {
+#{$b} .dm-conversation-list:empty {
   display: none !important;
+}
+
+// An empty list says so instead of leaving its heading hanging.
+#{$b} .list:empty {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px dashed var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+}
+
+#{$b} .list:empty::before {
+  content: "Nothing here yet.";
+  color: var(--rf-ink-3);
+  font-size: 12.5px;
 }
 
 #{$b} .dm-conversation-card,
@@ -1024,7 +1051,7 @@ html > #{$page}[data-dashboard-scope] {
   #{$b} [data-view-panel="messaging"] .chat-workspace {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    grid-template-rows: auto auto 1fr !important;
+    grid-template-rows: auto auto auto auto 1fr !important;
     align-items: start !important;
     gap: 12px !important;
   }
@@ -1057,7 +1084,13 @@ html > #{$page}[data-dashboard-scope] {
 
   #{$b} [data-view-panel="messaging"] .chat-workspace > .chat-composer-card {
     grid-column: 2 !important;
-    grid-row: 2 / span 2 !important;
+    grid-row: 2 / span 4 !important;
+  }
+
+  // The status log sits under the left column, not below the composer.
+  #{$b} [data-view-panel="messaging"] .chat-workspace > .chat-status-card {
+    grid-column: 1 !important;
+    grid-row: 4 !important;
   }
 
   // Telegram, Matrix, WhatsApp: the panels sit side by side.
@@ -1088,31 +1121,6 @@ html > #{$page}[data-dashboard-scope] {
   max-width: none !important;
 }
 
-// The two longest cards span the row and split into two columns.
-@media (min-width: 1400px) {
-  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) {
-    grid-column: 1 / -1 !important;
-    columns: 2;
-    column-gap: 48px;
-  }
-
-  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > :first-child {
-    column-span: all;
-  }
-
-  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > :is(.toggle, .row, .hint, .field) {
-    break-inside: avoid;
-  }
-
-  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > h3 {
-    break-after: avoid;
-  }
-
-  #{$b} :is([data-subview-panel="moderation-rules"], .guild-card:has(#bot-mode-select)) > .field:has(> label.toggle ~ label.toggle ~ label.toggle ~ label.toggle) {
-    break-inside: auto;
-  }
-}
-
 // Switch rows keep the label left and the switch right, whatever the markup.
 #{$b} label.toggle:has(> input[type="checkbox"]) {
   display: flex !important;
@@ -1121,4 +1129,150 @@ html > #{$page}[data-dashboard-scope] {
   width: 100% !important;
   border-bottom: 1px solid var(--rf-line) !important;
   padding: 6px 0 !important;
+}
+
+
+// Header and tabs stay pinned while the page scrolls.
+#{$b} .bots-host-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 calc(var(--bots-gutter) * -1) 16px;
+  padding: 16px var(--bots-gutter) 0;
+  border-bottom: 1px solid var(--rf-line);
+  background: var(--editor-bg, #0e0f11);
+}
+
+#{$b} .bots-host-top .bots-host-header {
+  margin-bottom: 12px !important;
+}
+
+#{$b} .bots-host-top .bots-host-notice:empty {
+  display: none !important;
+}
+
+#{$b} .bots-host-top .bots-workspace-tabs {
+  margin: 0 0 12px !important;
+}
+
+// Long settings cards: one card, one save button, titled sections in columns.
+#{$b} .bots-form-card {
+  grid-column: 1 / -1 !important;
+}
+
+#{$b} .bots-form-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+
+#{$b} .bots-form-card-head .hint {
+  max-width: 72ch;
+  margin: 2px 0 0 !important;
+}
+
+#{$b} .bots-form-card-head > button {
+  border-color: transparent !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+  font-weight: 600 !important;
+}
+
+#{$b} .bots-form-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+#{$b} .bots-form-section {
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-bench);
+  background: color-mix(in srgb, var(--rf-ink) 2%, transparent);
+}
+
+#{$b} .bots-form-section-wide {
+  grid-column: 1 / -1;
+}
+
+#{$b} .bots-form-section > h4 {
+  margin: 0 0 2px !important;
+  font-size: 14px !important;
+}
+
+#{$b} .bots-form-section-copy {
+  margin: 0 0 10px !important;
+}
+
+#{$b} .bots-form-section > :is(.field, .toggle, .row, .hint):first-of-type,
+#{$b} .bots-form-section > h4 + :is(.field, .toggle) {
+  margin-top: 6px !important;
+}
+
+// "Current value" fields: label left, value right, the buttons right below.
+#{$b} .field:has(> label + .chip:last-child) {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 12px 0 6px !important;
+}
+
+#{$b} .field:has(> label + .chip:last-child) > label {
+  margin: 0 !important;
+}
+
+#{$b} .field:has(> label + .chip:last-child) > .chip {
+  display: inline-flex !important;
+  width: auto !important;
+  min-height: 22px !important;
+  padding: 0 9px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 999px !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  text-align: right;
+}
+
+#{$b} .field:has(> label + .chip:last-child) + .row {
+  margin-top: 0 !important;
+}
+
+#{$b} .field:has(> label + .chip:last-child) + .row > button {
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+}
+
+#{$b} .row + .hint,
+#{$b} .field + .hint {
+  margin-top: 6px !important;
+}
+
+#{$b} .hint {
+  margin-bottom: 4px !important;
+}
+
+// Breathing room before a new field that follows a switch, a button row or a hint.
+#{$b} :is(.toggle, .row, .hint) + :is(.field, label:not(.toggle)) {
+  margin-top: 14px !important;
+}
+
+// On small windows the header and tabs take too much room to pin.
+@media (max-width: 700px), (max-height: 560px) {
+  #{$b} .bots-host-top {
+    position: static;
+  }
+}
+
+// The messaging status log is a short line, not a big box.
+#{$b} .chat-status-card .messaging-output {
+  min-height: 0 !important;
+  max-height: 180px !important;
+  overflow: auto !important;
 }

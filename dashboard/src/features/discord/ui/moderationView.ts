@@ -14,8 +14,15 @@ export function renderDashboardModerationView(): string {
           <button class="ghost" type="button" data-subview="moderation-log">Log</button>
         </div>
         <div class="content-grid two-up">
-          <article class="panel-card" data-subview-panel="moderation-rules">
-            <h3>Anti-Spam Rules</h3>
+          <article class="panel-card bots-form-card" data-subview-panel="moderation-rules">
+            <div class="bots-form-card-head">
+              <h3>Moderation rules</h3>
+              <button id="save-anti-spam-button">Save Anti-Spam Settings</button>
+            </div>
+            <div class="bots-form-sections">
+            <section class="bots-form-section">
+              <h4>Spam filter</h4>
+              <p class="bots-form-section-copy">Text rules, link wildcards and the timeout for repeat posts.</p>
             <div class="toggle">
               <span>Feature enabled</span>
               <input id="anti-spam-enabled" type="checkbox" checked>
@@ -37,6 +44,18 @@ export function renderDashboardModerationView(): string {
               <textarea id="anti-spam-link-rules" placeholder="One wildcard per line&#10;discord.gg/*&#10;*.example-scamsite.com/*"></textarea>
             </div>
             <div class="field">
+              <label for="anti-spam-window-seconds">Duplicate Window (seconds)</label>
+              <input id="anti-spam-window-seconds" type="number" min="5" step="5">
+            </div>
+            <div class="field">
+              <label for="anti-spam-timeout-minutes">Timeout Length (minutes)</label>
+              <input id="anti-spam-timeout-minutes" type="number" min="1" step="1">
+            </div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Image scanning</h4>
+              <p class="bots-form-section-copy">Which channels are scanned with Llava and what counts as a bad image.</p>
+            <div class="field">
               <label>Every-Image Scan Channels</label>
               <div class="chip" id="anti-spam-image-scan-channel-chip">Disabled</div>
             </div>
@@ -46,6 +65,76 @@ export function renderDashboardModerationView(): string {
               <button class="secondary" id="anti-spam-clear-image-channel-button">Clear All</button>
             </div>
             <div class="hint">Every image posted in any listed channel will be checked with Llava.</div>
+            <div class="field">
+              <label>Flagged Image Categories</label>
+              <div class="toggle">
+                <span>Generic spam / scam</span>
+                <input id="anti-spam-image-flag-spam" type="checkbox" checked>
+              </div>
+              <div class="toggle">
+                <span>NSFW</span>
+                <input id="anti-spam-image-flag-nsfw" type="checkbox" checked>
+              </div>
+              <div class="toggle">
+                <span>Crypto spam</span>
+                <input id="anti-spam-image-flag-crypto-spam" type="checkbox" checked>
+              </div>
+              <div class="toggle">
+                <span>Crypto imagery</span>
+                <input id="anti-spam-image-flag-crypto-image" type="checkbox" checked>
+              </div>
+            </div>
+            <div class="toggle">
+              <span>Temporary image hold with temp block role</span>
+              <input id="anti-spam-temp-hold-enabled" type="checkbox">
+            </div>
+            <div class="field">
+              <label for="anti-spam-temp-hold-seconds">Temporary Hold (seconds)</label>
+              <input id="anti-spam-temp-hold-seconds" type="number" min="0" step="1">
+            </div>
+            <div class="hint">When enabled, monitored image posts immediately get the temp block role, then lose it after the minimum hold window and a safe Llava result. Flagged posts can escalate into the investigation role.</div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Image hold and investigation roles</h4>
+            <div class="field">
+              <label for="temp-block-role-select">Temporary Image Block Role</label>
+              <select id="temp-block-role-select"></select>
+            </div>
+            <div class="field">
+              <label>Current Temporary Image Block Role</label>
+              <div class="chip" id="temp-block-role-chip">Disabled</div>
+            </div>
+            <div class="field">
+              <label for="temp-block-role-name">New Temp Role Name</label>
+              <input id="temp-block-role-name" placeholder="Discrod Temp Image Block">
+            </div>
+            <div class="row">
+              <button id="save-temp-block-role-button">Use Selected Temp Role</button>
+              <button class="secondary" id="create-temp-block-role-button">Create Temp Role</button>
+              <button class="secondary" id="clear-temp-block-role-button">Clear Temp Role</button>
+            </div>
+            <div class="hint">This role still allows text chat, but the bot and channel permissions will block image attachments and link previews while a scan is pending.</div>
+            <div class="field">
+              <label for="investigation-role-select">Investigation Role</label>
+              <select id="investigation-role-select"></select>
+            </div>
+            <div class="field">
+              <label>Current Investigation Role</label>
+              <div class="chip" id="investigation-role-chip">Disabled</div>
+            </div>
+            <div class="field">
+              <label for="investigation-role-name">New Role Name</label>
+              <input id="investigation-role-name" placeholder="Discrod Investigation">
+            </div>
+            <div class="row">
+              <button id="save-investigation-role-button">Use Selected Role</button>
+              <button class="secondary" id="create-investigation-role-button">Create Role</button>
+              <button class="secondary" id="clear-investigation-role-button">Clear Role</button>
+            </div>
+            <div class="hint">Confirmed scam-image cases can move the member into this role. It should block normal messaging.</div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Exceptions and alerts</h4>
             <div class="field">
               <label>Excluded Channels</label>
               <div class="chip" id="anti-spam-excluded-channel-chip">Disabled</div>
@@ -79,7 +168,10 @@ export function renderDashboardModerationView(): string {
               <button class="secondary" id="anti-spam-clear-alert-channel-button">Disable Alert Channel</button>
             </div>
             <div class="hint">Flagged moderation events can post a copy of the message and image links there.</div>
-            <h3 style="margin-top: 18px;">Honeypot Channel</h3>
+            </section>
+            <section class="bots-form-section">
+              <h4>Honeypot</h4>
+              <p class="bots-form-section-copy">A trap channel: anyone who posts there is stopped at once.</p>
             <div class="toggle">
               <span>Feature enabled</span>
               <input id="honeypot-enabled" type="checkbox">
@@ -124,6 +216,17 @@ export function renderDashboardModerationView(): string {
               <input id="honeypot-remove-message" type="checkbox" checked>
             </div>
             <div class="field">
+              <label>Backup Channel</label>
+              <div class="chip" id="honeypot-backup-channel-chip">Disabled</div>
+            </div>
+            <div class="row">
+              <button id="honeypot-set-backup-channel-button">Use Selected Channel</button>
+              <button class="secondary" id="honeypot-clear-backup-channel-button">Clear Backup</button>
+            </div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Protected and whitelisted</h4>
+            <div class="field">
               <label>Protected Roles</label>
               <div class="chip" id="protected-roles-chip">Discord permissions only</div>
             </div>
@@ -165,14 +268,10 @@ export function renderDashboardModerationView(): string {
               <button class="secondary" id="honeypot-clear-excluded-roles-button">Clear Roles</button>
             </div>
             <div class="hint">Whitelisted channels and roles bypass honeypot actions and DMs.</div>
-            <div class="field">
-              <label>Backup Channel</label>
-              <div class="chip" id="honeypot-backup-channel-chip">Disabled</div>
-            </div>
-            <div class="row">
-              <button id="honeypot-set-backup-channel-button">Use Selected Channel</button>
-              <button class="secondary" id="honeypot-clear-backup-channel-button">Clear Backup</button>
-            </div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Verification</h4>
+              <p class="bots-form-section-copy">How a stopped member can prove they are human, and what happens if they do not.</p>
             <div class="toggle">
               <span>DM user with verification button</span>
               <input id="honeypot-dm-enabled" type="checkbox" checked>
@@ -211,79 +310,8 @@ export function renderDashboardModerationView(): string {
               </select>
             </div>
             <div class="hint">Verification reversals only apply to actions Discord can undo automatically, so kick cases can notify staff but cannot restore the member on their own.</div>
-            <div class="field">
-              <label for="investigation-role-select">Investigation Role</label>
-              <select id="investigation-role-select"></select>
+            </section>
             </div>
-            <div class="field">
-              <label>Current Investigation Role</label>
-              <div class="chip" id="investigation-role-chip">Disabled</div>
-            </div>
-            <div class="field">
-              <label for="investigation-role-name">New Role Name</label>
-              <input id="investigation-role-name" placeholder="Discrod Investigation">
-            </div>
-            <div class="row">
-              <button id="save-investigation-role-button">Use Selected Role</button>
-              <button class="secondary" id="create-investigation-role-button">Create Role</button>
-              <button class="secondary" id="clear-investigation-role-button">Clear Role</button>
-            </div>
-            <div class="hint">Confirmed scam-image cases can move the member into this role. It should block normal messaging.</div>
-            <div class="field">
-              <label for="temp-block-role-select">Temporary Image Block Role</label>
-              <select id="temp-block-role-select"></select>
-            </div>
-            <div class="field">
-              <label>Current Temporary Image Block Role</label>
-              <div class="chip" id="temp-block-role-chip">Disabled</div>
-            </div>
-            <div class="field">
-              <label for="temp-block-role-name">New Temp Role Name</label>
-              <input id="temp-block-role-name" placeholder="Discrod Temp Image Block">
-            </div>
-            <div class="row">
-              <button id="save-temp-block-role-button">Use Selected Temp Role</button>
-              <button class="secondary" id="create-temp-block-role-button">Create Temp Role</button>
-              <button class="secondary" id="clear-temp-block-role-button">Clear Temp Role</button>
-            </div>
-            <div class="hint">This role still allows text chat, but the bot and channel permissions will block image attachments and link previews while a scan is pending.</div>
-            <div class="toggle" style="margin-top: 14px;">
-              <span>Temporary image hold with temp block role</span>
-              <input id="anti-spam-temp-hold-enabled" type="checkbox">
-            </div>
-            <div class="field">
-              <label for="anti-spam-temp-hold-seconds">Temporary Hold (seconds)</label>
-              <input id="anti-spam-temp-hold-seconds" type="number" min="0" step="1">
-            </div>
-            <div class="hint">When enabled, monitored image posts immediately get the temp block role, then lose it after the minimum hold window and a safe Llava result. Flagged posts can escalate into the investigation role.</div>
-            <div class="field">
-              <label>Flagged Image Categories</label>
-              <div class="toggle">
-                <span>Generic spam / scam</span>
-                <input id="anti-spam-image-flag-spam" type="checkbox" checked>
-              </div>
-              <div class="toggle">
-                <span>NSFW</span>
-                <input id="anti-spam-image-flag-nsfw" type="checkbox" checked>
-              </div>
-              <div class="toggle">
-                <span>Crypto spam</span>
-                <input id="anti-spam-image-flag-crypto-spam" type="checkbox" checked>
-              </div>
-              <div class="toggle">
-                <span>Crypto imagery</span>
-                <input id="anti-spam-image-flag-crypto-image" type="checkbox" checked>
-              </div>
-            </div>
-            <div class="field">
-              <label for="anti-spam-window-seconds">Duplicate Window (seconds)</label>
-              <input id="anti-spam-window-seconds" type="number" min="5" step="5">
-            </div>
-            <div class="field">
-              <label for="anti-spam-timeout-minutes">Timeout Length (minutes)</label>
-              <input id="anti-spam-timeout-minutes" type="number" min="1" step="1">
-            </div>
-            <button id="save-anti-spam-button">Save Anti-Spam Settings</button>
           </article>
 
           <article class="panel-card" data-subview-panel="moderation-simulator">

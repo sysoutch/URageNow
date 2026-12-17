@@ -1,8 +1,16 @@
 export function renderDashboardGuildBotPanels(): string {
   return `
-          <article class="panel-card guild-card" data-subview-panel="guild-bot">
-            <h3>Bot Mode</h3>
+          <article class="panel-card guild-card bots-form-card" data-subview-panel="guild-bot">
+            <div class="bots-form-card-head">
+              <div>
+                <h3>Bot Mode</h3>
             <div class="hint">Choose how Discrod behaves in this server. "Act on user behalf" stays a safe proxy mode, not real user-account impersonation.</div>
+              </div>
+              <button id="save-bot-mode-button">Save Server Bot Mode</button>
+            </div>
+            <div class="bots-form-sections">
+            <section class="bots-form-section">
+              <h4>Mode</h4>
             <div class="field">
               <label for="bot-mode-select">Server Bot Mode</label>
               <select id="bot-mode-select">
@@ -39,6 +47,9 @@ export function renderDashboardGuildBotPanels(): string {
               <span>Autonomous reply to mentions</span>
               <input id="autonomous-reply-to-mentions" type="checkbox">
             </div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Image pools and media actions</h4>
             <div class="field">
               <label>Verified Image Pool Roles</label>
               <div class="chip" id="image-pool-verified-roles-chip">Admins only</div>
@@ -73,8 +84,10 @@ export function renderDashboardGuildBotPanels(): string {
 ]'></textarea>
               <div class="hint">Rules define which channel, role, or user uploads should offer image/model actions and where results are posted back.</div>
             </div>
+            </section>
+            <section class="bots-form-section">
+              <h4>Chat safety</h4>
             <div class="field">
-              <label>Safety</label>
               <label class="toggle compact-toggle">
                 <span>Require mention or reply</span>
                 <input id="bot-safety-require-mention" type="checkbox">
@@ -108,8 +121,11 @@ export function renderDashboardGuildBotPanels(): string {
                 <input id="bot-safety-promotion-suggestions" type="checkbox">
               </label>
             </div>
+            </section>
+            <section class="bots-form-section bots-form-section-wide">
+              <h4>Self-task permissions</h4>
+              <p class="bots-form-section-copy">What the bot may do on its own when a task is triggered.</p>
             <div class="field">
-              <label>Rod Self Task Safety</label>
               <label class="toggle compact-toggle">
                 <span>Dry run only</span>
                 <input id="self-task-dry-run-only" type="checkbox">
@@ -235,8 +251,9 @@ export function renderDashboardGuildBotPanels(): string {
                 <input data-self-task-action="explain_channel_permissions" type="checkbox" checked>
               </label>
             </div>
+            </section>
+            </div>
             <div class="hint">This saves server-wide bot behavior and self-task safety only. Channel chat mode is separate below and is saved per selected channel.</div>
-            <button id="save-bot-mode-button">Save Server Bot Mode</button>
           </article>
 
           <article class="panel-card guild-card" data-subview-panel="guild-bot">

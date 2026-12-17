@@ -51,10 +51,12 @@ html[data-embedded="true"] .bots-host-nav { display: none; }
 }
 </style></head>
 <body class="messenger-discord view-dashboard-active" data-dashboard-scope="bots"><main class="bots-host" id="dashboard-app">
+<div class="bots-host-top">
 <header class="bots-host-header"><div class="bots-host-identity"><img class="bots-host-logo" id="bots-host-logo" src="/assets/messengers/discord/logo.svg" alt="" width="40" height="40"><div class="bots-host-heading"><div class="bots-host-title-row"><h1 id="bots-host-title">Discord</h1><span class="bots-host-status is-stopped" id="bots-host-status" role="status">Stopped</span></div><p id="bots-host-subtitle">Servers, channels and bot runtime</p></div></div><div class="row bots-host-controls"><button id="bots-start" type="button">Start</button><button id="bots-stop" class="secondary" type="button">Stop</button><button id="bots-restart" class="secondary" type="button">Restart</button><button id="bots-refresh" class="secondary" type="button">Refresh</button></div></header>
 <nav class="bots-host-nav" aria-label="Bot dashboards"><button type="button" data-bot="discord" class="active">Discord</button><button type="button" data-bot="telegram">Telegram</button><button type="button" data-bot="matrix">Matrix</button><button type="button" data-bot="whatsapp">WhatsApp</button></nav>
 <p id="bots-notice" class="bots-host-notice" role="status" aria-live="polite"></p>
 <nav class="dashboard-tabs bots-workspace-tabs" aria-label="Bot workspace"><button class="ghost active" data-bots-view="dashboard" type="button">Overview</button><button class="ghost" data-bots-view="messaging" data-discord-only="true" type="button">Messages</button><button class="ghost" data-bots-view="messenger" data-non-discord-only="true" type="button">Messages</button><button class="ghost" data-bots-view="guild" data-discord-only="true" type="button">Guild</button><button class="ghost" data-bots-view="moderation" data-discord-only="true" type="button">Moderation</button><button class="ghost" data-bots-view="games" data-discord-only="true" type="button">Games</button><button class="ghost" data-bots-view="automation" type="button">Automation</button><button class="ghost" data-bots-view="activity" type="button">Activity</button></nav>
+</div>
 ${renderDashboardMessengerDashboardView()}
 ${renderDashboardMessengerView()}
 ${renderDashboardMessagingView()}
