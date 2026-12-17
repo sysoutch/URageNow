@@ -55,13 +55,17 @@
   function renderSnapshot() {
     const runtime = state.snapshot.runtimes.find(item => item.messenger === state.messenger);
     const status = runtime?.status || "stopped";
-    byId("messenger-dashboard-runtime-state").textContent = status;
+    const runtimeState = byId("messenger-dashboard-runtime-state");
+    runtimeState.textContent = status;
+    runtimeState.className = `messenger-dashboard-runtime-state is-${status}`;
     byId("messenger-dashboard-runtime-meta").textContent = runtime?.message || "Runtime is not connected.";
     byId("messenger-dashboard-bot-name").textContent = runtime?.label || names[state.messenger];
     byId("messenger-dashboard-bot-id").textContent = runtime?.pid ? `PID ${runtime.pid}` : "No process";
     byId("messenger-dashboard-connected-since").textContent = runtime?.startedAt || "Not connected";
     byId("messenger-dashboard-permissions").textContent = runtime?.configured ? "Configured" : "Credentials needed";
-    byId("messenger-dashboard-enabled-pill").textContent = status;
+    const statusPill = byId("messenger-dashboard-enabled-pill");
+    statusPill.textContent = status === "running" ? "Running" : status;
+    statusPill.className = `messenger-dashboard-enabled is-${status}`;
     byId("messenger-dashboard-quick-runtime-button").textContent = status === "running" ? "Stop Messenger" : "Start Messenger";
     byId("bots-start").disabled = status === "running" || status === "starting";
     byId("bots-stop").disabled = status === "stopped" || status === "stopping";
@@ -182,6 +186,8 @@
     let host;
     try { host = window.parent !== window ? window.parent.document : null; } catch { host = null; }
     if (!host) return;
+    // Studio already lists the messengers in its rail and switcher column.
+    document.documentElement.dataset.embedded = "true";
     const apply = () => {
       const theme = host.body.getAttribute("data-dashboard-theme");
       if (theme) document.body.setAttribute("data-dashboard-theme", theme);

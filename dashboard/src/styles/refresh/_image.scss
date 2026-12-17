@@ -200,15 +200,6 @@ $scope: "body.view-ai-active #image-studio-card.ai-detail-card.panel-card";
     font-weight: 600 !important;
   }
 
-  // "Send to" is a menu, not the view's primary action: keep it neutral.
-  #image-send-menu-toggle:not(:disabled) {
-    border: 1px solid var(--rf-line-strong) !important;
-    background: transparent !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    color: var(--rf-ink) !important;
-  }
-
   .image-filmstrip > article {
     border: 1px solid var(--rf-line) !important;
     border-radius: var(--rf-radius-control) !important;

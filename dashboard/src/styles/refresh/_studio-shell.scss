@@ -323,7 +323,7 @@ $scope: "body.view-ai-active :is(#{$cards}).ai-detail-card.panel-card";
 }
 
 // The one filled button per studio: Generate.
-#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button) {
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button, #speech-tts-button, #speech-stt-button, #speech-sts-button) {
   min-height: 42px !important;
   border: 0 !important;
   border-radius: var(--rf-radius-bench) !important;
@@ -336,17 +336,17 @@ $scope: "body.view-ai-active :is(#{$cards}).ai-detail-card.panel-card";
   opacity: 1 !important;
 }
 
-#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button):not(:disabled):hover {
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button, #speech-tts-button, #speech-stt-button, #speech-sts-button):not(:disabled):hover {
   filter: brightness(1.08);
 }
 
-#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button):disabled {
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button, #speech-tts-button, #speech-stt-button, #speech-sts-button):disabled {
   background: color-mix(in srgb, var(--rf-primary) 30%, var(--rf-surface)) !important;
   color: var(--rf-ink-2) !important;
   cursor: not-allowed !important;
 }
 
-#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button) :is(i, .button-icon, span) {
+#{$scope} :is(#generate-image-button, #generate-model3d-button, #generate-audio-button, #generate-music-button, #generate-video-button, #speech-tts-button, #speech-stt-button, #speech-sts-button) :is(i, .button-icon, span) {
   color: inherit !important;
 }
 

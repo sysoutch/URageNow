@@ -2976,7 +2976,10 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <span>Voice</span>
                     <select id="speech-tts-speaker" disabled><option value="">Loading voices from ComfyUI...</option></select>
                   </label>
-                  <input id="speech-tts-speed" type="number" min="0.5" max="2" step="0.1" value="1.0" placeholder="1.0">
+                  <label class="field">
+                    <span>Speed</span>
+                    <input id="speech-tts-speed" type="number" min="0.5" max="2" step="0.1" value="1.0" placeholder="1.0">
+                  </label>
                 </div>
                 <div class="field hidden" id="speech-tts-voice-clone-file-field">
                   <label for="speech-tts-voice-clone-file">Reference Audio</label>
@@ -3007,7 +3010,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <button class="secondary mini-button" id="speech-stt-refresh-mics-button" type="button">Refresh Mics</button>
                   </div>
                   <div class="row audio-mic-capture-row">
-                    <select id="speech-stt-mic-device"></select>
+                    <select id="speech-stt-mic-device" aria-label="Microphone"></select>
                     <button class="secondary" id="speech-stt-record-button" type="button">Record Mic</button>
                     <button class="secondary hidden" id="speech-stt-stop-button" type="button">Stop</button>
                   </div>
@@ -3052,7 +3055,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <button class="secondary mini-button" id="speech-sts-refresh-mics-button" type="button">Refresh Mics</button>
                   </div>
                   <div class="row audio-mic-capture-row">
-                    <select id="speech-sts-mic-device"></select>
+                    <select id="speech-sts-mic-device" aria-label="Microphone"></select>
                     <button class="secondary" id="speech-sts-record-button" type="button">Record Mic</button>
                     <button class="secondary hidden" id="speech-sts-stop-button" type="button">Stop</button>
                   </div>
@@ -3060,10 +3063,16 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 </div>
                 <input id="speech-sts-file" type="file" accept="audio/*,video/*">
                 <div class="row">
-                  <input id="speech-sts-speaker" placeholder="Speaker (for example am_puck)">
-                  <input id="speech-sts-speed" type="number" min="0.5" max="2" step="0.1" value="0.9" placeholder="0.9">
-                  <button id="speech-sts-button" type="button">Generate STS</button>
+                  <label class="field">
+                    <span>Speaker</span>
+                    <input id="speech-sts-speaker" placeholder="For example am_puck">
+                  </label>
+                  <label class="field">
+                    <span>Speed</span>
+                    <input id="speech-sts-speed" type="number" min="0.5" max="2" step="0.1" value="0.9" placeholder="0.9">
+                  </label>
                 </div>
+                <button id="speech-sts-button" type="button">Generate STS</button>
                 <audio id="speech-sts-preview" controls style="width: 100%;"></audio>
                 <div class="output simulation-output" id="speech-sts-output">No speech-to-speech run yet.</div>
               </div>

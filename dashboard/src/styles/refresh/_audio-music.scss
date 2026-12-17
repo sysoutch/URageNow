@@ -1,0 +1,160 @@
+@use "tokens" as rf;
+
+// Audio and Music Studio: one form column, so it gets the page padding the
+// other studios get from their left column. Generate stays pinned at the
+// bottom of the form, after the settings it uses.
+
+$scope: "body.view-ai-active :is(#audio-studio-card, #music-studio-card).ai-detail-card.panel-card";
+
+// Flat card background, the same as the other studios (no glow behind the header).
+#{$scope} {
+  background: var(--editor-bg, var(--rf-surface)) !important;
+  background-image: none !important;
+}
+
+// Mode tabs (SFX, TTS, STT, STS) sit under the header, aligned with the form.
+#{$scope} > .workspace-tabs-new {
+  width: fit-content !important;
+  margin: var(--rf-space-3) var(--rf-space-6) 0 !important;
+}
+
+#{$scope} :is(.audio-studio-main, .music-studio-main) {
+  padding: 0 var(--rf-space-6) 0 var(--rf-space-6) !important;
+}
+
+// Bootstrap rows add negative side margins that push buttons past the form edge.
+#{$scope} :is(.audio-studio-main, .music-studio-main) .row {
+  --bs-gutter-x: 0;
+  margin-inline: 0 !important;
+}
+
+// Secondary helpers ("Let LLM think about…") are normal-width buttons.
+#{$scope} .music-llm-action-row {
+  justify-content: flex-start !important;
+}
+
+#{$scope} .music-llm-action-row > button {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+// Audio: the side field (prompt text source) sizes to its content.
+#{$scope} .audio-studio-prompt-card > .field {
+  align-content: start !important;
+}
+
+#{$scope} .audio-studio-prompt-card > .field > label {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+#{$scope} #audiogen-prompt-text-file {
+  height: 40px !important;
+  min-height: 40px !important;
+}
+
+// Quick prompt presets: a row of chips instead of stacked full-width bars.
+#{$scope} .studio-field-preset-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#{$scope} .studio-field-preset-strip > button {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+// Generate (and Reset) move to the end of the form and stay in view.
+#{$scope} .audio-studio-prompt-card > .studio-field-preset-strip {
+  grid-column: 1 / -1 !important;
+  order: 8;
+}
+
+#{$scope} .audio-studio-prompt-card > .audio-option-row {
+  order: 7;
+}
+
+#{$scope} :is(.audio-studio-prompt-card > .audio-action-stack, .music-prompt-card > .studio-component-toolbar) {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 5 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  grid-column: 1 / -1 !important;
+  order: 20;
+  gap: var(--rf-space-2) !important;
+  width: auto !important;
+  margin: var(--rf-space-2) 0 0 !important;
+  padding: var(--rf-space-3) 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  background: var(--editor-bg, var(--rf-surface)) !important;
+}
+
+#{$scope} :is(#generate-audio-button, #generate-music-button) {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: 42px !important;
+}
+
+#{$scope} #reset-audio-form-button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 42px !important;
+  min-height: 42px !important;
+}
+
+// Recent clips: a quiet tile with a speaker or note icon instead of a
+// bright gradient blob with "AUD" / "MUS" written on it.
+#{$scope} :is(.audio-filmstrip, .music-filmstrip) > article {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: var(--rf-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#{$scope} :is(.audio-filmstrip, .music-filmstrip) > article.selected {
+  border-color: var(--rf-workflow) !important;
+  box-shadow: 0 0 0 1px var(--rf-workflow) !important;
+}
+
+#{$scope} :is(.audio-filmstrip, .music-filmstrip) > article > span:first-child {
+  display: grid !important;
+  place-items: center !important;
+  border-radius: calc(var(--rf-radius-control) - 1px) !important;
+  background: var(--rf-surface-raised) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+#{$scope} :is(.audio-filmstrip, .music-filmstrip) > article > span:first-child::before {
+  color: color-mix(in srgb, var(--rf-workflow) 80%, var(--rf-ink-2)) !important;
+  font-family: "bootstrap-icons" !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+
+#{$scope} .audio-filmstrip > article > span:first-child::before {
+  content: "\f611";
+}
+
+#{$scope} .music-filmstrip > article > span:first-child::before {
+  content: "\f49e";
+}
+
+#{$scope} :is(.audio-filmstrip, .music-filmstrip) > article > strong {
+  color: var(--rf-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+#{$scope} :is(.audio-filmstrip, .music-filmstrip) > article > small {
+  color: var(--rf-ink-3) !important;
+  font-size: 11px !important;
+}

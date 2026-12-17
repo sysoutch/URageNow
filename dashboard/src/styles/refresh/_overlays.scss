@@ -1,0 +1,59 @@
+// Settings-style overlays (Resources, Skills): give list columns room for
+// their names and actions instead of clipping them.
+
+.resources-overlay .settings-overlay-grid.resources-overlay-grid {
+  grid-template-columns: minmax(340px, 380px) minmax(0, 1fr) !important;
+}
+
+.resources-overlay .overlay-manager-section-heading {
+  grid-template-columns: minmax(0, 1fr) !important;
+  row-gap: 2px !important;
+}
+
+.resources-overlay .overlay-manager-section-heading > * {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.resources-overlay .automation-source-actions.row {
+  grid-template-columns: repeat(3, minmax(max-content, 1fr)) !important;
+  gap: 6px !important;
+}
+
+.resources-overlay .automation-source-actions .mini-button {
+  padding-inline: 10px !important;
+  white-space: nowrap !important;
+}
+
+.resources-overlay .resources-source-list,
+.skills-overlay .list {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--rf-ink) 20%, transparent) transparent;
+}
+
+// Backdrop: dim the app behind an overlay instead of flooding it with an
+// opaque theme colour, and keep the panel itself neutral.
+.runtime-overlay > .runtime-overlay-backdrop.runtime-overlay-backdrop {
+  background: rgba(4, 6, 9, .68) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.runtime-overlay > .runtime-overlay-panel.runtime-overlay-panel {
+  border-color: var(--rf-line-strong) !important;
+  background: var(--editor-bg, #111214) !important;
+  background-image: none !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .5) !important;
+}
+
+// Console: the label sits on its output box, and the history list is flat.
+.console-overlay .console-detail-block {
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  gap: 6px !important;
+}
+
+.console-overlay .console-list-card {
+  background: var(--rf-surface) !important;
+  background-image: none !important;
+}

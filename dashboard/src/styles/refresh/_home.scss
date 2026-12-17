@@ -1,0 +1,101 @@
+// Home overviews (URage Now home and LazyDev home): calmer launch tiles and
+// lighter section labels. Loaded after the studio layers.
+
+$home: "body.view-ai-active.studio-home-active .studio-home-overview-only";
+
+// Launch tiles: icon in its own column, name and one-line purpose beside it.
+// The icon glyph was 64px inside a 46px box and covered the description.
+#{$home} button.studio-workflow-quick-tile.studio-workflow-quick-tile {
+  grid-template-columns: 44px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  align-content: center !important;
+  justify-items: start !important;
+  column-gap: 14px !important;
+  row-gap: 2px !important;
+  min-height: 84px !important;
+  padding: 14px 16px !important;
+  border-color: var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#{$home} button.studio-workflow-quick-tile.studio-workflow-quick-tile:hover {
+  border-color: color-mix(in srgb, var(--studio-icon-glow, var(--rf-workflow)) 55%, var(--rf-line)) !important;
+  background: var(--rf-surface-hover) !important;
+}
+
+#{$home} .studio-workflow-quick-tile .studio-workflow-quick-tile-icon {
+  display: grid !important;
+  place-items: center !important;
+  grid-column: 1 !important;
+  grid-row: 1 / -1 !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  background: color-mix(in srgb, var(--studio-icon-glow, var(--rf-workflow)) 14%, transparent) !important;
+  box-shadow: none !important;
+}
+
+#{$home} .studio-workflow-quick-tile .studio-workflow-quick-tile-icon .bi {
+  font-size: 22px !important;
+  filter: none !important;
+}
+
+#{$home} .studio-workflow-quick-tile h4 {
+  grid-column: 2 !important;
+  justify-self: start !important;
+  align-self: end !important;
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+}
+
+#{$home} .studio-workflow-quick-tile .panel-subtitle {
+  grid-column: 2 !important;
+  justify-self: start !important;
+  align-self: start !important;
+  margin: 0 !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  overflow-wrap: normal !important;
+}
+
+// LazyDev home panels: hairline borders and flat surfaces; colour is kept
+// for the data (charts, media type marks), not for every frame.
+body.view-ai-active .lazydev-home-panel.lazydev-home-panel {
+  border-color: var(--rf-line) !important;
+  background: var(--rf-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body.view-ai-active :is(.lazydev-home-current-project-card.lazydev-home-current-project-card, .studio-home-current-project-card.studio-home-current-project-card) {
+  border-color: var(--rf-line) !important;
+  background: var(--rf-surface-raised) !important;
+  box-shadow: none !important;
+}
+
+body.view-ai-active :is(.lazydev-home-current-project-card.lazydev-home-current-project-card, .studio-home-current-project-card.studio-home-current-project-card):hover {
+  border-color: var(--rf-line-strong) !important;
+  background: var(--rf-surface-hover) !important;
+}
+
+body.view-ai-active :is(.lazydev-home-activity-list, .lazydev-home-recent-list) {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--rf-ink) 20%, transparent) transparent;
+}
+
+body.view-ai-active :is(.lazydev-home-activity-list, .lazydev-home-recent-list)::-webkit-scrollbar {
+  width: 6px;
+}
+
+body.view-ai-active :is(.lazydev-home-activity-list, .lazydev-home-recent-list)::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--rf-ink) 20%, transparent);
+}

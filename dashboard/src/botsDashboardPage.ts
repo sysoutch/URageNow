@@ -19,6 +19,16 @@ export function renderBotsDashboardHtml(): string {
 <style>
 body{margin:0;min-height:100vh;background:var(--bg,#101418)}.bots-host{max-width:1300px;margin:auto;padding:18px}.bots-host-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.bots-host-header>.row{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:8px}.bots-host-header>.row button{width:auto!important;min-width:82px}.bots-host-header h1{margin:0;font-size:1.5rem}.bots-host-header p{margin:4px 0;color:var(--muted)}.bots-host-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.bots-workspace-tabs{margin-bottom:15px}.bots-host .view{display:none;width:100%}.bots-host .view.active{display:block}.bots-host .messenger-dashboard-view.active{display:block}.bots-host .messenger-dashboard-shell{height:auto}.bots-host .panel-card{margin-bottom:12px}.bots-host [data-messenger-panel]{display:none}.bots-host [data-messenger-panel].active{display:block}.bots-host .messenger-dashboard-head-actions #messenger-dashboard-open-browser-button,.bots-host .messenger-dashboard-head-actions #messenger-dashboard-runtime-button,.bots-host .messenger-dashboard-head-actions #messenger-dashboard-send-message-button,.bots-host #messenger-dashboard-view-bot-button,.bots-host #messenger-dashboard-view-server-button,.bots-host #messenger-new-chat-button,.bots-host .messenger-dashboard-head .dashboard-tabs{display:none}.bots-host .messenger-dashboard-fetch-controls{display:none}.bots-host-notice{min-height:22px;color:var(--warm,#ffb68d)}.bots-host .messenger-dashboard-stat-grid{margin-bottom:14px}section[hidden]{display:none!important}.bots-host [hidden],.bots-host .messenger-dashboard-header-card>.dashboard-tabs{display:none!important}.bots-host button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:7px 14px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:var(--dashboard-buttons-radius,8px);background:var(--panel-alt);color:var(--ink)}.bots-host button:hover:not(:disabled){border-color:var(--accent)}.bots-host button:disabled{opacity:.45;cursor:not-allowed}.bots-host-nav button.active,.bots-host #bots-start:not(:disabled){border-color:var(--accent);background:var(--accent);color:#16120e}@media(max-width:700px){.bots-host{padding:12px}.bots-host-header{display:block}.bots-host-header>.row{justify-content:flex-start;margin-top:12px}}
 .bots-host-notice:empty { display: none; }
+html[data-embedded="true"] .bots-host-nav { display: none; }
+.bots-host .messenger-dashboard-card-head h3,
+.bots-host .messenger-dashboard-feed-card h3 { font-size: 16px; font-weight: 650; letter-spacing: 0; line-height: 1.3; }
+.bots-host .messenger-dashboard-card-head { flex-wrap: wrap; gap: 8px 12px; }
+.bots-host :is(.messenger-dashboard-enabled, .messenger-dashboard-runtime-state).is-stopped {
+  border-color: color-mix(in srgb, var(--ink, #f4efe7) 18%, transparent);
+  background: color-mix(in srgb, var(--ink, #f4efe7) 7%, transparent);
+  color: color-mix(in srgb, var(--ink, #f4efe7) 72%, transparent);
+}
+.bots-host .messenger-dashboard-runtime-state { font-size: 13px; letter-spacing: .04em; }
 @media (max-width: 600px) {
   .bots-host { padding: 12px; }
   .bots-host .bots-host-header > .row, .bots-host .bots-host-nav {
