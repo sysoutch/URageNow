@@ -248,7 +248,7 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
         </div>
         <button class="nav-link rail-nav-button rail-profile-button" id="rail-profile-button" data-rail-category="bots" data-view="dashboard" title="Bots" aria-label="Open bots">
           <span class="rail-home-mark rail-profile-mark" aria-hidden="true">
-            ${renderDashboardNavigationIcon("discord")}
+            ${renderDashboardNavigationIcon("bots")}
           </span>
           <span class="rail-home-label rail-profile-label">Bots</span>
         </button>

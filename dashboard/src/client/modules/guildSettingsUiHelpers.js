@@ -30,7 +30,7 @@ function createDashboardGuildSettingsUiHelpers(input) {
     if (!channel) {
       return "";
     }
-    return (channel.isVoice ? "Voice " : "#") + channel.name + " | " + channel.id;
+    return (channel.isVoice ? "Voice " : "#") + channel.name;
   }
   function getRoleLabel(role) {
     return role.colorHex ? role.name + " (" + role.colorHex + ")" : role.name;
@@ -327,7 +327,7 @@ function createDashboardGuildSettingsUiHelpers(input) {
     const selected = state.antiSpamAlertChannelId
       ? state.channels.find(item => item.id === state.antiSpamAlertChannelId)
       : null;
-    setChipText("anti-spam-alert-channel-chip", selected ? "#" + selected.name + " | " + selected.id : "Disabled");
+    setChipText("anti-spam-alert-channel-chip", selected ? "#" + selected.name : "Disabled");
   }
   function updateProtectedRoleChip() {
     const labels = getRoleNameList(state.protectedRoleIds);
@@ -388,7 +388,7 @@ function createDashboardGuildSettingsUiHelpers(input) {
   }
   function updateMemberCounterChip() {
     const channel = state.memberCounterChannelId ? state.channels.find(item => item.id === state.memberCounterChannelId) : null;
-    setChipText("member-counter-channel-chip", channel ? "#" + channel.name + " | " + channel.id : "Disabled");
+    setChipText("member-counter-channel-chip", channel ? "#" + channel.name : "Disabled");
   }
   function getSelectedChatModeSettings() {
     if (!state.selectedChannelId) {

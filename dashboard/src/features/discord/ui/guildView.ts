@@ -7,28 +7,19 @@ import { renderDashboardGuildRodPanels } from "./guildPanelsRod.js";
 export function renderDashboardGuildView(): string {
   return `
       <section class="view" data-view-panel="guild" data-discord-only="true">
-        <article class="panel-card feature-card guild-overview-card">
-          <div class="panel-heading">
-            <div class="panel-kicker">Guild Workspace</div>
-            <h3>Server Setup</h3>
-            <div class="panel-subtitle">Shape channels, invites, commands, bot behavior, and LazyDev-powered server tools from one place.</div>
-          </div>
-        </article>
         <div class="tabs workspace-subtabs">
-          <button class="ghost active" type="button" data-subview="guild-overview">People</button>
-          <button class="ghost" type="button" data-subview="guild-channels">Channels</button>
-          <button class="ghost" type="button" data-subview="guild-invites">Invites</button>
-          <button class="ghost" type="button" data-subview="guild-bot">Bot</button>
-          <button class="ghost" type="button" data-subview="guild-commands">Commands</button>
-          <button class="ghost" type="button" data-subview="guild-rod">Rod Tools</button>
+          <button class="ghost active" type="button" data-subview="guild-overview"><i class="bi bi-people" aria-hidden="true"></i>People</button>
+          <button class="ghost" type="button" data-subview="guild-channels"><i class="bi bi-hash" aria-hidden="true"></i>Channels</button>
+          <button class="ghost" type="button" data-subview="guild-invites"><i class="bi bi-envelope-open" aria-hidden="true"></i>Invites</button>
+          <button class="ghost" type="button" data-subview="guild-bot"><i class="bi bi-robot" aria-hidden="true"></i>Bot</button>
+          <button class="ghost" type="button" data-subview="guild-commands"><i class="bi bi-slash-square" aria-hidden="true"></i>Commands</button>
+          <button class="ghost" type="button" data-subview="guild-rod"><i class="bi bi-stars" aria-hidden="true"></i>LazyDev</button>
         </div>
-        <div class="content-grid two-up guild-grid">
 ${renderDashboardGuildOverviewPanels()}
 ${renderDashboardGuildChannelsPanels()}
 ${renderDashboardGuildBotPanels()}
 ${renderDashboardGuildInvitesCommandsPanels()}
 ${renderDashboardGuildRodPanels()}
-        </div>
       </section>
 `;
 }

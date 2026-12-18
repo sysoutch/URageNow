@@ -132,12 +132,12 @@ html > #{$page}[data-dashboard-scope] {
   opacity: .7;
 }
 
-#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state).is-running {
+#{$b} .bots-host-status.is-running {
   border-color: rgba(87, 201, 120, .45) !important;
   color: #8fe2a6 !important;
 }
 
-#{$b} :is(.bots-host-status, .messenger-dashboard-runtime-state):is(.is-starting, .is-stopping) {
+#{$b} .bots-host-status:is(.is-starting, .is-stopping) {
   border-color: rgba(240, 180, 80, .45) !important;
   color: #f2c879 !important;
 }
@@ -275,9 +275,6 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 // The view tabs already name the page: the intro heading blocks repeat it.
-#{$b} :is(.moderation-overview-card, .guild-overview-card, .automation-overview-card) {
-  display: none !important;
-}
 
 // Cards: hairline, flat, consistent padding.
 #{$b} .panel-card {
@@ -296,19 +293,6 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 // The intro card at the top of each workspace is a plain page heading.
-#{$b} .panel-card.feature-card {
-  padding: 0 0 4px !important;
-  border: 0 !important;
-  background: transparent !important;
-}
-
-#{$b} .panel-card.feature-card > .panel-kicker {
-  display: none !important;
-}
-
-#{$b} .panel-card.feature-card h3 {
-  font-size: 17px !important;
-}
 
 // Type: section titles at 15px, eyebrows as quiet meta, labels sentence case.
 #{$b} :is(h2, h3) {
@@ -410,53 +394,6 @@ html > #{$page}[data-dashboard-scope] {
   font-weight: 400 !important;
 }
 
-#{$b} :is(.toggle, label) > input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  position: relative;
-  flex: 0 0 auto;
-  width: 34px;
-  height: 20px;
-  margin: 0;
-  border-radius: 999px;
-  border: 0 !important;
-  background: $switch-off !important;
-  cursor: pointer;
-  transition: background .15s ease;
-}
-
-#{$b} :is(.toggle, label) > input[type="checkbox"]::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform .15s ease;
-}
-
-#{$b} :is(.toggle, label) > input[type="checkbox"]:checked {
-  background: var(--rf-workflow) !important;
-}
-
-#{$b} :is(.toggle, label) > input[type="checkbox"]:checked::after {
-  transform: translateX(14px);
-}
-
-#{$b} :is(.toggle, label) > input[type="checkbox"]:focus-visible {
-  outline: 2px solid var(--rf-workflow);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #{$b} :is(.toggle, label) > input[type="checkbox"],
-  #{$b} :is(.toggle, label) > input[type="checkbox"]::after {
-    transition: none;
-  }
-}
-
 // Overview: the page header already names the messenger and its status.
 #{$b} .messenger-dashboard-header-card {
   display: none !important;
@@ -486,27 +423,6 @@ html > #{$page}[data-dashboard-scope] {
 
 #{$b} .messenger-dashboard-stat-grid > .panel-card:nth-child(2) {
   border-left: 0 !important;
-}
-
-#{$b} .messenger-dashboard-stat-card:has(#messenger-dashboard-runtime-state) {
-  display: none !important;
-}
-
-#{$b} .messenger-dashboard-stat-value {
-  color: var(--rf-ink) !important;
-  font-size: 26px !important;
-  font-weight: 650 !important;
-  letter-spacing: -0.02em !important;
-  line-height: 1.1 !important;
-}
-
-#{$b} .messenger-dashboard-card-head {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px 12px !important;
-  margin: 0 0 10px !important;
 }
 
 // Event lists (Overview recent list and Activity).
@@ -540,34 +456,10 @@ html > #{$page}[data-dashboard-scope] {
   font-size: 11px;
 }
 
-#{$b} .bots-activity-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 8px;
-}
-
-#{$b} .bots-activity-head .dashboard-tabs {
-  margin: 0 !important;
-}
-
 #{$b} .bots-activity-list {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-#{$b} .bots-empty-state {
-  margin: 0 !important;
-  padding: 28px 0 !important;
-  color: var(--rf-ink-3) !important;
-  text-align: center;
-}
-
-#{$b} .bots-empty-state[hidden] {
-  display: none !important;
 }
 
 // Lists and outputs.
@@ -614,63 +506,8 @@ html > #{$page}[data-dashboard-scope] {
 
 // Overview: the 24h activity and top-command charts are never filled on
 // this page, so they are not shown; recent events take the full row.
-#{$b} :is(.messenger-dashboard-activity-card, .messenger-dashboard-commands-card) {
-  display: none !important;
-}
-
-#{$b} .messenger-dashboard-main-grid {
-  grid-template-columns: minmax(0, 1fr) !important;
-}
-
-#{$b} .messenger-dashboard-stat-card .messenger-dashboard-runtime-state {
-  justify-self: start !important;
-  margin: 2px 0 8px !important;
-}
-
-#{$b} .messenger-dashboard-stat-card {
-  display: grid !important;
-  align-content: start !important;
-  gap: 4px !important;
-}
 
 // Detail lists: label and value on one hairline row.
-#{$b} .messenger-dashboard-detail-list {
-  display: grid !important;
-  gap: 0 !important;
-}
-
-#{$b} .messenger-dashboard-detail-row {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 9px 0 !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--rf-line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-}
-
-#{$b} .messenger-dashboard-detail-row:last-child {
-  border-bottom: 0 !important;
-}
-
-#{$b} .messenger-dashboard-detail-row > span {
-  color: var(--rf-ink-3) !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-}
-
-#{$b} .messenger-dashboard-detail-row > strong {
-  color: var(--rf-ink) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  text-align: right !important;
-}
 
 #{$b} .chip {
   display: inline-flex !important;
@@ -688,9 +525,6 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 // Intro eyebrows ("Guild Workspace", "Safety Workspace"...) repeat the tab name.
-#{$b} .feature-card .panel-kicker {
-  display: none !important;
-}
 
 // Messages: channel title at section size, empty feed says what to do.
 #{$b} .chat-channel-title {
@@ -717,18 +551,6 @@ html > #{$page}[data-dashboard-scope] {
   content: "No bot messages loaded. Pick a channel or DM, then refresh.";
   color: var(--rf-ink-3);
   font-size: 12.5px;
-}
-
-#{$b} .chat-preview-output {
-  min-height: 72px !important;
-  padding: 10px 12px !important;
-  border: 1px solid var(--rf-line) !important;
-  background: var(--editor-bg, #0e0f11) !important;
-}
-
-#{$b} .chat-header-card .chip,
-#{$b} .chat-header-card [class*="-chip"]:not(.chat-channel-title) {
-  margin-top: 6px !important;
 }
 
 // Breathing room between a control and the next field label.
@@ -811,19 +633,6 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 // Games intro reads like the other workspace headings.
-#{$b} .panel-card.games-dashboard-intro {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  align-items: start !important;
-  gap: 8px 20px !important;
-  padding: 0 0 4px !important;
-  border: 0 !important;
-  background: transparent !important;
-}
-
-#{$b} .games-dashboard-intro .panel-kicker { display: none !important; }
-#{$b} .games-dashboard-intro h3 { font-size: 17px !important; }
-#{$b} .games-dashboard-intro > .hint { grid-column: 1 / -1; margin: 0 !important; }
 
 #{$b} .games-import-actions {
   display: flex !important;
@@ -915,10 +724,6 @@ html > #{$page}[data-dashboard-scope] {
   border-bottom: 0 !important;
 }
 
-#{$b} .bots-composer-actions {
-  justify-content: flex-end !important;
-}
-
 #{$b} :is(.bots-composer-actions, .chat-composer-grid) > button:not(:disabled) {
   border-color: transparent !important;
   background: var(--rf-primary) !important;
@@ -932,16 +737,11 @@ html > #{$page}[data-dashboard-scope] {
   margin-top: 10px !important;
 }
 
-#{$b} .chat-workspace {
-  padding: 0 !important;
-}
-
 @media (max-width: 1199px) {
   #{$b} .chat-workspace {
     display: block !important;
   }
 }
-
 
 #{$b} .row > button,
 #{$b} .row > .chip {
@@ -968,18 +768,6 @@ html > #{$page}[data-dashboard-scope] {
 #{$b} label.row:has(> input[type="checkbox"]) {
   display: flex !important;
   margin: 10px 0 !important;
-}
-
-#{$b} .chat-channel-subtitle {
-  color: var(--rf-ink-3) !important;
-  font-size: 12.5px !important;
-}
-
-#{$b} .chat-chip-row {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 4px 16px !important;
-  margin: 8px 0 0 !important;
 }
 
 #{$b} .chat-header-card .hint,
@@ -1020,11 +808,6 @@ html > #{$page}[data-dashboard-scope] {
   font-size: 12.5px;
 }
 
-#{$b} .dm-conversation-card,
-#{$b} .chat-feed-card {
-  min-height: 0 !important;
-}
-
 #{$b} :is(.dashboard-tabs, .tabs, .bots-host-nav) > button {
   transition: none !important;
 }
@@ -1043,7 +826,6 @@ html > #{$page}[data-dashboard-scope] {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
-
 
 // Sub-tabs (Guild, Moderation) show one group of cards at a time.
 #{$b} .bots-subview-hidden {
@@ -1072,17 +854,6 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 #{$b} .games-package-list > .games-package-card {
-  margin: 0 !important;
-}
-
-#{$b} .messenger-dashboard-detail-grid,
-#{$b} .messenger-dashboard-bottom-grid {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)) !important;
-  gap: 12px !important;
-}
-
-#{$b} :is(.messenger-dashboard-detail-grid, .messenger-dashboard-bottom-grid) > .panel-card {
   margin: 0 !important;
 }
 
@@ -1183,7 +954,6 @@ html > #{$page}[data-dashboard-scope] {
   padding: 6px 0 !important;
 }
 
-
 // Header and tabs stay pinned while the page scrolls.
 #{$b} .bots-host-top {
   position: sticky;
@@ -1213,73 +983,8 @@ html > #{$page}[data-dashboard-scope] {
 
 // Long settings forms: the page is the surface. A title row with the one
 // Save button, then titled sections flowing in balanced columns.
-#{$b} .panel-card.bots-form-card {
-  grid-column: 1 / -1 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-}
-
-#{$b} .bots-form-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 8px;
-}
-
-#{$b} .bots-form-card-head h3 {
-  font-size: 18px !important;
-}
-
-#{$b} .bots-form-card-head .hint {
-  max-width: 72ch;
-  margin: 2px 0 0 !important;
-}
-
-#{$b} .bots-form-card-head > button {
-  min-height: 34px !important;
-  padding: 0 16px !important;
-  border-color: transparent !important;
-  background: var(--rf-primary) !important;
-  color: var(--rf-primary-ink) !important;
-  font-weight: 600 !important;
-}
-
-#{$b} .bots-form-sections {
-  columns: 400px auto;
-  column-gap: 56px;
-}
-
-#{$b} .bots-form-section {
-  break-inside: avoid;
-  min-width: 0;
-  margin: 0 0 36px;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--rf-line-strong);
-}
-
-#{$b} .bots-form-section-wide {
-  column-span: all;
-}
-
-#{$b} .bots-form-section > h4 {
-  margin: 0 0 2px !important;
-  font-size: 14.5px !important;
-}
-
-#{$b} .bots-form-section-copy {
-  margin: 0 0 8px !important;
-}
-
-#{$b} .bots-form-section > :is(.field, .toggle, .row, .hint):first-of-type,
-#{$b} .bots-form-section > h4 + :is(.field, .toggle) {
-  margin-top: 8px !important;
-}
 
 // Inside a section, secondary actions are quiet chips, not outlined boxes.
-#{$b} .bots-form-section .row > button,
 #{$b} .panel-card .field:has(> label + .chip:last-child) + .row > button {
   min-height: 28px !important;
   padding: 0 10px !important;
@@ -1349,28 +1054,10 @@ html > #{$page}[data-dashboard-scope] {
 }
 
 // The messaging status log is a short line, not a big box.
-#{$b} .chat-status-card .messaging-output {
-  min-height: 0 !important;
-  max-height: 180px !important;
-  overflow: auto !important;
-}
 
 // A number needs a short field, not the full column.
 #{$b} input[type="number"] {
   max-width: 180px !important;
-}
-
-// Saving is the card's main action: the one filled button in it.
-#{$b} :is(button[id^="save-"]:not(#save-temp-block-role-button, #save-investigation-role-button), #simulate-moderation-button):not(:disabled) {
-  border-color: transparent !important;
-  background: var(--rf-primary) !important;
-  color: var(--rf-primary-ink) !important;
-  font-weight: 600 !important;
-}
-
-#{$b} :is(button[id^="save-"]:not(#save-temp-block-role-button, #save-investigation-role-button), #simulate-moderation-button):not(:disabled):hover {
-  background: var(--rf-primary) !important;
-  filter: brightness(1.08);
 }
 
 // A description and the first field under it need room between them.

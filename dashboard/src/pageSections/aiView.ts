@@ -558,7 +558,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <p>Create and manage AI bots that work for you.</p>
                 <button class="secondary studio-home-feature-button" data-view="dashboard" type="button">${renderButtonIcon("box")}<span>Open bots</span></button>
               </div>
-              <div class="studio-home-feature-art is-bots" aria-hidden="true">${renderDashboardNavigationIcon("discord")}</div>
+              <div class="studio-home-feature-art is-bots" aria-hidden="true">${renderDashboardNavigationIcon("bots")}</div>
             </article>
           </div>
           <article class="panel-card lazydev-home-card lazydev-home-only">

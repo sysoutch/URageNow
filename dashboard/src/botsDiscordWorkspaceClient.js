@@ -29,6 +29,7 @@
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
     });
     const data = await response.json().catch(() => ({}));
+    if (body !== undefined) window.dispatchEvent(new CustomEvent("bots:saved", { detail: { path, ok: response.ok, body } }));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
     if (body === undefined && path.startsWith("/api/guild-settings?")) lastGuildSettings = data;
     if (body !== undefined && path === "/api/guild-settings" && data && typeof data === "object") lastGuildSettings = data;
@@ -239,12 +240,15 @@
     }
     automationChannels.refreshAutomationAndModelChannelSelectors();
     fillChannelBuilderSelects();
+    renderPickers();
+    document.querySelectorAll("[data-form-save]").forEach(form => markDirty(form, false));
     await Promise.allSettled([
       studio.loadAutomations(),
       loadChannelSettings(),
       loadInviteLink(),
       loadInvites(),
-      loadCommands()
+      loadCommands(),
+      loadModerationLog()
     ]);
   }
 
@@ -265,10 +269,8 @@
 
   function fillRoleSelects() {
     const roles = Array.isArray(state.roles) ? state.roles : [];
-    fillSelect("temp-block-role-select", roles, "Choose role", state.temporaryImageBlockRoleId, roleLabel);
-    fillSelect("investigation-role-select", roles, "Choose role", state.investigationRoleId, roleLabel);
-    fillSelect("anti-spam-excluded-role-select", roles, "Choose role", "", roleLabel);
-    fillSelect("honeypot-excluded-role-select", roles, "Choose role", "", roleLabel);
+    fillSelect("temp-block-role-select", roles, "None (off)", state.temporaryImageBlockRoleId, roleLabel);
+    fillSelect("investigation-role-select", roles, "None (off)", state.investigationRoleId, roleLabel);
     settingsUi.syncRoleSelectOptions();
   }
 
@@ -289,7 +291,13 @@
   }
 
   function applyChannelSelection() {
+    const chatForm = byId("guild-chat-mode");
+    if (chatForm?.classList.contains("is-dirty")) {
+      state.chatModeChannels = structuredClone(lastGuildSettings?.chatModeChannels || {});
+      markDirty(chatForm, false);
+    }
     settingsUi.updateChatModeForm();
+    renderPickers();
     settingsUi.updateImageScanChannelChip();
     const chip = byId("channel-settings-chip");
     const channel = selectedChannel();
@@ -319,7 +327,12 @@
     if (data.type === "urage:discord-dm-selection") {
       state.selectedUserId = String(data.user?.id || "");
       state.selectedUser = data.user?.id ? { id: String(data.user.id), displayName: String(data.user.name || "Discord user"), tag: String(data.user.name || "") } : null;
+      if (state.selectedUser) knownUsers.set(state.selectedUser.id, state.selectedUser.displayName);
       settingsUi.updateChatModeUserChip?.();
+      document.querySelectorAll("[data-selected-member]").forEach(node => {
+        node.textContent = state.selectedUser?.displayName || "Pick one in the rail's direct messages";
+      });
+      renderPickers();
     }
   });
 
@@ -425,9 +438,6 @@
     }
   }
 
-  byId("channel-settings-tab-discord")?.addEventListener("click", () => automationView.switchChannelSettingsTab("discord"));
-  byId("channel-settings-tab-quick")?.addEventListener("click", () => automationView.switchChannelSettingsTab("quick"));
-
   on("save-channel-settings-button", async () => {
     const guildId = requireGuild();
     const channelId = requireChannel();
@@ -518,18 +528,12 @@
 
   // ------------------------------------------------------------ Guild > Bot
 
-  on("bot-mode-use-selected-channel-button", () => {
-    const channelId = requireChannel();
-    if (!channelId) return;
-    state.autonomousStatusChannelId = channelId;
-    settingsUi.updateAutonomousStatusChannelChip();
-    setOutput(`Status updates will go to ${channelName(channelId)} once saved.`);
-  });
-  on("bot-mode-clear-status-channel-button", () => {
-    state.autonomousStatusChannelId = "";
-    settingsUi.updateAutonomousStatusChannelChip();
-    setOutput("Status channel cleared. Save to keep it.");
-  });
+  for (const [id, checked] of [["self-task-all-button", true], ["self-task-none-button", false]]) {
+    on(id, () => {
+      document.querySelectorAll("[data-self-task-action]").forEach(node => { node.checked = checked; });
+      markDirty(byId("guild-bot-form"));
+    });
+  }
   on("save-bot-mode-button", async () => {
     const allowedActions = [...document.querySelectorAll("[data-self-task-action]")]
       .filter(node => node.checked)
@@ -544,6 +548,8 @@
       botMode: byId("bot-mode-select")?.value || "normal",
       botActingPreset: byId("bot-acting-preset-select")?.value || "user",
       autonomousStatusChannelId: state.autonomousStatusChannelId || null,
+      imagePoolVerifiedRoleIds: state.imagePoolVerifiedRoleIds || [],
+      imagePoolVerifiedUserIds: state.imagePoolVerifiedUserIds || [],
       autonomousHeartbeatEnabled: byId("autonomous-heartbeat-enabled")?.checked === true,
       autonomousHeartbeatMinutes: readInt("autonomous-heartbeat-minutes", 30),
       autonomousReplyToMentions: byId("autonomous-reply-to-mentions")?.checked === true,
@@ -558,7 +564,7 @@
       selfTaskDryRunOnly: byId("self-task-dry-run-only")?.checked === true,
       selfTaskAllowedActionTypes: allowedActions,
       mediaReactionRules
-    }, "Bot behaviour saved.");
+    }, "Bot saved.");
   });
 
   // ------------------------------------------------------------ Guild > Invites
@@ -602,17 +608,19 @@
     list.replaceChildren();
     if (!invites.length) {
       const empty = document.createElement("div");
-      empty.className = "hint";
-      empty.textContent = state.selectedGuildId ? "No invites yet. Create one below." : "Pick a server to see its invites.";
+      empty.className = "bots-empty";
+      empty.innerHTML = '<i class="bi bi-envelope" aria-hidden="true"></i>';
+      empty.append(state.selectedGuildId ? "No invites yet." : "Pick a server to see its invites.");
       list.append(empty);
       return;
     }
     for (const invite of invites) {
       const row = document.createElement("button");
       row.type = "button";
-      row.className = "channel-row invite-row" + (invite.code === selectedInviteCode ? " active" : "");
+      row.className = "bots-list-row" + (invite.code === selectedInviteCode ? " active" : "");
+      row.setAttribute("aria-pressed", String(invite.code === selectedInviteCode));
       const title = document.createElement("strong");
-      title.textContent = invite.url || invite.code;
+      title.textContent = (invite.url || invite.code).replace(/^https?:\/\//, "");
       const meta = document.createElement("small");
       const uses = invite.maxUses ? `${invite.uses ?? 0}/${invite.maxUses} uses` : `${invite.uses ?? 0} uses`;
       const expires = invite.expiresAt ? "expires " + new Date(invite.expiresAt).toLocaleDateString() : "never expires";
@@ -680,33 +688,39 @@
     for (const command of Array.isArray(definitions) ? definitions : []) {
       const inherited = global.has(command.name);
       const row = document.createElement("label");
-      row.className = "toggle command-toggle";
+      row.className = "bots-command";
       const text = document.createElement("span");
-      text.textContent = "/" + command.name + (command.description ? " - " + command.description : "");
+      const name = document.createElement("strong");
+      name.textContent = "/" + command.name;
+      const about = document.createElement("small");
+      about.textContent = command.description || "";
+      about.title = command.description || "";
+      text.append(name, about);
       const box = document.createElement("input");
       box.type = "checkbox";
+      box.className = "bots-switch";
       box.dataset.command = command.name;
-      box.checked = inherited ? disabled.has(command.name) : enabled.has(command.name);
+      box.checked = inherited ? !disabled.has(command.name) : enabled.has(command.name);
       row.append(text, box);
       (inherited ? disableList : enableList).append(row);
     }
     for (const [list, text] of [[enableList, "Every command is already on for all servers."], [disableList, "No commands are on for all servers."]]) {
       if (!list.childElementCount) {
         const empty = document.createElement("div");
-        empty.className = "hint";
+        empty.className = "bots-empty";
         empty.textContent = text;
         list.append(empty);
       }
     }
   }
-  const checkedCommands = id => [...(byId(id)?.querySelectorAll("input[data-command]") || [])].filter(node => node.checked).map(node => node.dataset.command);
+  const commandsWhere = (id, checked) => [...(byId(id)?.querySelectorAll("input[data-command]") || [])].filter(node => node.checked === checked).map(node => node.dataset.command);
   on("save-guild-command-settings-button", async () => {
     const guildId = requireGuild();
     if (!guildId) return;
     await request("/api/command-settings/guild", {
       guildId,
-      guildEnabledCommands: checkedCommands("guild-command-enable-list"),
-      guildDisabledInheritedCommands: checkedCommands("guild-command-disable-list")
+      guildEnabledCommands: commandsWhere("guild-command-enable-list", true),
+      guildDisabledInheritedCommands: commandsWhere("guild-command-disable-list", false)
     });
     setOutput("Server commands saved. Sync them so Discord shows the change.");
   });
@@ -726,18 +740,18 @@
     const plan = state.guildChannelPlan;
     if (!plan || !Array.isArray(plan.entries) || !plan.entries.length) {
       const empty = document.createElement("div");
-      empty.className = "hint";
-      empty.textContent = "No channel plan yet.";
+      empty.className = "bots-empty";
+      empty.innerHTML = '<i class="bi bi-diagram-3" aria-hidden="true"></i>';
+      empty.append("No plan yet.");
       list.append(empty);
       return;
     }
     for (const entry of plan.entries) {
       const group = document.createElement("div");
-      group.className = "channel-plan-group";
+      group.className = "bots-list-row is-static";
       const title = document.createElement("strong");
       title.textContent = entry.categoryName || "No category";
-      const channels = document.createElement("div");
-      channels.className = "hint";
+      const channels = document.createElement("small");
       channels.textContent = (entry.channels || []).map(channel => (channel.type === "voice" ? "Voice " : "#") + channel.name).join(", ");
       group.append(title, channels);
       list.append(group);
@@ -777,57 +791,239 @@
     setOutput("Channel plan cleared.");
   });
 
+  // ------------------------------------------------------------ Pickers
+
+  // A channel, role or member list drawn as chips with an "Add" menu
+  // (markup from features/discord/ui/botsFormParts.ts).
+  const knownUsers = new Map();
+  const pickerNouns = { channel: "channel", role: "role", user: "member" };
+
+  function pickerSource(node) {
+    return node.dataset.pickerSave === "chat-mode" ? settingsUi.getSelectedChatModeSettings() : state;
+  }
+  function pickerValues(node) {
+    const value = pickerSource(node)[node.dataset.pickerField];
+    if (node.dataset.pickerMulti === "false") return value ? [String(value)] : [];
+    return Array.isArray(value) ? value.map(String) : [];
+  }
+  function pickerChoices(kind) {
+    if (kind === "channel") return state.channels.filter(channel => !/category/i.test(String(channel.kind || "")));
+    if (kind === "role") return Array.isArray(state.roles) ? state.roles : [];
+    return [];
+  }
+  function pickerLabel(kind, id) {
+    if (kind === "channel") {
+      const channel = state.channels.find(item => item.id === id);
+      return channel ? channel.name : id;
+    }
+    if (kind === "role") return state.roles.find(item => item.id === id)?.name || id;
+    return knownUsers.get(id) || (state.selectedUser?.id === id ? state.selectedUser.displayName : id);
+  }
+  const pickerIcon = (kind, id) => {
+    if (kind === "role") return "bi-person-badge";
+    if (kind === "user") return "bi-person";
+    const channel = state.channels.find(item => item.id === id);
+    return channel?.isVoice ? "bi-volume-up" : /forum/i.test(String(channel?.kind || "")) ? "bi-chat-square-text" : "bi-hash";
+  };
+
+  function renderPicker(node) {
+    const kind = node.dataset.pickerKind;
+    const multi = node.dataset.pickerMulti !== "false";
+    const values = pickerValues(node);
+    const noun = pickerNouns[kind] || "item";
+    node.replaceChildren();
+    for (const id of values) {
+      const token = document.createElement("span");
+      token.className = "bots-token";
+      const icon = document.createElement("i");
+      icon.className = "bi " + pickerIcon(kind, id);
+      icon.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.textContent = pickerLabel(kind, id);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "bots-token-remove";
+      remove.setAttribute("aria-label", "Remove " + text.textContent);
+      remove.title = "Remove";
+      remove.innerHTML = '<i class="bi bi-x" aria-hidden="true"></i>';
+      remove.addEventListener("click", () => setPickerValues(node, values.filter(value => value !== id)));
+      token.append(icon, text, remove);
+      node.append(token);
+    }
+    if (!values.length && node.dataset.pickerEmpty) {
+      const empty = document.createElement("span");
+      empty.className = "bots-picker-empty";
+      empty.textContent = node.dataset.pickerEmpty;
+      node.append(empty);
+    }
+    if (kind === "user") {
+      const add = document.createElement("button");
+      add.type = "button";
+      add.className = "bots-picker-add bots-btn bots-btn-quiet";
+      const user = state.selectedUser;
+      const canAdd = Boolean(user?.id) && !values.includes(user.id);
+      add.disabled = !canAdd;
+      add.title = user?.id ? (canAdd ? "" : user.displayName + " is already listed") : "Pick a member in the rail's direct messages first";
+      add.innerHTML = '<i class="bi bi-plus-lg" aria-hidden="true"></i>';
+      const label = document.createElement("span");
+      label.textContent = user?.id ? "Add " + user.displayName : "Add member";
+      add.append(label);
+      add.addEventListener("click", () => {
+        if (!state.selectedUser?.id) return;
+        knownUsers.set(state.selectedUser.id, state.selectedUser.displayName);
+        setPickerValues(node, multi ? [...values, state.selectedUser.id] : [state.selectedUser.id]);
+      });
+      node.append(add);
+      return;
+    }
+    const choices = pickerChoices(kind).filter(item => multi ? !values.includes(item.id) : item.id !== values[0]);
+    const select = document.createElement("select");
+    select.className = "bots-picker-add";
+    select.setAttribute("aria-label", (multi ? "Add a " : "Choose a ") + noun);
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = !state.selectedGuildId ? "Pick a server first" : multi ? "+ Add " + noun : values.length ? "Change" : "Choose " + noun;
+    select.append(placeholder);
+    for (const item of choices) {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = (kind === "channel" ? (item.isVoice ? "Voice: " : "#") : "") + item.name;
+      select.append(option);
+    }
+    select.disabled = !state.selectedGuildId || choices.length === 0;
+    select.addEventListener("change", () => {
+      if (!select.value) return;
+      setPickerValues(node, multi ? [...values, select.value] : [select.value]);
+    });
+    node.append(select);
+  }
+
+  function setPickerValues(node, next) {
+    const field = node.dataset.pickerField;
+    const multi = node.dataset.pickerMulti !== "false";
+    const value = multi ? [...new Set(next)] : (next[0] || "");
+    const mode = node.dataset.pickerSave || "form";
+    if (mode === "chat-mode") {
+      if (!requireChannel()) return;
+      // Keep what is typed in the form: updating re-renders it from state.
+      settingsUi.updateSelectedChatModeSettings({
+        enabled: byId("chat-mode-enabled")?.checked === true,
+        requireMentionOrReply: byId("chat-mode-require-mention")?.checked === true,
+        cooldownSeconds: readInt("chat-mode-cooldown-seconds", 30),
+        systemPrompt: byId("chat-mode-system-prompt")?.value || "",
+        [field]: value
+      });
+      markDirty(node.closest("[data-form-save]"));
+    } else {
+      state[field] = value;
+      if (mode === "guild") {
+        void saveGuildSettings({ [field]: multi ? value : (value || null) }, "Saved.").catch(error => setOutput(error.message));
+      } else {
+        markDirty(node.closest("[data-form-save]"));
+      }
+    }
+    renderPicker(node);
+  }
+
+  function renderPickers() {
+    document.querySelectorAll(".bots-picker[data-picker-field]").forEach(renderPicker);
+  }
+
+  // ------------------------------------------------------------ Unsaved changes
+
+  function markDirty(form, dirty = true) {
+    if (!form) return;
+    form.classList.toggle("is-dirty", dirty);
+    const label = form.querySelector("[data-form-state]");
+    if (label) label.textContent = dirty ? "Unsaved changes" : "All changes saved";
+  }
+  document.querySelectorAll("[data-form-save]").forEach(form => {
+    form.addEventListener("input", event => {
+      if (!event.target.closest(".bots-picker, .bots-create")) markDirty(form);
+    });
+    form.addEventListener("change", event => {
+      if (!event.target.closest(".bots-picker, .bots-create, [data-saves-itself]")) markDirty(form);
+    });
+  });
+  // A save only clears the form whose fields it carried.
+  const formMarkers = { "moderation-form": "antiSpamEnabled", "guild-bot-form": "botMode", "guild-chat-mode": "chatModeChannels", "guild-commands-form": "guildEnabledCommands" };
+  window.addEventListener("bots:saved", event => {
+    const { ok, body } = event.detail || {};
+    if (!ok || !body) return;
+    for (const [formId, field] of Object.entries(formMarkers)) {
+      if (field in body) markDirty(byId(formId), false);
+    }
+  });
+
   // ------------------------------------------------------------ Moderation roles
 
-  // The main window's role buttons read Guild's role dropdown; here each
-  // Moderation list has its own dropdown, so pass its choice along.
-  for (const [selectId, buttonIds] of [
-    ["anti-spam-excluded-role-select", ["anti-spam-add-excluded-role-button", "anti-spam-remove-excluded-role-button"]],
-    ["honeypot-excluded-role-select", ["honeypot-add-excluded-role-button", "honeypot-remove-excluded-role-button"]]
-  ]) {
-    for (const buttonId of buttonIds) {
-      byId(buttonId)?.addEventListener("click", () => {
-        const value = byId(selectId)?.value || "";
-        state.selectedRoleId = value;
-        setElementValue("role-select", value);
-      }, true);
-    }
-  }
-
-  async function useRole(field, selectId, label) {
+  async function chooseRole(field, selectId, label) {
     const roleId = byId(selectId)?.value || "";
-    if (!roleId) return void setOutput("Choose a role first.");
     state[field] = roleId;
-    await saveGuildSettings({ [field]: roleId }, `${label} set.`);
-    settingsUi.updateInvestigationRoleChip();
-    settingsUi.updateTemporaryImageBlockRoleChip();
+    await saveGuildSettings({ [field]: roleId || null }, roleId ? `${label}: ${pickerLabel("role", roleId)}.` : `${label} turned off.`);
   }
-  async function createRole(path, nameId, field, label) {
+  async function createRole(path, nameId, field, selectId, label) {
     const guildId = requireGuild();
     if (!guildId) return;
-    const roleName = byId(nameId)?.value.trim() || byId(nameId)?.placeholder || "";
+    const input = byId(nameId);
+    const roleName = input?.value.trim() || input?.placeholder || label;
     const created = await request(path, { guildId, roleName });
     state.roles = [];
     await settingsUi.ensureGuildRolesLoaded();
-    const roleId = created?.id || created?.roleId || created?.role?.id || "";
+    const roleId = created?.id || created?.roleId || created?.role?.id || state.roles.find(role => role.name === roleName)?.id || "";
     if (roleId) state[field] = roleId;
+    if (input) input.value = "";
+    input?.closest("details")?.removeAttribute("open");
     fillRoleSelects();
-    settingsUi.updateInvestigationRoleChip();
-    settingsUi.updateTemporaryImageBlockRoleChip();
-    setOutput(`${label} created.`);
+    renderPickers();
+    setOutput(`Created ${roleName}.`);
   }
-  async function clearRole(field, label) {
-    state[field] = "";
-    await saveGuildSettings({ [field]: null }, `${label} cleared.`);
-    settingsUi.updateInvestigationRoleChip();
-    settingsUi.updateTemporaryImageBlockRoleChip();
+  for (const [field, selectId, label] of [["temporaryImageBlockRoleId", "temp-block-role-select", "Temporary block role"], ["investigationRoleId", "investigation-role-select", "Investigation role"]]) {
+    const select = byId(selectId);
+    if (!select) continue;
+    select.dataset.savesItself = "true";
+    select.addEventListener("change", () => void chooseRole(field, selectId, label).catch(error => setOutput(error.message)));
   }
-  on("save-temp-block-role-button", () => useRole("temporaryImageBlockRoleId", "temp-block-role-select", "Temporary image block role"));
-  on("create-temp-block-role-button", () => createRole("/api/roles/create-temp-block", "temp-block-role-name", "temporaryImageBlockRoleId", "Temporary image block role"));
-  on("clear-temp-block-role-button", () => clearRole("temporaryImageBlockRoleId", "Temporary image block role"));
-  on("save-investigation-role-button", () => useRole("investigationRoleId", "investigation-role-select", "Investigation role"));
-  on("create-investigation-role-button", () => createRole("/api/roles/create-investigation", "investigation-role-name", "investigationRoleId", "Investigation role"));
-  on("clear-investigation-role-button", () => clearRole("investigationRoleId", "Investigation role"));
+  on("create-temp-block-role-button", () => createRole("/api/roles/create-temp-block", "temp-block-role-name", "temporaryImageBlockRoleId", "temp-block-role-select", "Image hold"));
+  on("create-investigation-role-button", () => createRole("/api/roles/create-investigation", "investigation-role-name", "investigationRoleId", "investigation-role-select", "Investigation"));
+
+  // ------------------------------------------------------------ Moderation log
+
+  async function loadModerationLog() {
+    const list = byId("feed-moderation");
+    if (!list) return;
+    const snapshot = await request("/api/state").catch(() => null);
+    const events = Array.isArray(snapshot?.moderationEvents) ? snapshot.moderationEvents : [];
+    const forGuild = state.selectedGuildId ? events.filter(event => !event.guildId || event.guildId === state.selectedGuildId) : events;
+    list.replaceChildren();
+    if (!forGuild.length) {
+      const empty = document.createElement("div");
+      empty.className = "bots-empty";
+      empty.innerHTML = '<i class="bi bi-journal-check" aria-hidden="true"></i><span>Nothing moderated yet.</span>';
+      list.append(empty);
+      return;
+    }
+    for (const event of forGuild) {
+      const item = document.createElement("article");
+      item.className = "bots-log-item";
+      const head = document.createElement("div");
+      head.className = "bots-log-head";
+      const type = document.createElement("strong");
+      type.textContent = String(event.type || "Moderation");
+      const when = document.createElement("time");
+      when.textContent = formatDateTime(event.createdAt);
+      head.append(type, when);
+      const who = document.createElement("div");
+      who.textContent = [event.username || event.userId || "Unknown member", event.reason || ""].filter(Boolean).join(": ");
+      const meta = document.createElement("small");
+      const channels = Array.isArray(event.channels) ? event.channels.map(id => "#" + pickerLabel("channel", id)).join(", ") : "";
+      meta.textContent = [channels, event.deletedCount ? `${event.deletedCount} deleted` : "", event.timedOut ? "timed out" : "",
+        Array.isArray(event.protectionReasons) && event.protectionReasons.length ? "protected: " + event.protectionReasons.join(", ") : ""].filter(Boolean).join(", ");
+      item.append(head, who, meta);
+      list.append(item);
+    }
+  }
+  document.querySelector('[data-subview="moderation-log"]')?.addEventListener("click", () => void loadModerationLog());
 
   // ------------------------------------------------------------ Moderation simulator
 
@@ -844,14 +1040,15 @@
     list.replaceChildren();
     for (const image of state.moderationTestImages) {
       const item = document.createElement("div");
-      item.className = "moderation-image-item";
+      item.className = "bots-thumb";
       const img = document.createElement("img");
       img.src = image.value;
       img.alt = image.name;
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "secondary";
-      remove.textContent = "Remove";
+      remove.className = "bots-thumb-remove";
+      remove.title = "Remove";
+      remove.innerHTML = '<i class="bi bi-x-lg" aria-hidden="true"></i>';
       remove.setAttribute("aria-label", "Remove " + image.name);
       remove.addEventListener("click", () => {
         state.moderationTestImages = state.moderationTestImages.filter(entry => entry.id !== image.id);
@@ -904,7 +1101,7 @@
   });
   on("clear-moderation-simulation-button", () => {
     const output = byId("moderation-simulation-output");
-    if (output) output.textContent = "No moderation simulation run yet.";
+    if (output) output.textContent = "No test run yet.";
     setElementValue("moderation-test-text", "");
     state.moderationTestImages = [];
     renderModerationImages();
@@ -938,6 +1135,14 @@
   }
 
   // ------------------------------------------------------------ start
+
+  // The header and tabs stay pinned; the Save bars stick right below them.
+  const hostTop = document.querySelector(".bots-host-top");
+  if (hostTop && typeof ResizeObserver === "function") {
+    const syncTop = () => document.querySelector(".bots-host")?.style.setProperty("--bots-top-height", hostTop.offsetHeight + "px");
+    new ResizeObserver(syncTop).observe(hostTop);
+    syncTop();
+  }
 
   workspace.bindEvents();
   settingsUi.bindModerationSettingsEvents();

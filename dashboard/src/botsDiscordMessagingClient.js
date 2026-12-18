@@ -41,7 +41,7 @@
     } catch (error) {
       output(error instanceof Error ? error.message : String(error), true);
     } finally {
-      if (button) button.disabled = false;
+      if (button) button.disabled = button.id === "confirm-latest-button" && !state.pendingDraftId;
     }
   }
 
@@ -69,6 +69,8 @@
     if (send) send.disabled = !state.channel;
     const userChip = byId("messaging-selected-user-chip");
     if (userChip) userChip.textContent = state.user ? state.user.name : "No user selected";
+    const sendDm = byId("send-dm-button");
+    if (sendDm) sendDm.disabled = !state.user;
     const dmEditor = byId("dm-message");
     if (dmEditor) dmEditor.placeholder = state.user ? `DM ${state.user.name}` : "Pick a direct message in the rail first";
   }
@@ -82,8 +84,9 @@
     list.replaceChildren();
     const empty = text => {
       const node = document.createElement("div");
-      node.className = "item bot-message-empty";
-      node.textContent = text;
+      node.className = "bots-empty";
+      node.innerHTML = '<i class="bi bi-chat-square-dots" aria-hidden="true"></i>';
+      node.append(text);
       list.append(node);
     };
     if (!state.channel) empty("Pick a channel in the rail to see the bot's recent messages.");
@@ -110,6 +113,8 @@
     }
     const selected = state.botMessages.find(item => item.id === state.selectedBotMessageId) || null;
     if (editor) editor.value = selected ? selected.content || "" : "";
+    if (editor) editor.disabled = !selected;
+    if (byId("save-bot-message-button")) byId("save-bot-message-button").disabled = !selected;
     const preview = byId("bot-message-preview");
     if (preview) preview.textContent = selected ? selected.content || "" : "Select a recent bot message to preview it here.";
     const idChip = byId("bot-message-id-chip");
@@ -227,6 +232,16 @@
     }
   });
 
+  function showDraft(text) {
+    const preview = byId("lazydev-draft-preview");
+    if (preview) {
+      preview.textContent = text;
+      preview.hidden = !text;
+    }
+    const post = byId("confirm-latest-button");
+    if (post) post.disabled = !state.pendingDraftId;
+  }
+
   on("ask-to-channel-button", async () => {
     const channelId = requireChannel();
     if (!channelId) return;
@@ -236,12 +251,12 @@
     const response = await api("/api/ask-to-channel", { channelId, prompt });
     if (response?.mode === "draft" && response.draft) {
       state.pendingDraftId = response.draft.id || "";
-      const preview = byId("bot-message-preview");
-      if (preview && response.draft.content) preview.textContent = response.draft.content;
-      output("Draft ready. Check it, then click Confirm Draft to post it.");
+      showDraft(response.draft.content || "");
+      output("Draft ready. Check it, then click Post draft.");
       return;
     }
     state.pendingDraftId = "";
+    showDraft("");
     output(`LazyDev's reply was posted to ${channelLabel()}.`);
     await loadBotMessages();
   });
@@ -250,6 +265,7 @@
     if (!state.pendingDraftId) return void output("There is no draft to confirm yet.", true);
     await api("/api/confirm-draft", { draftId: state.pendingDraftId });
     state.pendingDraftId = "";
+    showDraft("");
     output(`Draft posted to ${channelLabel() || "the channel"}.`);
     await loadBotMessages();
   });
@@ -289,6 +305,7 @@
       if (node) node.value = "";
     }
     state.pendingDraftId = "";
+    showDraft("");
     output("Ready.");
   });
 
@@ -327,6 +344,7 @@
       if (changed) {
         state.selectedBotMessageId = "";
         state.pendingDraftId = "";
+        showDraft("");
         void loadBotMessages();
       }
       return;
@@ -341,5 +359,6 @@
 
   renderSelection();
   renderBotMessages();
+  showDraft("");
   void loadToggles();
 })();

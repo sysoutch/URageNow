@@ -353,9 +353,10 @@
       const runtimeControls = element("div", "games-runtime-controls");
       for (const runtime of runtimes) {
         const supported = game.runtimes.includes(runtime);
+        if (!supported) continue;
         const enabled = game.enabledRuntimes.includes(runtime);
         runtimeControls.append(button(
-          `${runtimeLabels[runtime]}: ${enabled ? "Enabled" : supported ? "Disabled" : "Unsupported"}`,
+          `${runtimeLabels[runtime]}: ${enabled ? "Enabled" : "Disabled"}`,
           `secondary compact${enabled ? " is-enabled" : ""}`,
           async event => {
             const control = event.currentTarget;
@@ -370,7 +371,6 @@
             }
           }
         ));
-        runtimeControls.lastElementChild.disabled = !supported;
       }
       card.append(runtimeControls);
       const editorRenderer = game.gameType === "typing-speed" ? renderTypingEditor

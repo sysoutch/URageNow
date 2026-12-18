@@ -15,18 +15,9 @@ export function renderDashboardMessengerDashboardView(): string {
               <div class="row messenger-dashboard-head-actions">
                 <button class="secondary" id="messenger-dashboard-quick-runtime-button" type="button">Start Messenger</button>
                 <button class="secondary" id="messenger-dashboard-runtime-button" type="button">Runtime Control</button>
-                <button class="secondary" id="messenger-dashboard-open-browser-button" type="button">Open in Browser</button>
-                <button id="messenger-dashboard-send-message-button" type="button">Send Message</button>
               </div>
             </div>
-            <div class="messenger-dashboard-fetch-controls" data-discord-only="true">
-              <div class="messenger-dashboard-fetch-buttons">
-                <button class="secondary" id="messenger-dashboard-refresh-guilds-button" type="button">Refresh Guilds</button>
-                <button class="secondary" id="messenger-dashboard-load-channels-button" type="button">Load Cached Channels</button>
-                <button class="secondary" id="messenger-dashboard-load-messages-button" type="button">Load Cached Messages</button>
-              </div>
-              <div class="panel-subtitle" id="messenger-dashboard-fetch-status">Guilds auto-load. Other data stays manual.</div>
-            </div>
+            <div id="messenger-dashboard-fetch-status" hidden></div>
             <div class="dashboard-tabs">
               <button class="ghost active" data-view="dashboard" type="button">Overview</button>
               <button class="ghost" data-view="messaging" data-discord-only="true" type="button">Messages</button>
@@ -39,80 +30,70 @@ export function renderDashboardMessengerDashboardView(): string {
             </div>
           </article>
 
-          <div class="messenger-dashboard-stat-grid">
-            <article class="panel-card messenger-dashboard-stat-card">
-              <div class="panel-kicker">Bot Status</div>
+          <div class="bots-stats">
+            <article class="bots-stat" hidden>
               <div class="messenger-dashboard-runtime-state" id="messenger-dashboard-runtime-state">Offline</div>
-              <div class="panel-subtitle" id="messenger-dashboard-runtime-meta">Uptime: --</div>
+              <div id="messenger-dashboard-runtime-meta">Uptime: --</div>
             </article>
-            <article class="panel-card messenger-dashboard-stat-card">
-              <div class="panel-kicker" id="messenger-dashboard-space-label">Guild</div>
-              <div class="messenger-dashboard-stat-value" id="messenger-dashboard-space-count">0</div>
-              <div class="panel-subtitle" id="messenger-dashboard-space-subtitle">No server selected</div>
+            <article class="bots-stat">
+              <span class="bots-card-icon" aria-hidden="true"><i class="bi bi-hdd-stack"></i></span>
+              <div><span class="bots-stat-label" id="messenger-dashboard-space-label">Servers</span><strong class="bots-stat-value" id="messenger-dashboard-space-count">0</strong><small id="messenger-dashboard-space-subtitle">No server selected</small></div>
             </article>
-            <article class="panel-card messenger-dashboard-stat-card">
-              <div class="panel-kicker" id="messenger-dashboard-member-label">Members</div>
-              <div class="messenger-dashboard-stat-value" id="messenger-dashboard-member-count">0</div>
-              <div class="panel-subtitle" id="messenger-dashboard-member-subtitle">No member cache yet</div>
+            <article class="bots-stat">
+              <span class="bots-card-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+              <div><span class="bots-stat-label" id="messenger-dashboard-member-label">Members</span><strong class="bots-stat-value" id="messenger-dashboard-member-count">0</strong><small id="messenger-dashboard-member-subtitle">No member cache yet</small></div>
             </article>
-            <article class="panel-card messenger-dashboard-stat-card">
-              <div class="panel-kicker" id="messenger-dashboard-channel-label">Channels</div>
-              <div class="messenger-dashboard-stat-value" id="messenger-dashboard-channel-count">0</div>
-              <div class="panel-subtitle" id="messenger-dashboard-channel-subtitle">Text: 0 | Voice: 0</div>
+            <article class="bots-stat">
+              <span class="bots-card-icon" aria-hidden="true"><i class="bi bi-hash"></i></span>
+              <div><span class="bots-stat-label" id="messenger-dashboard-channel-label">Channels</span><strong class="bots-stat-value" id="messenger-dashboard-channel-count">0</strong><small id="messenger-dashboard-channel-subtitle"></small></div>
             </article>
-            <article class="panel-card messenger-dashboard-stat-card">
-              <div class="panel-kicker">Runtime events</div>
-              <div class="messenger-dashboard-stat-value" id="messenger-dashboard-message-count">0</div>
-              <div class="panel-subtitle" id="messenger-dashboard-message-subtitle">No activity yet</div>
+            <article class="bots-stat">
+              <span class="bots-card-icon" aria-hidden="true"><i class="bi bi-activity"></i></span>
+              <div><span class="bots-stat-label">Runtime events</span><strong class="bots-stat-value" id="messenger-dashboard-message-count">0</strong><small id="messenger-dashboard-message-subtitle">No activity yet</small></div>
             </article>
           </div>
 
-          <div class="messenger-dashboard-main-grid">
-            <article class="panel-card messenger-dashboard-feed-card">
-              <h3 id="messenger-dashboard-recent-title">Recent events</h3>
-              <div class="messenger-dashboard-message-list" id="messenger-dashboard-recent-list"></div>
-            </article>
-            <article class="panel-card messenger-dashboard-activity-card">
-              <div class="messenger-dashboard-card-head">
-                <h3>Activity (24h)</h3>
-                <span class="chip" id="messenger-dashboard-activity-label">Messages</span>
+          <div class="bots-overview-grid">
+            <section class="bots-card">
+              <header class="bots-card-head"><span class="bots-card-icon" aria-hidden="true"><i class="bi bi-clock-history"></i></span><div class="bots-card-titles"><h3 id="messenger-dashboard-recent-title">Recent events</h3></div></header>
+              <div class="bots-card-body">
+                <div class="messenger-dashboard-message-list" id="messenger-dashboard-recent-list"></div>
               </div>
-              <div class="messenger-dashboard-activity-bars" id="messenger-dashboard-activity-bars"></div>
-            </article>
-            <article class="panel-card messenger-dashboard-commands-card">
-              <div class="messenger-dashboard-card-head">
-                <h3 id="messenger-dashboard-command-title">Top Commands (24h)</h3>
-                <span class="chip">All</span>
+            </section>
+            <section class="bots-card">
+              <header class="bots-card-head"><span class="bots-card-icon" aria-hidden="true"><i class="bi bi-robot"></i></span><div class="bots-card-titles"><h3>Bot</h3></div></header>
+              <div class="bots-card-body">
+                <div class="bots-row"><span class="bots-row-label">Name</span><strong class="bots-value" id="messenger-dashboard-bot-name">URage Bot</strong></div>
+                <div class="bots-row"><span class="bots-row-label" id="messenger-dashboard-bot-id-label">Bot ID</span><strong class="bots-value" id="messenger-dashboard-bot-id">Unknown</strong></div>
+                <div class="bots-row"><span class="bots-row-label">Running since</span><strong class="bots-value" id="messenger-dashboard-connected-since">Unknown</strong></div>
+                <div class="bots-row"><span class="bots-row-label">Credentials</span><strong class="bots-value" id="messenger-dashboard-permissions">Configured</strong></div>
               </div>
-              <div class="messenger-dashboard-command-list" id="messenger-dashboard-command-list"></div>
-            </article>
+            </section>
+            <section class="bots-card">
+              <header class="bots-card-head"><span class="bots-card-icon" aria-hidden="true"><i class="bi bi-hdd-network"></i></span><div class="bots-card-titles"><h3 id="messenger-dashboard-space-title">Server info</h3></div></header>
+              <div class="bots-card-body">
+                <div class="bots-row"><span class="bots-row-label" id="messenger-dashboard-server-name-label">Server name</span><strong class="bots-value" id="messenger-dashboard-server-name">None</strong></div>
+                <div class="bots-row"><span class="bots-row-label" id="messenger-dashboard-server-id-label">Server ID</span><strong class="bots-value" id="messenger-dashboard-server-id">None</strong></div>
+                <div class="bots-row"><span class="bots-row-label" id="messenger-dashboard-server-region-label">Channel</span><strong class="bots-value" id="messenger-dashboard-server-region">None</strong></div>
+                <div class="bots-row"><span class="bots-row-label" id="messenger-dashboard-server-members-label">Members</span><strong class="bots-value" id="messenger-dashboard-server-members">0</strong></div>
+              </div>
+            </section>
+            <section class="bots-card" data-discord-only="true">
+              <header class="bots-card-head"><span class="bots-card-icon" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span><div class="bots-card-titles"><h3>Shortcuts</h3></div></header>
+              <div class="bots-card-body">
+                <button class="bots-shortcut" id="messenger-dashboard-send-message-button" type="button"><i class="bi bi-send" aria-hidden="true"></i><span>Write a message</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                <button class="bots-shortcut" id="messenger-dashboard-load-messages-button" type="button"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>See recent bot messages</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                <button class="bots-shortcut" id="messenger-dashboard-view-server-button" type="button"><i class="bi bi-sliders" aria-hidden="true"></i><span>Server settings</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                <button class="bots-shortcut" id="messenger-dashboard-open-browser-button" type="button"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Open in Discord</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                <button class="bots-shortcut" id="messenger-dashboard-refresh-guilds-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Reload servers and channels</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </section>
           </div>
-
-          <div class="messenger-dashboard-detail-grid">
-            <article class="panel-card messenger-dashboard-detail-card">
-              <h3>Bot Info</h3>
-              <div class="messenger-dashboard-detail-list">
-                <div class="messenger-dashboard-detail-row"><span>Bot Name</span><strong id="messenger-dashboard-bot-name">URage Bot</strong></div>
-                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-bot-id-label">Bot ID</span><strong id="messenger-dashboard-bot-id">Unknown</strong></div>
-                <div class="messenger-dashboard-detail-row"><span>Connected Since</span><strong id="messenger-dashboard-connected-since">Unknown</strong></div>
-                <div class="messenger-dashboard-detail-row"><span>Permissions</span><strong id="messenger-dashboard-permissions">Configured</strong></div>
-              </div>
-              <div class="row">
-                <button class="secondary" id="messenger-dashboard-view-bot-button" type="button">Open Bot View</button>
-              </div>
-            </article>
-            <article class="panel-card messenger-dashboard-detail-card">
-              <h3 id="messenger-dashboard-space-title">Server Info</h3>
-              <div class="messenger-dashboard-detail-list">
-                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-name-label">Guild Name</span><strong id="messenger-dashboard-server-name">None</strong></div>
-                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-id-label">Guild ID</span><strong id="messenger-dashboard-server-id">None</strong></div>
-                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-region-label">Region</span><strong id="messenger-dashboard-server-region">Local</strong></div>
-                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-members-label">Members</span><strong id="messenger-dashboard-server-members">0</strong></div>
-              </div>
-              <div class="row">
-                <button class="secondary" id="messenger-dashboard-view-server-button" type="button">Open Server View</button>
-              </div>
-            </article>
+          <div hidden>
+            <button id="messenger-dashboard-load-channels-button" type="button">Load channels</button>
+            <button id="messenger-dashboard-view-bot-button" type="button">Open Bot View</button>
+            <span id="messenger-dashboard-activity-label"></span><div id="messenger-dashboard-activity-bars"></div>
+            <span id="messenger-dashboard-command-title"></span><div id="messenger-dashboard-command-list"></div>
           </div>
         </div>
       </section>`;

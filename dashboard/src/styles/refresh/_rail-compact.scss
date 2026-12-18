@@ -257,3 +257,62 @@ $rail: "html body:not(.studio-rail-expanded) .server-rail.server-rail";
 #{$rail} .rail-direct-messages:has(.rail-direct-messages-empty) {
   display: none !important;
 }
+
+// Where you are is one highlight. When a place inside a group is open, the
+// group's own button keeps its colour but hands the fill to that place.
+#{$rail} .rail-nav-button.nav-link.active:has(+ :is(.rail-resource-sections, .rail-studio-workflows, .rail-tools-categories) .active) {
+  background: transparent !important;
+
+  &:hover { background: var(--rf-surface-hover) !important; }
+}
+
+// The places of the open group sit together on one quiet tray.
+#{$rail} .rail-resource-sections:has(> .active) {
+  margin: 2px 2px 6px !important;
+  padding: 2px 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  justify-self: stretch !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--rf-ink) 5%, transparent) !important;
+
+  > .rail-nav-button.nav-link { margin-inline: 2px !important; }
+}
+
+// Running: a small dot on the icon's corner, cut out of the background.
+html body .server-rail .messenger-runtime-running-indicator.messenger-runtime-running-indicator {
+  width: 9px !important;
+  height: 9px !important;
+  border: 0 !important;
+  background: #4fd88b !important;
+  box-shadow: 0 0 0 2.5px var(--rf-surface, #15171a) !important;
+
+  > i { display: none !important; }
+}
+
+#{$rail} .rail-resource-section-button .messenger-runtime-running-indicator.messenger-runtime-running-indicator {
+  top: 5px !important;
+  right: auto !important;
+  left: calc(50% + 7px) !important;
+  transform: none !important;
+}
+
+// Messengers wear their own colours, as in the expanded rail.
+@each $messenger, $colour in (discord: #7b8cff, telegram: #3db4f2, matrix: #35c99a, whatsapp: #3ddc73) {
+  #{$rail} .rail-bot-sections > .rail-nav-button.nav-link[data-messenger="#{$messenger}"] {
+    --rail-nav-color: #{$colour};
+
+    .rail-resource-section-icon,
+    .rail-resource-section-icon svg {
+      color: #{$colour} !important;
+      filter: none !important;
+    }
+
+    .rail-resource-section-icon svg path {
+      fill: #{$colour} !important;
+      stroke: none !important;
+    }
+  }
+}
+
+#{$rail} .rail-home-wrap > #rail-profile-button.rail-profile-button.nav-link { margin-top: 1px !important; }

@@ -1,0 +1,1760 @@
+// Bots page settings forms (features/discord/ui/botsFormParts.ts): cards
+// with an icon header, compact label-left / control-right rows, chip
+// pickers for channel and role lists, and one Save bar per form that says
+// when something is unsaved. Loaded after _bots, so it wins over the older
+// form layers there.
+
+$page: 'body[data-dashboard-scope="bots"]';
+$b: '#{$page} .bots-host';
+
+// One corner radius on this page. A rounder theme setting still wins; the
+// square default (0) made buttons and fields clash with the round cards.
+#{$b} {
+  --bots-radius: max(7px, var(--dashboard-border-radius, 0px));
+  --dashboard-buttons-radius: var(--bots-radius);
+  --dashboard-control-radius: var(--bots-radius);
+  --dashboard-selections-radius: var(--bots-radius);
+  --dashboard-inputs-radius: var(--bots-radius);
+  --dashboard-textareas-radius: var(--bots-radius);
+  --dashboard-selects-radius: var(--bots-radius);
+  --dashboard-checkboxes-radius: 999px;
+}
+
+// ---------------------------------------------------------------- layout
+
+// Cards flow in balanced columns, so short and long cards pack tightly.
+#{$b} .bots-card-grid {
+  columns: 340px auto;
+  column-gap: 14px;
+}
+
+#{$b} .bots-card {
+  display: block;
+  break-inside: avoid;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 12px 14px 8px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-bench);
+  background: color-mix(in srgb, var(--rf-ink) 2.5%, transparent);
+}
+
+#{$b} .bots-card-wide {
+  column-span: all;
+}
+
+// Up to three cards: share the width instead of leaving empty columns.
+#{$b} .bots-card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+#{$b} .bots-card-row > .bots-card {
+  margin: 0;
+}
+
+#{$b} .bots-card-row > .bots-card-wide {
+  grid-column: 1 / -1;
+}
+
+#{$b} .bots-card-head {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+
+#{$b} .bots-card-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rf-primary) 15%, transparent);
+  color: var(--rf-primary);
+  font-size: 15px;
+}
+
+#{$b} .bots-card-titles h3 {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+#{$b} .bots-card-titles p {
+  margin: 1px 0 0 !important;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+#{$b} .bots-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+// ---------------------------------------------------------------- rows
+
+#{$b} .bots-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 40px;
+  padding: 6px 0;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent);
+}
+
+#{$b} .bots-card-body > .bots-row:first-child {
+  border-top: 0;
+}
+
+#{$b} .bots-row-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#{$b} .bots-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#{$b} .bots-row-label {
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$b} .bots-row-hint {
+  color: var(--rf-ink-3);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+#{$b} .bots-row-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+#{$b} .bots-row-stack > .bots-row-control {
+  justify-content: stretch;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+#{$b} .bots-row-control > select,
+#{$b} .bots-inline > select {
+  width: auto !important;
+  min-width: 150px;
+  max-width: 230px;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 28px 0 10px !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .bots-row-control > textarea {
+  width: 100% !important;
+  min-height: 60px !important;
+  padding: 8px 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  resize: vertical;
+}
+
+#{$b} .bots-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#{$b} .bots-number > input {
+  width: 76px !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 8px !important;
+  font-size: 12.5px !important;
+  text-align: right;
+}
+
+#{$b} .bots-unit {
+  min-width: 26px;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+// ---------------------------------------------------------------- switch
+
+#{$b} :is(input.bots-switch, .toggle > input[type="checkbox"]) {
+  appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 34px !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--rf-ink) 22%, transparent) !important;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#{$b} :is(input.bots-switch, .toggle > input[type="checkbox"])::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rf-ink);
+  transition: transform 0.15s ease;
+}
+
+#{$b} :is(input.bots-switch, .toggle > input[type="checkbox"]):checked {
+  background: var(--rf-primary) !important;
+}
+
+#{$b} :is(input.bots-switch, .toggle > input[type="checkbox"]):checked::before {
+  transform: translateX(14px);
+  background: var(--rf-primary-ink);
+}
+
+#{$b} :is(input.bots-switch, .toggle > input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--rf-primary);
+  outline-offset: 2px;
+}
+
+// ---------------------------------------------------------------- buttons
+
+#{$b} .bots-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+#{$b} .bots-btn > i {
+  font-size: 14px;
+  line-height: 1;
+}
+
+#{$b} .bots-btn-primary {
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+}
+
+#{$b} .bots-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+#{$b} .bots-btn-quiet {
+  background: color-mix(in srgb, var(--rf-ink) 7%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+}
+
+#{$b} .bots-btn-quiet:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rf-ink) 12%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$b} .bots-btn-danger {
+  background: transparent !important;
+  color: #f2777a !important;
+}
+
+#{$b} .bots-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#{$b} .bots-link {
+  display: inline !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--rf-primary) !important;
+  font: inherit !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#{$b} .bots-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 4px;
+}
+
+// ---------------------------------------------------------------- pickers
+
+#{$b} .bots-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+
+#{$b} .bots-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 3px 0 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rf-ink) 8%, transparent);
+  color: var(--rf-ink);
+  font-size: 12.5px;
+}
+
+#{$b} .bots-token > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#{$b} .bots-token > i {
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+#{$b} .bots-token-remove {
+  display: grid !important;
+  place-items: center;
+  width: 20px !important;
+  min-width: 0 !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--rf-ink-3) !important;
+  cursor: pointer;
+}
+
+#{$b} .bots-token-remove:hover {
+  background: color-mix(in srgb, var(--rf-ink) 14%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$b} .bots-picker-empty {
+  color: var(--rf-ink-3);
+  font-size: 12.5px;
+}
+
+#{$b} select.bots-picker-add {
+  width: auto !important;
+  max-width: 220px;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 26px 0 10px !important;
+  border: 1px dashed var(--rf-line-strong) !important;
+  border-radius: 999px !important;
+  background-color: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  cursor: pointer;
+}
+
+#{$b} select.bots-picker-add:hover:not(:disabled) {
+  border-color: var(--rf-primary) !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$b} button.bots-picker-add {
+  height: 26px !important;
+  min-height: 26px !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+// ---------------------------------------------------------------- inline create
+
+#{$b} .bots-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#{$b} .bots-create {
+  position: relative;
+}
+
+#{$b} .bots-create > summary {
+  list-style: none;
+}
+
+#{$b} .bots-create > summary::-webkit-details-marker {
+  display: none;
+}
+
+#{$b} .bots-create-pop {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  width: 280px;
+  padding: 8px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: var(--rf-radius-bench);
+  background: var(--rf-surface-raised, var(--editor-bg, #15171a));
+  box-shadow: 0 12px 28px rgb(0 0 0 / 40%);
+}
+
+#{$b} .bots-create-pop > input {
+  flex: 1 1 auto;
+  min-width: 0 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  font-size: 12.5px !important;
+}
+
+// ---------------------------------------------------------------- save bar
+
+// The page scrolls, not the view: a sticky bar needs the view to be plain.
+#{$b} .view.active {
+  overflow: visible !important;
+}
+
+#{$b} .bots-form-bar {
+  // Sits in the sub-tab row and follows along while the page scrolls.
+  position: sticky;
+  top: calc(var(--bots-top-height, 0px) + 10px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: fit-content;
+  margin: -49px 0 19px auto;
+  padding: 0 0 0 12px;
+  border-radius: 10px;
+  background: var(--editor-bg, #0e0f11);
+}
+
+#{$b} .bots-form-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+#{$b} .bots-form.is-dirty .bots-form-state {
+  color: var(--rf-ink);
+}
+
+#{$b} .bots-form.is-dirty .bots-form-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rf-primary);
+}
+
+// Nothing to save: the Save button steps back.
+#{$b} .bots-form:not(.is-dirty) :is(.bots-form-bar, .bots-card-actions) > .bots-btn-primary {
+  background: color-mix(in srgb, var(--rf-ink) 7%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+}
+
+// ---------------------------------------------------------------- sub-tabs
+
+#{$b} :is(.workspace-subtabs, .bots-workspace-tabs, .bots-host-controls) > button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+#{$b} :is(.workspace-subtabs, .bots-workspace-tabs, .bots-host-controls) > button[hidden] {
+  display: none !important;
+}
+
+#{$b} :is(.workspace-subtabs, .bots-workspace-tabs, .bots-host-controls) > button > i {
+  font-size: 14px;
+  line-height: 1;
+}
+
+#{$b} .bots-workspace-tabs > button.active > i {
+  color: var(--rf-primary);
+}
+
+// ---------------------------------------------------------------- simulator and log
+
+#{$b} .bots-dropzone {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px !important;
+  color: var(--rf-ink-2);
+  font-size: 13px;
+}
+
+#{$b} .bots-dropzone > i {
+  color: var(--rf-primary);
+  font-size: 20px;
+}
+
+#{$b} .bots-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#{$b} .bots-thumbs:empty {
+  display: none;
+}
+
+#{$b} .bots-thumb {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rf-ink) 6%, transparent);
+}
+
+#{$b} .bots-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#{$b} .bots-thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid !important;
+  place-items: center;
+  width: 22px !important;
+  min-width: 0 !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgb(0 0 0 / 60%) !important;
+  color: #fff !important;
+  font-size: 11px;
+}
+
+#{$b} .bots-result {
+  margin: 8px 0 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rf-ink) 4%, transparent);
+  color: var(--rf-ink-2);
+  font: 12.5px/1.5 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+}
+
+#{$b} .bots-log {
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+#{$b} .bots-log-item {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent);
+  font-size: 13px;
+}
+
+#{$b} .bots-log-item:first-child {
+  border-top: 0;
+}
+
+#{$b} .bots-log-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#{$b} .bots-log-head > time,
+#{$b} .bots-log-item > small {
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+#{$b} .bots-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 12px;
+  color: var(--rf-ink-3);
+  font-size: 13px;
+}
+
+#{$b} .bots-empty > i {
+  font-size: 22px;
+}
+
+// ---------------------------------------------------------------- other layouts
+
+#{$b} [hidden][hidden][hidden],
+#{$b} .hidden.hidden.hidden.hidden,
+#{$b} .bots-subview-hidden.bots-subview-hidden.bots-subview-hidden {
+  display: none !important;
+}
+
+// Equal panes side by side.
+#{$b} .bots-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+#{$b} .bots-split > .bots-card {
+  margin: 0;
+}
+
+#{$b} .bots-card .bots-split {
+  gap: 0 28px;
+}
+
+#{$b} .bots-stack {
+  display: grid;
+  gap: 14px;
+}
+
+#{$b} .bots-stack > .bots-card {
+  margin: 0;
+}
+
+#{$b} .bots-form + .bots-form {
+  margin-top: 14px;
+}
+
+#{$b} .bots-row-control > input[type="text"] {
+  width: 100% !important;
+  max-width: 260px;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .bots-row-stack > .bots-row-control > input[type="text"] {
+  max-width: none;
+}
+
+#{$b} .bots-card textarea {
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 8px 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  resize: vertical;
+}
+
+#{$b} .bots-value {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--rf-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+#{$b} .bots-note {
+  margin: 4px 0 8px;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+#{$b} .bots-note:empty {
+  display: none;
+}
+
+#{$b} .bots-count {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rf-ink) 9%, transparent);
+  color: var(--rf-ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+#{$b} .bots-result-link {
+  overflow-wrap: anywhere;
+}
+
+#{$b} .bots-result-text {
+  font-family: inherit;
+}
+
+// ---------------------------------------------------------------- lists
+
+#{$b} .bots-list {
+  display: grid;
+  gap: 2px;
+  margin: 4px -6px;
+}
+
+#{$b} .bots-list:empty {
+  display: none;
+}
+
+#{$b} .bots-list > :is(.bots-list-row, .bot-message-row),
+#{$b} .bots-chat-feed > .bot-message-row {
+  display: grid !important;
+  flex: none;
+  max-height: none !important;
+  gap: 1px;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+  cursor: pointer;
+}
+
+#{$b} .bots-list > .bots-list-row.is-static {
+  cursor: default;
+}
+
+#{$b} .bots-list > :is(.bots-list-row:not(.is-static), .bot-message-row):hover,
+#{$b} .bots-chat-feed > .bot-message-row:hover {
+  background: color-mix(in srgb, var(--rf-ink) 6%, transparent) !important;
+}
+
+#{$b} .bots-list > :is(.bots-list-row, .bot-message-row).active,
+#{$b} .bots-chat-feed > .bot-message-row.active {
+  background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+}
+
+#{$b} :is(.bots-list-row, .bot-message-row) strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#{$b} :is(.bots-list-row small, .bot-message-row-meta) {
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+}
+
+#{$b} .bot-message-row-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+#{$b} .bot-message-row-tag {
+  flex: none;
+  padding: 1px 8px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rf-ink) 9%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 11px;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+// Empty lists the shared helpers still draw as a boxed ".item".
+#{$b} .bots-list > .item {
+  padding: 14px 10px !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+// Text file entries (name, line count, small actions).
+#{$b} .bots-list > .item:has(button) {
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-ink) 4%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$b} .bots-list > .item button {
+  width: auto !important;
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: color-mix(in srgb, var(--rf-ink) 8%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+}
+
+// ---------------------------------------------------------------- commands and checks
+
+#{$b} .bots-command-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0 28px;
+}
+
+#{$b} .bots-command {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 6px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  cursor: pointer;
+}
+
+#{$b} .bots-command > span {
+  display: grid;
+  min-width: 0;
+}
+
+#{$b} .bots-command strong {
+  color: var(--rf-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#{$b} .bots-command small {
+  overflow: hidden;
+  color: var(--rf-ink-3);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#{$b} .bots-command-list > .bots-empty {
+  grid-column: 1 / -1;
+}
+
+#{$b} .bots-check-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 28px;
+  padding: 10px 0 6px;
+}
+
+#{$b} .bots-check-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#{$b} .bots-check-group > legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--rf-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#{$b} .bots-check-group > legend > i {
+  color: var(--rf-primary);
+}
+
+#{$b} .bots-check.bots-check {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  width: auto;
+  min-height: 28px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  cursor: pointer;
+}
+
+#{$b} .bots-check > input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px !important;
+  height: 16px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+#{$b} .bots-check > input[type="checkbox"]::before {
+  content: none;
+}
+
+#{$b} .bots-check > input[type="checkbox"]:checked {
+  border-color: var(--rf-primary) !important;
+  background: var(--rf-primary) !important;
+}
+
+#{$b} .bots-check > input[type="checkbox"]:checked::after {
+  content: "";
+  position: static;
+  width: 4px;
+  height: 8px;
+  margin-top: -2px;
+  border: solid var(--rf-primary-ink);
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: none;
+  transform: rotate(45deg);
+}
+
+#{$b} .bots-check > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--rf-primary);
+  outline-offset: 2px;
+}
+
+#{$b} .bots-check-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 6px 0;
+}
+
+// ---------------------------------------------------------------- folds and status
+
+#{$b} .bots-more {
+  padding: 6px 0;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent);
+}
+
+#{$b} .bots-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  color: var(--rf-ink-2);
+  font-size: 12.5px;
+  list-style: none;
+  cursor: pointer;
+}
+
+#{$b} .bots-more > summary::after {
+  content: "\F282";
+  margin-left: auto;
+  color: var(--rf-ink-3);
+  font-family: "bootstrap-icons";
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+#{$b} .bots-more[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+#{$b} :is(.bots-more, .bots-fold) > summary::-webkit-details-marker {
+  display: none;
+}
+
+#{$b} .bots-more > textarea {
+  font-family: var(--font-mono, ui-monospace, monospace) !important;
+}
+
+#{$b} .bots-fold {
+  padding-bottom: 12px;
+}
+
+#{$b} .bots-fold > summary {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--rf-ink);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+#{$b} .bots-fold[open] > summary {
+  margin-bottom: 6px;
+}
+
+#{$b} .bots-fold > summary > .bi-chevron-down {
+  color: var(--rf-ink-3);
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+#{$b} .bots-fold[open] > summary > .bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+#{$b} .bots-status-line {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rf-ink) 4%, transparent);
+  font-size: 12.5px;
+}
+
+#{$b} .bots-status-line > i {
+  color: var(--rf-primary);
+}
+
+#{$b} .bots-status-line > div {
+  display: grid;
+  gap: 1px;
+}
+
+#{$b} .bots-status-line :is(span, small) {
+  color: var(--rf-ink-3);
+}
+
+// ---------------------------------------------------------------- overview
+
+#{$b} .bots-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+#{$b} .bots-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-bench);
+  background: color-mix(in srgb, var(--rf-ink) 2.5%, transparent);
+}
+
+#{$b} .bots-stat > .bots-card-icon {
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+}
+
+#{$b} .bots-stat > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+
+#{$b} .bots-stat-value {
+  order: -1;
+  color: var(--rf-ink);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+#{$b} .bots-stat-label {
+  color: var(--rf-ink);
+  font-size: 13px;
+}
+
+#{$b} .bots-stat small {
+  grid-column: 1 / -1;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+#{$b} .bots-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+#{$b} .bots-overview-grid > .bots-card {
+  margin: 0;
+}
+
+#{$b} .bots-shortcut {
+  display: grid !important;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+#{$b} .bots-shortcut:first-child {
+  border-top: 0 !important;
+}
+
+#{$b} .bots-shortcut > i:first-child {
+  color: var(--rf-primary);
+}
+
+#{$b} .bots-shortcut > i:last-child {
+  color: var(--rf-ink-3);
+  font-size: 11px;
+}
+
+#{$b} .bots-shortcut:hover > span {
+  color: var(--rf-primary);
+}
+
+#{$b} .messenger-dashboard-message-list {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-3);
+  font-size: 13px;
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item) {
+  display: grid !important;
+  grid-template-columns: 18px minmax(0, 1fr) auto !important;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink);
+  font-size: 13px;
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item):first-child {
+  border-top: 0 !important;
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item) > i {
+  color: var(--rf-primary);
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item).is-error :is(i, .bots-event-message) {
+  color: #f2777a;
+}
+
+#{$b} :is(.messenger-dashboard-message-item, .bots-activity-item) > time {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+#{$b} .bots-event-message {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#{$b} .bots-activity-item:has(.bots-event-messenger) {
+  grid-template-columns: 18px 84px minmax(0, 1fr) auto !important;
+}
+
+#{$b} .bots-activity-item:has(.bots-event-messenger) > .bots-event-message {
+  grid-column: 3;
+}
+
+#{$b} .bots-activity-item:has(.bots-event-messenger) > time {
+  grid-column: 4;
+}
+
+#{$b} .bots-activity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#{$b} .bots-card-head > .bots-activity-filter {
+  margin: 0 !important;
+}
+
+// ---------------------------------------------------------------- messages
+
+#{$b} .bots-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  align-items: start;
+  gap: 14px;
+}
+
+#{$b} .bots-chat-main {
+  position: sticky;
+  top: calc(var(--bots-top-height, 0px) + 14px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: calc(100vh - var(--bots-top-height, 0px) - 42px);
+  min-height: 380px;
+  margin: 0;
+  padding-bottom: 14px;
+}
+
+#{$b} .bots-chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  margin: 4px -6px 10px;
+  overflow-y: auto;
+}
+
+#{$b} .bots-chat-feed > .bots-empty {
+  margin: auto;
+}
+
+#{$b} .bots-composer {
+  padding: 4px 4px 6px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: var(--rf-radius-bench);
+  background: color-mix(in srgb, var(--rf-ink) 3%, transparent);
+}
+
+#{$b} .bots-composer:focus-within {
+  border-color: var(--rf-primary);
+}
+
+#{$b} .bots-composer > textarea {
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 13.5px !important;
+}
+
+#{$b} .bots-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 0 10px;
+}
+
+#{$b} .bots-chat-status {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--rf-ink-3);
+  font-size: 12px;
+}
+
+#{$b} .bots-chat-status.is-error {
+  color: #f2777a;
+}
+
+#{$b} .bots-chat-side {
+  display: grid;
+  gap: 14px;
+}
+
+#{$b} .bots-chat-side > .bots-card {
+  margin: 0;
+}
+
+#{$b} .bots-dm-list {
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  margin-bottom: 8px;
+  overflow-y: auto;
+}
+
+#{$b} .bots-dm-list:empty {
+  display: none;
+}
+
+#{$b} .bots-dm-list .dm-conversation-entry {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rf-ink) 5%, transparent);
+  font-size: 13px;
+}
+
+#{$b} .bots-dm-list .dm-conversation-meta {
+  color: var(--rf-ink-3);
+  font-size: 11.5px;
+}
+
+// ---------------------------------------------------------------- automation
+
+#{$b} .bots-auto {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+#{$b} .bots-auto-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+#{$b} .bots-preset {
+  padding: 10px 0 6px;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent);
+}
+
+#{$b} .bots-preset > label {
+  display: block;
+  margin: 0 0 6px !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .bots-preset select {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+// Only image and 3D posts have enough groups to fill columns.
+#{$b} .bots-subgroups:has(> .bots-group-field:not(.hidden)) {
+  columns: 320px auto;
+  column-gap: 28px;
+}
+
+#{$b} .bots-group-field {
+  display: contents;
+}
+
+#{$b} .bots-subgroup {
+  break-inside: avoid;
+  padding-bottom: 14px;
+}
+
+#{$b} .bots-subgroup > h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 2px !important;
+  color: var(--rf-ink);
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+#{$b} .bots-subgroup > h4 > i {
+  color: var(--rf-primary);
+}
+
+// The forms' .field and .toggle become the same rows as everywhere else.
+#{$b} .bots-auto :is(.field, .toggle) {
+  display: grid !important;
+  max-width: none !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 4px 12px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--rf-line) 70%, transparent) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+#{$b} .bots-auto :is(h4, .bots-card-head) + :is(.field, .toggle),
+#{$b} .bots-auto .field > .toggle:first-child {
+  border-top: 0 !important;
+}
+
+#{$b} .bots-auto .field > label,
+#{$b} .bots-auto .toggle > span {
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+
+#{$b} .bots-auto .field > :is(select:not([multiple]), input:not([type="checkbox"])) {
+  justify-self: end;
+  width: 190px !important;
+  max-width: 100% !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .bots-auto .field > input[type="number"] {
+  width: 84px !important;
+  text-align: right;
+}
+
+// Long values need the whole width under their label.
+#{$b} .bots-auto .field:has(> :is(textarea, select[multiple], .row, .toggle, .field, .variant-recipe-builder, .variant-route-builder)),
+#{$b} .bots-auto .field:has(> :is(#scheduled-model-image, #join-model-image)) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#{$b} .bots-auto .field > :is(.hint, .row, textarea, select[multiple]) {
+  grid-column: 1 / -1;
+}
+
+#{$b} .bots-auto .field:has(> .row) > :is(input, select) {
+  justify-self: stretch;
+  width: 100% !important;
+}
+
+#{$b} .bots-auto .field > .chip {
+  justify-self: end;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .bots-auto select[multiple] {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 130px;
+  padding: 4px !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .bots-auto .compact-grid {
+  display: block !important;
+}
+
+#{$b} .bots-auto .hint {
+  margin: 0 0 6px !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+}
+
+#{$b} .bots-auto .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px !important;
+  margin: 4px 0 8px !important;
+}
+
+#{$b} .bots-auto :is(.row, .studio-field-preset-strip) > :is(button:not(.bots-btn), .button-link) {
+  width: auto !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-ink) 7%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  line-height: 28px;
+}
+
+#{$b} .bots-auto .image-workflow-input-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 18px !important;
+}
+
+#{$b} .bots-auto .workspace-subtabs {
+  margin: 6px 0 8px !important;
+}
+
+// ---------------------------------------------------------------- notice, games, small fixes
+
+// Messages float over the page instead of pushing it down.
+#{$b} .bots-host-top .bots-host-notice:not(:empty) {
+  position: fixed;
+  right: var(--bots-gutter, 28px);
+  bottom: 20px;
+  z-index: 60;
+  max-width: min(460px, calc(100vw - 40px));
+  margin: 0 !important;
+  padding: 10px 14px;
+  border: 1px solid var(--rf-line-strong);
+  border-left: 3px solid var(--rf-primary);
+  border-radius: var(--rf-radius-bench);
+  background: var(--rf-surface-raised, #1b1d21);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 40%);
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+}
+
+#{$b} :is(.messenger-dashboard-shell, .games-dashboard-shell) {
+  display: grid;
+  gap: 14px !important;
+}
+
+#{$b} .messenger-dashboard-shell > .bots-stats,
+#{$b} .games-dashboard-shell > .bots-card {
+  margin: 0 !important;
+}
+
+#{$b} .games-package-list > .games-package-card {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-ink) 4%, transparent) !important;
+}
+
+#{$b} .games-package-list > .panel-subtitle {
+  margin: 4px 0 8px;
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+#{$b} .games-package-heading > .chip {
+  padding: 1px 8px !important;
+  border: 0 !important;
+  background: color-mix(in srgb, var(--rf-ink) 9%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 11px !important;
+}
+
+#{$b} .games-package-card button {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  background: color-mix(in srgb, var(--rf-ink) 8%, transparent) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+}
+
+#{$b} .games-package-card button.danger {
+  background: transparent !important;
+  color: #f2777a !important;
+}
+
+#{$b} .games-runtime-controls > button.is-enabled {
+  background: color-mix(in srgb, var(--rf-primary) 18%, transparent) !important;
+  color: var(--rf-primary) !important;
+}
+
+// The group heading already says it.
+#{$b} .bots-subgroup > h4 + label {
+  display: none !important;
+}
+
+#{$b} .bots-auto code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--rf-ink) 9%, transparent);
+  color: var(--rf-ink);
+}
+
+#{$b} .messenger-specific-chat-list:not(:has(*)) {
+  color: var(--rf-ink-3);
+  font-size: 12.5px;
+  white-space: pre-line;
+}
+
+#{$b} .bots-host-top .bots-workspace-tabs {
+  flex-wrap: nowrap !important;
+}
+
+// ---------------------------------------------------------------- narrow
+
+@media (max-width: 900px) {
+  #{$b} .bots-host-top .bots-workspace-tabs {
+    gap: 12px !important;
+  }
+
+  #{$b} .bots-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #{$b} .view {
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 1180px) {
+  #{$b} .bots-auto-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  #{$b} .bots-chat,
+  #{$b} .bots-auto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #{$b} .bots-chat-main {
+    position: static;
+    height: auto;
+  }
+
+  #{$b} .bots-chat-feed {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 820px) {
+  #{$b} .bots-form-bar {
+    width: auto;
+    margin: 0 0 12px;
+    padding: 6px 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 700px), (max-height: 560px) {
+  #{$b} .bots-form-bar {
+    top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  #{$b} .bots-card-head:has(.bots-card-actions, .bots-activity-filter) {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  #{$b} .bots-card-head > :is(.bots-card-actions, .bots-activity-filter) {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  // Switches stay beside their label; only wide fields drop below it.
+  #{$b} .bots-row:not(:has(.bots-switch, .bots-value)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #{$b} .bots-row:not(:has(.bots-switch, .bots-value)) .bots-row-control {
+    justify-content: flex-start;
+  }
+
+  #{$b} .bots-row-control > select,
+  #{$b} .bots-inline > select {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  #{$b} .bots-form-bar {
+    flex-wrap: wrap;
+  }
+
+  #{$b} .bots-stat {
+    gap: 10px;
+    padding: 10px !important;
+  }
+
+  #{$b} .bots-stat small {
+    display: none;
+  }
+
+  #{$b} .bots-form-bar > button {
+    flex: none !important;
+    width: auto !important;
+  }
+
+  // Icons only; the open tab keeps its name.
+  #{$b} .bots-host-header > .bots-host-controls {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  #{$b} .bots-host-header > .bots-host-controls > button {
+    flex: none;
+    gap: 0;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+  }
+
+  #{$b} .bots-host-controls > button > i {
+    font-size: 15px;
+  }
+
+  #{$b} .bots-host-top .bots-workspace-tabs {
+    gap: 0 !important;
+  }
+
+  #{$b} .bots-host-top .bots-workspace-tabs > button {
+    flex: 1 1 auto !important;
+    min-width: 0;
+    padding: 0 5px !important;
+  }
+
+  #{$b} .bots-host-top .bots-workspace-tabs > button:not(.active) {
+    gap: 0;
+    font-size: 0 !important;
+  }
+
+  #{$b} .bots-host-top .bots-workspace-tabs > button > i {
+    font-size: 16px;
+  }
+}

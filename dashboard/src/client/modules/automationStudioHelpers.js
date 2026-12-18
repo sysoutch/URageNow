@@ -109,7 +109,7 @@ function createDashboardAutomationStudioHelpers(input) {
       row.className = "bot-message-row" + (item.id === state.selectedScheduledAutomationId ? " active" : "");
       row.innerHTML =
         "<div class='bot-message-row-title'><strong>" + escapeHtml(item.name || "Untitled") + "</strong><span class='bot-message-row-tag'>" + (item.enabled ? "Enabled" : "Disabled") + "</span></div>"
-        + "<div class='bot-message-row-meta'>" + escapeHtml(resolveChannelLabel(item.channelId, item.channelId || "No channel", item.targetMessenger)) + " | " + escapeHtml(item.triggerMode === "interval" ? "Every " + item.intervalValue + " " + item.intervalUnit : item.cron || "cron") + "</div>";
+        + "<div class='bot-message-row-meta'>" + escapeHtml(resolveChannelLabel(item.channelId, item.channelId || "No channel", item.targetMessenger)) + ", " + escapeHtml(item.triggerMode === "interval" ? "Every " + item.intervalValue + " " + item.intervalUnit : item.cron || "cron") + "</div>";
       row.addEventListener("click", () => {
         setScheduledForm(item);
       });
@@ -135,7 +135,7 @@ function createDashboardAutomationStudioHelpers(input) {
       row.className = "bot-message-row" + (item.id === state.selectedJoinAutomationId ? " active" : "");
       row.innerHTML =
         "<div class='bot-message-row-title'><strong>" + escapeHtml(item.name || "Untitled") + "</strong><span class='bot-message-row-tag'>" + (item.enabled ? "Enabled" : "Disabled") + "</span></div>"
-        + "<div class='bot-message-row-meta'>" + escapeHtml(resolveChannelLabel(item.channelId, item.channelId || "No channel")) + " | " + escapeHtml("Delay " + (item.delaySeconds || 0) + "s") + "</div>";
+        + "<div class='bot-message-row-meta'>" + escapeHtml(resolveChannelLabel(item.channelId, item.channelId || "No channel")) + ", " + escapeHtml("Delay " + (item.delaySeconds || 0) + "s") + "</div>";
       row.addEventListener("click", () => {
         setJoinForm(item);
       });

@@ -262,7 +262,7 @@ $soft: color-mix(in srgb, var(--rf-primary) 14%, transparent);
   justify-items: center !important;
   border-radius: 10px !important;
 
-  &.active { box-shadow: inset 0 0 0 2px var(--rf-primary) !important; }
+  &.active { background: $soft !important; box-shadow: none !important; color: var(--rf-ink) !important; }
 }
 
 #{$collapsed} :is(.guild-rail-icon, .guild-rail-avatar) {

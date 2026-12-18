@@ -34,10 +34,10 @@ function createDashboardAutomationChannelHelpers(input) {
       return "Unknown channel";
     }
     if (isForumChannel(channel)) {
-      return "Forum " + channel.name + " | " + channel.id;
+      return "Forum " + channel.name;
     }
     const prefix = channel.isVoice ? "Voice " : "#";
-    return prefix + channel.name + " | " + channel.id;
+    return prefix + channel.name;
   }
 
   function refillChannelSelect(selectId, options, emptyLabel, selectedValue) {

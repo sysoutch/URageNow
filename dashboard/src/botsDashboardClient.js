@@ -13,6 +13,12 @@
   const byId = id => document.getElementById(id);
   const state = { messenger: "discord", view: "dashboard", activityScope: "messenger", snapshot: { runtimes: [], events: [] }, guilds: [], discordSelection: null, guildRetries: 0 };
   const notice = message => { byId("bots-notice").textContent = message; };
+  // The notice is a toast shared by every script here: it leaves by itself.
+  let noticeTimer = 0;
+  new MutationObserver(() => {
+    window.clearTimeout(noticeTimer);
+    if (byId("bots-notice").textContent) noticeTimer = window.setTimeout(() => notice(""), 7000);
+  }).observe(byId("bots-notice"), { childList: true });
 
   async function api(path, body) {
     const response = await fetch(path, body === undefined ? undefined : {
@@ -42,11 +48,15 @@
     item.className = `${className} is-${event.level === "error" ? "error" : "info"}`;
     const time = document.createElement("time");
     time.dateTime = event.createdAt;
-    time.textContent = new Date(event.createdAt).toLocaleString();
+    const when = new Date(event.createdAt);
+    time.textContent = Number.isNaN(when.getTime()) ? "" : when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+    const icon = document.createElement("i");
+    icon.className = "bi " + (event.level === "error" ? "bi-exclamation-triangle" : /stop/i.test(event.message) ? "bi-stop-circle" : /start/i.test(event.message) ? "bi-play-circle" : "bi-info-circle");
+    icon.setAttribute("aria-hidden", "true");
     const message = document.createElement("span");
     message.className = "bots-event-message";
     message.textContent = event.message;
-    item.append(time);
+    item.append(icon, time);
     if (showMessenger) {
       const tag = document.createElement("span");
       tag.className = "bots-event-messenger";
@@ -89,8 +99,8 @@
     byId("messenger-dashboard-space-label").textContent = nouns[0];
     byId("messenger-dashboard-member-label").textContent = nouns[1];
     byId("messenger-dashboard-channel-label").textContent = nouns[2];
-    byId("messenger-dashboard-space-title").textContent = `${nouns[0].replace(/s$/, "")} Info`;
-    byId("messenger-dashboard-server-name-label").textContent = `${nouns[0].replace(/s$/, "")} Name`;
+    byId("messenger-dashboard-space-title").textContent = `${nouns[0].replace(/s$/, "")} info`;
+    byId("messenger-dashboard-server-name-label").textContent = `${nouns[0].replace(/s$/, "")} name`;
     byId("messenger-dashboard-server-id-label").textContent = `${nouns[0].replace(/s$/, "")} ID`;
     byId("messenger-dashboard-server-members-label").textContent = nouns[1];
     byId("messenger-dashboard-space-subtitle").textContent = messenger === "discord"
@@ -131,7 +141,13 @@
     if (!events.length) list.textContent = "No runtime events yet.";
     byId("messenger-dashboard-message-count").textContent = String(events.length);
     byId("messenger-dashboard-message-subtitle").textContent = events.length ? "Starts, stops and errors" : "None yet";
-    byId("messenger-dashboard-server-region-label").textContent = "Region";
+    // Only Discord reports servers and members. The other messengers would
+    // keep showing the last Discord server here.
+    const isDiscord = state.messenger === "discord";
+    for (const id of ["messenger-dashboard-space-count", "messenger-dashboard-server-name"]) {
+      const block = byId(id)?.closest(".bots-stats, .bots-card");
+      if (block) block.hidden = !isDiscord;
+    }
     renderDiscordSummary();
     renderActivity();
     if (window.parent !== window) {
@@ -208,13 +224,13 @@
       target.replaceChildren(...records.map(record => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "secondary";
+        button.className = "bots-list-row";
         const id = String(record.chatId || record.roomId || record.id || "");
         button.textContent = String(record.title || record.name || id);
         button.addEventListener("click", () => { byId(messenger === "telegram" ? "telegram-chat-id-input" : "matrix-room-id-input").value = id; });
         return button;
       }));
-      if (!records.length) target.textContent = "No entries found.";
+      if (!records.length) target.textContent = messenger === "telegram" ? "No chats yet. Write to the bot in Telegram, then refresh." : "No rooms yet. Invite the bot to a room, then load again.";
     }
     notice(`${names[messenger]}: ${records.length} ${messenger === "telegram" ? "chats" : messenger === "matrix" ? "rooms" : "contacts"} loaded.`);
   }
@@ -280,7 +296,6 @@
   }
   bindModeToggle("data-scheduled-trigger-mode", { cron: "scheduled-cron-panels", interval: "scheduled-interval-panel" });
   bindModeToggle("data-schedule-mode", { basic: "scheduled-basic-panel", advanced: "scheduled-advanced-panel" });
-  bindModeToggle("data-channel-settings-tab", { discord: "channel-settings-panel-discord", quick: "channel-settings-panel-quick" });
   document.querySelectorAll("[data-automation-panel]").forEach(button => button.addEventListener("click", () => {
     const panel = button.dataset.automationPanel === "join" && state.messenger === "discord" ? "join" : "scheduled";
     document.querySelectorAll("[data-automation-panel]").forEach(entry => entry.classList.toggle("active", entry.dataset.automationPanel === panel));

@@ -13,7 +13,7 @@ assert.match(controller, /textContent = String\(message\.content/);
 assert.match(rail, /selectDiscordDirectMessage\(item\.source\)/);
 assert.match(bootstrap, /selectDiscordDirectMessage: thread => dashboardDirectMessageConversationController/);
 assert.match(view, /id="dm-conversation-list"/);
-assert.match(view, /id="refresh-dm-conversation-button"/);
+assert.match(view, /(?:id=|botsButton\()"refresh-dm-conversation-button"/);
 assert.doesNotMatch(controller, /innerHTML\s*=/);
 
 console.log("Discord direct-message conversation validation passed.");
