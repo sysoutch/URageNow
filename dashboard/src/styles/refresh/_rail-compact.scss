@@ -1,0 +1,259 @@
+// Compact rail: the icon rail on desktop windows and the phone rail.
+// One calm column: 44px targets on the rail's own background, a soft fill
+// for the current place, no per-item tiles, glows or dividers, a small logo
+// and no visible scrollbar. Each item keeps its category colour on the icon.
+
+$rail: "html body:not(.studio-rail-expanded) .server-rail.server-rail";
+
+@media all {
+  $item: "#{$rail} :is(.rail-nav-button, .rail-settings-button).nav-link";
+
+  #{$rail} :is(.rail-home-wrap, .rail-studio-workflows, .rail-tools-categories, .rail-resource-sections, .rail-bot-sections) {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #{$rail} .rail-home-wrap {
+    padding: 4px 0 !important;
+    scrollbar-width: none !important;
+    overscroll-behavior: contain;
+
+    &::-webkit-scrollbar { display: none !important; }
+  }
+
+  #{$item} {
+    width: auto !important;
+    justify-self: stretch !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 1px 6px !important;
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+
+    &::before { display: none !important; }
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+
+    &:is(.active, .active-focus, [aria-pressed="true"]) {
+      background: color-mix(in srgb, var(--rail-nav-color, var(--rf-primary)) 18%, transparent) !important;
+    }
+
+    &:focus-visible { outline: 2px solid var(--rf-primary) !important; outline-offset: -2px; }
+  }
+
+  #{$item} :is(.rail-home-mark, .rail-tools-category-icon, .rail-studio-workflow-icon, .rail-resource-section-icon) {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 20px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    :is(img, svg) { width: 100% !important; height: 100% !important; }
+  }
+
+  // The logo is a mark, not a tile.
+  #{$rail} .rail-app-button.nav-link {
+    height: 48px !important;
+    min-height: 48px !important;
+    margin-bottom: 4px !important;
+
+    &:hover, &:is(.active, .active-focus) { background: transparent !important; }
+
+    .rail-home-mark { width: 34px !important; height: 34px !important; }
+  }
+
+  #{$rail} #rail-workflow-expand-button {
+    height: 40px !important;
+    min-height: 40px !important;
+    color: var(--rf-ink-3) !important;
+  }
+
+  // Bottom: theme and "more" as plain icon buttons above a hairline.
+  #{$rail} .rail-theme-picker-summary,
+  #{$rail} #rail-more {
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 2px 6px !important;
+    width: auto !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  }
+
+  #{$rail} .rail-theme-picker {
+    border-top: 1px solid var(--rf-line) !important;
+    padding-top: 4px !important;
+  }
+
+  #{$rail} #rail-more { border-top: 0 !important; }
+}
+
+// Desktop icon rail: Theme joins the utility icons in one 2-column grid
+// (Theme, About, Resources, Skills, Console, Settings = three rows), so
+// the list above keeps ~40px more and short windows show every place.
+@media (min-width: 761px) {
+  #{$rail} {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto !important;
+    grid-auto-flow: row !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+
+    > * { grid-column: 1 / -1; }
+    > #rail-workflow-expand-button { grid-row: 1; }
+    > .rail-home-wrap { grid-row: 2; }
+    > #rail-utilities.rail-bottom { display: contents !important; }
+  }
+
+  #{$rail} > :is(.rail-theme-picker, #rail-utilities > *) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  #{$rail} > .rail-theme-picker {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-top: 1px solid var(--rf-line) !important;
+
+    + #rail-utilities > :first-child { border-top: 1px solid var(--rf-line) !important; }
+  }
+
+  #{$rail} :is(.rail-theme-picker-summary, #rail-utilities > .rail-settings-button.nav-link) {
+    width: auto !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 2px 4px !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: none !important;
+    place-items: center !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  }
+
+  // The theme summary shows its icon only; the name stays for screen readers.
+  #{$rail} .rail-theme-picker-summary > span:not(:first-child) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+
+  // Theme swatches open as a small popover beside the rail instead of
+  // pushing the whole rail up.
+  #{$rail} .rail-theme-picker[open] > .rail-theme-switcher {
+    position: fixed !important;
+    left: calc(var(--rail-compact-width, 84px) + 8px) !important;
+    bottom: 96px !important;
+    z-index: 400 !important;
+    width: auto !important;
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 28px) !important;
+    gap: 6px !important;
+    padding: 10px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-raised, var(--rf-surface)) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  #{$rail} .rail-theme-picker[open] > .rail-theme-switcher > .rail-theme-button {
+    width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+  }
+
+  // Smaller logo: a mark, not a 62px tile.
+  #{$rail} .rail-app-button.nav-link {
+    height: 46px !important;
+    min-height: 46px !important;
+
+    .rail-home-mark { width: 32px !important; height: 32px !important; }
+    .rail-home-mark-logo { width: 30px !important; height: 30px !important; }
+  }
+
+  // Labelled items: icon over a small label, centred.
+  #{$rail} :is(.rail-nav-button, .rail-settings-button).nav-link:has(> :is(.rail-home-label, .rail-studio-workflow-label, .rail-tools-category-label, .rail-resource-section-label)) {
+    grid-template-rows: 22px auto !important;
+    align-content: center !important;
+    gap: 2px !important;
+  }
+}
+
+// Short desktop windows (up to 820px tall, e.g. 633, 768 and 800): tighter rows so every place
+// fits, and a soft fade at the list's bottom edge when it still scrolls.
+@media (min-width: 761px) and (max-height: 820px) {
+  #{$rail} :is(.rail-nav-button, .rail-settings-button).nav-link:not(.rail-app-button) {
+    height: 36px !important;
+    min-height: 36px !important;
+    margin-block: 0 !important;
+  }
+
+  #{$rail} :is(.rail-nav-button, .rail-settings-button).nav-link:has(> :is(.rail-home-label, .rail-studio-workflow-label, .rail-tools-category-label, .rail-resource-section-label)) {
+    grid-template-rows: 19px auto !important;
+    gap: 1px !important;
+
+    :is(.rail-home-mark, .rail-studio-workflow-icon, .rail-tools-category-icon, .rail-resource-section-icon) {
+      width: 19px !important;
+      height: 19px !important;
+      font-size: 17px !important;
+    }
+
+    :is(.rail-home-label, .rail-studio-workflow-label, .rail-tools-category-label, .rail-resource-section-label) {
+      font-size: 10px !important;
+      line-height: 1.15 !important;
+    }
+  }
+
+  #{$rail} .rail-app-button.nav-link {
+    height: 36px !important;
+    min-height: 36px !important;
+
+    .rail-home-mark { width: 28px !important; height: 28px !important; }
+    .rail-home-mark-logo { width: 26px !important; height: 26px !important; }
+  }
+
+  #{$rail} :is(.rail-theme-picker-summary, #rail-utilities > .rail-settings-button.nav-link) {
+    height: 34px !important;
+    min-height: 34px !important;
+    margin-block: 1px !important;
+  }
+
+  #{$rail} #rail-workflow-expand-button.nav-link {
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+
+  #{$rail} .rail-home-wrap {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);
+  }
+}
+
+// An empty direct-message list has nothing to show as icons; the expanded
+// rail keeps its empty state and refresh button.
+#{$rail} .rail-direct-messages:has(.rail-direct-messages-empty) {
+  display: none !important;
+}
