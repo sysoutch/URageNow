@@ -141,7 +141,7 @@ function createDashboardImagePromptTransformation(input) {
     changePromptState.targetIndices = targets.map(target => target.index);
     input.setInputValue("image-change-prompt-current", targets.map(target => target.name + ":\n" + target.prompt).join("\n\n"));
     const currentLabel = document.getElementById("image-change-prompt-current-label");
-    if (currentLabel) currentLabel.textContent = targets.length === 1 ? "Current Prompt" : "Current Prompts (" + targets.length + ")";
+    if (currentLabel) currentLabel.textContent = targets.length === 1 ? "Current prompt" : "Current prompts (" + targets.length + ")";
     input.setInputValue("image-change-prompt-instructions", "");
     setChangeMode("add");
     modal.classList.remove("hidden");
@@ -178,7 +178,7 @@ function createDashboardImagePromptTransformation(input) {
     translatePromptState.targetIndices = targets.map(target => target.index);
     input.setInputValue("image-translate-prompt-current", targets.map(target => target.name + ":\n" + target.prompt).join("\n\n"));
     const currentLabel = document.getElementById("image-translate-prompt-current-label");
-    if (currentLabel) currentLabel.textContent = targets.length === 1 ? "Current Prompt" : "Current Prompts (" + targets.length + ")";
+    if (currentLabel) currentLabel.textContent = targets.length === 1 ? "Current prompt" : "Current prompts (" + targets.length + ")";
     input.setInputValue("image-translate-prompt-source-language-select", "");
     input.setInputValue("image-translate-prompt-language-select", "English");
     input.setInputValue("image-translate-prompt-custom-language", "");

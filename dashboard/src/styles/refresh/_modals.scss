@@ -1,0 +1,702 @@
+@use "tokens" as *;
+
+// Every small work popup (3D quick actions, image quick actions, Send to,
+// GIF export, prompt editors, tool editors, confirm boxes, paste and webcam
+// dialogs) shares one frame with Settings: a title row with an icon-only
+// close button, a scrolling body and a footer with the actions on the right.
+// Fields and buttons come from the shared parts in _settings.scss.
+
+// `#rf-modal` never exists; listing it gives every selector id specificity so
+// these rules outrank the older per-popup styles.
+$roots: "#rf-modal, .model3d-share-overlay, .dashboard-choice-overlay, .dashboard-webcam-overlay, .website-model-import-overlay, .tool-scaffold-overlay, .image-quick-action-modal, .model3d-quick-action-modal, .model3d-gif-export-modal, .pasted-image-overlay, .dashboard-popup-overlay, .tools-workspace-export-overlay";
+$panels: "#rf-modal, .model3d-share-overlay-panel, .dashboard-choice-overlay-panel, .dashboard-webcam-overlay-panel, .website-model-import-panel, .tool-scaffold-panel, .image-quick-action-dialog, .model3d-quick-action-panel, .model3d-gif-export-dialog, .studio-send-destination-panel, .pasted-image-panel, .dashboard-popup-panel, .tools-workspace-export-panel";
+$heads: "#rf-modal, .runtime-overlay-header, .image-quick-action-head, .model3d-quick-action-head, .model3d-gif-export-head, .studio-send-destination-header, .pasted-image-head, .dashboard-popup-head, .website-model-import-heading";
+$bodies: "#rf-modal, .model3d-share-overlay-body, .dashboard-choice-overlay-body, .tool-scaffold-body, .image-quick-action-body, .image-regenerate-mode-body, .image-change-prompt-body, .model3d-quick-action-body, .model3d-gif-export-body, .studio-send-destination-content, .pasted-image-body, .dashboard-popup-body, .tools-workspace-export-body";
+$feet: "#rf-modal, .model3d-share-overlay-actions, .dashboard-choice-overlay-actions, .dashboard-webcam-overlay-actions, .website-model-import-actions, .image-quick-action-foot, .model3d-quick-action-foot, .model3d-gif-export-foot, .pasted-image-foot, .dashboard-popup-actions, .tool-scaffold-panel > .runtime-overlay-actions, .tools-workspace-export-panel > .settings-overlay-footer";
+$closes: "#rf-modal, .runtime-overlay-header > button, .image-quick-action-head > button, .model3d-quick-action-head > button, .model3d-gif-export-head > button, .studio-send-destination-header > button, .pasted-image-head > .pasted-image-close, .dashboard-popup-head button";
+$pad-x: 24px;
+
+// ------------------------------------------------------------------ backdrop
+
+:is(#{$roots}) {
+  background: rgba(0, 0, 0, .58) !important;
+  backdrop-filter: blur(3px);
+
+  // Popups whose backdrop is its own button.
+  > :is(.runtime-overlay-backdrop, .model3d-quick-action-backdrop, .dashboard-popup-backdrop) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+// --------------------------------------------------------------------- frame
+
+:is(#{$panels}) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  max-height: min(880px, calc(100vh - 112px)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 12px !important;
+  background: var(--rf-surface-panel) !important;
+  background-image: none !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .5) !important;
+  color: var(--rf-ink) !important;
+  font-size: var(--rf-font-size-body);
+  outline: none;
+
+  &::before, &::after { display: none !important; }
+}
+
+// One width per kind of popup.
+:is(#{$panels}):is(.model3d-share-overlay-panel, .dashboard-choice-overlay-panel, .website-model-import-panel, .pasted-image-panel, .dashboard-popup-panel) {
+  width: min(520px, calc(100vw - 32px)) !important;
+}
+
+:is(#{$panels}):is(.image-quick-action-dialog, .model3d-quick-action-panel, .model3d-gif-export-dialog, .tool-scaffold-panel, .tools-workspace-export-panel) {
+  width: min(880px, calc(100vw - 32px)) !important;
+}
+
+:is(#{$panels}):is(.image-regenerate-mode-dialog, .studio-send-destination-panel) {
+  width: min(600px, calc(100vw - 32px)) !important;
+}
+
+:is(#{$panels}).image-change-prompt-dialog { width: min(680px, calc(100vw - 32px)) !important; }
+:is(#{$panels}).dashboard-webcam-overlay-panel { width: min(720px, calc(100vw - 32px)) !important; }
+
+// ----------------------------------------------------------------- title row
+
+:is(#{$heads}) {
+  display: flex !important;
+  flex: 0 0 auto;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 20px $pad-x 14px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  > div { display: grid; gap: 4px; min-width: 0; }
+
+  > :is(h3, h4, strong),
+  > div > :is(h3, h4, strong) {
+    margin: 0 !important;
+    color: var(--rf-ink) !important;
+    font-size: 18px !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  :is(p, small) {
+    margin: 0 !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    strong { color: var(--rf-ink) !important; font-size: inherit !important; font-weight: 600 !important; }
+  }
+
+  // The colored variant square of confirm/error boxes.
+  .dashboard-popup-mark { display: none !important; }
+}
+
+:is(#{$closes}):is(#{$closes}) {
+  display: inline-grid !important;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: -4px -8px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+
+  i, svg { font-size: 15px; width: 15px; height: 15px; }
+  &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+}
+
+// The image popup's subtitle lives where the old label box was.
+.image-quick-action-subtitle { order: 2; }
+
+// ---------------------------------------------------------------------- body
+
+:is(#{$bodies}) {
+  display: grid !important;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 16px !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 6px $pad-x 22px !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  > p:not(.hint), .dashboard-popup-message, .dashboard-choice-overlay-detail {
+    margin: 0 !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+// Preview on the left, settings on the right in the larger popups.
+:is(#{$bodies}):is(.image-quick-action-body, .model3d-quick-action-body, .model3d-gif-export-body) {
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 24px !important;
+}
+
+:is(#{$roots}) :is(.image-quick-action-preview, .model3d-quick-action-preview, .model3d-gif-export-preview) {
+  display: grid !important;
+  gap: 6px !important;
+  align-content: start;
+  margin: 0 !important;
+  padding: 12px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--rf-surface-raised) !important;
+  box-shadow: none !important;
+
+  strong { color: var(--rf-ink) !important; font-size: 13px !important; font-weight: 600 !important; overflow-wrap: anywhere; }
+  small, .model3d-quick-action-preview-label { color: var(--rf-ink-2) !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; overflow-wrap: anywhere; }
+
+  img, canvas { width: 100%; height: auto; border-radius: 8px; object-fit: contain; }
+}
+
+:is(#{$roots}) .image-quick-action-preview-gallery {
+  gap: 8px !important;
+
+  figure, > * { margin: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  img { border-radius: 8px !important; background: color-mix(in srgb, black 25%, var(--rf-surface-panel)); }
+  figcaption { color: var(--rf-ink-2) !important; font-size: 11.5px !important; }
+}
+
+:is(#{$roots}) :is(.image-quick-action-settings, .model3d-quick-action-settings, .model3d-gif-export-settings) {
+  display: grid !important;
+  gap: 16px !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+// Field groups: two or three columns, never boxes.
+:is(#{$roots}) :is(.image-workflow-input-grid, .model3d-quick-action-grid, .model3d-gif-export-grid, .image-quick-action-grid) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+  gap: 14px 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+// Fields inside a group are plain: label over control, no frame.
+:is(#{$roots}) :is(.image-workflow-input-grid, .model3d-quick-action-grid, .model3d-gif-export-grid, .image-quick-action-grid) > .field {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  > :is(input, select) { width: 100% !important; text-align: left !important; }
+}
+
+// A group label ("Studio preview settings") reads as a small section heading.
+:is(#{$roots}) .field:has(> .image-workflow-input-grid, > .studio-toggle-grid) > label:first-child {
+  color: var(--rf-ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+// Switch rows: label left, switch right, one line each.
+:is(#{$roots}) label.toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+
+  > span { color: inherit !important; font: inherit !important; text-transform: none !important; }
+  small.hint { margin-left: 6px; }
+}
+
+// The switch is the checkbox itself; the shared 16px checkbox size must not
+// shrink it.
+:is(#{$roots}):is(#{$roots}) label.toggle > input[type="checkbox"] {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px !important;
+  height: 20px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 999px !important;
+  background: var(--set-field-bg, transparent) !important;
+  box-shadow: none !important;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+
+  margin: 0 !important;
+  opacity: 1 !important;
+
+  &::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 2px !important;
+    left: 2px !important;
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 999px !important;
+    background: var(--rf-ink-2) !important;
+    box-shadow: none !important;
+    transition: transform .15s ease;
+  }
+
+  &:checked {
+    border-color: transparent !important;
+    background: var(--rf-primary) !important;
+
+    &::before { transform: translateX(16px); background: var(--rf-primary-ink) !important; }
+  }
+
+  &:disabled { opacity: .4; cursor: default; }
+  &:focus-visible { outline: 2px solid color-mix(in srgb, var(--rf-primary) 55%, transparent); outline-offset: 2px; }
+}
+
+// A hint under a switch belongs to it.
+:is(#{$bodies}) > label.toggle + .hint { margin-top: -12px !important; }
+:is(#{$roots}) :is(div, section):has(> label.toggle + .hint) { display: grid; gap: 4px; }
+
+// The studio views draw a second switch on the label itself; popups use the
+// checkbox only.
+:is(#{$roots}) label.toggle::before,
+:is(#{$roots}) label.toggle::after { display: none !important; content: none !important; }
+
+// One selected image: its name is shown once, under the picture.
+:is(#{$roots}) .image-quick-action-preview-gallery:has(> :only-child) :is(figcaption, span, small) { display: none !important; }
+
+:is(#{$roots}) .studio-toggle-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 2px 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+:is(#{$roots}) fieldset {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+
+  legend { margin-bottom: 6px !important; padding: 0 !important; color: var(--rf-ink-2) !important; font-size: 12.5px !important; font-weight: 550 !important; letter-spacing: 0 !important; text-transform: none !important; }
+}
+
+:is(#{$roots}) .model3d-combine-object-list {
+  display: grid;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 12px;
+  border: 1px solid var(--rf-line);
+  border-radius: 8px;
+}
+
+// ------------------------------------------------------------------- footer
+
+:is(#{$feet}) {
+  display: flex !important;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 14px $pad-x !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  background: color-mix(in srgb, black 14%, var(--rf-surface-panel)) !important;
+  box-shadow: none !important;
+
+  > .hint, > [role="status"] { margin-right: auto !important; }
+  // "Always show this window" style switches sit on the left of the actions.
+  > label.toggle, > .field:has(> label.toggle) { margin-right: auto !important; }
+  label.toggle {
+    width: auto !important;
+    min-height: 0;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    color: var(--rf-ink-2) !important;
+
+    > input { order: -1; }
+  }
+}
+
+// Footer with only a Cancel button (regenerate, GIF export): the choice is in
+// the body, so the footer stays but reads as secondary.
+:is(#{$roots}) :is(.image-regenerate-mode-actions, .dashboard-choice-overlay-actions) {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  grid-template-columns: none !important;
+}
+
+// ---------------------------------------------------------------------- tabs
+
+:is(#{$roots}, .studio-send-destination-panel) :is(.studio-send-destination-tabs, .tool-scaffold-mode-tabs) {
+  display: flex !important;
+  flex: 0 0 auto;
+  gap: 22px !important;
+  width: auto !important;
+  margin: 0 $pad-x 8px !important;
+  padding: 0 !important;
+  overflow-x: auto;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  grid-template-columns: none !important;
+  scrollbar-width: none;
+
+  > button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    gap: 7px;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 0 -1px !important;
+    padding: 0 1px !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    &:hover { color: var(--rf-ink) !important; }
+    &.active { border-bottom-color: var(--rf-primary) !important; color: var(--rf-ink) !important; }
+  }
+}
+
+// Segmented choices inside a popup (Add details / Replace parts).
+:is(#{$roots}) .studio-segmented-control {
+  display: inline-flex !important;
+  width: fit-content !important;
+  gap: 2px !important;
+  padding: 3px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 8px !important;
+  background: var(--set-field-bg, transparent) !important;
+
+  > button {
+    min-height: 30px !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    text-transform: none !important;
+
+    &.active { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  }
+}
+
+// ------------------------------------------------------------- Send to panel
+
+.studio-send-destination-panel.studio-send-destination-panel {
+  .studio-send-destination-pane {
+    display: none;
+    gap: 14px;
+
+    &.active { display: grid !important; }
+
+    > p { margin: 0 !important; color: var(--rf-ink-2) !important; font-size: 13px !important; }
+  }
+
+  .studio-send-destination-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    grid-template-columns: none !important;
+  }
+
+  .studio-tool-picker-menu {
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-panel) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .45) !important;
+  }
+}
+
+// ----------------------------------------------------- confirm / error boxes
+
+.dashboard-popup-overlay[data-popup-variant="error"] .dashboard-popup-title::before,
+.dashboard-popup-overlay[data-popup-variant="warning"] .dashboard-popup-title::before,
+.dashboard-popup-overlay[data-popup-variant="success"] .dashboard-popup-title::before {
+  margin-right: 8px;
+  font-family: "bootstrap-icons";
+  font-size: 17px;
+  vertical-align: -2px;
+}
+
+.dashboard-popup-overlay[data-popup-variant="error"] .dashboard-popup-title::before { content: "\F336"; color: #ff7b72; }
+.dashboard-popup-overlay[data-popup-variant="warning"] .dashboard-popup-title::before { content: "\F33A"; color: #e3b341; }
+.dashboard-popup-overlay[data-popup-variant="success"] .dashboard-popup-title::before { content: "\F26A"; color: #3fb950; }
+
+// ------------------------------------------------------------- small windows
+
+@media (max-width: 760px) {
+  :is(#{$panels}) {
+    width: calc(100vw - 16px) !important;
+    max-height: calc(100vh - 96px) !important;
+  }
+
+  :is(#{$heads}) { padding: 16px 16px 12px !important; }
+  :is(#{$bodies}) { padding: 4px 16px 18px !important; }
+  :is(#{$feet}) { padding: 12px 16px !important; }
+
+  :is(#{$bodies}):is(.image-quick-action-body, .model3d-quick-action-body, .model3d-gif-export-body) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :is(#{$roots}, .studio-send-destination-panel) :is(.studio-send-destination-tabs, .tool-scaffold-mode-tabs) { margin: 0 16px 8px !important; }
+}
+
+// Focus uses the popup's own accent, also when the popup sits inside a studio
+// card whose focus rule uses that studio's color.
+:is(#{$roots}, .studio-send-destination-panel):is(#{$roots}, .studio-send-destination-panel) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):is(:focus, :focus-visible) {
+  outline: none !important;
+  border-color: var(--rf-primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rf-primary) 22%, transparent) !important;
+}
+
+// ------------------------------------------------------------- Tools popups
+
+.tool-scaffold-overlay.tool-scaffold-overlay {
+  .tool-scaffold-fields {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: end;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    > .tool-scaffold-wide { grid-column: 1 / -1; }
+    > button { justify-self: start; }
+  }
+
+  // "With LazyDev": a plain section, not a box.
+  .tool-scaffold-llm-panel {
+    display: grid;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    &.hidden { display: none !important; }
+    > button { justify-self: start; }
+  }
+
+  .tool-scaffold-options {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px !important;
+    grid-column: 1 / -1;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  #tool-editor-content#tool-editor-content, #tool-editor-request#tool-editor-request {
+    min-height: 300px !important;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace) !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  #tool-editor-request#tool-editor-request { min-height: 110px !important; font-family: inherit !important; }
+
+  .tool-scaffold-audit {
+    display: grid;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+}
+
+// Plain check boxes with their label, sentence case.
+:is(#{$roots}) label.compact-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  min-height: 30px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+
+  &::before, &::after { display: none !important; content: none !important; }
+  > span { color: inherit !important; font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
+  > input[type="checkbox"] { opacity: 1 !important; position: static !important; appearance: auto !important; }
+}
+
+.tools-workspace-export-overlay.tools-workspace-export-overlay {
+  .tools-workspace-export-body {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .status-card {
+    display: grid !important;
+    align-content: start;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .tools-workspace-export-source-card {
+    padding: 14px !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-raised) !important;
+  }
+
+  .tools-workspace-export-preview-card {
+    display: grid;
+    gap: 8px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .tools-workspace-export-tab-panel { display: grid; gap: 12px; }
+  .tools-workspace-export-tab-panel.hidden { display: none !important; }
+}
+
+@media (max-width: 760px) {
+  .tool-scaffold-overlay.tool-scaffold-overlay .tool-scaffold-fields { grid-template-columns: minmax(0, 1fr) !important; }
+  .tools-workspace-export-overlay.tools-workspace-export-overlay .tools-workspace-export-body { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+// ------------------------------------------- URage.net import and webcam popups
+// These have no body wrapper: their content sits directly in the panel.
+
+:is(#rf-modal, .website-model-import-heading).website-model-import-heading { display: grid !important; gap: 4px !important; }
+
+.website-model-import-overlay.website-model-import-overlay {
+
+  .website-model-import-details {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 20px !important;
+    margin: 0 !important;
+    padding: 4px $pad-x 14px !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    dt {
+      color: var(--rf-ink-2) !important;
+      font-size: 12.5px !important;
+      font-weight: 550 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+
+    dd { margin: 0 !important; color: var(--rf-ink) !important; font-size: 13px !important; overflow-wrap: anywhere; }
+    > * { border: 0 !important; padding: 0 !important; }
+  }
+
+  .website-model-import-notice { margin: 0 !important; padding: 0 $pad-x 18px !important; }
+}
+
+.dashboard-webcam-overlay.dashboard-webcam-overlay {
+  .dashboard-webcam-device-field {
+    display: grid !important;
+    border: 0 !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 4px $pad-x 12px !important;
+
+    > span { color: var(--rf-ink-2) !important; font-size: 12.5px !important; font-weight: 550 !important; text-transform: none !important; letter-spacing: 0 !important; }
+  }
+
+  .dashboard-webcam-preview {
+    display: block;
+    width: calc(100% - #{$pad-x * 2}) !important;
+    max-height: 52vh;
+    margin: 0 $pad-x 18px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #000 !important;
+    object-fit: contain;
+  }
+}
+
+// The 3D GIF export popup lives inside the sticky 3D sidebar, which forms its
+// own stacking layer; lift that layer while the popup is open so the studio's
+// main column cannot paint over it.
+#model3d-sidebar-panel:has(#model3d-gif-export-modal:not(.hidden)) {
+  z-index: 3000 !important;
+}

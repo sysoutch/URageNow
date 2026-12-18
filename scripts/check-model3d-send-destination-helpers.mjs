@@ -31,7 +31,7 @@ assert.match(pageSource, /<option value="bambu-studio">BambuLab Studio<\/option>
 assert.match(pageSource, /id="model3d-game-engine-select"/);
 assert.match(pageSource, /id="model3d-game-engine-title"/);
 assert.match(pageSource, /id="model3d-game-engine-send-status"/);
-assert.match(pageSource, /<span>Queue Model Export<\/span>/);
+assert.match(pageSource, /<span>Queue model export<\/span>/);
 assert.doesNotMatch(source, /bindTrigger\("model3d-send-to-game-engine-button", "model3d"\)/);
 
 function createNode(attributes = {}) {

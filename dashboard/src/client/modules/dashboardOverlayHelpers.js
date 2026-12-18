@@ -959,7 +959,7 @@ function createDashboardOverlayHelpers(input) {
       if (button) {
         button.setAttribute("aria-expanded", "false");
         const label = button.querySelector("span");
-        if (label) label.textContent = "Show Token QR";
+        if (label) label.textContent = "Show token QR";
       }
     };
     bindClick("network-show-token-qr-button", async () => {
@@ -989,7 +989,7 @@ function createDashboardOverlayHelpers(input) {
         if (button) {
           button.setAttribute("aria-expanded", "true");
           const label = button.querySelector("span");
-          if (label) label.textContent = "Hide Token QR";
+          if (label) label.textContent = "Hide token QR";
         }
         setNetworkStatus("Token QR shown. Hide it as soon as the receiving device has scanned it.");
       } catch (error) {

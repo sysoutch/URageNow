@@ -155,11 +155,10 @@ function createDashboardImagePromptInterpretation(input) {
 
   async function captureSourceFromWebcam() {
     const result = await input.captureWebcam({
-      kicker: "Image Studio",
-      title: "Capture Prompt Source",
+      title: "Capture prompt source",
       message: "Capture one webcam frame and use it as the Image Studio prompt-builder source.",
       fileNamePrefix: "image-prompt-webcam",
-      captureLabel: "Use Capture"
+      captureLabel: "Use capture"
     });
     if (!result) return false;
     if (result.error) throw new Error(result.error);

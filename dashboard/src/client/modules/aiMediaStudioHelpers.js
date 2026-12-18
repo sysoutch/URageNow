@@ -2142,12 +2142,11 @@ function createDashboardAiMediaStudioHelpers(input) {
     const executionTarget = document.getElementById("model3d-generation-target")?.value === "remote" ? "remote" : "local";
     if (targets.length > 1) {
       const blenderMode = await openDashboardChoiceOverlay({
-        kicker: "Blender Import",
         title: "Open " + targets.length + " images in Blender",
         message: "Choose whether the selected images should share one Blender scene or open separately.",
         detail: "One scene lays the image planes out together. Separate windows keeps the current one-file-per-image behavior.",
-        oneLabel: "One Blender Scene",
-        separateLabel: "Separate Windows"
+        oneLabel: "One Blender scene",
+        separateLabel: "Separate windows"
       });
       if (!blenderMode) {
         return;

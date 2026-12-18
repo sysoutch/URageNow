@@ -202,14 +202,14 @@ function createDashboardThreeDViewportModalHelpers(input) {
     overlay.innerHTML =
       "<button class='runtime-overlay-backdrop model3d-share-overlay-backdrop' type='button' aria-label='Cancel'></button>"
       + "<section class='runtime-overlay-panel model3d-share-overlay-panel'>"
-      + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'><span class='panel-kicker'>3D Model Share</span><h3>Share Model</h3><p class='model3d-share-overlay-message'>Send the selected model to a publishing target through the 3D Models Sharer tool.</p></div><button class='secondary mini-button model3d-share-close' type='button'>✕</button></header>"
+      + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'><h3>Share model</h3><p class='model3d-share-overlay-message'>Send the selected model to a publishing target through the 3D Models Sharer tool.</p></div><button class='secondary mini-button model3d-share-close' type='button'>✕</button></header>"
       + "<div class='model3d-share-overlay-body'>"
       + "<div class='field'><label for='model3d-share-name'>Name</label><input id='model3d-share-name' type='text'></div>"
       + "<div class='field'><label for='model3d-share-description'>Description</label><textarea id='model3d-share-description' rows='4'></textarea></div>"
       + "<div class='field'><label for='model3d-share-target'>Target</label><select id='model3d-share-target'><option value='sketchfab'>Sketchfab</option></select></div>"
       + "<div class='hint model3d-share-selected-file'>File: " + escapeHtml(fileName) + "</div>"
       + "</div>"
-      + "<div class='model3d-share-overlay-actions'><button class='secondary model3d-share-cancel' type='button'>Cancel</button><button class='primary model3d-share-submit' type='button'>Share Model</button></div>"
+      + "<div class='model3d-share-overlay-actions'><button class='secondary model3d-share-cancel' type='button'>Cancel</button><button class='primary model3d-share-submit' type='button'>Share model</button></div>"
       + "</section>";
     document.body.appendChild(overlay);
     document.body.classList.add("runtime-overlay-open");
@@ -271,12 +271,11 @@ function createDashboardThreeDViewportModalHelpers(input) {
     };
     if (targets.length > 1) {
       const blenderMode = await openDashboardChoiceOverlay({
-        kicker: "Blender Import",
         title: "Open " + targets.length + " models in Blender",
         message: "Choose whether the selected models should share one Blender scene or open separately.",
         detail: "One scene places the models into a simple grid. Separate windows keeps the current one-file-per-model behavior.",
-        oneLabel: "One Blender Scene",
-        separateLabel: "Separate Windows"
+        oneLabel: "One Blender scene",
+        separateLabel: "Separate windows"
       });
       if (!blenderMode) {
         return;

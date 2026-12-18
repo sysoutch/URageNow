@@ -63,18 +63,18 @@ function createDashboardThreeDBakeQuickActionHelpers(input) {
       overlay.innerHTML = ""
         + "<button class='runtime-overlay-backdrop' data-bake-cancel type='button' aria-label='Cancel'></button>"
         + "<section class='runtime-overlay-panel model3d-share-overlay-panel' role='dialog' aria-modal='true' aria-labelledby='model3d-bake-title'>"
-        + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'><span class='panel-kicker'>3D Quick Action</span>"
-        + "<h3 id='model3d-bake-title'>Bake Textures</h3>"
+        + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'>"
+        + "<h3 id='model3d-bake-title'>Bake textures</h3>"
         + "<p class='model3d-share-overlay-message'>Bake into one clean PBR texture set for <strong>" + escapeHtml(selected.modelFileName) + "</strong>. The result is saved as a new model.</p>"
         + "</div><button class='secondary mini-button' data-bake-cancel type='button' aria-label='Close'>✕</button></header>"
         + "<div class='model3d-share-overlay-body'>"
         + "<div class='field'><label for='model3d-bake-source'>Source</label><select id='model3d-bake-source'>" + renderOptions(sourceModelOptions(selected), BAKE_SELF_SOURCE) + "</select>"
         + "<div class='hint'>Pick another model to bake its detail onto this one (e.g. high-poly onto a remeshed or low-poly copy).</div></div>"
-        + "<div class='field'><label for='model3d-bake-engine'>Bake With</label><select id='model3d-bake-engine'>" + renderOptions(BAKE_ENGINES, "builtin") + "</select><div class='hint' id='model3d-bake-engine-hint'></div></div>"
+        + "<div class='field'><label for='model3d-bake-engine'>Bake with</label><select id='model3d-bake-engine'>" + renderOptions(BAKE_ENGINES, "builtin") + "</select><div class='hint' id='model3d-bake-engine-hint'></div></div>"
         + "<fieldset class='field model3d-bake-maps'><legend>Maps</legend>"
         + BAKE_MAPS.map(map => "<label class='toggle'><span>" + escapeHtml(map.label) + "</span><input type='checkbox' data-bake-map='" + map.value + "'" + (map.checked ? " checked" : "") + "></label>").join("")
         + "</fieldset>"
-        + "<div class='field'><label for='model3d-bake-texture-size'>Texture Size</label><select id='model3d-bake-texture-size'>" + renderOptions(BAKE_TEXTURE_SIZES.map(size => ({ value: size, label: size + " × " + size })), BAKE_DEFAULT_TEXTURE_SIZE) + "</select></div>"
+        + "<div class='field'><label for='model3d-bake-texture-size'>Texture size</label><select id='model3d-bake-texture-size'>" + renderOptions(BAKE_TEXTURE_SIZES.map(size => ({ value: size, label: size + " × " + size })), BAKE_DEFAULT_TEXTURE_SIZE) + "</select></div>"
         + "<label class='toggle'><span>New UV unwrap (recommended for generated models)</span><input id='model3d-bake-new-uvs' type='checkbox' checked></label>"
         + "</div><div class='model3d-share-overlay-actions'><button class='secondary' data-bake-cancel type='button'>Cancel</button><button class='primary' data-bake-submit type='button'>Bake</button></div></section>";
       document.body.appendChild(overlay);

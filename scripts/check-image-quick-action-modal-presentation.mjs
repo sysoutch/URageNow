@@ -72,7 +72,7 @@ const presentation = runtime.createPresentation({
 
 presentation.open("video");
 assert.equal(presentation.getActionKey(), "video");
-assert.equal(elements.get("image-quick-action-modal-title").textContent, "Generate Video From Image");
+assert.equal(elements.get("image-quick-action-modal-title").textContent, "Generate video from image");
 assert.match(inputValues.get("image-quick-action-prompt"), /Source prompt/);
 assert.equal(preflightRefreshes, 0);
 assert.equal(bodyClasses.has("image-quick-action-modal-open"), true);

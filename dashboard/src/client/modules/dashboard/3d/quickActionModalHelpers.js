@@ -90,9 +90,8 @@ function createDashboardThreeDQuickActionModalHelpers(input) {
   function getActionConfig(actionKey) {
     if (actionKey === "albedo-to-geometry") {
       return {
-        title: "Albedo To Geometry",
-        kicker: "3D Surface Detail",
-        runLabel: "Create Geometry",
+        title: "Albedo to geometry",
+        runLabel: "Create geometry",
         modes: ["blender"],
         modeHints: {
           blender: "Displaces UV-mapped mesh vertices from albedo brightness. Higher subdivision levels can increase processing time and polygon count sharply."
@@ -102,8 +101,7 @@ function createDashboardThreeDQuickActionModalHelpers(input) {
     if (actionKey === "rotate") {
       return {
         title: "Rotate",
-        kicker: "3D Rotate",
-        runLabel: "Create Rotate",
+        runLabel: "Create rotation",
         modes: ["blender", "studio"],
         modeHints: {
           blender: "Blender mode renders a local turntable capture with the selected camera and background settings.",
@@ -113,8 +111,7 @@ function createDashboardThreeDQuickActionModalHelpers(input) {
     }
     return {
       title: "Delight",
-      kicker: "3D Delight",
-      runLabel: "Create Delight",
+      runLabel: "Run delight",
       modes: ["blender", "comfyui", "tool"],
       modeHints: {
         blender: "Blender mode captures a flat delight render using the selected camera and background settings.",
@@ -414,16 +411,12 @@ function createDashboardThreeDQuickActionModalHelpers(input) {
     const modeSelect = document.getElementById("model3d-quick-action-mode");
     const runButton = document.getElementById("model3d-quick-action-run-button");
     const titleNode = document.getElementById("model3d-quick-action-modal-title");
-    const kickerNode = document.getElementById("model3d-quick-action-kicker");
     const sourceName = document.getElementById("model3d-quick-action-source-name");
     const sourceDetail = document.getElementById("model3d-quick-action-source-detail");
     const hintNode = document.getElementById("model3d-quick-action-mode-hint");
     const selected = getSelectedGeneratedModel();
     if (titleNode) {
       titleNode.textContent = config.title;
-    }
-    if (kickerNode) {
-      kickerNode.textContent = config.kicker;
     }
     if (sourceName) {
       sourceName.textContent = selected?.modelFileName || selected?.originalModelFileName || selected?.lowPolyModelFileName || "Selected model";

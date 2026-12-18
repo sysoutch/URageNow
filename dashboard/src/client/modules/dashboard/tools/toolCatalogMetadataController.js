@@ -87,7 +87,7 @@ function createToolCatalogMetadataController(input) {
     const count = Number(option?.dataset.count || 0);
     if (current.categoryVisibility) {
       current.categoryVisibility.disabled = !categoryId;
-      current.categoryVisibility.textContent = hidden ? "Unhide Category" : "Hide Category";
+      current.categoryVisibility.textContent = hidden ? "Show category" : "Hide category";
       current.categoryVisibility.dataset.hidden = hidden ? "true" : "false";
       current.categoryVisibility.dataset.count = String(count);
     }

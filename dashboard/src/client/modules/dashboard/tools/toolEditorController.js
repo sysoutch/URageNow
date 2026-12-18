@@ -30,8 +30,8 @@ function createDashboardToolEditorController(input) {
     state.stageId = "";
     const ui = nodes();
     ui.diffSection?.classList.add("hidden");
-    const label = ui.apply?.querySelector("span");
-    if (label) label.textContent = "Review Staged Diff";
+    const label = ui.apply?.querySelector("span:last-child");
+    if (label) label.textContent = "Review staged diff";
   }
 
   function renderDiff(diffs) {
@@ -196,8 +196,8 @@ function createDashboardToolEditorController(input) {
         state.stageId = String(stage.id || "");
         renderDiff(stage.diffs);
         renderAudit(stage.audit);
-        const label = ui.apply?.querySelector("span");
-        if (label) label.textContent = "Confirm Transactional Apply";
+        const label = ui.apply?.querySelector("span:last-child");
+        if (label) label.textContent = "Confirm and apply";
         setStatus("Review the staged diff. Apply is blocked if any source file changes before confirmation.");
         return;
       }
@@ -208,8 +208,8 @@ function createDashboardToolEditorController(input) {
       renderAudit(payload.audit);
       setOutput("Updated " + payload.files.join(", ") + ". Backup: " + payload.backupDirectory);
       ui.rollback?.classList.toggle("hidden", !state.transactionId);
-      const label = ui.apply?.querySelector("span");
-      if (label) label.textContent = "Review Staged Diff";
+      const label = ui.apply?.querySelector("span:last-child");
+      if (label) label.textContent = "Review staged diff";
       setStatus("Transaction applied. Use rollback to restore the pre-apply backup.");
     } catch (error) {
       setStatus(error?.message || "Could not apply the tool edit.", true);

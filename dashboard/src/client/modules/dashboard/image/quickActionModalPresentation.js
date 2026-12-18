@@ -99,7 +99,7 @@ function createDashboardImageQuickActionModalPresentation(dependencies) {
       "image-quick-action-width-field",
       "image-quick-action-height-field"
     ].forEach(fieldId => setFieldVisibility(fieldId, false));
-    setRunLabel(isBlender ? "Open In Blender" : isTool ? "Open Tool" : "Run Delight");
+    setRunLabel(isBlender ? "Open in Blender" : isTool ? "Open Tool" : "Run delight");
   }
 
   function setModalMode(actionKey) {
@@ -138,7 +138,7 @@ function createDashboardImageQuickActionModalPresentation(dependencies) {
         "Optional: describe the image content if you want to guide the separation.",
         "This workflow uses the selected source image directly. Add a prompt only if you want to guide how the separation should read."
       );
-      setRunLabel("Split Layers");
+      setRunLabel("Split layers");
       return;
     }
     if (actionKey === "delight") {
@@ -151,12 +151,12 @@ function createDashboardImageQuickActionModalPresentation(dependencies) {
       return;
     }
     setPromptMeta("Prompt", "Describe the motion or result you want.", "Describe the motion or result you want.");
-    setRunLabel(actionKey === "rotate360" ? "Create 360 Clip" : "Generate Video");
+    setRunLabel(actionKey === "rotate360" ? "Create 360 clip" : "Generate video");
   }
 
   function setRunState(running) {
-    const labels = { rotate360: "Create 360 Clip", video: "Generate Video", layered: "Split Layers", delight: "Delight Image", model3d: "Create 3D Model" };
-    const actionLabel = labels[state.actionKey] || "Run Action";
+    const labels = { rotate360: "Create 360 clip", video: "Generate video", layered: "Split layers", delight: "Delight image", model3d: "Create 3D model" };
+    const actionLabel = labels[state.actionKey] || "Run action";
     const button = document.getElementById("image-quick-action-run-button");
     const statusNode = document.getElementById("image-quick-action-run-status");
     if (button) button.disabled = running === true;
@@ -202,11 +202,11 @@ function createDashboardImageQuickActionModalPresentation(dependencies) {
     state.target = target;
     setModalMode(actionKey);
     const titles = {
-      rotate360: ["Rotate 360 Clip", "Configure motion before generation"],
-      video: ["Generate Video From Image", "Configure image-to-video before generation"],
-      delight: ["Delight Image", "Choose how this delight run should execute"],
-      layered: ["Separate Layers", "Configure image-to-layer separation before generation"],
-      model3d: ["Create 3D From Preview", "Configure 3D generation before processing"]
+      rotate360: ["Rotate 360 clip", "Set the motion before generating."],
+      video: ["Generate video from image", "Set how the image turns into a video."],
+      delight: ["Delight image", "Choose where the delight runs."],
+      layered: ["Separate layers", "Set how the image splits into layers."],
+      model3d: ["Create 3D from preview", "Set how the 3D model is generated."]
     };
     const title = titles[actionKey] || titles.video;
     const titleNode = document.getElementById("image-quick-action-modal-title");
@@ -216,8 +216,10 @@ function createDashboardImageQuickActionModalPresentation(dependencies) {
     if (titleNode) titleNode.textContent = title[0];
     if (kickerNode) kickerNode.textContent = title[1];
     renderPreviewGallery(targets);
-    if (nameNode) nameNode.textContent = targets.length > 1 ? targets.length + " selected images" : target.fileName || target.label || "Selected source";
-    if (detailNode) detailNode.textContent = targets.length > 1 ? "All selected images will be processed." : target.label || "Current Image Studio preview";
+    const sourceName = targets.length > 1 ? targets.length + " selected images" : target.fileName || target.label || "Selected source";
+    const sourceLabel = String(target.label || "").trim();
+    if (nameNode) nameNode.textContent = sourceName;
+    if (detailNode) detailNode.textContent = targets.length > 1 ? "All selected images will be processed." : (sourceLabel && sourceLabel !== sourceName ? sourceLabel : "Current Image Studio preview");
     setInputValue("image-quick-action-prompt", getDefaultPrompt(actionKey, target));
     setInputValue("image-quick-action-length", actionKey === "rotate360" ? "13" : "150");
     setInputValue("image-quick-action-fps", actionKey === "rotate360" ? "8" : "30");

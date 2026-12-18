@@ -80,9 +80,9 @@ function createDashboardThreeDViewportControlHelpers(input) {
       overlay.className = "runtime-overlay model3d-share-overlay";
       overlay.innerHTML = "<button class='runtime-overlay-backdrop' type='button' aria-label='Cancel'></button>"
         + "<section class='runtime-overlay-panel model3d-share-overlay-panel' role='dialog' aria-modal='true' aria-labelledby='model3d-loose-parts-export-title'>"
-        + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'><span class='panel-kicker'>3D Quick Action</span><h3 id='model3d-loose-parts-export-title'>Separate By Loose Parts</h3><p class='model3d-share-overlay-message'>Choose how the separated objects should be saved.</p></div><button class='secondary mini-button model3d-loose-parts-export-close' type='button' aria-label='Close'>×</button></header>"
-        + "<div class='model3d-share-overlay-body'><div class='field'><label for='model3d-loose-parts-export-mode'>Split Export</label><select id='model3d-loose-parts-export-mode'><option value='per_part' selected>Each part as its own file</option><option value='single_file'>One file with all parts</option></select></div></div>"
-        + "<div class='model3d-share-overlay-actions'><button class='secondary model3d-loose-parts-export-cancel' type='button'>Cancel</button><button class='primary model3d-loose-parts-export-submit' type='button'>Separate Model</button></div></section>";
+        + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'><h3 id='model3d-loose-parts-export-title'>Separate by loose parts</h3><p class='model3d-share-overlay-message'>Choose how the separated objects should be saved.</p></div><button class='secondary mini-button model3d-loose-parts-export-close' type='button' aria-label='Close'>✕</button></header>"
+        + "<div class='model3d-share-overlay-body'><div class='field'><label for='model3d-loose-parts-export-mode'>Split export</label><select id='model3d-loose-parts-export-mode'><option value='per_part' selected>Each part as its own file</option><option value='single_file'>One file with all parts</option></select></div></div>"
+        + "<div class='model3d-share-overlay-actions'><button class='secondary model3d-loose-parts-export-cancel' type='button'>Cancel</button><button class='primary model3d-loose-parts-export-submit' type='button'>Separate model</button></div></section>";
       document.body.appendChild(overlay);
       const close = value => {
         overlay.remove();

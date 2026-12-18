@@ -9,7 +9,9 @@
 // sections (icon + name) and the "open as page" link, and a work area with
 // the section title, its sub-tabs and one scrolling content column.
 
-$overlays: "#settings-overlay, #resources-overlay, #skills-overlay, #quick-actions-overlay, #console-overlay, #about-overlay, #runtime-overlay, #quick-tool-overlay";
+$overlays: "#settings-overlay, #resources-overlay, #skills-overlay, #quick-actions-overlay, #console-overlay, #about-overlay, #runtime-overlay, #quick-tool-overlay, .model3d-share-overlay, .dashboard-choice-overlay, .dashboard-webcam-overlay, .website-model-import-overlay, .tool-scaffold-overlay, .image-quick-action-modal, .model3d-quick-action-modal, .model3d-gif-export-modal, .studio-send-destination-panel, .pasted-image-overlay, .dashboard-popup-overlay, .tools-workspace-export-overlay";
+// Close buttons in a popup's title row are icon-only and skip the button style.
+$popup-closes: ".runtime-overlay-header > button, .image-quick-action-head > button, .model3d-quick-action-head > button, .model3d-gif-export-head > button, .studio-send-destination-header > button, .pasted-image-head > button, .dashboard-popup-head button";
 // The doubled id outranks the legacy overlay rules that use !important.
 $settings: "body #settings-overlay#settings-overlay";
 
@@ -153,7 +155,7 @@ $settings: "body #settings-overlay#settings-overlay";
 
   // Buttons: sized to their label. `.secondary` is quiet, a plain button is the
   // view's primary action.
-  :is(button, a.secondary):not([role="tab"]):not(.runtime-overlay-backdrop):not(.runtime-overlay-header > button):not(.settings-tool-tile):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *):not(.dialog-list-row) {
+  :is(button, a.secondary):not([role="tab"]):not([class*="backdrop"]):not(:is(#{$popup-closes})):not(.settings-tool-tile):not([data-model3d-background-color]):not(.studio-tool-picker-menu *):not(.image-quick-action-preview-gallery *):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *):not(.dialog-list-row) {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -362,6 +364,10 @@ $settings: "body #settings-overlay#settings-overlay";
 
   .theme-manager-group-tabs { gap: 18px !important; }
 }
+
+// Anything the app hides stays hidden, whatever display a shared part sets.
+// Two ids outrank every shared rule above, including the long button one.
+:is(#{$overlays}):is(#{$overlays}) :is(.hidden, [hidden]) { display: none !important; }
 
 // ------------------------------------------------------------ settings window
 

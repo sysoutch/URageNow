@@ -20,7 +20,7 @@ assert.match(server, /commitStagedFiles/);
 assert.match(server, /automatic rollback was incomplete/);
 assert.match(controller, /data-tool-editor-mode/);
 assert.match(controller, /Review every proposed file before applying/);
-assert.match(controller, /Confirm Transactional Apply/);
+assert.match(controller, /Confirm and apply/);
 assert.match(controller, /renderDiff/);
 assert.match(controller, /\/api\/tools\/edit\/rollback/);
 assert.match(view, /id="tools-edit-tool-button"/);

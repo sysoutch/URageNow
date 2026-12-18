@@ -70,11 +70,10 @@ function createDashboardStudioBootstrapBindingHelpers(input) {
       }
       try {
         const result = await openDashboardWebcamCaptureOverlay({
-          kicker: "3D Model Studio",
-          title: "Capture 3D Source Image",
+          title: "Capture 3D source image",
           message: "Capture one webcam frame and add it to the 3D model source image queue.",
           fileNamePrefix: "model3d-webcam-source",
-          captureLabel: "Add Source"
+          captureLabel: "Add source"
         });
         if (!result) {
           return;

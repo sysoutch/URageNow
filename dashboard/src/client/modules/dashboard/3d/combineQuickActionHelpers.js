@@ -93,8 +93,8 @@ function createDashboardThreeDCombineQuickActionHelpers(input) {
       overlay.innerHTML = ""
         + "<button class='runtime-overlay-backdrop' data-combine-cancel type='button' aria-label='Cancel'></button>"
         + "<section class='runtime-overlay-panel model3d-share-overlay-panel' role='dialog' aria-modal='true' aria-labelledby='model3d-combine-title'>"
-        + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'><span class='panel-kicker'>3D Quick Action</span>"
-        + "<h3 id='model3d-combine-title'>Combine Meshes</h3>"
+        + "<header class='runtime-overlay-header'><div class='runtime-overlay-title-wrap'>"
+        + "<h3 id='model3d-combine-title'>Combine meshes</h3>"
         + "<p class='model3d-share-overlay-message'>Fuse the overlapping parts of <strong>" + escapeHtml(selected.modelFileName) + "</strong> (" + escapeHtml(objectSummary) + ") with Bool Tool's Auto Union. Parts that overlap nothing stay as they are. The result is saved as a new model; the original stays as it is.</p>"
         + "</div><button class='secondary mini-button' data-combine-cancel type='button' aria-label='Close'>✕</button></header>"
         + "<div class='model3d-share-overlay-body'>"
@@ -112,9 +112,9 @@ function createDashboardThreeDCombineQuickActionHelpers(input) {
         + "<div class='hint'>Off fuses every part into one mesh, even parts that do not touch.</div>"
         + "</div>"
         + "<label class='toggle'><span>Join result into one object</span><input id='model3d-combine-join-result' type='checkbox'></label>"
-        + "<div class='field' id='model3d-combine-solver-field'><label for='model3d-combine-solver'>Boolean Solver</label><select id='model3d-combine-solver'>" + renderOptions(COMBINE_SOLVERS, "exact") + "</select><div class='hint'>Passed to Bool Tool for this run (your Bool Tool preference is put back afterwards). Exact gives the cleanest result; Fast can leave hidden faces where parts touch.</div></div>"
+        + "<div class='field' id='model3d-combine-solver-field'><label for='model3d-combine-solver'>Boolean solver</label><select id='model3d-combine-solver'>" + renderOptions(COMBINE_SOLVERS, "exact") + "</select><div class='hint'>Passed to Bool Tool for this run (your Bool Tool preference is put back afterwards). Exact gives the cleanest result; Fast can leave hidden faces where parts touch.</div></div>"
         + "<div class='field'><label for='model3d-combine-min-faces'>Delete Parts Under (faces)</label><input id='model3d-combine-min-faces' type='number' min='0' max='" + COMBINE_MAX_MIN_PART_FACES + "' step='1' value='0'><div class='hint'>Removes tiny floating debris. 0 keeps every part.</div></div>"
-        + "<div class='field'><label for='model3d-combine-merge-distance'>Weld Distance</label><input id='model3d-combine-merge-distance' type='number' min='0' max='" + COMBINE_MAX_MERGE_DISTANCE + "' step='0.0001' value='" + COMBINE_DEFAULT_MERGE_DISTANCE + "'></div>"
+        + "<div class='field'><label for='model3d-combine-merge-distance'>Weld distance</label><input id='model3d-combine-merge-distance' type='number' min='0' max='" + COMBINE_MAX_MERGE_DISTANCE + "' step='0.0001' value='" + COMBINE_DEFAULT_MERGE_DISTANCE + "'></div>"
         + "<p class='hint' id='model3d-combine-error' role='alert'></p>"
         + "</div><div class='model3d-share-overlay-actions'><button class='secondary' data-combine-cancel type='button'>Cancel</button><button class='primary' data-combine-submit type='button'>Combine</button></div></section>";
       document.body.appendChild(overlay);

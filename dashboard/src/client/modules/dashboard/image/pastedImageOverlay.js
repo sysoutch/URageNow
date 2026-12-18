@@ -75,7 +75,7 @@ function createDashboardPastedImageOverlay(input) {
     title.textContent = "Pasted image";
     const closeNode = document.createElement("span");
     closeNode.className = "pasted-image-close";
-    closeNode.textContent = "x";
+    closeNode.textContent = "\u2715";
     closeNode.setAttribute("role", "button");
     closeNode.setAttribute("tabindex", "0");
     closeNode.title = "Cancel paste action";

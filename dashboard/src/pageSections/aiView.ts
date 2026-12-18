@@ -1658,26 +1658,26 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="studio-send-destination-panel hidden" id="model3d-send-destination-panel" role="dialog" aria-modal="true" aria-labelledby="model3d-send-destination-title">
                       <div class="studio-send-destination-header">
                         <div>
-                          <strong id="model3d-send-destination-title">Send Model To ...</strong>
+                          <strong id="model3d-send-destination-title">Send model to</strong>
                           <small>Choose where the selected 3D model should open.</small>
                         </div>
                         <button class="secondary icon-button" id="model3d-send-destination-close" type="button" aria-label="Close Send To window">${renderButtonIcon("close")}</button>
                       </div>
                       <div class="studio-send-destination-tabs" role="tablist" aria-label="3D model destinations">
                         <button class="active" data-model3d-send-tab="tool" type="button" role="tab" aria-selected="true">Tool</button>
-                        <button data-model3d-send-tab="game-engine" type="button" role="tab" aria-selected="false">Game Engine</button>
-                        <button data-model3d-send-tab="3d-suite" type="button" role="tab" aria-selected="false">3D Suite</button>
-                        <button data-model3d-send-tab="3d-print" type="button" role="tab" aria-selected="false">3D Print</button>
+                        <button data-model3d-send-tab="game-engine" type="button" role="tab" aria-selected="false">Game engine</button>
+                        <button data-model3d-send-tab="3d-suite" type="button" role="tab" aria-selected="false">3D suite</button>
+                        <button data-model3d-send-tab="3d-print" type="button" role="tab" aria-selected="false">3D print</button>
                       </div>
                       <div class="studio-send-destination-content">
                         <div class="studio-send-destination-pane active" data-model3d-send-pane="tool" role="tabpanel">
                           <p>Send the selected model to a compatible local dashboard or desktop tool.</p>
                           <div class="studio-send-destination-actions studio-send-destination-actions-two">
                             <div class="studio-tool-picker" id="model3d-tool-picker">
-                              <button class="secondary" id="model3d-tool-picker-toggle" type="button" aria-expanded="false">${renderButtonIcon("settings")}<span id="model3d-tool-picker-label">Select Tool</span></button>
+                              <button class="secondary" id="model3d-tool-picker-toggle" type="button" aria-expanded="false">${renderButtonIcon("settings")}<span id="model3d-tool-picker-label">Select tool</span></button>
                               <div class="studio-tool-picker-menu hidden" id="model3d-tool-picker-menu"></div>
                             </div>
-                            <button class="secondary" id="model3d-send-to-tool-button" type="button">${renderButtonIcon("expand")}<span>Send 3D Model To Tool</span></button>
+                            <button class="secondary" id="model3d-send-to-tool-button" type="button">${renderButtonIcon("expand")}<span>Send 3D model to tool</span></button>
                           </div>
                           <div class="row model3d-quick-action-row model3d-tool-quick-actions" id="model3d-tool-quick-actions"></div>
                         </div>
@@ -1697,7 +1697,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                               <input id="model3d-game-engine-title" type="text" placeholder="Selected model name">
                             </div>
                           </div>
-                          <button class="secondary studio-send-destination-primary-action" id="model3d-send-to-game-engine-button" type="button">${renderButtonIcon("upload")}<span>Queue Model Export</span></button>
+                          <button class="secondary studio-send-destination-primary-action" id="model3d-send-to-game-engine-button" type="button">${renderButtonIcon("upload")}<span>Queue model export</span></button>
                           <div class="hint" id="model3d-game-engine-send-status">Select a generated model to queue.</div>
                         </div>
                         <div class="studio-send-destination-pane hidden" data-model3d-send-pane="3d-suite" role="tabpanel">
@@ -1709,7 +1709,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                                 <option value="blender">Blender</option>
                               </select>
                             </div>
-                            <button class="secondary" id="model3d-send-to-3d-suite-button" type="button">${renderButtonIcon("cube")}<span>Open In 3D Suite</span></button>
+                            <button class="secondary" id="model3d-send-to-3d-suite-button" type="button">${renderButtonIcon("cube")}<span>Open in 3D suite</span></button>
                           </div>
                         </div>
                         <div class="studio-send-destination-pane hidden" data-model3d-send-pane="3d-print" role="tabpanel">
@@ -1747,14 +1747,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="model3d-quick-action-panel">
                     <div class="model3d-quick-action-head">
                       <div>
-                        <div class="panel-kicker" id="model3d-quick-action-kicker">3D Quick Action</div>
-                        <h4 id="model3d-quick-action-modal-title">Prepare Action</h4>
+                        <h4 id="model3d-quick-action-modal-title">Prepare action</h4>
                       </div>
                       <button class="ghost compact" id="model3d-quick-action-close-button" type="button" aria-label="Close 3D quick action">&#10005;</button>
                     </div>
                     <div class="model3d-quick-action-body">
                       <div class="model3d-quick-action-preview">
-                        <span class="model3d-quick-action-preview-label">Selected Model</span>
+                        <span class="model3d-quick-action-preview-label">Selected model</span>
                         <strong id="model3d-quick-action-source-name">No model selected</strong>
                         <small id="model3d-quick-action-source-detail">Select a model to continue.</small>
                       </div>
@@ -1769,17 +1768,17 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           </select>
                         </div>
                         <div class="field hidden" id="model3d-quick-action-tool-note">
-                          <label>Tool Mode</label>
+                          <label>Tool mode</label>
                           <div class="hint">Tool mode sends the selected preview image into Toon Image Shader.</div>
                         </div>
                         <div class="field hidden" id="model3d-quick-action-studio-settings">
-                          <label>Studio Preview Settings</label>
+                          <label>Studio preview settings</label>
                           <div class="image-workflow-input-grid model3d-quick-action-grid">
-                            <div class="field"><label for="model3d-quick-action-studio-size">Output Size</label><select id="model3d-quick-action-studio-size"><option value="256">256</option><option value="512">512</option><option value="768">768</option><option value="1024">1024</option></select></div>
+                            <div class="field"><label for="model3d-quick-action-studio-size">Output size</label><select id="model3d-quick-action-studio-size"><option value="256">256</option><option value="512">512</option><option value="768">768</option><option value="1024">1024</option></select></div>
                             <div class="field"><label for="model3d-quick-action-studio-frames">Frames</label><input id="model3d-quick-action-studio-frames" type="number" min="2" max="120" step="1" value="48"></div>
-                            <div class="field"><label for="model3d-quick-action-studio-delay">Frame Delay</label><input id="model3d-quick-action-studio-delay" type="number" min="20" max="1000" step="10" value="60"></div>
+                            <div class="field"><label for="model3d-quick-action-studio-delay">Frame delay</label><input id="model3d-quick-action-studio-delay" type="number" min="20" max="1000" step="10" value="60"></div>
                             <div class="field"><label for="model3d-quick-action-studio-background">Background</label><select id="model3d-quick-action-studio-background"><option value="solid">Solid</option><option value="transparent">Transparent</option><option value="scene">Scene</option><option value="skybox">Skybox</option></select></div>
-                            <div class="field hidden" id="model3d-quick-action-studio-solid-color-field"><label for="model3d-quick-action-studio-solid-color">Solid Color</label><input id="model3d-quick-action-studio-solid-color" type="color" value="#0b0d1f"></div>
+                            <div class="field hidden" id="model3d-quick-action-studio-solid-color-field"><label for="model3d-quick-action-studio-solid-color">Solid color</label><input id="model3d-quick-action-studio-solid-color" type="color" value="#0b0d1f"></div>
                           </div>
                           <div class="studio-toggle-grid">
                             <label class="toggle"><span>Include grid</span><input id="model3d-quick-action-studio-grid" type="checkbox"></label>
@@ -1789,7 +1788,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           </div>
                         </div>
                         <div class="field hidden" id="model3d-quick-action-blender-settings">
-                          <label>Blender Capture Settings</label>
+                          <label>Blender capture settings</label>
                           <div class="image-workflow-input-grid model3d-quick-action-grid">
                             <div class="field" id="model3d-quick-action-width-field"><label for="model3d-quick-action-width">Width</label><input id="model3d-quick-action-width" type="number" min="64" max="4096" step="1" value="1080"></div>
                             <div class="field" id="model3d-quick-action-height-field"><label for="model3d-quick-action-height">Height</label><input id="model3d-quick-action-height" type="number" min="64" max="4096" step="1" value="1080"></div>
@@ -1799,13 +1798,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <div class="field" id="model3d-quick-action-shading-field"><label for="model3d-quick-action-shading">Shading</label><select id="model3d-quick-action-shading"><option value="TEXTURE">Texture</option><option value="MATERIAL">Material</option></select></div>
                             <div class="field" id="model3d-quick-action-shadows-field"><label for="model3d-quick-action-shadows">Shadows</label><select id="model3d-quick-action-shadows"><option value="off">Off</option><option value="on">On</option></select></div>
                             <div class="field" id="model3d-quick-action-zoom-field"><label for="model3d-quick-action-zoom">Zoom</label><input id="model3d-quick-action-zoom" type="number" min="0.01" max="10" step="0.01" value="1.35"></div>
-                            <div class="field" id="model3d-quick-action-rotate-target-field"><label for="model3d-quick-action-rotate-target">Rotate Target</label><select id="model3d-quick-action-rotate-target"><option value="object">Object</option><option value="camera">Camera</option></select></div>
+                            <div class="field" id="model3d-quick-action-rotate-target-field"><label for="model3d-quick-action-rotate-target">Rotate target</label><select id="model3d-quick-action-rotate-target"><option value="object">Object</option><option value="camera">Camera</option></select></div>
                             <div class="field" id="model3d-quick-action-axis-field"><label for="model3d-quick-action-axis">Axis</label><select id="model3d-quick-action-axis"><option value="Z">Z</option><option value="X">X</option><option value="Y">Y</option></select></div>
                             <div class="field" id="model3d-quick-action-degrees-field"><label for="model3d-quick-action-degrees">Degrees</label><input id="model3d-quick-action-degrees" type="number" min="1" max="3600" step="1" value="360"></div>
                             <div class="field" id="model3d-quick-action-frames-field"><label for="model3d-quick-action-frames">Frames</label><input id="model3d-quick-action-frames" type="number" min="2" max="240" step="1" value="32"></div>
-                            <div class="field" id="model3d-quick-action-background-field"><label for="model3d-quick-action-background">Background</label><select id="model3d-quick-action-background"><option value="transparent">Transparent</option><option value="solidcolor">Solid Color</option><option value="skybox">Skybox</option></select></div>
+                            <div class="field" id="model3d-quick-action-background-field"><label for="model3d-quick-action-background">Background</label><select id="model3d-quick-action-background"><option value="transparent">Transparent</option><option value="solidcolor">Solid color</option><option value="skybox">Skybox</option></select></div>
                             <div class="field" id="model3d-quick-action-bg-color-field">
-                              <label for="model3d-quick-action-bg-color">Background Color</label>
+                              <label for="model3d-quick-action-bg-color">Background color</label>
                               <div class="model3d-background-color-chooser">
                                 <input id="model3d-quick-action-bg-color" type="color" value="#320000" aria-describedby="model3d-quick-action-bg-color-value">
                                 <output id="model3d-quick-action-bg-color-value" for="model3d-quick-action-bg-color" aria-live="polite">#320000</output>
@@ -1817,19 +1816,19 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           </div>
                         </div>
                         <div class="field hidden" id="model3d-quick-action-albedo-settings">
-                          <label>Albedo Geometry Settings</label>
+                          <label>Albedo geometry settings</label>
                           <div class="image-workflow-input-grid model3d-quick-action-grid">
-                            <div class="field"><label for="model3d-quick-action-albedo-strength">Height Strength</label><input id="model3d-quick-action-albedo-strength" type="number" min="0" max="10" step="0.01" value="0.05"></div>
-                            <div class="field"><label for="model3d-quick-action-albedo-topology-mode">Topology Modifier</label><select id="model3d-quick-action-albedo-topology-mode"><option value="subdivision">Subdivision Surface</option><option value="multiresolution">Multiresolution</option></select></div>
-                            <div class="field"><label for="model3d-quick-action-albedo-subdivisions">Topology Subdivision Levels</label><input id="model3d-quick-action-albedo-subdivisions" type="number" min="0" max="8" step="1" value="0"></div>
-                            <div class="field"><label for="model3d-quick-action-albedo-blur">Blur Radius</label><input id="model3d-quick-action-albedo-blur" type="number" min="0" max="10" step="1" value="1"></div>
-                            <div class="field"><label for="model3d-quick-action-albedo-merge-distance">Weld Distance</label><input id="model3d-quick-action-albedo-merge-distance" type="number" min="0" max="0.1" step="0.000001" value="0.0001"></div>
+                            <div class="field"><label for="model3d-quick-action-albedo-strength">Height strength</label><input id="model3d-quick-action-albedo-strength" type="number" min="0" max="10" step="0.01" value="0.05"></div>
+                            <div class="field"><label for="model3d-quick-action-albedo-topology-mode">Topology modifier</label><select id="model3d-quick-action-albedo-topology-mode"><option value="subdivision">Subdivision surface</option><option value="multiresolution">Multiresolution</option></select></div>
+                            <div class="field"><label for="model3d-quick-action-albedo-subdivisions">Topology subdivision levels</label><input id="model3d-quick-action-albedo-subdivisions" type="number" min="0" max="8" step="1" value="0"></div>
+                            <div class="field"><label for="model3d-quick-action-albedo-blur">Blur radius</label><input id="model3d-quick-action-albedo-blur" type="number" min="0" max="10" step="1" value="1"></div>
+                            <div class="field"><label for="model3d-quick-action-albedo-merge-distance">Weld distance</label><input id="model3d-quick-action-albedo-merge-distance" type="number" min="0" max="0.1" step="0.000001" value="0.0001"></div>
                           </div>
                           <div class="model3d-face-budget" id="model3d-quick-action-albedo-face-budget" data-risk="loading">
-                            <div class="model3d-face-budget-head"><strong>Face Count Estimate</strong><span id="model3d-quick-action-albedo-face-risk">Inspecting</span></div>
+                            <div class="model3d-face-budget-head"><strong>Face count estimate</strong><span id="model3d-quick-action-albedo-face-risk">Inspecting</span></div>
                             <div class="model3d-face-budget-values">
                               <span>Current <strong id="model3d-quick-action-albedo-current-faces">...</strong></span>
-                              <span>Estimated Target <strong id="model3d-quick-action-albedo-target-faces">...</strong></span>
+                              <span>Estimated target <strong id="model3d-quick-action-albedo-target-faces">...</strong></span>
                             </div>
                             <div class="model3d-face-budget-track" role="meter" aria-label="Estimated target face count" aria-valuemin="0" aria-valuemax="2400000" aria-valuenow="0">
                               <span id="model3d-quick-action-albedo-face-bar"></span>
@@ -2016,7 +2015,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="model3d-gif-export-dialog">
                     <div class="model3d-gif-export-head">
                       <div>
-                        <span class="image-preview-context-badge">Viewport Export</span>
                         <h4 id="model3d-gif-export-title">Export 3D GIF</h4>
                       </div>
                       <button class="secondary mini-button" id="model3d-gif-export-close-button" type="button" aria-label="Close GIF export settings">${renderButtonIcon("close")}</button>
@@ -2029,7 +2027,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <div class="model3d-gif-export-settings">
                         <div class="model3d-gif-export-grid">
                           <div class="field">
-                            <label for="model3d-gif-export-size">Output Size</label>
+                            <label for="model3d-gif-export-size">Output size</label>
                             <select id="model3d-gif-export-size">
                               <option value="320">320 x 320</option>
                               <option value="512" selected>512 x 512</option>
@@ -2041,20 +2039,20 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-gif-export-frames" type="number" min="2" max="120" step="1" value="48">
                           </div>
                           <div class="field">
-                            <label for="model3d-gif-export-delay">Frame Delay</label>
+                            <label for="model3d-gif-export-delay">Frame delay</label>
                             <input id="model3d-gif-export-delay" type="number" min="20" max="1000" step="10" value="60">
                           </div>
                           <div class="field">
                             <label for="model3d-gif-export-background-mode">Background</label>
                             <select id="model3d-gif-export-background-mode">
-                              <option value="solid" selected>Solid Color</option>
+                              <option value="solid" selected>Solid color</option>
                               <option value="skybox">Skybox</option>
                               <option value="transparent">Transparent</option>
-                              <option value="scene">Current Scene</option>
+                              <option value="scene">Current scene</option>
                             </select>
                           </div>
                           <div class="field" id="model3d-gif-export-solid-color-field">
-                            <label for="model3d-gif-export-solid-color">Solid Color</label>
+                            <label for="model3d-gif-export-solid-color">Solid color</label>
                             <input id="model3d-gif-export-solid-color" type="color" value="#0b0d1f">
                           </div>
                         </div>
@@ -2204,25 +2202,25 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="studio-send-destination-panel hidden" id="image-send-destination-panel" role="dialog" aria-modal="true" aria-labelledby="image-send-destination-title">
                       <div class="studio-send-destination-header">
                         <div>
-                          <strong id="image-send-destination-title">Send Image To ...</strong>
+                          <strong id="image-send-destination-title">Send image to</strong>
                           <small>Choose where the selected image should open.</small>
                         </div>
                         <button class="secondary icon-button" id="image-send-destination-close" type="button" aria-label="Close Send To window">${renderButtonIcon("close")}</button>
                       </div>
                       <div class="studio-send-destination-tabs" role="tablist" aria-label="Image destinations">
                         <button class="active" data-image-send-tab="tool" type="button" role="tab" aria-selected="true">Tool</button>
-                        <button data-image-send-tab="game-engine" type="button" role="tab" aria-selected="false">Game Engine</button>
-                        <button data-image-send-tab="3d-suite" type="button" role="tab" aria-selected="false">3D Suite</button>
+                        <button data-image-send-tab="game-engine" type="button" role="tab" aria-selected="false">Game engine</button>
+                        <button data-image-send-tab="3d-suite" type="button" role="tab" aria-selected="false">3D suite</button>
                       </div>
                       <div class="studio-send-destination-content">
                         <div class="studio-send-destination-pane active" data-image-send-pane="tool" role="tabpanel">
                           <p>Send the selected image to a compatible local dashboard or desktop tool.</p>
                           <div class="studio-send-destination-actions studio-send-destination-actions-two">
                             <div class="studio-tool-picker" id="image-tool-picker">
-                              <button class="secondary" id="image-tool-picker-toggle" type="button" aria-expanded="false">${renderButtonIcon("settings")}<span id="image-tool-picker-label">Select Tool</span></button>
+                              <button class="secondary" id="image-tool-picker-toggle" type="button" aria-expanded="false">${renderButtonIcon("settings")}<span id="image-tool-picker-label">Select tool</span></button>
                               <div class="studio-tool-picker-menu hidden" id="image-tool-picker-menu"></div>
                             </div>
-                            <button class="secondary" id="image-send-to-tool-button" type="button">${renderButtonIcon("expand")}<span>Send Image To Tool</span></button>
+                            <button class="secondary" id="image-send-to-tool-button" type="button">${renderButtonIcon("expand")}<span>Send image to tool</span></button>
                           </div>
                         </div>
                         <div class="studio-send-destination-pane hidden" data-image-send-pane="game-engine" role="tabpanel">
@@ -2231,7 +2229,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         </div>
                         <div class="studio-send-destination-pane hidden" data-image-send-pane="3d-suite" role="tabpanel">
                           <p>Open the selected image on a plane in a desktop 3D suite.</p>
-                          <button class="secondary studio-send-destination-primary-action" id="image-import-blender-button" type="button">${renderButtonIcon("cube")}<span>Open In Blender</span></button>
+                          <button class="secondary studio-send-destination-primary-action" id="image-import-blender-button" type="button">${renderButtonIcon("cube")}<span>Open in Blender</span></button>
                         </div>
                       </div>
                     </div>
@@ -2243,16 +2241,15 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="image-quick-action-dialog image-regenerate-mode-dialog">
                       <div class="image-quick-action-head">
                         <div>
-                          <span class="image-preview-context-badge">Regenerate</span>
-                          <h4 id="image-regenerate-mode-title">Regenerate From Prompt</h4>
+                          <h4 id="image-regenerate-mode-title">Regenerate from prompt</h4>
                         </div>
                         <button class="secondary mini-button" id="image-regenerate-mode-close-button" type="button" aria-label="Close regenerate options">${renderButtonIcon("close")}</button>
                       </div>
                       <div class="image-regenerate-mode-body">
                         <p id="image-regenerate-mode-summary">Choose how the regenerated image should be saved.</p>
                         <div class="image-regenerate-mode-actions">
-                          <button class="secondary" id="image-regenerate-add-button" type="button">${renderButtonIcon("copy")}<span>Add New Image</span></button>
-                          <button id="image-regenerate-overwrite-button" type="button">${renderButtonIcon("refresh")}<span>Overwrite Existing</span></button>
+                          <button class="secondary" id="image-regenerate-add-button" type="button">${renderButtonIcon("copy")}<span>Add new image</span></button>
+                          <button id="image-regenerate-overwrite-button" type="button">${renderButtonIcon("refresh")}<span>Overwrite existing</span></button>
                         </div>
                       </div>
                       <div class="image-quick-action-foot">
@@ -2264,8 +2261,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="image-quick-action-dialog image-regenerate-mode-dialog">
                       <div class="image-quick-action-head">
                         <div>
-                          <span class="image-preview-context-badge">Download</span>
-                          <h4 id="image-gif-export-title">Export GIF Preview</h4>
+                          <h4 id="image-gif-export-title">Export GIF preview</h4>
                         </div>
                         <button class="secondary mini-button" id="image-gif-export-close-button" type="button" aria-label="Close GIF export options">${renderButtonIcon("close")}</button>
                       </div>
@@ -2273,7 +2269,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <p id="image-gif-export-summary">Choose whether to download the animated GIF or only the current PNG frame shown in the preview.</p>
                         <div class="image-regenerate-mode-actions">
                           <button class="secondary" id="image-gif-export-original-button" type="button">${renderButtonIcon("download")}<span>Export GIF</span></button>
-                          <button id="image-gif-export-frame-button" type="button">${renderButtonIcon("image")}<span>Export PNG Frame</span></button>
+                          <button id="image-gif-export-frame-button" type="button">${renderButtonIcon("image")}<span>Export PNG frame</span></button>
                         </div>
                       </div>
                       <div class="image-quick-action-foot">
@@ -2285,8 +2281,8 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="image-quick-action-dialog">
                       <div class="image-quick-action-head">
                         <div>
-                          <span class="image-preview-context-badge" id="image-quick-action-kicker">Quick Action</span>
-                          <h4 id="image-quick-action-modal-title">Prepare Action</h4>
+                          <h4 id="image-quick-action-modal-title">Prepare action</h4>
+                          <p class="image-quick-action-subtitle" id="image-quick-action-kicker">Choose the settings for this run.</p>
                         </div>
                         <button class="secondary mini-button" id="image-quick-action-close-button" type="button" aria-label="Close quick action settings">${renderButtonIcon("close")}</button>
                       </div>
@@ -2330,7 +2326,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <label class="toggle"><span>Create low-poly copy after</span><input id="image-quick-action-model-lowpoly" type="checkbox"></label>
                           </div>
                           <div class="field hidden" id="image-quick-action-tool-note">
-                            <label>Tool Mode</label>
+                            <label>Tool mode</label>
                             <div class="hint">Tool mode opens Toon Image Shader with the selected source image loaded.</div>
                           </div>
                           <div class="image-quick-action-preflight hidden" id="image-quick-action-preflight" role="status" aria-live="polite"></div>
@@ -2343,7 +2339,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <span>Always show this window when running quick actions</span>
                         </label>
                         <button class="secondary" id="image-quick-action-cancel-button" type="button">Cancel</button>
-                        <button id="image-quick-action-run-button" type="button">${renderButtonIcon("sparkle")}<span>Run Action</span></button>
+                        <button id="image-quick-action-run-button" type="button">${renderButtonIcon("sparkle")}<span>Run action</span></button>
                       </div>
                     </div>
                   </div>
@@ -2351,32 +2347,31 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="image-quick-action-dialog image-change-prompt-dialog">
                       <div class="image-quick-action-head">
                         <div>
-                          <span class="image-preview-context-badge">Prompt Editor</span>
-                          <h4 id="image-change-prompt-title">Change Image Prompt</h4>
+                          <h4 id="image-change-prompt-title">Change image prompt</h4>
                         </div>
                         <button class="secondary mini-button" id="image-change-prompt-close-button" type="button" aria-label="Close prompt editor">${renderButtonIcon("close")}</button>
                       </div>
                       <div class="image-change-prompt-body">
                         <div class="field">
-                          <label for="image-change-prompt-current" id="image-change-prompt-current-label">Current Prompt</label>
+                          <label for="image-change-prompt-current" id="image-change-prompt-current-label">Current prompt</label>
                           <textarea id="image-change-prompt-current" readonly></textarea>
                         </div>
                         <div class="field">
-                          <label>Change Mode</label>
+                          <label>Change mode</label>
                           <div class="studio-segmented-control image-change-prompt-mode" role="tablist" aria-label="Prompt change mode">
-                            <button class="active" data-image-change-prompt-mode="add" type="button" role="tab" aria-selected="true">Add Details</button>
-                            <button data-image-change-prompt-mode="replace" type="button" role="tab" aria-selected="false">Replace Parts</button>
+                            <button class="active" data-image-change-prompt-mode="add" type="button" role="tab" aria-selected="true">Add details</button>
+                            <button data-image-change-prompt-mode="replace" type="button" role="tab" aria-selected="false">Replace parts</button>
                           </div>
                         </div>
                         <div class="field">
-                          <label for="image-change-prompt-instructions">Requested Changes</label>
+                          <label for="image-change-prompt-instructions">Requested changes</label>
                           <textarea id="image-change-prompt-instructions" placeholder="Describe what the LLM should add or replace."></textarea>
                         </div>
                         <div class="hint" id="image-change-prompt-hint">Add the requested details while preserving the existing subject and visual direction.</div>
                       </div>
                       <div class="image-quick-action-foot">
                         <button class="secondary" id="image-change-prompt-cancel-button" type="button">Cancel</button>
-                        <button id="image-change-prompt-apply-button" type="button">${renderButtonIcon("wand")}<span>Apply Changes</span></button>
+                        <button id="image-change-prompt-apply-button" type="button">${renderButtonIcon("wand")}<span>Apply changes</span></button>
                       </div>
                     </div>
                   </div>
@@ -2384,20 +2379,19 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="image-quick-action-dialog image-change-prompt-dialog">
                       <div class="image-quick-action-head">
                         <div>
-                          <span class="image-preview-context-badge">Prompt Translator</span>
-                          <h4 id="image-translate-prompt-title">Translate Image Prompt</h4>
+                          <h4 id="image-translate-prompt-title">Translate image prompt</h4>
                         </div>
                         <button class="secondary mini-button" id="image-translate-prompt-close-button" type="button" aria-label="Close prompt translator">${renderButtonIcon("close")}</button>
                       </div>
                       <div class="image-change-prompt-body">
                         <div class="field">
-                          <label for="image-translate-prompt-current" id="image-translate-prompt-current-label">Current Prompt</label>
+                          <label for="image-translate-prompt-current" id="image-translate-prompt-current-label">Current prompt</label>
                           <textarea id="image-translate-prompt-current" readonly></textarea>
                         </div>
                         <div class="field">
-                          <label for="image-translate-prompt-source-language-select">Translate From</label>
+                          <label for="image-translate-prompt-source-language-select">Translate from</label>
                           <select id="image-translate-prompt-source-language-select">
-                            <option value="" selected>Auto Detect</option>
+                            <option value="" selected>Auto detect</option>
                             <option value="English">English</option>
                             <option value="German">German</option>
                             <option value="French">French</option>
@@ -2411,7 +2405,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           </select>
                         </div>
                         <div class="field">
-                          <label for="image-translate-prompt-language-select">Translate To</label>
+                          <label for="image-translate-prompt-language-select">Translate to</label>
                           <select id="image-translate-prompt-language-select">
                             <option value="English" selected>English</option>
                             <option value="German">German</option>
@@ -2423,18 +2417,18 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <option value="Korean">Korean</option>
                             <option value="Chinese">Chinese</option>
                             <option value="Russian">Russian</option>
-                            <option value="custom">Custom Language</option>
+                            <option value="custom">Custom language</option>
                           </select>
                         </div>
                         <div class="field hidden" id="image-translate-prompt-custom-language-field" hidden>
-                          <label for="image-translate-prompt-custom-language">Custom Language Name</label>
+                          <label for="image-translate-prompt-custom-language">Custom language name</label>
                           <input id="image-translate-prompt-custom-language" type="text" autocomplete="off" placeholder="For example: Dutch, Swedish, Arabic, Hindi">
                         </div>
                         <div class="hint" id="image-translate-prompt-hint">Translate only the prompt text, keep the visual meaning intact, and avoid adding or removing prompt details.</div>
                       </div>
                       <div class="image-quick-action-foot">
                         <button class="secondary" id="image-translate-prompt-cancel-button" type="button">Cancel</button>
-                        <button id="image-translate-prompt-apply-button" type="button">${renderButtonIcon("refresh")}<span>Translate Prompt</span></button>
+                        <button id="image-translate-prompt-apply-button" type="button">${renderButtonIcon("refresh")}<span>Translate prompt</span></button>
                       </div>
                     </div>
                   </div>

@@ -94,21 +94,19 @@ function openDashboardChoiceOverlay(options) {
     header.className = "runtime-overlay-header";
     const titleWrap = document.createElement("div");
     titleWrap.className = "runtime-overlay-title-wrap";
-    const kicker = document.createElement("span");
-    kicker.className = "panel-kicker";
-    kicker.textContent = options?.kicker || "Choose action";
     const title = document.createElement("h3");
     title.id = "dashboard-choice-overlay-title";
     title.textContent = options?.title || "How should this open?";
     const message = document.createElement("p");
     message.className = "dashboard-choice-overlay-message";
     message.textContent = options?.message || "Pick how the selected items should be handled.";
-    titleWrap.append(kicker, title, message);
+    titleWrap.append(title, message);
 
     const closeButton = document.createElement("button");
     closeButton.className = "secondary mini-button dashboard-choice-overlay-close";
     closeButton.type = "button";
-    closeButton.textContent = options?.cancelLabel || "Cancel";
+    closeButton.setAttribute("aria-label", options?.cancelLabel || "Cancel");
+    closeButton.textContent = "\u2715";
     header.append(titleWrap, closeButton);
 
     const body = document.createElement("div");
@@ -130,7 +128,7 @@ function openDashboardChoiceOverlay(options) {
     separateButton.className = "secondary dashboard-choice-overlay-action";
     separateButton.type = "button";
     separateButton.textContent = options?.separateLabel || "Separate windows";
-    actions.append(oneButton, separateButton);
+    actions.append(separateButton, oneButton);
     panel.append(header, body, actions);
     overlay.append(backdrop, panel);
 
@@ -209,21 +207,19 @@ async function openDashboardWebcamCaptureOverlay(options) {
     header.className = "runtime-overlay-header";
     const titleWrap = document.createElement("div");
     titleWrap.className = "runtime-overlay-title-wrap";
-    const kicker = document.createElement("span");
-    kicker.className = "panel-kicker";
-    kicker.textContent = options?.kicker || "Webcam";
     const title = document.createElement("h3");
     title.id = "dashboard-webcam-overlay-title";
-    title.textContent = options?.title || "Capture From Webcam";
+    title.textContent = options?.title || "Capture from webcam";
     const message = document.createElement("p");
     message.className = "dashboard-webcam-overlay-message";
     message.textContent = options?.message || "Allow camera access, frame the source image, then capture a PNG.";
-    titleWrap.append(kicker, title, message);
+    titleWrap.append(title, message);
 
     const closeButton = document.createElement("button");
     closeButton.className = "secondary mini-button dashboard-webcam-overlay-close";
     closeButton.type = "button";
-    closeButton.textContent = "Cancel";
+    closeButton.setAttribute("aria-label", "Cancel webcam capture");
+    closeButton.textContent = "\u2715";
     header.append(titleWrap, closeButton);
 
     const video = document.createElement("video");
@@ -246,7 +242,7 @@ async function openDashboardWebcamCaptureOverlay(options) {
     const captureButton = document.createElement("button");
     captureButton.className = "primary dashboard-webcam-capture-button";
     captureButton.type = "button";
-    captureButton.textContent = options?.captureLabel || "Capture Image";
+    captureButton.textContent = options?.captureLabel || "Capture image";
     const cancelButton = document.createElement("button");
     cancelButton.className = "secondary dashboard-webcam-cancel-button";
     cancelButton.type = "button";

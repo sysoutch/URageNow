@@ -577,7 +577,7 @@ ${renderMobileSuggestionCards()}
           <button class="runtime-overlay-backdrop" id="tool-scaffold-overlay-backdrop" aria-label="Close Add Tool"></button>
           <div class="runtime-overlay-panel tool-scaffold-panel" role="dialog" aria-modal="true" aria-labelledby="tool-scaffold-title">
             <div class="runtime-overlay-header">
-              <div><span class="panel-kicker">Dashboard-integrated template</span><h3 id="tool-scaffold-title">Add Tool</h3></div>
+              <div><h3 id="tool-scaffold-title">Add tool</h3></div>
               <button class="ghost compact" id="tool-scaffold-close-button" type="button" aria-label="Close Add Tool">${renderButtonIcon("close")}</button>
             </div>
             <div class="tool-scaffold-mode-tabs" role="tablist" aria-label="Tool creation mode">
@@ -587,7 +587,7 @@ ${renderMobileSuggestionCards()}
             <div class="tool-scaffold-body">
               <section class="tool-scaffold-llm-panel hidden" data-tool-scaffold-mode-panel="llm">
                 <div class="field"><label for="tool-scaffold-request">Describe the tool</label><textarea id="tool-scaffold-request" placeholder="A sprite-sheet inspector that imports PNG files and exports selected frames..."></textarea></div>
-                <button id="tool-scaffold-plan-button" type="button">${renderButtonIcon("sparkle")}<span>Generate Integrated Plan</span></button>
+                <button id="tool-scaffold-plan-button" type="button">${renderButtonIcon("sparkle")}<span>Generate integrated plan</span></button>
                 <p class="hint">LazyDev plans the tool, then implements its HTML, CSS, and JavaScript. The server preserves and audits every dashboard integration contract.</p>
               </section>
               <section class="tool-scaffold-fields">
@@ -596,7 +596,7 @@ ${renderMobileSuggestionCards()}
                 <div class="field"><label for="tool-scaffold-slug">Folder slug</label><input id="tool-scaffold-slug" value="new-dashboard-tool" placeholder="kebab-case"></div>
                 <div class="field tool-scaffold-wide"><label for="tool-scaffold-description">Catalog description</label><input id="tool-scaffold-description" value="A focused dashboard-integrated utility."></div>
                 <div class="field tool-scaffold-wide"><label for="tool-scaffold-purpose">Purpose and starting behavior</label><textarea id="tool-scaffold-purpose">Help the user complete one focused workflow.</textarea></div>
-                <div class="field"><label for="tool-scaffold-output-kind">Primary output</label><select id="tool-scaffold-output-kind"><option value="text">Text</option><option value="image">Image / Canvas</option><option value="json">JSON</option></select></div>
+                <div class="field"><label for="tool-scaffold-output-kind">Primary output</label><select id="tool-scaffold-output-kind"><option value="text">Text</option><option value="image">Image / canvas</option><option value="json">JSON</option></select></div>
                 <div class="tool-scaffold-options">
                   <label class="compact-toggle"><input id="tool-scaffold-accepts-files" type="checkbox"><span>Accept dashboard/files</span></label>
                   <label class="compact-toggle"><input id="tool-scaffold-sidebar" type="checkbox" checked><span>Include tool sidebar</span></label>
@@ -621,7 +621,7 @@ ${renderMobileSuggestionCards()}
             </div>
             <div class="runtime-overlay-actions">
               <button class="secondary" id="tool-scaffold-cancel-button" type="button">Cancel</button>
-              <button id="tool-scaffold-create-button" type="button">${renderButtonIcon("plus")}<span>Create Tool</span></button>
+              <button id="tool-scaffold-create-button" type="button">${renderButtonIcon("plus")}<span>Create tool</span></button>
             </div>
           </div>
         </div>
@@ -629,7 +629,7 @@ ${renderMobileSuggestionCards()}
           <button class="runtime-overlay-backdrop" id="tool-catalog-metadata-backdrop" aria-label="Close Categories and Tags"></button>
           <div class="runtime-overlay-panel tool-scaffold-panel" role="dialog" aria-modal="true" aria-labelledby="tool-catalog-metadata-title">
             <div class="runtime-overlay-header">
-              <div><span class="panel-kicker">Custom tool organization</span><h3 id="tool-catalog-metadata-title">Categories & Tags</h3></div>
+              <div><h3 id="tool-catalog-metadata-title">Categories & tags</h3></div>
               <button class="ghost compact" id="tool-catalog-metadata-close" type="button" aria-label="Close Categories and Tags">${renderButtonIcon("close")}</button>
             </div>
             <div class="tool-scaffold-body">
@@ -639,28 +639,28 @@ ${renderMobileSuggestionCards()}
                 <div class="field"><label for="tool-category-label">Category label</label><input id="tool-category-label" placeholder="My Category"></div>
                 <div class="field"><label for="tool-category-icon">Bootstrap icon name</label><input id="tool-category-icon" value="grid" placeholder="controller"></div>
                 <div class="field tool-scaffold-wide"><label for="tool-category-description">Description</label><input id="tool-category-description" placeholder="What belongs in this category?"></div>
-                <button id="tool-category-save" type="button">${renderButtonIcon("save")}<span>Save Category</span></button>
-                <button class="secondary" id="tool-category-visibility" type="button">Hide Category</button>
-                <button class="secondary" id="tool-category-delete" type="button">Delete Category</button>
+                <button id="tool-category-save" type="button">${renderButtonIcon("save")}<span>Save category</span></button>
+                <button class="secondary" id="tool-category-visibility" type="button">Hide category</button>
+                <button class="secondary" id="tool-category-delete" type="button">Delete category</button>
               </section>
               <section class="tool-scaffold-fields">
                 <div class="field"><label for="tool-category-move-tool">Move tool</label><select id="tool-category-move-tool">${catalogEntries.map(entry => `<option value="${escapeHtml(entry.category + "/" + entry.toolSlug)}">${escapeHtml(entry.title)} â€” ${escapeHtml(entry.categoryLabel)}</option>`).join("")}</select></div>
                 <div class="field"><label for="tool-category-move-target">Destination category</label><select id="tool-category-move-target">${visibleCategories.map(category => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`).join("")}</select></div>
-                <button id="tool-category-move" type="button">Move Transactionally</button>
+                <button class="secondary" id="tool-category-move" type="button">Move transactionally</button>
               </section>
               <section class="tool-scaffold-fields">
                 <div class="field"><label for="tool-tags-tool">Tools</label><select id="tool-tags-tool" multiple size="6">${catalogEntries.map(entry => `<option value="${escapeHtml(entry.id)}" data-tags="${escapeHtml(entry.tags.join(","))}">${escapeHtml(entry.title)}</option>`).join("")}</select></div>
                 <div class="field"><label for="tool-tags-mode">Bulk operation</label><select id="tool-tags-mode"><option value="set">Replace tags</option><option value="add">Add tags</option><option value="remove">Remove tags</option></select></div>
                 <div class="field"><label for="tool-tags-values">Tags (comma separated)</label><input id="tool-tags-values" list="tool-tag-suggestions" placeholder="pixel-art, offline, export"><datalist id="tool-tag-suggestions">${catalogMetadata.tags.map(tag => `<option value="${escapeHtml(tag)}" data-tag="${escapeHtml(tag)}"></option>`).join("")}</datalist></div>
-                <button id="tool-tags-save" type="button">${renderButtonIcon("save")}<span>Apply Tags To Selected</span></button>
+                <button class="secondary" id="tool-tags-save" type="button">${renderButtonIcon("save")}<span>Apply tags to selected</span></button>
               </section>
               <section class="tool-scaffold-fields">
                 <div class="field"><label for="tool-tag-from">Existing tag</label><select id="tool-tag-from"><option value="">Choose tag</option>${catalogMetadata.tags.map(tag => `<option value="${escapeHtml(tag)}" data-color="${escapeHtml(catalogMetadata.tagColors[tag] || "#b76cff")}">${escapeHtml(tag)}</option>`).join("")}</select></div>
                 <div class="field"><label for="tool-tag-to">Rename to</label><input id="tool-tag-to" placeholder="new-tag"></div>
-                <button id="tool-tag-rename" type="button">Rename Everywhere</button>
-                <button class="secondary" id="tool-tag-remove" type="button">Remove Everywhere</button>
+                <button class="secondary" id="tool-tag-rename" type="button">Rename everywhere</button>
+                <button class="secondary" id="tool-tag-remove" type="button">Remove everywhere</button>
                 <div class="field"><label for="tool-tag-color">Tag color</label><input id="tool-tag-color" type="color" value="#b76cff"></div>
-                <button class="secondary" id="tool-tag-color-save" type="button">Save Color</button>
+                <button class="secondary" id="tool-tag-color-save" type="button">Save color</button>
               </section>
               <p class="hint" id="tool-catalog-metadata-status" aria-live="polite">Preset categories come from tools/categories/*.json. Custom changes and tags are stored in dashboard data.</p>
             </div>
@@ -670,7 +670,7 @@ ${renderMobileSuggestionCards()}
           <button class="runtime-overlay-backdrop" id="tool-editor-overlay-backdrop" aria-label="Close Edit Tool"></button>
           <div class="runtime-overlay-panel tool-scaffold-panel" role="dialog" aria-modal="true" aria-labelledby="tool-editor-title">
             <div class="runtime-overlay-header">
-              <div><span class="panel-kicker">Audited existing-tool changes</span><h3 id="tool-editor-title">Edit Tool</h3></div>
+              <div><h3 id="tool-editor-title">Edit tool</h3></div>
               <button class="ghost compact" id="tool-editor-close-button" type="button" aria-label="Close Edit Tool">${renderButtonIcon("close")}</button>
             </div>
             <div class="tool-scaffold-mode-tabs" role="tablist" aria-label="Tool editing mode">
@@ -684,7 +684,7 @@ ${renderMobileSuggestionCards()}
                 <div class="field tool-scaffold-wide hidden" id="tool-editor-llm-fields">
                   <label for="tool-editor-request">Describe the change</label>
                   <textarea id="tool-editor-request" placeholder="Add keyboard controls, improve mobile layout, and preserve all dashboard bridge contracts..."></textarea>
-                  <button id="tool-editor-plan-button" type="button">${renderButtonIcon("sparkle")}<span>Plan Changes With LazyDev</span></button>
+                  <button id="tool-editor-plan-button" type="button">${renderButtonIcon("sparkle")}<span>Plan changes with LazyDev</span></button>
                 </div>
                 <div class="field tool-scaffold-wide"><label for="tool-editor-content">File content</label><textarea id="tool-editor-content" class="tool-editor-code" spellcheck="false"></textarea></div>
               </section>
@@ -700,8 +700,8 @@ ${renderMobileSuggestionCards()}
             </div>
             <div class="runtime-overlay-actions">
               <button class="secondary" id="tool-editor-cancel-button" type="button">Cancel</button>
-              <button class="secondary hidden" id="tool-editor-rollback-button" type="button">${renderButtonIcon("undo")}<span>Roll Back Last Apply</span></button>
-              <button id="tool-editor-apply-button" type="button">${renderButtonIcon("save")}<span>Review Staged Diff</span></button>
+              <button class="secondary hidden" id="tool-editor-rollback-button" type="button">${renderButtonIcon("undo")}<span>Roll back last apply</span></button>
+              <button id="tool-editor-apply-button" type="button">${renderButtonIcon("save")}<span>Review staged diff</span></button>
             </div>
           </div>
         </div>
@@ -710,14 +710,13 @@ ${renderMobileSuggestionCards()}
           <div class="runtime-overlay-panel tools-workspace-export-panel">
             <div class="runtime-overlay-header">
               <div class="runtime-overlay-title-wrap">
-                <div class="panel-kicker">Tool Workspace Export</div>
-                <h3>Send Resource</h3>
+                <h3>Send resource</h3>
               </div>
               <button class="ghost compact" id="tools-workspace-export-close-button" aria-label="Close tools export">&#10005;</button>
             </div>
             <div class="tools-workspace-export-body">
               <article class="status-card settings-overlay-card tools-workspace-export-source-card">
-                <h4>Current Resource</h4>
+                <h4>Current resource</h4>
                 <strong id="tools-workspace-export-source-name">No active tool resource</strong>
                 <div class="hint" id="tools-workspace-export-source-detail">Open a supported tool first.</div>
                 <div class="field hidden" id="tools-workspace-export-resource-field">
@@ -734,31 +733,31 @@ ${renderMobileSuggestionCards()}
                 </div>
               </article>
               <article class="status-card settings-overlay-card tools-workspace-export-settings-card">
-                <div class="dashboard-tabs" role="tablist" aria-label="Tools export destinations">
+                <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Tools export destinations">
                   <button class="ghost active" data-tools-export-tab="tool" type="button" role="tab" aria-selected="true">Tool</button>
                   <button class="ghost" data-tools-export-tab="lazydev" type="button" role="tab" aria-selected="false">LazyDev</button>
-                  <button class="ghost" data-tools-export-tab="game-engine" type="button" role="tab" aria-selected="false">Game Engine</button>
+                  <button class="ghost" data-tools-export-tab="game-engine" type="button" role="tab" aria-selected="false">Game engine</button>
                 </div>
                 <section class="tools-workspace-export-tab-panel active" id="tools-workspace-export-tool-panel" data-tools-export-panel="tool" role="tabpanel">
-                  <h4>Send To Tool</h4>
+                  <h4>Send to tool</h4>
                   <div class="field">
-                    <label for="tools-workspace-export-tool-target">Target Tool</label>
+                    <label for="tools-workspace-export-tool-target">Target tool</label>
                     <select id="tools-workspace-export-tool-target"></select>
                   </div>
                   <div class="hint" id="tools-workspace-export-tool-hint">Export the current processed result and load it into another compatible tool.</div>
                 </section>
                 <section class="tools-workspace-export-tab-panel hidden" id="tools-workspace-export-lazydev-panel" data-tools-export-panel="lazydev" role="tabpanel">
-                  <h4>Send To LazyDev Studio</h4>
+                  <h4>Send to LazyDev studio</h4>
                   <div class="field">
-                    <label for="tools-workspace-export-lazydev-target">Target Studio</label>
+                    <label for="tools-workspace-export-lazydev-target">Target studio</label>
                     <select id="tools-workspace-export-lazydev-target"><option value="image">Image Studio</option><option value="model3d">3D Model Studio</option></select>
                   </div>
                   <div class="hint" id="tools-workspace-export-lazydev-hint">Import the processed image into LazyDev, select it, and open the target studio ready to use it.</div>
                 </section>
                 <section class="tools-workspace-export-tab-panel hidden" id="tools-workspace-export-engine-panel" data-tools-export-panel="game-engine" role="tabpanel">
-                  <h4>Send To Game Engine</h4>
+                  <h4>Send to game engine</h4>
                   <div class="field">
-                    <label for="tools-workspace-export-engine-target">Target Engine</label>
+                    <label for="tools-workspace-export-engine-target">Target engine</label>
                     <select id="tools-workspace-export-engine-target">
                       <option value="unity">Unity</option>
                       <option value="unreal">Unreal</option>
@@ -776,7 +775,7 @@ ${renderMobileSuggestionCards()}
             </div>
             <div class="row settings-overlay-footer">
               <button class="secondary" id="tools-workspace-export-cancel-button" type="button">Cancel</button>
-              <button id="tools-workspace-export-submit-button" type="button">Send Resource</button>
+              <button id="tools-workspace-export-submit-button" type="button">Send resource</button>
             </div>
           </div>
         </div>

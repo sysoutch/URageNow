@@ -89,19 +89,17 @@ function createDashboardPopupHelpers() {
       + "<section class='dashboard-popup-panel' tabindex='-1'>"
       + "<div class='dashboard-popup-head'>"
       + "<div class='dashboard-popup-mark' aria-hidden='true'></div>"
-      + "<div><div class='panel-kicker dashboard-popup-kicker'></div><h3 class='dashboard-popup-title'></h3></div>"
+      + "<div><h3 class='dashboard-popup-title'></h3></div>"
       + "</div>"
       + "<div class='dashboard-popup-body'><p class='dashboard-popup-message'></p></div>"
       + "<div class='dashboard-popup-actions'></div>"
       + "</section>";
     const titleNode = overlay.querySelector(".dashboard-popup-title");
-    const kickerNode = overlay.querySelector(".dashboard-popup-kicker");
     const messageNode = overlay.querySelector(".dashboard-popup-message");
     const bodyNode = overlay.querySelector(".dashboard-popup-body");
     const actionsNode = overlay.querySelector(".dashboard-popup-actions");
-    const titleFallback = kind === "confirm" ? "Confirm Action" : (variant === "error" ? "Error" : variant === "warning" ? "Warning" : "Information");
+    const titleFallback = kind === "confirm" ? "Confirm action" : (variant === "error" ? "Error" : variant === "warning" ? "Warning" : "Information");
     titleNode.textContent = getPopupText(options.title, titleFallback);
-    kickerNode.textContent = getPopupText(options.kicker, variant);
     messageNode.textContent = getPopupText(options.message, kind === "confirm" ? "Are you sure?" : "");
     appendPopupDetails(bodyNode, options.details);
     if (kind === "confirm") {
