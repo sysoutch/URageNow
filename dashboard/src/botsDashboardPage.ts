@@ -65,7 +65,7 @@ ${renderDashboardModerationView()}
 ${renderDashboardGamesView()}
 ${renderDashboardAutomationView({ model3dInitialThreadExtraText: "", model3dDestinationExtraText: "" })}
 ${renderDashboardActivityView()}
-</main><script>${inlineAsset("./botsDashboardClient.js")}</script><script>${inlineAsset("./client/modules/gamesDashboard.js")}</script></body></html>`;
+</main><script>${inlineAsset("./botsDashboardClient.js")}</script><script>${inlineAsset("./botsDiscordMessagingClient.js")}</script><script>${inlineAsset("./client/modules/gamesDashboard.js")}</script></body></html>`;
 }
 
 export function renderBotsDashboardHostView(): string {

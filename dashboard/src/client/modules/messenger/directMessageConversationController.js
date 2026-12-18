@@ -88,6 +88,24 @@ function createDashboardDirectMessageConversationController(input) {
     }
   }
 
+  // The Discord Messages tab lives in the embedded Bots page: tell it who
+  // the selected DM user is so its "Send DM" works.
+  function postDmSelectionToBotsFrame() {
+    const frame = document.getElementById("bots-dashboard-frame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({
+      type: "urage:discord-dm-selection",
+      dmChannelId: state.selectedDmChannelId || "",
+      user: state.selectedUser ? { id: state.selectedUser.id, name: state.selectedUser.displayName } : null
+    }, window.location.origin);
+  }
+
+  // A Bots page that loads after the pick announces itself; send it again.
+  window.addEventListener("message", event => {
+    if (event.origin !== window.location.origin || event.data?.type !== "urage:bot-status") return;
+    if (state.selectedDmChannelId) postDmSelectionToBotsFrame();
+  });
+
   async function selectConversation(thread) {
     state.selectedDmChannelId = String(thread?.channelId || thread?.id || "").trim();
     state.selectedUserId = String(thread?.userId || "").trim();
@@ -102,6 +120,7 @@ function createDashboardDirectMessageConversationController(input) {
     if (selectedUserChip) selectedUserChip.textContent = state.selectedUser?.displayName || "DM recipient unavailable";
     updateSelectionDetails();
     switchView("messaging");
+    postDmSelectionToBotsFrame();
     return loadSelectedConversation();
   }
 
