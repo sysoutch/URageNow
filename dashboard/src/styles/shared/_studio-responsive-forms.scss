@@ -4,9 +4,9 @@
 // and the inspector below 1180px (display: none), so on tablets and phones the
 // Studios showed a preview you could not generate from. This layer brings them
 // back:
-//   981-1180px  form column (narrower) + preview; dock under the preview;
+//   761-1180px  form column (narrower) + preview; dock under the preview;
 //               the inspector stays hidden (it is secondary and needs width).
-//   <= 980px    one scrolling column: form, preview, quick actions, dock,
+//   <= 760px    one scrolling column: form, preview, quick actions, dock,
 //               inspector (the shell contract in _studio-shell-layout-contract
 //               already stacks Image/Video; 3D joins it here).
 //
@@ -19,7 +19,7 @@ $rf-gap: 10px;
 
 // ---------------------------------------------------------------- tablet
 
-@media (min-width: 981px) and (max-width: 1180px) {
+@media (min-width: 761px) and (max-width: 1180px) {
   // The old rule zeroed the dock height when it hid the docks.
   body.view-ai-active.studio-workflow-focused.studio-workflow-focused {
     --editor-dock-height: clamp(110px, 16vh, 150px);
@@ -79,7 +79,7 @@ $rf-gap: 10px;
 
 // ---------------------------------------------------------------- phone
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   // 3D joins the one-column stack Image and Video already use.
   #{$rf} #model3d-studio-card.ai-detail-card.ai-detail-card {
     grid-template-rows: none !important;
@@ -229,7 +229,7 @@ $rf-gap: 10px;
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   #{$rf} :is(#image-studio-card, #model3d-studio-card, #video-studio-card) {
     :is(.image-editor-appbar, .model3d-editor-appbar, .video-editor-appbar) {
       min-width: 0;

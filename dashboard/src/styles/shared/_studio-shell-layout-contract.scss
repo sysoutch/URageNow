@@ -66,7 +66,7 @@ body.view-dashboard-active .rail-resource-sections[data-resource-rail-group="bot
 // Hover previews use the same outer rail scroller as an explicitly selected
 // section. Giving a preview its own clipped/scrolling box made expanded-rail
 // hover look broken and hid the lower messenger rows.
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body:is(#{$studio-rail-views}).studio-rail-hover-active:is([data-studio-rail-hover-group="workflow"], [data-studio-rail-hover-leaving-group="workflow"]) .rail-studio-workflows,
   body:is(#{$studio-rail-views}).studio-rail-hover-active:is([data-studio-rail-hover-group="tools"], [data-studio-rail-hover-leaving-group="tools"]) .rail-tools-categories,
   body:is(#{$studio-rail-views}).studio-rail-hover-active:is([data-studio-rail-hover-group="blender-addons"], [data-studio-rail-hover-leaving-group="blender-addons"]) .rail-resource-sections[data-resource-rail-group="blender-addons"],
@@ -82,7 +82,7 @@ body.view-dashboard-active .rail-resource-sections[data-resource-rail-group="bot
 // The focused-workflow layer loads before this final shell contract. Keep
 // Chat's local three-column workspace intact at compact desktop widths. The
 // conversation list stays readable (titles, not cut-off squares).
-@media (min-width: 981px) and (max-width: 1520px) {
+@media (min-width: 761px) and (max-width: 1520px) {
   body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-rod-workspace {
     grid-template-columns: 152px minmax(0, 1fr) minmax(280px, 320px) !important;
     grid-template-rows: minmax(0, 1fr) !important;
@@ -119,10 +119,27 @@ body.view-dashboard-active .rail-resource-sections[data-resource-rail-group="bot
   }
 }
 
+// Small desktop windows: a narrower list and inspector so the conversation
+// keeps at least ~340px for messages and the composer.
+@media (min-width: 761px) and (max-width: 1000px) {
+  body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-rod-workspace {
+    grid-template-columns: 120px minmax(0, 1fr) minmax(220px, 250px) !important;
+  }
+
+  body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-rod-workspace.workflow-side-collapsed {
+    grid-template-columns: 120px minmax(0, 1fr) !important;
+  }
+
+  body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-chat-tabs {
+    width: 120px !important;
+    min-width: 120px !important;
+  }
+}
+
 // On phones and high zoom, keep the same local inspector in normal document
 // flow below its workflow instead of silently removing it or borrowing the
 // global Messenger details pane.
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body.view-ai-active.studio-workflow-focused [data-workflow-sidebar-panel] {
     display: grid !important;
     grid-column: 1 !important;
@@ -205,7 +222,7 @@ body.view-ai-active.studio-workflow-focused :is(#image-studio-card .image-studio
 // These three Studios are full editor surfaces, just like the 3D Studio.
 // Keeping them in the overview grid leaves the grid's outer inset visible as
 // an empty strip around the editor at desktop widths.
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.view-ai-active.studio-workflow-focused :is(#image-studio-card, #audio-studio-card, #video-studio-card).ai-detail-card {
     position: fixed !important;
     inset: 0 0 0 calc(var(--server-rail-width, 84px) + var(--studio-workflow-sidebar-width, 0px)) !important;
@@ -220,10 +237,10 @@ body.view-ai-active.studio-workflow-focused :is(#image-studio-card .image-studio
 
 // Phones: a focused media Studio is one scrolling column. The focused shell
 // locks the card, workspace and form to 100% height with hidden overflow so
-// the desktop application surface never scrolls; below 981px that split a
+// the desktop application surface never scrolls; below 761px that split a
 // 390px viewport into three ~178px rows (form with its own scrollbar,
 // sidebar, dock) that read as overlapping panels. The card scrolls instead.
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   // max-content tracks: with auto tracks the min-height:0 panels collapsed to
   // equal thirds of the leftover space instead of taking their content size.
   body.view-ai-active.studio-workflow-focused :is(#image-studio-card, #audio-studio-card, #music-studio-card, #video-studio-card).ai-detail-card {

@@ -1851,7 +1851,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="model3d-bottom-dock">
                   <section class="model3d-dock-panel model3d-recent-models-panel">
                     <div class="studio-tabs">
-                      <button class="active" type="button">Recent models</button>
+                      <button class="active" type="button">Recent<span class="studio-tab-noun"> models</span></button>
                       <button type="button">Favorites</button>
                     </div>
                     <div class="recent-media-controls" id="model3d-recent-media-controls"></div>
@@ -2120,8 +2120,8 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <button class="secondary mini-button image-canvas-current-button" type="button" title="Current image" aria-label="Current image">${renderButtonIcon("image")}<span>Current image</span></button>
                     <span class="image-canvas-toolbar-spacer"></span>
                     <button class="secondary mini-button" type="button"><span>100%</span></button>
-                    <button class="secondary mini-button" type="button" title="Zoom out" aria-label="Zoom out"><span>-</span></button>
-                    <button class="secondary mini-button" type="button" title="Zoom in" aria-label="Zoom in"><span>+</span></button>
+                    <button class="secondary mini-button" type="button" title="Zoom out" aria-label="Zoom out"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                    <button class="secondary mini-button" type="button" title="Zoom in" aria-label="Zoom in"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
                     <button class="secondary mini-button" type="button" title="Pan" aria-label="Pan">${renderButtonIcon("hand")}</button>
                     <button class="secondary mini-button" id="image-preview-reveal-button" data-reveal-slider-button="image" type="button" title="Compare selected variant with original" aria-label="Reveal slider">${renderButtonIcon("copy")}<span>Reveal slider</span></button>
                     <button class="secondary mini-button" id="image-preview-focus-button" type="button" title="Focus preview" aria-label="Focus preview">${renderButtonIcon("expand")}</button>
@@ -2839,7 +2839,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="image-bottom-dock">
                 <section class="image-dock-panel image-filmstrip-panel">
                   <div class="studio-tabs">
-                    <button class="active" type="button">Recent images</button>
+                    <button class="active" type="button">Recent<span class="studio-tab-noun"> images</span></button>
                     <button type="button">Favorites</button>
                   </div>
                   <div class="recent-media-controls" id="image-recent-media-controls"></div>
@@ -3496,7 +3496,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 </div>
                 <div class="video-bottom-dock">
                   <section class="video-dock-panel video-filmstrip-panel">
-                    <div class="studio-tabs"><button class="active" type="button">Project videos</button><button type="button">Favorites</button></div>
+                    <div class="studio-tabs"><button class="active" type="button"><span class="studio-tab-noun">Project videos</span><span class="studio-tab-short">Videos</span></button><button type="button">Favorites</button></div>
                     <div class="recent-media-controls" id="video-recent-media-controls"></div>
                     <div class="video-filmstrip" id="video-bottom-filmstrip"></div>
                   </section>

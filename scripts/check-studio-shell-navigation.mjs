@@ -22,7 +22,7 @@ assert.doesNotMatch(showStudioHomeSource, /setStudioRailExpanded\(/, "Studio hom
 assert.match(railHelper, /return "off";/, "Rail hover must default to the stable disabled mode.");
 assert.match(railHelper, /value === "temp-expand" \|\| value === "collapse-expand"/, "Both explicit legacy hover modes must remain available.");
 assert.match(railHelper, /hoverMode !== "off"/, "Hover activation must be gated by the saved mode.");
-assert.doesNotMatch(railHelper, /hoverMode !== "off" && window\.innerWidth > 980 && state\.studioRailExpanded/, "Expanded rails must retain the explicitly enabled hover modes.");
+assert.doesNotMatch(railHelper, /hoverMode !== "off" && window\.innerWidth > 760 && state\.studioRailExpanded/, "Expanded rails must retain the explicitly enabled hover modes.");
 assert.match(settings, /<option value="off">Off \(stable rail\)<\/option>/, "Settings must expose the stable rail hover default.");
 assert.equal((settings.match(/data-settings-subtab="messengers"/g) || []).length, 1, "Setup must expose one Messengers subtab.");
 assert.equal((settings.match(/data-settings-subpanel="messengers"/g) || []).length, 1, "Setup must render one Messenger Startup panel.");

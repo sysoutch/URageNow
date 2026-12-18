@@ -11,7 +11,7 @@ body:is(#{$rail-category-views}) [data-rail-category="blender-addons"] { --rail-
 body:is(#{$rail-category-views}) [data-rail-category="assets"] { --rail-category-color: #5be4a1; }
 body:is(#{$rail-category-views}) [data-rail-category="bots"] { --rail-category-color: #75a9ff; }
 
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   // A category rail must keep one geometry regardless of the active view.
   // The older messenger-specific 164px value made Bots narrower than every
   // other expanded category and clipped its nested messenger destinations.

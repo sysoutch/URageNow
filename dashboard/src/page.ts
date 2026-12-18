@@ -862,19 +862,19 @@ ${renderDashboardMobileNav()}
           <button class="ghost compact" id="close-settings-overlay-button" aria-label="Close settings">&#10005;</button>
         </div>
         <div class="dashboard-tabs settings-overlay-tabs" role="tablist" aria-label="Settings tabs">
-          <button role="tab" class="ghost active" data-settings-tab="setup" type="button"><i class="bi bi-tools" aria-hidden="true"></i><span>Setup</span></button>
-          <button role="tab" class="ghost" data-settings-tab="network" type="button"><i class="bi bi-wifi" aria-hidden="true"></i><span>Network</span></button>
-          <button role="tab" class="ghost" data-settings-tab="ui" type="button"><i class="bi bi-layout-sidebar" aria-hidden="true"></i><span>Interface</span></button>
-          <button role="tab" class="ghost" data-settings-tab="themes" type="button"><i class="bi bi-palette" aria-hidden="true"></i><span>Themes</span></button>
+          <button role="tab" title="Setup" class="ghost active" data-settings-tab="setup" type="button"><i class="bi bi-tools" aria-hidden="true"></i><span>Setup</span></button>
+          <button role="tab" title="Network" class="ghost" data-settings-tab="network" type="button"><i class="bi bi-wifi" aria-hidden="true"></i><span>Network</span></button>
+          <button role="tab" title="Interface" class="ghost" data-settings-tab="ui" type="button"><i class="bi bi-layout-sidebar" aria-hidden="true"></i><span>Interface</span></button>
+          <button role="tab" title="Themes" class="ghost" data-settings-tab="themes" type="button"><i class="bi bi-palette" aria-hidden="true"></i><span>Themes</span></button>
         </div>
         <section class="settings-overlay-tab-panel active" data-settings-panel="setup">
         <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Setup sections">
-          <button role="tab" class="ghost active" data-settings-subtab="install" type="button"><i class="bi bi-download" aria-hidden="true"></i><span>Install</span></button>
-          <button role="tab" class="ghost" data-settings-subtab="comfyui" type="button"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>ComfyUI</span></button>
-          <button role="tab" class="ghost" data-settings-subtab="local-ai" type="button"><i class="bi bi-cpu" aria-hidden="true"></i><span>Local AI</span></button>
-          <button role="tab" class="ghost" data-settings-subtab="ffmpeg" type="button"><i class="bi bi-film" aria-hidden="true"></i><span>FFmpeg</span></button>
-          <button role="tab" class="ghost" data-settings-subtab="workflows" type="button"><i class="bi bi-bezier2" aria-hidden="true"></i><span>Workflows</span></button>
-          <button role="tab" class="ghost" data-settings-subtab="messengers" type="button"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Messengers</span></button>
+          <button role="tab" title="Install" class="ghost active" data-settings-subtab="install" type="button"><i class="bi bi-download" aria-hidden="true"></i><span>Install</span></button>
+          <button role="tab" title="ComfyUI" class="ghost" data-settings-subtab="comfyui" type="button"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>ComfyUI</span></button>
+          <button role="tab" title="Local AI" class="ghost" data-settings-subtab="local-ai" type="button"><i class="bi bi-cpu" aria-hidden="true"></i><span>Local AI</span></button>
+          <button role="tab" title="FFmpeg" class="ghost" data-settings-subtab="ffmpeg" type="button"><i class="bi bi-film" aria-hidden="true"></i><span>FFmpeg</span></button>
+          <button role="tab" title="Workflows" class="ghost" data-settings-subtab="workflows" type="button"><i class="bi bi-bezier2" aria-hidden="true"></i><span>Workflows</span></button>
+          <button role="tab" title="Messengers" class="ghost" data-settings-subtab="messengers" type="button"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Messengers</span></button>
         </div>
         <div class="settings-overlay-subpanel active" data-settings-subpanel="install">
           <article class="status-card settings-overlay-card settings-subtab-card">

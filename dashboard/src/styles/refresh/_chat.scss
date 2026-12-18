@@ -656,3 +656,23 @@ $scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
   min-height: 30px !important;
   padding: 0 10px !important;
 }
+
+// The header action never wraps to two lines on narrow windows.
+body.view-ai-active #ask-new-chat-button.chat-new-button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+body.view-ai-active #ask-rod-card .chat-header-topline {
+  > .chat-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    gap: 8px !important;
+  }
+
+  > .chat-header-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+}

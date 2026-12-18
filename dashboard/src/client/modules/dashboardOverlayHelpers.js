@@ -2103,7 +2103,7 @@ function createDashboardOverlayHelpers(input) {
     });
     const utilities = document.getElementById("rail-utilities");
     if (utilities && typeof utilities.hidePopover === "function") {
-      const phone = window.matchMedia("(max-width: 980px)");
+      const phone = window.matchMedia("(max-width: 760px)");
       const syncUtilities = () => {
         if (phone.matches) utilities.setAttribute("popover", "auto");
         else utilities.removeAttribute("popover");

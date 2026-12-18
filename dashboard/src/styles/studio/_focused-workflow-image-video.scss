@@ -1115,7 +1115,7 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-previe
 
 }
 
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.view-ai-active.studio-workflow-focused #image-studio-card .image-studio-workspace,
   body.view-ai-active.studio-workflow-focused #video-studio-card .video-studio-workspace {
     --focused-left-width: 360px;
@@ -1151,7 +1151,7 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-previe
   }
 }
 
-@media (min-width: 981px) and (max-width: 1380px) {
+@media (min-width: 761px) and (max-width: 1380px) {
   body.view-ai-active.studio-workflow-focused #image-studio-card .image-studio-workspace,
   body.view-ai-active.studio-workflow-focused #video-studio-card .video-studio-workspace {
     --focused-left-width: 300px;

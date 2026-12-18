@@ -6,7 +6,7 @@ function createDashboardShellLayoutHelpers(input) {
   }
 
   function getShellBand() {
-    if (window.innerWidth <= 980) {
+    if (window.innerWidth <= 760) {
       return "compact";
     }
     if (window.innerWidth <= 1380) {
@@ -45,7 +45,7 @@ function createDashboardShellLayoutHelpers(input) {
 
   function applyShellPaneState() {
     const overlay = isOverlayShell();
-    const compact = window.innerWidth <= 980;
+    const compact = window.innerWidth <= 760;
     const split = !overlay && window.innerWidth <= 1680;
     const detailsOverlay = overlay && input.state.detailPaneVisible;
     const workspaceOverlay = overlay && input.state.workspacePaneVisible;

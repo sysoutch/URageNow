@@ -16,7 +16,7 @@ body.view-ai-active.studio-right-sidebar-active .studio-right-sidebar-stack {
 /* Studio inspectors are relocated into the shell details pane. The AI shell
    normally removes that fourth grid column, so restore it only while a focused
    workflow actually has inspector content. */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.view-ai-active.studio-workflow-focused.studio-right-sidebar-active .app-shell {
     grid-template-columns:
       var(--server-rail-width, 84px)

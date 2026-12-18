@@ -17,7 +17,6 @@ $qa-button-height: 30px;
 $qa-group-gap: 4px;
 $qa-group-separator-gap: 12px;
 $qa-phone-breakpoint: 640px;
-$qa-phone-min-column: 136px;
 
 #{$qa-bar} {
   display: flex !important;
@@ -170,17 +169,20 @@ $qa-phone-min-column: 136px;
 // Phones: each group becomes its own row with its label on top, and buttons
 // share the row so touch targets stay wide.
 @media (max-width: $qa-phone-breakpoint) {
+  // Phones: each group is a full-width row with its label on top and
+  // content-sized action chips that wrap, never a stack of full-width bars.
+  // The groups stack (one per row); the bar grows to fit them instead of
+  // wrapping extra groups into columns beside a capped height.
   #{$qa-bar} {
-    flex-direction: column !important;
-    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    max-height: none !important;
   }
 
-  // Columns appear only when a full label fits; on very narrow cards (the
-  // Studio rail eats most of a phone) it falls back to one action per row.
   #{$qa-bar} > .studio-quick-action-group,
   #{$qa-bar} > .studio-quick-action-group + .studio-quick-action-group {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax($qa-phone-min-column, 1fr)) !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
     width: 100% !important;
     margin-left: 0 !important;
     padding-left: 0 !important;
@@ -188,25 +190,14 @@ $qa-phone-min-column: 136px;
   }
 
   #{$qa-bar} .studio-quick-action-group-label {
-    grid-column: 1 / -1;
+    flex: 1 0 100%;
     margin: 2px 0;
   }
 
-  #{$qa-bar} #{$qa-button},
-  #{$qa-bar} .studio-tool-picker {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  #{$qa-bar} #{$qa-button} span:not(.button-icon) {
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-
   #{$qa-bar} #{$qa-button} {
-    height: 36px !important;
-    min-height: 36px !important;
-    max-height: 36px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
   }
 }
 

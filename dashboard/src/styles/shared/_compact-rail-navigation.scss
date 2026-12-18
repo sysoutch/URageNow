@@ -1,7 +1,7 @@
 // The compact rail is an intentional labelled navigation mode, not an
 // icon-only fallback. Keeping the labels in the document flow makes every
 // available section discoverable without relying on hover tooltips.
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body:not(.studio-rail-expanded) :is(.server-rail, .side-nav) {
     padding: 0 !important;
     gap: 0 !important;
@@ -133,7 +133,7 @@
 // picker is the one footer item that stays, so it follows the same icon-only
 // treatment instead of showing the native disclosure marker and an
 // overflowing label.
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .rail-theme-picker-summary {
     min-height: 54px;
     display: grid;
@@ -156,7 +156,7 @@
   }
 }
 
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body:not(.studio-rail-expanded) .server-rail {
     --rail-row: clamp(44px, calc((var(--app-viewport-height) - 233px) / 13), 62px);
     #rail-workflow-expand-button, .rail-theme-picker-summary {
@@ -213,7 +213,7 @@
     }
   }
 }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .server-rail .rail-theme-picker { width: 100%; }
   body:not(.studio-rail-expanded) .server-rail .rail-home-wrap .rail-nav-button {
     min-width: 0 !important;
@@ -225,7 +225,7 @@
 
 #rail-more { display: none; }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .server-rail:has(#rail-utilities[popover]) #rail-more {
     display: grid;
     place-items: center;

@@ -2760,7 +2760,7 @@ body.view-ai-active.studio-home-active.studio-rail-hover-active:not([data-studio
   pointer-events: none !important;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body:is(#{$studio-shell-all-rail-views}) .app-shell {
     grid-template-columns: 58px minmax(0, 1fr) !important;
     grid-template-rows: minmax(0, 1fr) !important;
@@ -3070,7 +3070,7 @@ body:is(#{$studio-shell-all-rail-views}) :is(.server-rail, .side-nav) {
     linear-gradient(180deg, color-mix(in srgb, var(--rail-sidebar-bg) 96%, white 2%), color-mix(in srgb, var(--rail-sidebar-bg) 92%, black 8%)) !important;
 }
 
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   // Settings can preserve already-open rail accordion groups while another
   // group is previewed or activated.
   body.studio-rail-hover-active[data-studio-rail-hover-mode="collapse-expand-keep-others"] .rail-studio-workflows,
@@ -3114,7 +3114,7 @@ body.view-dashboard-active #messenger-launch-tablist {
   display: none !important;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body.view-dashboard-active .app-shell {
     grid-template-columns: 58px minmax(180px, 220px) minmax(0, 1fr) !important;
     grid-template-rows: minmax(0, 1fr) !important;
@@ -3211,7 +3211,7 @@ body.view-ai-active .lazydev-home-list .lazydev-home-action-button>span:not(.but
   box-shadow: none !important;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body.view-ai-active .lazydev-home-create-panel {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -3340,7 +3340,7 @@ body.view-ai-active.studio-workflow-focused .studio-sidebar-split-resizer {
   display: block !important;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body.view-ai-active .lazydev-home-activity-list button {
     grid-template-columns: 76px minmax(0, 1fr) !important;
   }

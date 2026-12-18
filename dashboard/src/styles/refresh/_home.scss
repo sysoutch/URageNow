@@ -99,3 +99,36 @@ body.view-ai-active :is(.lazydev-home-activity-list, .lazydev-home-recent-list):
   border-radius: 99px;
   background: color-mix(in srgb, var(--rf-ink) 20%, transparent);
 }
+
+// Usage filters on phones: one segmented row that scrolls sideways, next to
+// a content-sized range label, instead of a generic 3-column tab grid.
+@media (max-width: 760px) {
+  body.view-ai-active .lazydev-home-usage-head .lazydev-home-usage-controls.lazydev-home-usage-controls {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+
+  body.view-ai-active .lazydev-home-usage-controls .lazydev-home-range-label.lazydev-home-range-label {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  body.view-ai-active .lazydev-home-usage-controls [role="tablist"].lazydev-home-usage-filters.lazydev-home-usage-filters {
+    display: inline-flex !important;
+    flex: 0 1 auto !important;
+    grid-template-columns: none !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+
+    > button {
+      display: inline-flex !important;
+      align-items: center !important;
+      width: auto !important;
+      min-height: 28px !important;
+      height: 28px !important;
+    }
+  }
+}

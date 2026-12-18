@@ -445,7 +445,7 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .studio-workflo
 /* The focused 3D editor is an application surface. Its card must not inherit
    the content-sized AI grid used by overview pages, otherwise the workspace
    ends early and the left workflow cannot reach its later sections. */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.view-ai-active.studio-workflow-focused #model3d-studio-card.ai-detail-card {
     position: fixed !important;
     inset: 0 0 0 calc(var(--server-rail-width, 84px) + var(--studio-workflow-sidebar-width, 0px)) !important;

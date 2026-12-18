@@ -515,8 +515,11 @@ $layout-bar: ":is(#rf-layout, .dashboard-layout-toolbar):is(#rf-layout, .dashboa
 
 // -------------------------------------------------------------- toolbars
 
+// A row at every width above the phone layout: an old tablet rule turned
+// this into a column, which made the "360px wide" field 360px tall.
 #{$v} :is(.resource-manager-toolbar, .game-engine-project-toolbar) {
   display: flex !important;
+  flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: flex-end !important;
   gap: 12px !important;
@@ -528,6 +531,18 @@ $layout-bar: ":is(#rf-layout, .dashboard-layout-toolbar):is(#rf-layout, .dashboa
   background: var(--rf-surface-panel) !important;
   box-shadow: none !important;
   grid-template-columns: none !important;
+}
+
+// Same tablet-column bug as the toolbar: keep "Install from GitHub" a row so
+// the URL field stays one line tall.
+#{$v} .resource-manager-inline-form {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  > input { flex: 1 1 280px !important; width: auto !important; height: 34px !important; min-height: 34px !important; }
 }
 
 #{$v} .resource-manager-toolbar {

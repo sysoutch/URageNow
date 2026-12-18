@@ -180,7 +180,7 @@ $vid-primary-height: 40px;
 }
 
 // Only force a shared row when the dock has room for both panels.
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.view-ai-active.studio-workflow-focused #video-studio-card .video-bottom-dock.video-bottom-dock {
     grid-template-columns: minmax(0, 1fr) minmax(260px, 34%) !important;
     grid-template-rows: minmax(0, 1fr) !important;

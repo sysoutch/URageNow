@@ -219,7 +219,7 @@
 
 }
 
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.view-ai-active.studio-workflow-focused :is(#image-studio-card .image-studio-workspace, #video-studio-card .video-studio-workspace, #model3d-studio-card .model3d-studio-workspace) {
     grid-template-rows: minmax(0, 1fr) var(--editor-dock-height) !important;
     row-gap: 10px !important;

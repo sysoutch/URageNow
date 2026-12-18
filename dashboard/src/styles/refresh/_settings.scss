@@ -1057,6 +1057,24 @@ $settings: "body #settings-overlay#settings-overlay";
   .local-model-server-card [data-local-server-message]:empty { display: none; }
 }
 
+// Icon-only tabs keep their name for screen readers (and a title tooltip).
+@mixin rf-icon-tab-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+// Small desktop windows: the setup sub-tabs (six of them) collapse the same
+// way, so the last tab is never cut off.
+@media (min-width: 761px) and (max-width: 1040px) {
+  #{$settings} .dashboard-tabs.settings-overlay-subtabs > button[role="tab"]:not(.active) > span {
+    @include rf-icon-tab-label;
+  }
+}
+
 // --------------------------------------------------------------- small windows
 
 @media (max-width: 760px) {
@@ -1107,7 +1125,7 @@ $settings: "body #settings-overlay#settings-overlay";
     // Only the selected tab keeps its name; the others show their icon, so
     // every strip fits without cutting a label off.
     :is(.settings-overlay-tabs, .dashboard-tabs.settings-overlay-subtabs) > button[role="tab"]:not(.active) > span {
-      display: none;
+      @include rf-icon-tab-label;
     }
 
     :is(.settings-overlay-tabs, .dashboard-tabs.settings-overlay-subtabs) > button[role="tab"] > i { font-size: 16px !important; }

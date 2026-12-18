@@ -1,7 +1,7 @@
 // Final desktop-expanded rail contract. Keep this file after the legacy rail
 // layers so their competing sizing and disclosure rules resolve here once.
 $collapsed-rail-views: ".view-ai-active, .view-tools-active, .view-profile-active, .view-blender-addons-active, .view-assets-active, .view-dashboard-active, .view-messaging-active, .view-automation-active, .view-guild-active, .view-moderation-active, .view-messenger-active, .view-activity-active";
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body.studio-rail-expanded[class] { --server-rail-width: 252px; }
 
   body.studio-rail-expanded[class][class] :is(.server-rail, .side-nav) {
@@ -343,7 +343,7 @@ $collapsed-rail-views: ".view-ai-active, .view-tools-active, .view-profile-activ
 // Collapsed desktop rail contract.  The rail has several historical view
 // families (Studio, Bots, Messenger); they must remain visually identical
 // when collapsed instead of each applying their own card treatment.
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body:is(#{$collapsed-rail-views}):not(.studio-rail-expanded) {
     --server-rail-width: 84px;
   }

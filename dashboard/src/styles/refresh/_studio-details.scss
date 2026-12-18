@@ -426,3 +426,60 @@ $qa-any: ":is(.studio-quick-actions.studio-quick-actions, .studio-component-tool
     margin-left: auto !important;
   }
 }
+
+// Short windows: the preview under a studio sidebar takes at most half of
+// the column by default, so Status and the other sections above it stay
+// readable instead of shrinking to a ~90px sliver.
+@media (max-height: 760px) {
+  body.view-ai-active .studio-workflow-side .studio-sidebar-split-shell.studio-sidebar-split-shell {
+    grid-template-rows: minmax(0, 1fr) 8px minmax(120px, min(var(--studio-sidebar-bottom-height), 50%)) !important;
+  }
+}
+
+// Bottom docks: recent media gets the room, the generation queue takes about
+// a third (never more than 40% on a narrow dock). Before, the queue kept a
+// fixed 260-300px minimum and squeezed Recent images to ~100px.
+@media (min-width: 761px) {
+  body.view-ai-active.studio-workflow-focused :is(#image-studio-card .image-bottom-dock, #video-studio-card .video-bottom-dock.video-bottom-dock, #model3d-studio-card .model3d-bottom-dock):is(div, section) {
+    grid-template-columns: minmax(0, 1fr) minmax(min(220px, 40%), 34%) !important;
+  }
+}
+
+.studio-tabs .studio-tab-short { display: none; }
+
+// Narrow recent strips: the Recent/Favorites tabs get tighter and stop before
+// the filter button instead of running underneath it.
+@container media-history (max-width: 380px) {
+  body.view-ai-active :is(#image-studio-card, #model3d-studio-card, #video-studio-card, #audio-studio-card, #music-studio-card).ai-detail-card.panel-card .recent-media-controls-host > .studio-tabs.studio-tabs {
+    width: max-content !important;
+    max-width: calc(100% - 48px) !important;
+    overflow: hidden !important;
+
+    .studio-tab-noun { display: none; }
+    .studio-tab-short { display: inline; }
+
+    > button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 4px 8px !important;
+      overflow: hidden !important;
+      font-size: 12px !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+  }
+}
+
+// Recent strips: tabs on top at full height, the card strip takes the rest.
+// As a block the content overflowed the panel and the panel scrolled itself,
+// cutting the top of the Recent/Favorites tabs off.
+body.view-ai-active :is(.image-filmstrip-panel, .video-filmstrip-panel, .audio-filmstrip-panel, .music-filmstrip-panel, .model3d-recent-models-panel).recent-media-controls-host {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  overflow: hidden !important;
+
+  > .studio-tabs { grid-row: 1; }
+  > :not(.studio-tabs, .recent-media-controls, .recent-media-options-popup) { grid-row: 2; min-height: 0 !important; }
+}

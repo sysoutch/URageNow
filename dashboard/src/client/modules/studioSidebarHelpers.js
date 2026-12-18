@@ -102,7 +102,7 @@ function createDashboardStudioSidebarHelpers(input) {
   }
   function applyStudioRailHoverGroupState() {
     const hoverMode = normalizeStudioRailHoverMode(state.studioRailHoverMode);
-    const canUseRailHover = hoverMode !== "off" && window.innerWidth > 980;
+    const canUseRailHover = hoverMode !== "off" && window.innerWidth > 760;
     const hoverGroup = canUseRailHover ? normalizeStudioRailHoverGroup(document.body.dataset.studioRailHoverGroup) : "";
     const leavingGroup = canUseRailHover ? normalizeStudioRailHoverGroup(document.body.dataset.studioRailHoverLeavingGroup) : "";
     if (hoverGroup) {
