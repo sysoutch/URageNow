@@ -1,0 +1,801 @@
+@use "tokens" as *;
+
+// The work dialogs that share the Settings building blocks (Resources, Skills,
+// Command palette, Console, Messenger runtime, tool overlay, About) also share
+// one frame: a title row, underline tabs with icons, and a body whose columns
+// scroll on their own. The X in the header closes; the old footer Close
+// buttons are hidden. A list column sits on a slightly darker surface and its
+// rows are plain clickable lines, the selected one tinted with the theme.
+//
+// The doubled ids outrank the legacy overlay rules that use !important.
+
+$frames: "body #resources-overlay#resources-overlay, body #skills-overlay#skills-overlay, body #quick-actions-overlay#quick-actions-overlay, body #console-overlay#console-overlay";
+$pad-x: 28px;
+
+:is(#{$frames}) {
+  .runtime-overlay-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto minmax(0, 1fr) !important;
+    grid-template-areas: none !important;
+    gap: 0 !important;
+    width: min(1240px, calc(100vw - 48px)) !important;
+    max-width: none !important;
+    height: min(860px, calc(100vh - 80px)) !important;
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+
+    > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  }
+
+  .runtime-overlay-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 20px $pad-x 14px !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .dashboard-tabs.settings-overlay-subtabs {
+    width: auto !important;
+    margin: 0 $pad-x !important;
+  }
+
+  // The header without tabs gets a divider of its own.
+  .runtime-overlay-header:not(:has(+ .dashboard-tabs)) { border-bottom: 1px solid var(--rf-line) !important; }
+
+  .settings-overlay-footer { display: none !important; }
+
+  .about-tab-panel:not(.active) { display: none !important; }
+
+  .about-tab-panel.active {
+    display: grid !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  // Two-column work area: a list column and the editor.
+  :is(.resources-overlay-grid, .skills-overlay-grid, .console-overlay-grid) {
+    display: grid !important;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+
+    > :is(article, section) {
+      display: grid !important;
+      grid-template-rows: none !important;
+      grid-auto-rows: max-content;
+      align-content: start !important;
+      gap: 14px !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 22px $pad-x 32px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    > :is(article, section):first-child {
+      border-right: 1px solid var(--rf-line) !important;
+      background: color-mix(in srgb, black 12%, var(--rf-surface-panel)) !important;
+    }
+  }
+
+  .overlay-manager-section-heading {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .overlay-manager-card-body {
+    display: grid !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: max-content !important;
+    height: auto !important;
+    max-height: none !important;
+    align-content: start !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .compact-grid.two-col {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .output { max-height: 260px; }
+
+  .empty-state {
+    padding: 18px 4px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--rf-ink-3) !important;
+    font-size: 13px !important;
+    text-align: left !important;
+  }
+
+  // ---- List rows: text sources, skills, console entries, shortcuts.
+  :is(.resources-source-list, .skills-source-list, .console-event-list, .quick-actions-command-list) {
+    display: grid !important;
+    align-content: start !important;
+    gap: 2px !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .dialog-list-row {
+    display: grid !important;
+    justify-items: start;
+    gap: 3px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    cursor: pointer;
+    transition: background-color .12s ease;
+
+    strong { max-width: 100%; overflow: hidden; color: var(--rf-ink) !important; font-size: 13.5px !important; font-weight: 600 !important; text-overflow: ellipsis; white-space: nowrap; }
+    > span { color: var(--rf-ink-2) !important; font-size: 12px !important; line-height: 1.45; text-transform: none !important; letter-spacing: 0 !important; }
+    .hint { color: var(--rf-ink-3) !important; font-family: var(--rf-font-mono, ui-monospace, monospace); font-size: 11.5px !important; }
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+    &.active { background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important; }
+    &:focus-visible { outline: 2px solid var(--rf-primary); outline-offset: -2px; }
+  }
+
+  // Shared text source files: one line each with a preview foldout.
+  .item.automation-source-item {
+    display: grid !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 12px 2px 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    strong { color: var(--rf-ink) !important; font-size: 13.5px !important; font-weight: 600 !important; overflow-wrap: anywhere; }
+    .item-meta { margin-top: 2px; color: var(--rf-ink-3) !important; font-size: 12px !important; }
+  }
+
+  .resources-preview-foldout {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--rf-ink-2) !important;
+      font-size: 12.5px !important;
+      font-weight: 550 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+      &::after { display: none !important; }
+      &::before {
+        content: "\F285"; // bootstrap-icons chevron-right
+        font-family: "bootstrap-icons";
+        font-size: 11px;
+        transition: transform .15s ease;
+      }
+      &:hover { color: var(--rf-ink) !important; }
+    }
+
+    &[open] > summary::before { transform: rotate(90deg); }
+    pre { margin-top: 8px !important; max-height: 180px; }
+  }
+
+  .automation-source-actions { gap: 6px !important; }
+
+  // Image pool entries: a thumbnail card with its name and two quiet actions.
+  #resources-image-pool-library-list {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .item.image-pool-library-item {
+    display: grid !important;
+    grid-template-rows: auto auto auto;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 8px 8px 10px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+  }
+
+  .image-pool-library-title {
+    order: 2;
+    overflow: hidden;
+    color: var(--rf-ink) !important;
+    font-size: 12.5px !important;
+    font-weight: 550 !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .image-pool-preview-button {
+    order: 1;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: color-mix(in srgb, black 25%, var(--rf-surface-panel)) !important;
+    box-shadow: none !important;
+    cursor: zoom-in;
+
+    img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1; object-fit: contain; border: 0 !important; background: transparent !important; }
+  }
+
+  .image-pool-library-actions {
+    order: 3;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px !important;
+
+    > button { min-height: 28px !important; padding: 0 10px !important; font-size: 12px !important; }
+  }
+}
+
+// ---------------------------------------------------------------- Skills
+
+body #skills-overlay#skills-overlay {
+  .skills-overlay-grid > article:last-child {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto !important;
+    align-content: stretch !important;
+  }
+
+  .skills-overlay-grid > article:last-child > .field:has(textarea) {
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    min-height: 0;
+  }
+
+  #skill-editor-content {
+    height: 100% !important;
+    min-height: 260px !important;
+    font-family: var(--rf-font-mono, ui-monospace, monospace) !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    resize: none;
+  }
+
+  .skills-output { max-height: 120px; }
+  .skills-list-meta:empty { display: none; }
+}
+
+// ---------------------------------------------------------------- Console
+
+body #console-overlay#console-overlay {
+  .console-list-head,
+  .console-detail-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    strong { color: var(--rf-ink) !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  }
+
+  .console-list-head strong { color: var(--rf-ink-2) !important; font-size: 12.5px !important; font-weight: 550 !important; }
+
+  .console-detail-head {
+    display: grid !important;
+    gap: 2px !important;
+
+    strong { overflow-wrap: anywhere; }
+    span { color: var(--rf-ink-3) !important; font-size: 12px !important; }
+  }
+
+  .console-detail-block {
+    display: grid !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    &.hidden { display: none !important; }
+
+    > label { color: var(--rf-ink-2) !important; font-size: 12.5px !important; font-weight: 550 !important; letter-spacing: 0 !important; text-transform: none !important; }
+    > pre { min-height: 64px; max-height: 320px; }
+  }
+
+  .console-event-row > span { font-size: 11.5px !important; color: var(--rf-ink-3) !important; }
+}
+
+// ---------------------------------------------------------- Command palette
+
+body #quick-actions-overlay#quick-actions-overlay {
+  // The command tab is short, so the palette fits its content; the tool list
+  // scrolls inside the same maximum height.
+  .runtime-overlay-panel {
+    width: min(1040px, calc(100vw - 48px)) !important;
+    height: auto !important;
+    max-height: min(760px, calc(100vh - 80px)) !important;
+  }
+
+  &:has(.quick-actions-tab-panel[data-quick-actions-panel="tools"].active) .runtime-overlay-panel { height: min(760px, calc(100vh - 80px)) !important; }
+
+  .quick-actions-tab-panel.active { overflow-y: auto !important; }
+
+  .quick-actions-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-content: start !important;
+    gap: 0 !important;
+    height: auto !important;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    > article {
+      display: grid !important;
+      align-content: start !important;
+      gap: 12px !important;
+      height: auto !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 22px $pad-x 28px !important;
+      overflow: visible !important;
+    }
+
+    > article:first-child { border-right: 1px solid var(--rf-line) !important; }
+  }
+
+  .quick-actions-command-row {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
+
+    > .field { flex: 1 1 auto; }
+    > button { flex: none; min-height: 36px !important; }
+  }
+
+  .quick-actions-command-status {
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, black 22%, var(--rf-surface-panel)) !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+  }
+
+  .quick-actions-section-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+
+  .quick-actions-command-chip {
+    grid-template-columns: minmax(130px, auto) minmax(0, 1fr) !important;
+    align-items: baseline;
+    column-gap: 14px !important;
+
+    strong { font-family: var(--rf-font-mono, ui-monospace, monospace); font-size: 12.5px !important; font-weight: 600 !important; color: var(--rf-primary) !important; }
+  }
+
+  .quick-actions-tools-panel {
+    display: grid !important;
+    align-content: start !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 22px $pad-x 28px !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .quick-actions-tool-results {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    gap: 10px !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .quick-actions-tool-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 1fr auto !important;
+    align-items: start !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+  }
+
+  .quick-actions-tool-card-copy {
+    display: grid !important;
+    align-content: start;
+    gap: 4px !important;
+
+    min-width: 0;
+
+    strong { display: flex; align-items: center; gap: 6px; color: var(--rf-ink) !important; font-size: 13.5px !important; font-weight: 600 !important; }
+    span {
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--rf-ink-2) !important;
+      font-size: 12.5px !important;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    code { overflow: hidden; color: var(--rf-ink-3) !important; font-size: 11px !important; text-overflow: ellipsis; white-space: nowrap; }
+  }
+
+  .quick-actions-tool-card-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+}
+
+// --------------------------------------------------------- Messenger runtime
+
+body #runtime-overlay#runtime-overlay {
+  .runtime-overlay-panel {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 0 !important;
+    width: min(760px, calc(100vw - 48px)) !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: calc(100vh - 80px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .runtime-overlay-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin: 0 !important;
+    padding: 20px $pad-x 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+  }
+
+  .messenger-runtime-card :is(div, span, label, p) { font-family: inherit !important; }
+
+  .messenger-runtime-card {
+    font-family: inherit !important;
+    display: grid !important;
+    align-content: start !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 20px $pad-x 28px !important;
+    overflow-y: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  // The title already names the messenger; the head keeps only the state.
+  .messenger-runtime-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+
+  .messenger-runtime-label { display: none !important; }
+
+  .messenger-runtime-state {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    &::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .8; }
+    &.is-running { border-color: color-mix(in srgb, #3fb950 45%, transparent) !important; color: #3fb950 !important; }
+    &:is(.is-starting, .is-stopping) { border-color: color-mix(in srgb, #d29922 45%, transparent) !important; color: #d29922 !important; }
+    &.is-error { border-color: color-mix(in srgb, #f85149 45%, transparent) !important; color: #ff7b72 !important; }
+  }
+
+  .messenger-runtime-meta,
+  .messenger-runtime-launch-note,
+  .messenger-runtime-launch-source {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    line-height: 1.5;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  // The menu already shows the chosen source.
+  .messenger-runtime-launch-source { display: none !important; }
+
+  .messenger-runtime-head { padding: 0 !important; border: 0 !important; }
+  // The progress bar only means something while a bot starts or stops.
+  .messenger-runtime-card:not(:has(.messenger-runtime-state:is(.is-starting, .is-stopping))) .messenger-runtime-progress { display: none !important; }
+
+  .row.compact {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    grid-template-columns: none !important;
+    gap: 8px 12px !important;
+
+    > button { flex: none !important; width: auto !important; }
+    > .hint { margin: 0 !important; padding: 0 !important; }
+  }
+
+  .messenger-runtime-launch-config {
+    display: grid !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 16px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+  }
+
+  .chat-composer-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: end !important;
+    gap: 10px !important;
+
+    // Credentials get the whole row; the env file path and Save share the next.
+    > .field:first-child { grid-column: 1 / -1; }
+    > button { justify-self: start; }
+  }
+
+  .messenger-runtime-manual-grid:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .messenger-runtime-actions { padding-top: 4px; }
+
+  .messenger-runtime-history {
+    min-height: 140px !important;
+    font-family: var(--rf-font-mono, ui-monospace, monospace) !important;
+    font-size: 12px !important;
+    resize: vertical;
+  }
+}
+
+// ------------------------------------------------------------- Tool overlay
+
+body #quick-tool-overlay#quick-tool-overlay {
+  .runtime-overlay-panel {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .runtime-overlay-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 14px 18px 12px 24px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    background: transparent !important;
+
+    .hint { margin-top: 2px; }
+  }
+
+  .quick-tool-overlay-actions {
+    flex-wrap: nowrap !important;
+
+    > .ghost.compact {
+      display: inline-grid !important;
+      place-items: center;
+      width: 34px !important;
+      min-width: 34px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--rf-ink-2) !important;
+
+      &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+    }
+  }
+
+  .quick-tool-overlay-frame { border: 0 !important; border-radius: 0 0 12px 12px !important; }
+}
+
+// -------------------------------------------------------------------- About
+// The legacy panel had a fixed height with hidden overflow, so its rows were
+// squeezed and the step cards spilled under the example run. It now scrolls.
+
+body #about-overlay#about-overlay {
+  .about-overlay-panel {
+    display: grid !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+    gap: 22px !important;
+    width: min(1240px, calc(100vw - 48px)) !important;
+    max-width: none !important;
+    max-height: calc(100vh - 80px) !important;
+    padding: 0 $pad-x 28px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .runtime-overlay-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    margin: 0 (-$pad-x) !important;
+    padding: 20px $pad-x 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    background: var(--rf-surface-panel) !important;
+  }
+
+  .about-subtitle {
+    margin: 4px 0 0 !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13px !important;
+  }
+
+  .about-timeline,
+  .about-workflow-grid,
+  .about-example-run { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+
+  .about-workflow-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .about-panel { height: auto !important; }
+
+  :is(.about-timeline-label, .about-section-label, .about-example-label, .about-example-step-label) {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .about-timeline-label { font-size: 13px !important; font-weight: 650 !important; }
+  :is(.about-section-label, .about-example-label) { color: var(--rf-ink-2) !important; font-size: 12.5px !important; font-weight: 600 !important; }
+
+  .about-panel-title {
+    font-size: 16px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .about-example-flow { flex-wrap: wrap !important; row-gap: 10px !important; }
+  .about-example-step-value { display: inline-flex !important; align-items: center; gap: 6px; }
+  .about-tip { margin: 0 !important; }
+}
+
+// ------------------------------------------------------------------ narrow
+
+@media (max-width: 760px) {
+  :is(#{$frames}) {
+    .runtime-overlay-panel { width: calc(100vw - 16px) !important; height: calc(100vh - 56px) !important; }
+    .runtime-overlay-header { padding: 16px 16px 10px !important; }
+    .dashboard-tabs.settings-overlay-subtabs { margin: 0 16px !important; }
+
+    // One column; the whole tab scrolls instead of each column.
+    .about-tab-panel.active { overflow-y: auto !important; }
+
+    :is(.resources-overlay-grid, .skills-overlay-grid, .console-overlay-grid) {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: none !important;
+      grid-auto-rows: max-content !important;
+      height: auto !important;
+      overflow: visible !important;
+
+      > :is(article, section) { height: auto !important; padding: 18px 16px 24px !important; overflow: visible !important; }
+      > :is(article, section):first-child { border-right: 0 !important; border-bottom: 1px solid var(--rf-line) !important; }
+    }
+  }
+
+  body #skills-overlay#skills-overlay .skills-overlay-grid > article:last-child { grid-template-rows: none !important; }
+  body #skills-overlay#skills-overlay #skill-editor-content { height: 320px !important; }
+
+  body #quick-actions-overlay#quick-actions-overlay {
+    .quick-actions-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .quick-actions-grid > article { padding: 18px 16px 22px !important; }
+    .quick-actions-grid > article:first-child { border-right: 0 !important; border-bottom: 1px solid var(--rf-line) !important; }
+    .quick-actions-command-chip { grid-template-columns: minmax(0, 1fr) !important; }
+    .quick-actions-tools-panel { padding: 18px 16px 22px !important; }
+  }
+
+  body #runtime-overlay#runtime-overlay {
+    .runtime-overlay-panel { width: calc(100vw - 16px) !important; }
+    .runtime-overlay-header, .messenger-runtime-card { padding-left: 16px !important; padding-right: 16px !important; }
+    .chat-composer-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+
+  body #about-overlay#about-overlay {
+    .about-overlay-panel { width: calc(100vw - 16px) !important; padding: 0 16px 22px !important; }
+    .runtime-overlay-header { margin: 0 -16px !important; padding: 16px !important; }
+    .about-timeline { display: none !important; }
+  }
+}

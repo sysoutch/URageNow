@@ -390,9 +390,14 @@ function createDashboardAutomationTextSourceHelpers(input) {
       return;
     }
     input.clearChildren(container);
+    const statusNode = document.getElementById("resources-text-sources-refresh-status");
+    if (statusNode) {
+      const count = input.state.automationTextSources.length;
+      statusNode.textContent = count + " file" + (count === 1 ? "" : "s") + " saved.";
+    }
     if (input.state.automationTextSources.length === 0) {
       const empty = document.createElement("div");
-      empty.className = "item";
+      empty.className = "empty-state";
       empty.textContent = "No shared text source files yet.";
       container.appendChild(empty);
       return;
@@ -414,7 +419,7 @@ function createDashboardAutomationTextSourceHelpers(input) {
         selectTextSourceForStudio(file.fileName);
       });
       const appendButton = document.createElement("button");
-      appendButton.className = "mini-button";
+      appendButton.className = "secondary mini-button";
       appendButton.type = "button";
       appendButton.textContent = "Append";
       appendButton.addEventListener("click", () => {

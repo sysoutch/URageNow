@@ -552,7 +552,7 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
         <div class="content-header-side">
           <button class="runtime-launcher" id="open-runtime-overlay-button" title="Open runtime controls">
             <span class="runtime-launcher-label" id="messenger-runtime-compact-label">Discord Runtime</span>
-            <span class="runtime-launcher-state is-stopped" id="messenger-runtime-compact-state">STOPPED</span>
+            <span class="runtime-launcher-state is-stopped" id="messenger-runtime-compact-state">Stopped</span>
             <span class="runtime-launcher-meta" id="messenger-runtime-compact-meta">Click to open runtime controls</span>
           </button>
           <button class="secondary header-side-restart-button" data-restart-dashboard="true" type="button" title="Reload and reinitialize dashboard UI">Restart Dashboard</button>
@@ -577,46 +577,45 @@ ${renderDashboardMobileNav()}
       <div class="runtime-overlay-panel settings-overlay-panel resources-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Studio Resources</div>
-            <h3>Sources And Pools</h3>
+            <h3>Resources</h3>
           </div>
           <button class="ghost compact" id="close-resources-overlay-button" aria-label="Close resources">&#10005;</button>
         </div>
-        <div class="dashboard-tabs" role="tablist" aria-label="Resource tabs">
-          <button class="ghost active" data-resources-tab="text-sources" type="button">Text Sources</button>
-          <button class="ghost" data-resources-tab="image-pools" type="button">Image Pools</button>
+        <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Resource tabs">
+          <button class="ghost active" role="tab" data-resources-tab="text-sources" type="button"><i class="bi bi-card-text" aria-hidden="true"></i><span>Text sources</span></button>
+          <button class="ghost" role="tab" data-resources-tab="image-pools" type="button"><i class="bi bi-images" aria-hidden="true"></i><span>Image pools</span></button>
         </div>
         <section class="about-tab-panel resources-tab-panel active" id="resources-panel-text-sources">
           <div class="settings-overlay-grid overlay-manager-grid resources-overlay-grid">
             <article class="status-card settings-overlay-card overlay-manager-sidebar-card resources-overlay-card">
-              <div class="overlay-manager-section-heading"><span>Shared Text Sources</span><small>Reusable prompt-line files</small></div>
+              <div class="overlay-manager-section-heading"><h4>Saved files</h4></div>
               <div class="overlay-manager-card-body">
-                <div class="hint">Reusable prompt-line files for Studio workflows and dashboard automation.</div>
+                <div class="hint">Prompt-line files that Studio workflows and automation read from.</div>
                 <div class="list medium-list resources-source-list" id="resources-text-source-list"></div>
                 <div class="row">
-                  <button class="secondary" id="resources-refresh-text-sources-button" type="button">Refresh Sources</button>
-                  <button class="secondary" id="resources-open-automation-text-manager-button" type="button">Open Automation View</button>
+                  <button class="secondary" id="resources-refresh-text-sources-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button>
+                  <button class="secondary" id="resources-open-automation-text-manager-button" type="button"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Open Automation view</span></button>
                 </div>
                 <div class="hint" id="resources-text-sources-refresh-status">Text sources not loaded yet.</div>
               </div>
             </article>
             <article class="status-card settings-overlay-card overlay-manager-main-card resources-overlay-card">
-              <div class="overlay-manager-section-heading"><span>Create Or Extend Text</span><small>Save reusable prompt lines</small></div>
+              <div class="overlay-manager-section-heading"><h4>Create or extend a file</h4></div>
               <div class="overlay-manager-card-body">
               <div class="field">
-                <label for="resources-text-file-name">File Name</label>
+                <label for="resources-text-file-name">File name</label>
                 <input id="resources-text-file-name" placeholder="prompts.txt">
               </div>
               <div class="compact-grid two-col">
                 <div class="field">
-                  <label for="resources-text-mode">Save Mode</label>
+                  <label for="resources-text-mode">Save mode</label>
                   <select id="resources-text-mode">
-                    <option value="append">Append To File</option>
-                    <option value="replace">Replace File</option>
+                    <option value="append">Append to file</option>
+                    <option value="replace">Replace file</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="resources-text-quick-type">Quick Prompt</label>
+                  <label for="resources-text-quick-type">Quick prompt</label>
                   <select id="resources-text-quick-type">
                     <option value="custom">Custom</option>
                     <option value="jokes">Jokes</option>
@@ -627,16 +626,16 @@ ${renderDashboardMobileNav()}
                 </div>
               </div>
               <div class="field">
-                <label for="resources-text-content">Lines To Save</label>
+                <label for="resources-text-content">Lines to save</label>
                 <textarea id="resources-text-content" placeholder="One reusable line per row."></textarea>
               </div>
               <div class="field">
-                <label for="resources-text-prompt">LazyDev Prompt</label>
+                <label for="resources-text-prompt">LazyDev prompt</label>
                 <textarea id="resources-text-prompt" placeholder="Generate reusable prompt lines. Return one line per row."></textarea>
               </div>
               <div class="row">
-                <button id="resources-save-text-button" type="button">Save Lines</button>
-                <button class="secondary" id="resources-generate-text-button" type="button">Generate With LLM</button>
+                <button id="resources-save-text-button" type="button"><i class="bi bi-save" aria-hidden="true"></i><span>Save lines</span></button>
+                <button class="secondary" id="resources-generate-text-button" type="button"><i class="bi bi-stars" aria-hidden="true"></i><span>Generate with LLM</span></button>
               </div>
               <div class="output simulation-output resources-output" id="resources-text-output">No resource text action run yet.</div>
               </div>
@@ -646,45 +645,45 @@ ${renderDashboardMobileNav()}
         <section class="about-tab-panel resources-tab-panel" id="resources-panel-image-pools">
           <div class="settings-overlay-grid overlay-manager-grid resources-overlay-grid">
             <article class="status-card settings-overlay-card overlay-manager-sidebar-card resources-overlay-card">
-              <div class="overlay-manager-section-heading"><span>Image Pool Editor</span><small>Create and update pools</small></div>
+              <div class="overlay-manager-section-heading"><h4>Edit pool</h4></div>
               <div class="overlay-manager-card-body">
             <div class="field">
               <label for="image-pool-select">Pool</label>
               <select id="image-pool-select"></select>
             </div>
             <div class="field">
-              <label for="image-pool-name">Pool Name</label>
+              <label for="image-pool-name">Pool name</label>
               <input id="image-pool-name" placeholder="Daily seeds">
             </div>
             <div class="field">
-              <label for="image-pool-images">Image Sources</label>
+              <label for="image-pool-images">Image sources</label>
               <textarea id="image-pool-images" placeholder="https://example.com/seed.png&#10;C:\\images\\seed.png"></textarea>
               <input id="image-pool-files" type="file" accept="image/*" multiple hidden>
               <div class="row">
-                <button class="secondary" id="image-pool-browse-button" type="button">Add Local Images</button>
-                <button class="secondary" id="image-pool-add-current-source-button" type="button">Use Current 3D Source</button>
+                <button class="secondary" id="image-pool-browse-button" type="button"><i class="bi bi-folder2-open" aria-hidden="true"></i><span>Add local images</span></button>
+                <button class="secondary" id="image-pool-add-current-source-button" type="button"><i class="bi bi-box" aria-hidden="true"></i><span>Use current 3D source</span></button>
               </div>
               <div class="hint">Use URLs, uploaded local paths, and data URLs. Uploaded local files are sanitized and stored in data/uploaded-model-images.</div>
             </div>
             <div class="row">
-              <button id="save-image-pool-button" type="button">Save Pool</button>
-              <button class="secondary" id="new-image-pool-button" type="button">New Pool</button>
-              <button class="secondary" id="delete-image-pool-button" type="button">Delete Pool</button>
+              <button id="save-image-pool-button" type="button"><i class="bi bi-save" aria-hidden="true"></i><span>Save pool</span></button>
+              <button class="secondary" id="new-image-pool-button" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>New pool</span></button>
+              <button class="secondary danger" id="delete-image-pool-button" type="button"><i class="bi bi-trash3" aria-hidden="true"></i><span>Delete pool</span></button>
             </div>
               </div>
             </article>
             <article class="status-card settings-overlay-card overlay-manager-main-card resources-overlay-card resources-image-pool-browser-card">
-              <div class="overlay-manager-section-heading"><span>Pool Browser</span><small>Preview saved entries</small></div>
+              <div class="overlay-manager-section-heading"><h4>Browse pools</h4></div>
               <div class="overlay-manager-card-body resources-image-pool-browser-body">
               <div class="field">
                 <label for="resources-image-pool-library-select">Pool</label>
                 <select id="resources-image-pool-library-select"></select>
               </div>
               <div class="row">
-                <button class="secondary" id="resources-image-pool-library-new-button" type="button">Create New Pool</button>
-                <button class="secondary" id="resources-image-pool-library-delete-button" type="button">Delete Selected Pool</button>
+                <button class="secondary" id="resources-image-pool-library-new-button" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>New pool</span></button>
+                <button class="secondary danger" id="resources-image-pool-library-delete-button" type="button"><i class="bi bi-trash3" aria-hidden="true"></i><span>Delete pool</span></button>
               </div>
-              <div class="hint">Browse saved entries with previews where the source can be resolved.</div>
+              <div class="hint">Saved entries, with a preview where the source can be loaded.</div>
               <div class="list medium-list resources-source-list" id="resources-image-pool-library-list"></div>
               </div>
             </article>
@@ -701,26 +700,25 @@ ${renderDashboardMobileNav()}
       <div class="runtime-overlay-panel settings-overlay-panel resources-overlay-panel skills-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Studio Skills</div>
-            <h3>Skills Library</h3>
+            <h3>Skills</h3>
           </div>
           <button class="ghost compact" id="close-skills-overlay-button" aria-label="Close skills">&#10005;</button>
         </div>
         <div class="settings-overlay-grid resources-overlay-grid skills-overlay-grid">
           <article class="status-card settings-overlay-card resources-overlay-card skills-overlay-card">
-            <h4>Available Skills</h4>
-            <div class="hint">Chat skills loaded from dashboard/chat-skills. Pick one to edit its source skill.md file.</div>
+            <h4>Chat skills</h4>
+            <div class="hint">Loaded from <code>dashboard/chat-skills</code>. Pick one to edit its <code>skill.md</code>.</div>
             <div class="list medium-list resources-source-list skills-source-list" id="skills-list"></div>
             <div class="row">
-              <button class="secondary" id="refresh-skills-button" type="button">Refresh Skills</button>
-              <button class="secondary" id="new-skill-button" type="button">New Skill</button>
+              <button class="secondary" id="refresh-skills-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button>
+              <button class="secondary" id="new-skill-button" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>New skill</span></button>
             </div>
             <div class="hint" id="skills-refresh-status">Skills not loaded yet.</div>
           </article>
           <article class="status-card settings-overlay-card resources-overlay-card skills-overlay-card">
-            <h4>Edit Skill</h4>
+            <h4>Edit skill</h4>
             <div class="field">
-              <label for="skill-editor-id">Skill ID</label>
+              <label for="skill-editor-id">Skill id</label>
               <input id="skill-editor-id" placeholder="my-skill">
             </div>
             <div class="field">
@@ -728,8 +726,8 @@ ${renderDashboardMobileNav()}
               <textarea id="skill-editor-content" spellcheck="false" placeholder="---&#10;outputKind: utility&#10;inputMode: optional&#10;supportsMultiple: false&#10;allowedFollowUps:&#10;routerHint:&#10;---&#10;&#10;# My Skill&#10;&#10;Describe how this skill should behave."></textarea>
             </div>
             <div class="row">
-              <button id="save-skill-button" type="button">Save Skill</button>
-              <button class="secondary" id="reload-skill-button" type="button">Reload Selected</button>
+              <button id="save-skill-button" type="button"><i class="bi bi-save" aria-hidden="true"></i><span>Save skill</span></button>
+              <button class="secondary" id="reload-skill-button" type="button"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Reload</span></button>
             </div>
             <div class="output simulation-output resources-output skills-output" id="skills-output">No skill selected.</div>
           </article>
@@ -745,14 +743,13 @@ ${renderDashboardMobileNav()}
       <div class="runtime-overlay-panel settings-overlay-panel quick-actions-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Quick Actions</div>
-            <h3>Command Palette</h3>
+            <h3>Command palette</h3>
           </div>
           <button class="ghost compact" id="close-quick-actions-overlay-button" aria-label="Close quick actions">&#10005;</button>
         </div>
-        <div class="dashboard-tabs" role="tablist" aria-label="Quick action tabs">
-          <button class="ghost active" data-quick-actions-tab="slash" type="button">Slash Commands</button>
-          <button class="ghost" data-quick-actions-tab="tools" type="button">Tools</button>
+        <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Quick action tabs">
+          <button class="ghost active" role="tab" data-quick-actions-tab="slash" type="button"><i class="bi bi-slash-square" aria-hidden="true"></i><span>Commands</span></button>
+          <button class="ghost" role="tab" data-quick-actions-tab="tools" type="button"><i class="bi bi-tools" aria-hidden="true"></i><span>Tools</span></button>
         </div>
         <section class="about-tab-panel quick-actions-tab-panel active" data-quick-actions-panel="slash">
           <div class="quick-actions-grid">
@@ -762,7 +759,7 @@ ${renderDashboardMobileNav()}
                   <span>Command</span>
                   <input id="quick-actions-command-input" placeholder="/tool gif viewer" autocomplete="off" spellcheck="false">
                 </label>
-                <button id="quick-actions-command-run-button" type="button">Run</button>
+                <button id="quick-actions-command-run-button" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Run</span></button>
               </div>
               <div class="hint">Use <code>Ctrl+/</code> from any dashboard view to reopen this palette.</div>
               <div class="quick-actions-command-status" id="quick-actions-command-status">Ready.</div>
@@ -770,7 +767,7 @@ ${renderDashboardMobileNav()}
             <article class="status-card settings-overlay-card quick-actions-card">
               <div class="quick-actions-section-head">
                 <h4>Shortcuts</h4>
-                <button class="secondary mini-button" id="quick-actions-open-tools-tab-button" type="button">Browse Tools</button>
+                <button class="secondary" id="quick-actions-open-tools-tab-button" type="button"><i class="bi bi-tools" aria-hidden="true"></i><span>Browse tools</span></button>
               </div>
               <div class="quick-actions-command-list" id="quick-actions-command-list"></div>
             </article>
@@ -779,7 +776,7 @@ ${renderDashboardMobileNav()}
         <section class="about-tab-panel quick-actions-tab-panel" data-quick-actions-panel="tools">
           <div class="quick-actions-tools-panel">
             <label class="field">
-              <span>Search Tools</span>
+              <span>Search tools</span>
               <input id="quick-actions-tool-search" type="search" placeholder="3D model viewer, gif viewer, tilemap..." autocomplete="off">
             </label>
             <div class="quick-actions-tool-results" id="quick-actions-tool-results"></div>
@@ -796,12 +793,11 @@ ${renderDashboardMobileNav()}
       <div class="runtime-overlay-panel quick-tool-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Tool Overlay</div>
             <h3 id="quick-tool-overlay-title">Tool</h3>
             <div class="hint" id="quick-tool-overlay-meta">Open a local tool without leaving your current page.</div>
           </div>
           <div class="row quick-tool-overlay-actions">
-            <button class="secondary" id="quick-tool-overlay-open-workspace-button" type="button">Open In Workspace</button>
+            <button class="secondary" id="quick-tool-overlay-open-workspace-button" type="button"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Open in workspace</span></button>
             <button class="ghost compact" id="close-quick-tool-overlay-button" aria-label="Close tool overlay">&#10005;</button>
           </div>
         </div>
@@ -814,20 +810,19 @@ ${renderDashboardMobileNav()}
       <div class="runtime-overlay-panel settings-overlay-panel console-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Studio Console</div>
-            <h3>LLM And System Logs</h3>
+            <h3>Console</h3>
           </div>
           <button class="ghost compact" id="close-console-overlay-button" aria-label="Close console">&#10005;</button>
         </div>
-        <div class="dashboard-tabs" role="tablist" aria-label="Console tabs">
-          <button class="ghost active" data-console-tab="llm" type="button">LLM Prompts</button>
-          <button class="ghost" data-console-tab="system" type="button">System Logs</button>
+        <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Console tabs">
+          <button class="ghost active" role="tab" data-console-tab="llm" type="button"><i class="bi bi-chat-square-text" aria-hidden="true"></i><span>LLM prompts</span></button>
+          <button class="ghost" role="tab" data-console-tab="system" type="button"><i class="bi bi-terminal" aria-hidden="true"></i><span>System logs</span></button>
         </div>
         <div class="console-overlay-grid">
           <section class="status-card settings-overlay-card console-list-card">
             <div class="console-list-head">
-              <strong id="console-list-title">Prompt History</strong>
-              <button class="secondary mini-button" id="console-refresh-button" type="button">Refresh</button>
+              <strong id="console-list-title">Prompts</strong>
+              <button class="secondary" id="console-refresh-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button>
             </div>
             <div class="list console-event-list" id="console-event-list"></div>
           </section>
@@ -837,11 +832,11 @@ ${renderDashboardMobileNav()}
               <span id="console-detail-meta">No console entry selected.</span>
             </div>
             <div class="console-detail-block">
-              <label>Input Prompt</label>
+              <label>Prompt</label>
               <pre id="console-prompt-output">No prompt selected.</pre>
             </div>
             <div class="console-detail-block">
-              <label>LLM Response / Log Detail</label>
+              <label>Response or log detail</label>
               <pre id="console-response-output">Select an LLM prompt or system log to inspect it.</pre>
             </div>
             <div class="console-detail-block" id="console-reasoning-block">
@@ -1242,9 +1237,8 @@ ${renderLocalModelServersSettingsPanel()}
       <div class="runtime-overlay-panel settings-overlay-panel about-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">ABOUT URage NOW</div>
-            <h3>How The Studio Works</h3>
-            <p class="about-subtitle">From idea to output. Five simple steps.</p>
+            <h3>How URage Now works</h3>
+            <p class="about-subtitle">From idea to output in five steps.</p>
           </div>
           <button class="ghost compact" id="close-about-overlay-button" aria-label="Close about">${renderBootstrapIcon("x-lg")}</button>
         </div>
@@ -1253,25 +1247,25 @@ ${renderLocalModelServersSettingsPanel()}
         <div class="about-timeline">
           <div class="about-timeline-step active" data-about-phase="input">
             ${renderBootstrapIcon("chat-dots", "about-timeline-icon")}
-            <span class="about-timeline-label">INPUT</span>
+            <span class="about-timeline-label">Input</span>
             <span class="about-timeline-desc">Start with your idea</span>
           </div>
           ${renderBootstrapIcon("arrow-right", "about-timeline-arrow")}
           <div class="about-timeline-step" data-about-phase="process">
             ${renderBootstrapIcon("cpu", "about-timeline-icon")}
-            <span class="about-timeline-label">PROCESS</span>
+            <span class="about-timeline-label">Process</span>
             <span class="about-timeline-desc">We handle the heavy lifting</span>
           </div>
           ${renderBootstrapIcon("arrow-right", "about-timeline-arrow")}
           <div class="about-timeline-step" data-about-phase="results">
             ${renderBootstrapIcon("bullseye", "about-timeline-icon")}
-            <span class="about-timeline-label">RESULTS</span>
+            <span class="about-timeline-label">Results</span>
             <span class="about-timeline-desc">Preview and refine</span>
           </div>
           ${renderBootstrapIcon("arrow-right", "about-timeline-arrow")}
           <div class="about-timeline-step" data-about-phase="reuse">
             ${renderBootstrapIcon("recycle", "about-timeline-icon")}
-            <span class="about-timeline-label">REUSE</span>
+            <span class="about-timeline-label">Reuse</span>
             <span class="about-timeline-desc">Share or build on it</span>
           </div>
         </div>
@@ -1289,7 +1283,7 @@ ${renderLocalModelServersSettingsPanel()}
                 <path d="M36 28c0-1.5 1-3 3-3s3 1.5 3 3v8m-3-8c0-1.5 1-3 3-3s3 1.5 3 3v8" stroke-linecap="round"/>
               </svg>
             </div>
-            <h4 class="about-panel-title">Pick A Studio</h4>
+            <h4 class="about-panel-title">Pick a studio</h4>
             <p class="about-panel-desc">Choose the studio for your creative task. Each one has dedicated tools.</p>
             <div class="about-panel-tags">
               <span class="about-tag">${renderBootstrapIcon("chat-dots")}Chat</span>
@@ -1312,10 +1306,10 @@ ${renderLocalModelServersSettingsPanel()}
                 <path d="M32 38l4 6-4 6" stroke-linecap="round"/>
               </svg>
             </div>
-            <h4 class="about-panel-title">Prepare Inputs</h4>
+            <h4 class="about-panel-title">Prepare inputs</h4>
             <p class="about-panel-desc">Add your prompts, uploads and other files. Everything stays local.</p>
             <div class="about-panel-section">
-              <span class="about-section-label">EXAMPLES</span>
+              <span class="about-section-label">Examples</span>
               <ul class="about-list">
                 <li>${renderBootstrapIcon("file-earmark-text")}Prompt.txt</li>
                 <li>${renderBootstrapIcon("file-earmark-image")}Image.png</li>
@@ -1337,10 +1331,10 @@ ${renderLocalModelServersSettingsPanel()}
                 <path d="M14 22h4m28 0h4m-4 16h4m-28 0h4"/>
               </svg>
             </div>
-            <h4 class="about-panel-title">Run Local Engines</h4>
+            <h4 class="about-panel-title">Run local engines</h4>
             <p class="about-panel-desc">Rod talks to the selected LLM and ComfyUI endpoint using your workflow paths.</p>
             <div class="about-panel-section">
-              <span class="about-section-label">WHAT HAPPENS</span>
+              <span class="about-section-label">What happens</span>
               <ul class="about-list about-check-list">
                 <li>${renderBootstrapIcon("check-lg")}Loads workflow</li>
                 <li>${renderBootstrapIcon("check-lg")}Runs ComfyUI</li>
@@ -1363,10 +1357,10 @@ ${renderLocalModelServersSettingsPanel()}
                 <path d="M44 42h8m-4-4v8"/>
               </svg>
             </div>
-            <h4 class="about-panel-title">Preview Results</h4>
+            <h4 class="about-panel-title">Preview results</h4>
             <p class="about-panel-desc">Generated images, audio, videos and models appear in the studio history.</p>
             <div class="about-panel-section">
-              <span class="about-section-label">EXAMPLES</span>
+              <span class="about-section-label">Examples</span>
               <ul class="about-list about-check-list">
                 <li>${renderBootstrapIcon("image")}image_001.png ${renderBootstrapIcon("check-circle-fill", "about-list-success")}</li>
                 <li>${renderBootstrapIcon("camera-video")}video_001.mp4 ${renderBootstrapIcon("check-circle-fill", "about-list-success")}</li>
@@ -1385,15 +1379,15 @@ ${renderLocalModelServersSettingsPanel()}
                 <path d="M32 30V14m0 0l-6 6m6-6l6 6"/>
               </svg>
             </div>
-            <h4 class="about-panel-title">Export & Reuse</h4>
+            <h4 class="about-panel-title">Export and reuse</h4>
             <p class="about-panel-desc">Send outputs to others, use in 3D tools, or continue the workflow.</p>
             <div class="about-panel-section">
-              <span class="about-section-label">OPTIONS</span>
+              <span class="about-section-label">Options</span>
               <ul class="about-list about-check-list">
                 <li>${renderBootstrapIcon("send")}Send to Messenger</li>
-                <li>${renderBootstrapIcon("download")}Export Files</li>
-                <li>${renderBootstrapIcon("box-arrow-in-right")}Import to 3D App</li>
-                <li>${renderBootstrapIcon("arrow-repeat")}Continue Workflow</li>
+                <li>${renderBootstrapIcon("download")}Export files</li>
+                <li>${renderBootstrapIcon("box-arrow-in-right")}Import to a 3D app</li>
+                <li>${renderBootstrapIcon("arrow-repeat")}Continue the workflow</li>
               </ul>
             </div>
           </article>
@@ -1403,7 +1397,7 @@ ${renderLocalModelServersSettingsPanel()}
         <div class="about-example-run">
           <div class="about-example-header">
             ${renderBootstrapIcon("stars")}
-            <span class="about-example-label">EXAMPLE RUN</span>
+            <span class="about-example-label">Example run</span>
           </div>
           <p class="about-example-subtitle">See it in action</p>
           <div class="about-example-flow">
@@ -1452,8 +1446,7 @@ ${renderLocalModelServersSettingsPanel()}
       <div class="runtime-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Runtime Control</div>
-            <h3 id="runtime-overlay-title">Messenger Runtime</h3>
+            <h3 id="runtime-overlay-title">Messenger runtime</h3>
           </div>
           <button class="ghost compact" id="close-runtime-overlay-button" aria-label="Close runtime controls">&#10005;</button>
         </div>
@@ -1469,75 +1462,75 @@ ${renderLocalModelServersSettingsPanel()}
           <div class="messenger-runtime-launch-config">
             <div class="chat-composer-grid">
               <div class="field">
-                <label for="messenger-runtime-credential-source">Credential Source</label>
+                <label for="messenger-runtime-credential-source">Credentials</label>
                 <select id="messenger-runtime-credential-source">
-                  <option value="default">Current User Credentials</option>
-                  <option value="safe-file">Safe Env File</option>
-                  <option value="manual">Manual Entry</option>
+                  <option value="default">Current user credentials</option>
+                  <option value="safe-file">Safe env file</option>
+                  <option value="manual">Manual entry</option>
                 </select>
               </div>
               <div class="field">
-                <label for="messenger-runtime-shared-path-input">Safe Env File Path</label>
+                <label for="messenger-runtime-shared-path-input">Safe env file path</label>
                 <input id="messenger-runtime-shared-path-input" type="text" placeholder="C:\Safe\messenger-runtime.env">
               </div>
-              <button class="secondary" id="messenger-runtime-save-shared-path-button" type="button">Save Runtime Settings</button>
+              <button class="secondary" id="messenger-runtime-save-shared-path-button" type="button">Save runtime settings</button>
             </div>
-            <div class="messenger-runtime-launch-note" id="messenger-runtime-launch-note">Current User Credentials uses the OS credential store, with environment variables as service overrides. Safe Env File reads a shared .env-style file with messenger credentials.</div>
+            <div class="messenger-runtime-launch-note" id="messenger-runtime-launch-note">Uses the token saved in the OS credential store; environment values override it.</div>
             <div class="hint" id="messenger-runtime-save-status" role="status" aria-live="polite"></div>
             <div class="messenger-runtime-launch-source" id="messenger-runtime-launch-source">Selected source: Current User Credentials</div>
             <label class="check-row" for="messenger-runtime-autostart-checkbox">
               <input id="messenger-runtime-autostart-checkbox" type="checkbox">
               <span id="messenger-runtime-autostart-label">Start Discord automatically with the dashboard runtime</span>
             </label>
-            <div class="hint">The separate headless server batch never autostarts messenger bots. This avoids duplicate clients and keeps the dashboard runtime status authoritative.</div>
+            <div class="hint">The headless server batch never autostarts messenger bots, so only one client runs.</div>
             <div class="messenger-runtime-manual-grid hidden" id="messenger-runtime-manual-discord">
               <div class="field">
-                <label for="messenger-runtime-discord-token-input">Discord Bot Token</label>
+                <label for="messenger-runtime-discord-token-input">Discord bot token</label>
                 <input id="messenger-runtime-discord-token-input" type="password" placeholder="Bot token">
               </div>
             </div>
             <div class="messenger-runtime-manual-grid hidden" id="messenger-runtime-manual-telegram">
               <div class="field">
-                <label for="messenger-runtime-telegram-token-input">Telegram Bot Token</label>
+                <label for="messenger-runtime-telegram-token-input">Telegram bot token</label>
                 <input id="messenger-runtime-telegram-token-input" type="password" placeholder="Telegram bot token">
               </div>
             </div>
             <div class="messenger-runtime-manual-grid hidden" id="messenger-runtime-manual-matrix">
               <div class="field">
-                <label for="messenger-runtime-matrix-homeserver-input">Matrix Homeserver URL</label>
+                <label for="messenger-runtime-matrix-homeserver-input">Matrix homeserver URL</label>
                 <input id="messenger-runtime-matrix-homeserver-input" type="text" placeholder="https://matrix.example.com">
               </div>
               <div class="field">
-                <label for="messenger-runtime-matrix-token-input">Matrix Access Token</label>
+                <label for="messenger-runtime-matrix-token-input">Matrix access token</label>
                 <input id="messenger-runtime-matrix-token-input" type="password" placeholder="Matrix access token">
               </div>
               <div class="field">
-                <label for="messenger-runtime-matrix-user-id-input">Matrix Bot User ID</label>
+                <label for="messenger-runtime-matrix-user-id-input">Matrix bot user id</label>
                 <input id="messenger-runtime-matrix-user-id-input" type="text" placeholder="@bot:example.com">
               </div>
             </div>
             <div class="messenger-runtime-manual-grid hidden" id="messenger-runtime-manual-whatsapp">
               <div class="field">
-                <label for="messenger-runtime-whatsapp-token-input">WhatsApp Access Token</label>
+                <label for="messenger-runtime-whatsapp-token-input">WhatsApp access token</label>
                 <input id="messenger-runtime-whatsapp-token-input" type="password" placeholder="WhatsApp access token">
               </div>
               <div class="field">
-                <label for="messenger-runtime-whatsapp-phone-id-input">Phone Number ID</label>
+                <label for="messenger-runtime-whatsapp-phone-id-input">Phone number id</label>
                 <input id="messenger-runtime-whatsapp-phone-id-input" type="text" placeholder="WhatsApp phone number ID">
               </div>
               <div class="field">
-                <label for="messenger-runtime-whatsapp-api-version-input">API Version</label>
+                <label for="messenger-runtime-whatsapp-api-version-input">API version</label>
                 <input id="messenger-runtime-whatsapp-api-version-input" type="text" placeholder="v22.0">
               </div>
             </div>
           </div>
           <div class="row compact messenger-runtime-actions">
-            <button class="secondary" id="messenger-runtime-start-button">Start</button>
-            <button class="secondary" id="messenger-runtime-stop-button">Stop</button>
-            <button class="secondary" id="messenger-runtime-restart-button">Restart</button>
+            <button id="messenger-runtime-start-button" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Start</span></button>
+            <button class="secondary" id="messenger-runtime-stop-button" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop</span></button>
+            <button class="secondary" id="messenger-runtime-restart-button" type="button"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>Restart</span></button>
           </div>
           <div class="row compact">
-            <button class="secondary" id="messenger-runtime-refresh-readiness-button" type="button">Check Readiness</button>
+            <button class="secondary" id="messenger-runtime-refresh-readiness-button" type="button"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span>Check readiness</span></button>
             <div class="hint" id="messenger-runtime-readiness-status">Readiness has not been checked.</div>
           </div>
           <textarea class="messenger-runtime-history" id="messenger-runtime-history" readonly>Waiting for runtime updates...</textarea>

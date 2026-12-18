@@ -32,7 +32,7 @@ assert.match(matrixClient, /"\/refresh-rooms"/);
 assert.match(matrixClient, /"\/health"/);
 assert.match(matrixClient, /"\/events"/);
 assert.match(runtimeUi, /BotFather token/);
-assert.match(runtimeUi, /Matrix token from OS Credential Store/);
+assert.match(runtimeUi, /Matrix token from the OS credential store/);
 assert.match(workspaceUi, /function getWorkspaceSelectedTelegramChat\(\)/);
 assert.match(workspaceUi, /const selectedChat = getWorkspaceSelectedTelegramChat\(\)/);
 assert.doesNotMatch(workspaceUi, /getSelectedTelegramChat\(\)/);

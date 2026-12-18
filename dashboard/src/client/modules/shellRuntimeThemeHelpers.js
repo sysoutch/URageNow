@@ -548,15 +548,15 @@ function createDashboardShellRuntimeThemeHelpers(input) {
       }
       const credentialSource = document.getElementById("messenger-runtime-credential-source")?.value || "default";
       const defaultCredentialLabel = messenger === "telegram"
-        ? "Bot token from OS Credential Store"
+        ? "Bot token from the OS credential store"
         : messenger === "matrix"
-          ? "Matrix token from OS Credential Store"
+          ? "Matrix token from the OS credential store"
           : messenger === "discord"
-            ? "Discord token from OS Credential Store"
-            : "Access token from OS Credential Store";
+            ? "Discord token from the OS credential store"
+            : "Access token from the OS credential store";
       const defaultOption = document.querySelector("#messenger-runtime-credential-source option[value='default']");
       if (defaultOption) defaultOption.textContent = defaultCredentialLabel;
-      const sourceLabel = credentialSource === "manual" ? "Manual Entry" : credentialSource === "safe-file" ? "Safe Env File" : defaultCredentialLabel;
+      const sourceLabel = credentialSource === "manual" ? "Manual entry" : credentialSource === "safe-file" ? "Safe env file" : defaultCredentialLabel;
       const safePathField = document.getElementById("messenger-runtime-shared-path-input");
       if (safePathField) {
         safePathField.disabled = credentialSource !== "safe-file";
@@ -577,15 +577,15 @@ function createDashboardShellRuntimeThemeHelpers(input) {
         return;
       }
       if (credentialSource === "manual") {
-        noteNode.textContent = "Manual entry is used only for this start or restart request, is not saved in dashboard settings, and should immediately show the fields for the active messenger below.";
+        noteNode.textContent = "Manual entry is used only for the next Start or Restart and is not saved. Fill in the fields below.";
         return;
       }
       if (credentialSource === "safe-file") {
-        noteNode.textContent = "Safe Env File reads the selected messenger credentials from the shared .env-style file path above and uses them only when you press Start or Restart.";
+        noteNode.textContent = "Reads the credentials from the .env-style file above, only when you press Start or Restart.";
         return;
       }
       noteNode.textContent = messenger === "discord"
-        ? "Current User Credentials uses the dashboard user's native Discord token, with environment values as overrides."
+        ? "Uses the Discord token saved for your Windows user; environment values override it."
         : messenger === "telegram"
           ? "Telegram uses a BotFather token. The dashboard reads it from the OS credential store, with environment values as service overrides."
           : messenger === "matrix"
@@ -626,28 +626,29 @@ function createDashboardShellRuntimeThemeHelpers(input) {
       const runtime = this.getSelectedMessengerRuntime();
       const messengerLabel = this.getMessengerDisplayName(this.state.selectedMessenger);
       const nextStatus = runtime ? runtime.status : "stopped";
+      const statusLabel = String(nextStatus).charAt(0).toUpperCase() + String(nextStatus).slice(1);
       const runtimeMeta = this.formatRuntimeMeta(runtime);
       const labelNode = document.getElementById("messenger-runtime-label");
       if (labelNode) {
-        labelNode.textContent = messengerLabel + " Runtime";
+        labelNode.textContent = messengerLabel + " runtime";
       }
       const overlayTitleNode = document.getElementById("runtime-overlay-title");
       if (overlayTitleNode) {
-        overlayTitleNode.textContent = messengerLabel + " Runtime";
+        overlayTitleNode.textContent = messengerLabel + " runtime";
       }
       const stateNode = document.getElementById("messenger-runtime-state");
       if (stateNode) {
         stateNode.className = "messenger-runtime-state is-" + nextStatus;
-        stateNode.textContent = nextStatus.toUpperCase();
+        stateNode.textContent = statusLabel;
       }
       const compactLabelNode = document.getElementById("messenger-runtime-compact-label");
       if (compactLabelNode) {
-        compactLabelNode.textContent = messengerLabel + " Runtime";
+        compactLabelNode.textContent = messengerLabel + " runtime";
       }
       const compactStateNode = document.getElementById("messenger-runtime-compact-state");
       if (compactStateNode) {
         compactStateNode.className = "runtime-launcher-state is-" + nextStatus;
-        compactStateNode.textContent = nextStatus.toUpperCase();
+        compactStateNode.textContent = statusLabel;
       }
       const compactMetaNode = document.getElementById("messenger-runtime-compact-meta");
       if (compactMetaNode) {
@@ -655,7 +656,7 @@ function createDashboardShellRuntimeThemeHelpers(input) {
       }
       const detailRuntimeStateNode = document.getElementById("detail-messenger-runtime-state");
       if (detailRuntimeStateNode) {
-        detailRuntimeStateNode.textContent = nextStatus.toUpperCase();
+        detailRuntimeStateNode.textContent = statusLabel;
       }
       const detailRuntimeMetaNode = document.getElementById("detail-messenger-runtime-meta");
       if (detailRuntimeMetaNode) {

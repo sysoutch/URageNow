@@ -9,7 +9,7 @@
 // sections (icon + name) and the "open as page" link, and a work area with
 // the section title, its sub-tabs and one scrolling content column.
 
-$overlays: "#settings-overlay, #resources-overlay, #skills-overlay, #quick-actions-overlay, #console-overlay, #about-overlay";
+$overlays: "#settings-overlay, #resources-overlay, #skills-overlay, #quick-actions-overlay, #console-overlay, #about-overlay, #runtime-overlay, #quick-tool-overlay";
 // The doubled id outranks the legacy overlay rules that use !important.
 $settings: "body #settings-overlay#settings-overlay";
 
@@ -153,7 +153,7 @@ $settings: "body #settings-overlay#settings-overlay";
 
   // Buttons: sized to their label. `.secondary` is quiet, a plain button is the
   // view's primary action.
-  :is(button, a.secondary):not([role="tab"]):not(.runtime-overlay-backdrop):not(.runtime-overlay-header > button):not(.settings-tool-tile):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *) {
+  :is(button, a.secondary):not([role="tab"]):not(.runtime-overlay-backdrop):not(.runtime-overlay-header > button):not(.settings-tool-tile):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *):not(.dialog-list-row) {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -178,6 +178,12 @@ $settings: "body #settings-overlay#settings-overlay";
     i { font-size: 14px; color: var(--rf-ink-2); }
     &:hover:not(:disabled) { background: var(--rf-surface-hover) !important; }
     &:disabled { opacity: .45; cursor: default; }
+
+    &.mini-button {
+      min-height: 28px !important;
+      padding: 0 10px !important;
+      font-size: 12.5px !important;
+    }
 
     &.danger {
       border-color: color-mix(in srgb, #f85149 45%, transparent) !important;

@@ -144,7 +144,7 @@ function createDashboardOverlayHelpers(input) {
       const button = document.createElement("button");
       const metadata = skill && skill.metadata ? skill.metadata : {};
       button.type = "button";
-      button.className = "secondary skills-list-row";
+      button.className = "secondary skills-list-row dialog-list-row";
       button.classList.toggle("active", skill.id === state.selectedSkillEditorId);
       button.addEventListener("click", () => {
         void loadSkillIntoEditor(skill.id);

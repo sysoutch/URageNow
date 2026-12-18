@@ -39,10 +39,6 @@ function createDashboardConsoleHelpers(input) {
   }
 
   function renderConsoleList() {
-    const titleNode = document.getElementById("console-list-title");
-    if (titleNode) {
-      titleNode.textContent = state.tab === "system" ? "System Logs" : "Prompt History";
-    }
     document.querySelectorAll("[data-console-tab]").forEach(button => {
       button.classList.toggle("active", button.getAttribute("data-console-tab") === state.tab);
     });
@@ -52,6 +48,12 @@ function createDashboardConsoleHelpers(input) {
     }
     listNode.innerHTML = "";
     const entries = getActiveEntries();
+    // The tab already names the list, so its head shows how many entries it holds.
+    const titleNode = document.getElementById("console-list-title");
+    if (titleNode) {
+      const noun = state.tab === "system" ? "log" : "prompt";
+      titleNode.textContent = entries.length + " " + noun + (entries.length === 1 ? "" : "s");
+    }
     if (entries.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
@@ -65,7 +67,7 @@ function createDashboardConsoleHelpers(input) {
     }
     entries.forEach(entry => {
       const button = document.createElement("button");
-      button.className = "console-event-row";
+      button.className = "console-event-row dialog-list-row";
       button.type = "button";
       button.classList.toggle("active", entry.id === state.selectedId);
       button.dataset.consoleEventId = entry.id;

@@ -192,7 +192,7 @@ function createDashboardQuickActionsHelpers(input) {
       { command: "/view automation", label: "Switch to Automation" }
     ];
     exampleList.innerHTML = entries.map(entry => {
-      return "<button class=\"secondary quick-actions-command-chip\" type=\"button\" data-quick-command=\"" + escapeHtml(entry.command) + "\">"
+      return "<button class=\"secondary quick-actions-command-chip dialog-list-row\" type=\"button\" data-quick-command=\"" + escapeHtml(entry.command) + "\">"
         + "<strong>" + escapeHtml(entry.command) + "</strong><span>" + escapeHtml(entry.label) + "</span>"
         + "</button>";
     }).join("");
@@ -221,7 +221,7 @@ function createDashboardQuickActionsHelpers(input) {
     listNode.innerHTML = entries.map(entry => {
       return "<article class=\"quick-actions-tool-card\" data-quick-tool-id=\"" + escapeHtml(entry.id) + "\">"
         + "<div class=\"quick-actions-tool-card-copy\"><strong>" + escapeHtml(entry.title) + "</strong><span>" + escapeHtml(entry.description || entry.categoryLabel || "Local tool") + "</span><code>" + escapeHtml(normalizeToolEntrySourcePath(entry)) + "</code></div>"
-        + "<div class=\"quick-actions-tool-card-actions\"><button class=\"secondary mini-button\" type=\"button\" data-quick-tool-open=\"" + escapeHtml(entry.id) + "\">Open Overlay</button><button class=\"secondary mini-button\" type=\"button\" data-quick-tool-workspace=\"" + escapeHtml(entry.id) + "\">Open Workspace</button></div>"
+        + "<div class=\"quick-actions-tool-card-actions\"><button class=\"secondary mini-button\" type=\"button\" data-quick-tool-open=\"" + escapeHtml(entry.id) + "\">Open overlay</button><button class=\"secondary mini-button\" type=\"button\" data-quick-tool-workspace=\"" + escapeHtml(entry.id) + "\">Open in workspace</button></div>"
         + "</article>";
     }).join("");
     listNode.querySelectorAll("[data-quick-tool-open]").forEach(button => {

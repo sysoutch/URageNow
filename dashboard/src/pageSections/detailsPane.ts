@@ -161,7 +161,7 @@ export function renderDashboardDetailsPane(): string {
           <div class="detail-list">
             <div class="detail-line">
               <span>Status</span>
-              <strong id="detail-messenger-runtime-state">STOPPED</strong>
+              <strong id="detail-messenger-runtime-state">Stopped</strong>
             </div>
             <div class="detail-line">
               <span>Meta</span>

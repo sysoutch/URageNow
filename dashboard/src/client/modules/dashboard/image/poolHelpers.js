@@ -529,7 +529,7 @@ function createDashboardImagePoolHelpers(input) {
         const renameButton = document.createElement("button");
         renameButton.type = "button";
         renameButton.className = "secondary";
-        renameButton.textContent = "Rename With LLM";
+        renameButton.textContent = "Rename with LLM";
         renameButton.addEventListener("click", async () => {
           try {
             await regeneratePoolImageFileNameByIndex(selectedPool.id, index);
