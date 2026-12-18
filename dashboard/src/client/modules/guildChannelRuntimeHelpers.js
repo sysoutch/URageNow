@@ -63,6 +63,9 @@ function createDashboardGuildChannelRuntimeHelpers(input) {
       }
       try {
         await loadGuilds();
+        if (state.guilds.length > 0) {
+          await loadDashboardDiscordChannels();
+        }
       } catch (error) {
         setOutput(error.message || "Failed to refresh servers.");
       }
@@ -105,13 +108,14 @@ function createDashboardGuildChannelRuntimeHelpers(input) {
   }
 
   function getChannelIcon(channel) {
-    if (!channel) return "#";
-    if (channel.isVoice) return "A";
+    const icon = name => "<i class='bi bi-" + name + "' aria-hidden='true'></i>";
+    if (!channel) return icon("hash");
+    if (channel.isVoice) return icon("volume-up");
     const kind = String(channel.kind || "").toLowerCase();
-    if (kind.includes("forum")) return "F";
-    if (kind.includes("announcement")) return "!";
-    if (kind.includes("thread")) return "T";
-    return "#";
+    if (kind.includes("forum")) return icon("chat-square-text");
+    if (kind.includes("announcement")) return icon("megaphone");
+    if (kind.includes("thread")) return icon("arrow-return-right");
+    return icon("hash");
   }
 
   function getChannelGroups() {
@@ -281,6 +285,18 @@ function createDashboardGuildChannelRuntimeHelpers(input) {
       setOutput(error.message || "Failed to load Discord data.");
     }
   }
+
+  // The embedded Bots page owns Start/Stop. When it reports Discord running
+  // and the rail has no servers yet, look again (the bot may have connected
+  // after the first tries gave up).
+  window.addEventListener("message", event => {
+    if (event.origin !== window.location.origin) return;
+    const data = event.data;
+    if (data?.type !== "urage:bot-status" || data.messenger !== "discord") return;
+    if (data.status !== "running" || state.guilds.length > 0 || state.selectedMessenger !== "discord") return;
+    guildRefresh.attempts = 0;
+    void loadGuilds().then(() => (state.guilds.length ? loadDashboardDiscordChannels() : null)).catch(() => {});
+  });
 
   async function initializeWorkspace() {
     await loadGlobalSettingsFromState();

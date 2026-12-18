@@ -12,7 +12,8 @@ function createDashboardDiscordWorkspaceHelpers(input) {
   }
 
   function getGuildShortLabel(name) {
-    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    // Words only: "DiscRod - LLM Driven" gives "DL", not "D-".
+    const parts = String(name || "").trim().split(/\s+/).filter(part => /^[\p{L}\p{N}]/u.test(part));
     const letters = (parts.length > 1 ? parts.slice(0, 2).map(part => part[0]) : [String(name || "").trim().slice(0, 2)]).join("");
     return (letters || "?").toUpperCase();
   }
@@ -125,11 +126,12 @@ function createDashboardDiscordWorkspaceHelpers(input) {
   }
 
   function getChannelIcon(channel) {
-    if (channel.isVoice) return "♪";
-    if (String(channel.kind).toLowerCase().includes("forum")) return "◫";
-    if (String(channel.kind).toLowerCase().includes("announcement")) return "!";
-    if (String(channel.kind).toLowerCase().includes("thread")) return "↳";
-    return "#";
+    const kind = String(channel.kind).toLowerCase();
+    if (channel.isVoice) return "<i class='bi bi-volume-up' aria-hidden='true'></i>";
+    if (kind.includes("forum")) return "<i class='bi bi-chat-square-text' aria-hidden='true'></i>";
+    if (kind.includes("announcement")) return "<i class='bi bi-megaphone' aria-hidden='true'></i>";
+    if (kind.includes("thread")) return "<i class='bi bi-arrow-return-right' aria-hidden='true'></i>";
+    return "<i class='bi bi-hash' aria-hidden='true'></i>";
   }
 
   function getChannelGroups() {
@@ -233,10 +235,10 @@ function createDashboardDiscordWorkspaceHelpers(input) {
     input.clearChildren(container);
     if (input.state.guilds.length === 0) {
       const empty = document.createElement("div");
-      empty.className = "guild-rail-button";
-      empty.title = "No guilds";
-      empty.innerHTML = "<span class='guild-rail-avatar'>?</span>";
+      empty.className = "guild-rail-empty";
+      empty.textContent = "No servers yet. Start the bot and invite it to a server.";
       container.appendChild(empty);
+      postDiscordSelectionToBotsFrame();
       return;
     }
     for (const guild of input.state.guilds) {
@@ -253,15 +255,43 @@ function createDashboardDiscordWorkspaceHelpers(input) {
       } else {
         button.innerHTML = "<span class='guild-rail-avatar'>" + getGuildShortLabel(guild.name) + "</span>";
       }
+      const name = document.createElement("span");
+      name.className = "guild-rail-name";
+      name.textContent = guild.name;
+      button.appendChild(name);
+      button.type = "button";
       button.addEventListener("click", async () => {
         if (input.state.selectedGuildId === guild.id) {
           return;
         }
         await selectGuild(guild.id, { hydrate: true });
-        input.setOutput("Switched to guild " + guild.name + ".");
+        input.setOutput("Switched to server " + guild.name + ".");
       });
       container.appendChild(button);
     }
+    postDiscordSelectionToBotsFrame();
+  }
+
+  // The Bots page reports its status when it loads and after every change:
+  // answer with the current selection so a freshly loaded page is in sync.
+  window.addEventListener("message", event => {
+    if (event.origin === window.location.origin && event.data?.type === "urage:bot-status" && event.data.messenger === "discord") {
+      postDiscordSelectionToBotsFrame();
+    }
+  });
+
+  // The Bots view is an embedded page; tell it which server and channel the
+  // rail has selected so its Overview describes the same thing.
+  function postDiscordSelectionToBotsFrame() {
+    const frame = document.getElementById("bots-dashboard-frame");
+    if (!frame || !frame.contentWindow) return;
+    const guild = input.state.guilds.find(item => item.id === input.state.selectedGuildId) || null;
+    const channel = input.state.channels.find(item => item.id === input.state.selectedChannelId) || null;
+    frame.contentWindow.postMessage({
+      type: "urage:discord-selection",
+      guild,
+      channel: channel ? { id: channel.id, name: channel.name } : null
+    }, window.location.origin);
   }
 
   async function selectGuild(guildId, options) {
@@ -409,8 +439,8 @@ function createDashboardDiscordWorkspaceHelpers(input) {
     input.clearChildren(container);
     if (input.state.channels.length === 0) {
       const empty = document.createElement("div");
-      empty.className = "item";
-      empty.textContent = "No channels available.";
+      empty.className = "item channel-browser-empty";
+      empty.textContent = input.state.selectedGuildId ? "The bot can't see any channels here." : "Pick a server to see its channels.";
       container.appendChild(empty);
       return;
     }
@@ -420,7 +450,7 @@ function createDashboardDiscordWorkspaceHelpers(input) {
       group.className = "channel-group";
       const label = document.createElement("div");
       label.className = "channel-group-label";
-      label.innerHTML = "<button class='channel-group-toggle' type='button'><span class='channel-group-chevron'>" + (input.state.collapsedChannelGroups[groupEntry.key] ? ">" : "v") + "</span><span>" + input.escapeHtml(groupEntry.label) + "</span></button>";
+      label.innerHTML = "<button class='channel-group-toggle' type='button' aria-expanded='" + (input.state.collapsedChannelGroups[groupEntry.key] ? "false" : "true") + "'><span class='channel-group-chevron'><i class='bi bi-chevron-" + (input.state.collapsedChannelGroups[groupEntry.key] ? "right" : "down") + "' aria-hidden='true'></i></span><span>" + input.escapeHtml(groupEntry.label) + "</span></button>";
       const toggleButton = label.querySelector(".channel-group-toggle");
       toggleButton.addEventListener("click", () => {
         toggleChannelGroup(groupEntry.key);
@@ -628,6 +658,7 @@ function createDashboardDiscordWorkspaceHelpers(input) {
     }
     setNodeText("channel-chip", channel ? "#" + channel.name + " | " + channel.id : "No channel selected");
     renderChannelBrowser();
+    postDiscordSelectionToBotsFrame();
     input.updateImageScanChannelChip();
     if (typeof input.syncAutomationTargetsWithSelectedChannel === "function") {
       input.syncAutomationTargetsWithSelectedChannel(channelId);

@@ -2906,10 +2906,6 @@ body.view-dashboard-active :is(.studio-workflow-sidebar, .details-pane, .side-pa
   display: none !important;
 }
 
-body.view-dashboard-active .rail-guilds {
-  display: none !important;
-}
-
 body.view-dashboard-active:not(.studio-rail-hover-active) .rail-tools-categories,
 body.view-dashboard-active.studio-rail-hover-active:not([data-studio-rail-hover-group="tools"]):not([data-studio-rail-hover-leaving-group="tools"]) .rail-tools-categories {
   display: none !important;

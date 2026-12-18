@@ -1,0 +1,313 @@
+// Discord servers and channels in the rail.
+// Under the Bots > Discord row: the servers the bot has joined, then the
+// channels of the selected server. The expanded rail shows icon + name rows;
+// the icon-only rail shows just the server icons (channels need their names,
+// so they wait for the expanded rail).
+
+$views: "body:is(.view-dashboard-active, .view-messaging-active, .view-automation-active, .view-guild-active, .view-moderation-active, .view-messenger-active, .view-activity-active).messenger-discord";
+$rd: "#{$views} .server-rail .rail-guilds.rail-discord";
+$expanded: "#{$views}.studio-rail-expanded .server-rail .rail-guilds.rail-discord";
+$collapsed: "#{$views}:not(.studio-rail-expanded) .server-rail .rail-guilds.rail-discord";
+$soft: color-mix(in srgb, var(--rf-primary) 14%, transparent);
+
+#{$rd} {
+  display: flex !important;
+  flex-direction: column !important;
+  // Natural height: the rail's middle (.rail-home-wrap) is the one scroll
+  // area, so servers and channels never get squeezed into a nested scroller.
+  flex: 0 0 auto !important;
+  gap: 1px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 6px 6px 10px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+// Direct messages keep their own natural height under the channels.
+#{$views} .server-rail .rail-direct-messages {
+  flex: 0 0 auto !important;
+}
+
+#{$rd} .rail-discord-label {
+  padding: 8px 8px 4px;
+  color: var(--rf-ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#{$rd} .guild-rail-list {
+  display: grid !important;
+  gap: 1px !important;
+  justify-items: stretch !important;
+}
+
+#{$rd} .guild-rail-button {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 9px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  text-align: left !important;
+  transform: none !important;
+
+  &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  &.active { background: $soft !important; color: var(--rf-ink) !important; }
+  &:focus-visible { outline: 2px solid var(--rf-primary) !important; outline-offset: -2px; }
+}
+
+#{$rd} :is(.guild-rail-icon, .guild-rail-avatar) {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 7px !important;
+  object-fit: cover;
+}
+
+#{$rd} .guild-rail-avatar {
+  display: inline-grid !important;
+  place-items: center !important;
+  background: var(--rf-surface-raised) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+}
+
+#{$rd} .guild-rail-name {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#{$rd} .guild-rail-empty,
+#{$rd} .channel-browser-empty {
+  padding: 4px 8px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+// Channels of the selected server
+#{$rd} .rail-channel-browser {
+  display: grid !important;
+  gap: 2px !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#{$rd} .channel-group { gap: 1px !important; }
+#{$rd} .channel-group-label { padding: 4px 0 0 !important; }
+
+#{$rd} .channel-group-toggle {
+  min-height: 26px !important;
+  padding: 2px 6px !important;
+  gap: 6px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+
+  &:hover { color: var(--rf-ink) !important; }
+}
+
+#{$rd} .channel-group-chevron { width: 12px !important; font-size: 10px !important; }
+
+#{$rd} .channel-row-wrap {
+  gap: 2px !important;
+  padding: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  cursor: default;
+
+  &.voice-bot-connected { background: transparent !important; }
+}
+
+#{$rd} .channel-row {
+  min-height: 30px !important;
+  padding: 3px 8px !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+
+  &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  &.active { background: $soft !important; color: var(--rf-ink) !important; }
+}
+
+#{$rd} .channel-row-main { gap: 0 !important; }
+#{$rd} .channel-row-kind { display: none !important; }
+
+#{$rd} .channel-icon {
+  width: 16px !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 14px !important;
+}
+
+#{$rd} .channel-row.active .channel-icon { color: var(--rf-primary) !important; }
+
+#{$rd} .channel-row-badges { gap: 4px !important; }
+
+#{$rd} .channel-badge {
+  min-height: 18px !important;
+  padding: 0 6px !important;
+  background: var(--rf-surface-raised) !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 11px !important;
+  font-weight: 550 !important;
+
+  &.live { background: color-mix(in srgb, #3ba55d 20%, transparent) !important; color: #8fe0ac !important; }
+  &.chat { background: $soft !important; color: var(--rf-ink) !important; }
+}
+
+#{$rd} .channel-settings-button {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+
+  &:hover { background: var(--rf-surface-raised) !important; color: var(--rf-ink) !important; }
+}
+
+#{$rd} .voice-row-actions {
+  gap: 4px !important;
+  padding: 0 8px 4px 32px !important;
+}
+
+#{$rd} .voice-action-button {
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+
+  &:disabled { opacity: .45; }
+}
+
+#{$rd} .voice-member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 8px 4px 32px;
+}
+
+#{$rd} .voice-member-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--rf-surface-raised);
+  color: var(--rf-ink-2);
+  font-size: 11px;
+}
+
+// Icon-only rail: server icons centred, nothing that needs a name.
+#{$collapsed} {
+  align-items: center !important;
+  padding: 6px 0 10px !important;
+}
+
+#{$collapsed} :is(.rail-discord-label, .rail-channel-browser, .guild-rail-name, .guild-rail-empty) {
+  display: none !important;
+}
+
+#{$collapsed} .guild-rail-button {
+  width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  grid-template-columns: 1fr !important;
+  justify-items: center !important;
+  border-radius: 10px !important;
+
+  &.active { box-shadow: inset 0 0 0 2px var(--rf-primary) !important; }
+}
+
+#{$collapsed} :is(.guild-rail-icon, .guild-rail-avatar) {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+}
+
+#{$rd} :is(.channel-group, .channel-group-label) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+// Direct messages: same label and empty-note style as Servers and Channels.
+$dm: "#{$views} .server-rail .rail-direct-messages";
+
+#{$views}.studio-rail-expanded .server-rail .rail-direct-messages {
+  border-block: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  padding: 2px 6px 8px !important;
+}
+
+#{$dm} .rail-direct-messages-label {
+  color: var(--rf-ink-3) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  padding-left: 4px;
+}
+
+#{$dm} .rail-direct-messages-refresh {
+  width: 26px !important;
+  min-height: 26px !important;
+  height: 26px !important;
+  border-radius: var(--rf-radius-control) !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+
+  &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+}
+
+#{$views}.studio-rail-expanded .server-rail .rail-direct-messages-empty {
+  padding: 2px 8px 4px !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+  text-align: left !important;
+}

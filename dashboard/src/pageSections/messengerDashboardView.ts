@@ -93,7 +93,7 @@ export function renderDashboardMessengerDashboardView(): string {
               <h3>Bot Info</h3>
               <div class="messenger-dashboard-detail-list">
                 <div class="messenger-dashboard-detail-row"><span>Bot Name</span><strong id="messenger-dashboard-bot-name">URage Bot</strong></div>
-                <div class="messenger-dashboard-detail-row"><span>Bot ID</span><strong id="messenger-dashboard-bot-id">Unknown</strong></div>
+                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-bot-id-label">Bot ID</span><strong id="messenger-dashboard-bot-id">Unknown</strong></div>
                 <div class="messenger-dashboard-detail-row"><span>Connected Since</span><strong id="messenger-dashboard-connected-since">Unknown</strong></div>
                 <div class="messenger-dashboard-detail-row"><span>Permissions</span><strong id="messenger-dashboard-permissions">Configured</strong></div>
               </div>
@@ -106,7 +106,7 @@ export function renderDashboardMessengerDashboardView(): string {
               <div class="messenger-dashboard-detail-list">
                 <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-name-label">Guild Name</span><strong id="messenger-dashboard-server-name">None</strong></div>
                 <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-id-label">Guild ID</span><strong id="messenger-dashboard-server-id">None</strong></div>
-                <div class="messenger-dashboard-detail-row"><span>Region</span><strong id="messenger-dashboard-server-region">Local</strong></div>
+                <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-region-label">Region</span><strong id="messenger-dashboard-server-region">Local</strong></div>
                 <div class="messenger-dashboard-detail-row"><span id="messenger-dashboard-server-members-label">Members</span><strong id="messenger-dashboard-server-members">0</strong></div>
               </div>
               <div class="row">

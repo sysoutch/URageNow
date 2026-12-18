@@ -258,6 +258,12 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
           ${renderRailSectionButton("data-messenger", "matrix", "Matrix", renderDashboardNavigationIcon("matrix"), "Rooms and runtime controls")}
           ${renderRailSectionButton("data-messenger", "whatsapp", "WhatsApp", renderDashboardNavigationIcon("whatsapp"), "Phone messaging runtime")}
         </div>
+        <section class="rail-guilds rail-discord" data-discord-only="true" aria-label="Discord servers and channels">
+          <div class="rail-discord-label">Servers</div>
+          <div class="guild-rail-list" id="guild-rail-list"></div>
+          <div class="rail-discord-label rail-discord-channels-label" id="rail-discord-channels-label">Channels</div>
+          <div class="list channel-browser rail-channel-browser" id="channel-browser"></div>
+        </section>
         <section class="rail-direct-messages" id="rail-direct-messages" aria-label="Direct messages">
           <div class="rail-direct-messages-header">
             <span class="rail-direct-messages-label" id="rail-direct-messages-label">Direct messages</span>
@@ -267,9 +273,6 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
           </div>
           <div class="rail-direct-message-list" id="rail-direct-message-list" aria-live="polite"></div>
         </section>
-        <div class="rail-guilds" data-discord-only="true">
-          <div class="guild-rail-list" id="guild-rail-list"></div>
-        </div>
       </div>
 
       <div class="rail-divider" data-discord-only="true"></div>
@@ -359,8 +362,6 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
               </span>
             </button>
           </div>
-          <div class="section-label">Channels</div>
-          <div class="list channel-browser" id="channel-browser"></div>
           <div class="chip" id="channel-chip">No channel selected</div>
         </article>
         <article class="sidebar-mode-panel" data-sidebar-mode="studio">

@@ -11,7 +11,7 @@
   const logoFor = messenger => messenger === "matrix" ? matrixMark : `/assets/messengers/${messenger}/logo.svg`;
   const statusLabels = { running: "Running", starting: "Starting", stopping: "Stopping", stopped: "Stopped", error: "Error" };
   const byId = id => document.getElementById(id);
-  const state = { messenger: "discord", view: "dashboard", activityScope: "messenger", snapshot: { runtimes: [], events: [] } };
+  const state = { messenger: "discord", view: "dashboard", activityScope: "messenger", snapshot: { runtimes: [], events: [] }, guilds: [], discordSelection: null, guildRetries: 0 };
   const notice = message => { byId("bots-notice").textContent = message; };
 
   async function api(path, body) {
@@ -108,7 +108,10 @@
     runtimeState.className = `messenger-dashboard-runtime-state is-${status}`;
     byId("messenger-dashboard-runtime-meta").textContent = runtime?.message || "Runtime is not connected.";
     byId("messenger-dashboard-bot-name").textContent = runtime?.label || names[state.messenger];
-    byId("messenger-dashboard-bot-id").textContent = runtime?.pid ? `PID ${runtime.pid}` : "No process";
+    // Only the standalone bot server knows the bot's Discord id; here the
+    // runtime process id is what we have, so say what it is.
+    byId("messenger-dashboard-bot-id-label").textContent = "Process";
+    byId("messenger-dashboard-bot-id").textContent = runtime?.pid ? `PID ${runtime.pid}` : "Not running";
     byId("messenger-dashboard-connected-since").textContent = runtime?.startedAt
       ? new Date(runtime.startedAt).toLocaleString() : "Not connected";
     byId("messenger-dashboard-permissions").textContent = runtime?.configured ? "Configured" : "Credentials needed";
@@ -128,7 +131,48 @@
     if (!events.length) list.textContent = "No runtime events yet.";
     byId("messenger-dashboard-message-count").textContent = String(events.length);
     byId("messenger-dashboard-message-subtitle").textContent = events.length ? "Starts, stops and errors" : "None yet";
+    byId("messenger-dashboard-server-region-label").textContent = "Region";
+    renderDiscordSummary();
     renderActivity();
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: "urage:bot-status", messenger: state.messenger, status }, window.location.origin);
+    }
+  }
+  // Servers, members and channels come from /api/guilds, which both the
+  // Studio runtime and the standalone bot server answer.
+  function renderDiscordSummary() {
+    if (state.messenger !== "discord") return;
+    const guilds = state.guilds;
+    const sum = key => guilds.reduce((total, guild) => total + (Number(guild[key]) || 0), 0);
+    byId("messenger-dashboard-space-count").textContent = String(guilds.length);
+    byId("messenger-dashboard-member-count").textContent = String(sum("memberCount"));
+    byId("messenger-dashboard-channel-count").textContent = String(sum("channelCount"));
+    byId("messenger-dashboard-member-subtitle").textContent = guilds.length ? "Across all servers" : "Counted while the bot runs";
+    byId("messenger-dashboard-channel-subtitle").textContent = guilds.length
+      ? `${sum("textChannelCount")} text, ${sum("voiceChannelCount")} voice` : "Counted while the bot runs";
+    const selection = state.discordSelection;
+    const guild = guilds.find(item => item.id === selection?.guild?.id) || selection?.guild || guilds[0] || null;
+    byId("messenger-dashboard-server-name").textContent = guild?.name || "None";
+    byId("messenger-dashboard-server-id").textContent = guild?.id || "None";
+    byId("messenger-dashboard-server-members").textContent = String(guild?.memberCount ?? 0);
+    const channel = selection?.channel && selection.guild?.id === guild?.id ? selection.channel : null;
+    byId("messenger-dashboard-server-region-label").textContent = channel ? "Channel" : "Channels";
+    byId("messenger-dashboard-server-region").textContent = channel
+      ? `#${channel.name}`
+      : guild ? `${guild.textChannelCount || 0} text, ${guild.voiceChannelCount || 0} voice` : "None";
+  }
+  async function loadDiscordGuilds() {
+    const guilds = await api("/api/guilds").catch(() => null);
+    state.guilds = Array.isArray(guilds) ? guilds : [];
+    renderDiscordSummary();
+    // A freshly started bot needs a few seconds to join its servers.
+    const runtime = state.snapshot.runtimes.find(item => item.messenger === "discord");
+    if (!state.guilds.length && runtime?.status === "running" && state.guildRetries < 6) {
+      state.guildRetries += 1;
+      window.setTimeout(() => { if (state.messenger === "discord") void loadDiscordGuilds(); }, 5000);
+    } else if (state.guilds.length) {
+      state.guildRetries = 0;
+    }
   }
   async function refresh() {
     const snapshot = await api("/api/messenger-runtimes");
@@ -136,13 +180,15 @@
     state.snapshot = {...snapshot, events: Array.isArray(snapshot.events) ? snapshot.events : []};
     renderSnapshot();
     if (state.messenger === "discord") {
+      await loadDiscordGuilds();
       // Only the scoped bot servers expose this route; the Studio-embedded
       // frame keeps the runtime snapshot instead of reporting "Not found".
       const result = await api("/api/discord/status").catch(() => null);
       if (!result) return;
       byId("messenger-dashboard-bot-name").textContent = result.bot?.tag || "Discord bot";
+      byId("messenger-dashboard-bot-id-label").textContent = "Bot ID";
       byId("messenger-dashboard-bot-id").textContent = result.bot?.id || "Not connected";
-      byId("messenger-dashboard-space-count").textContent = String(result.bot?.guildCount || 0);
+      byId("messenger-dashboard-space-count").textContent = String(result.bot?.guildCount ?? state.guilds.length);
       byId("messenger-dashboard-space-label").textContent = "Servers";
     }
   }
@@ -189,6 +235,11 @@
   document.querySelectorAll("[data-bot]").forEach(button => button.addEventListener("click", () => setMessenger(button.dataset.bot)));
   window.addEventListener("message", event => {
     if (event.origin !== window.location.origin) return;
+    if (event.origin === window.location.origin && event.source === window.parent && event.data?.type === "urage:discord-selection") {
+      state.discordSelection = { guild: event.data.guild || null, channel: event.data.channel || null };
+      renderDiscordSummary();
+      return;
+    }
     const messenger = event.data?.type === "urage:select-bot" ? event.data.messenger : "";
     if (event.source !== window.parent || !Object.hasOwn(names, messenger)) return;
     setMessenger(messenger);
