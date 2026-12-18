@@ -131,7 +131,8 @@ function renderThemeManagerCard(theme: { id: string; label: string; group: strin
                 title="${theme.label} Theme"
                 aria-label="Apply ${theme.label} theme"
               >
-                <img src="${theme.imagePath}" alt="${theme.label} theme preview">
+                <img src="${theme.imagePath}" alt="">
+                <span class="theme-manager-card-name">${theme.label}</span>
               </button>
             </article>`;
 }
@@ -860,37 +861,36 @@ ${renderDashboardMobileNav()}
       <div class="runtime-overlay-panel settings-overlay-panel">
         <div class="runtime-overlay-header">
           <div class="runtime-overlay-title-wrap">
-            <div class="panel-kicker">Studio Settings</div>
             <h3 id="settings-overlay-title">Setup and paths</h3>
           </div>
           <button class="ghost compact" id="close-settings-overlay-button" aria-label="Close settings">&#10005;</button>
         </div>
         <div class="dashboard-tabs settings-overlay-tabs" role="tablist" aria-label="Settings tabs">
-          <button role="tab" class="ghost active" data-settings-tab="setup" type="button">Setup</button>
-          <button role="tab" class="ghost" data-settings-tab="network" type="button">Network</button>
-          <button role="tab" class="ghost" data-settings-tab="ui" type="button">UI</button>
-          <button role="tab" class="ghost" data-settings-tab="themes" type="button">Themes</button>
+          <button role="tab" class="ghost active" data-settings-tab="setup" type="button"><i class="bi bi-tools" aria-hidden="true"></i><span>Setup</span></button>
+          <button role="tab" class="ghost" data-settings-tab="network" type="button"><i class="bi bi-wifi" aria-hidden="true"></i><span>Network</span></button>
+          <button role="tab" class="ghost" data-settings-tab="ui" type="button"><i class="bi bi-layout-sidebar" aria-hidden="true"></i><span>Interface</span></button>
+          <button role="tab" class="ghost" data-settings-tab="themes" type="button"><i class="bi bi-palette" aria-hidden="true"></i><span>Themes</span></button>
         </div>
         <section class="settings-overlay-tab-panel active" data-settings-panel="setup">
         <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Setup sections">
-          <button role="tab" class="ghost active" data-settings-subtab="install" type="button">Install</button>
-          <button role="tab" class="ghost" data-settings-subtab="comfyui" type="button">ComfyUI</button>
-          <button role="tab" class="ghost" data-settings-subtab="local-ai" type="button">Local AI</button>
-          <button role="tab" class="ghost" data-settings-subtab="ffmpeg" type="button">FFmpeg</button>
-          <button role="tab" class="ghost" data-settings-subtab="workflows" type="button">Workflows</button>
-          <button role="tab" class="ghost" data-settings-subtab="messengers" type="button">Messengers</button>
+          <button role="tab" class="ghost active" data-settings-subtab="install" type="button"><i class="bi bi-download" aria-hidden="true"></i><span>Install</span></button>
+          <button role="tab" class="ghost" data-settings-subtab="comfyui" type="button"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>ComfyUI</span></button>
+          <button role="tab" class="ghost" data-settings-subtab="local-ai" type="button"><i class="bi bi-cpu" aria-hidden="true"></i><span>Local AI</span></button>
+          <button role="tab" class="ghost" data-settings-subtab="ffmpeg" type="button"><i class="bi bi-film" aria-hidden="true"></i><span>FFmpeg</span></button>
+          <button role="tab" class="ghost" data-settings-subtab="workflows" type="button"><i class="bi bi-bezier2" aria-hidden="true"></i><span>Workflows</span></button>
+          <button role="tab" class="ghost" data-settings-subtab="messengers" type="button"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Messengers</span></button>
         </div>
         <div class="settings-overlay-subpanel active" data-settings-subpanel="install">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Install Tools</h4>
-            <div class="hint">Review the purpose and install location before an installer is allowed to run.</div>
+            <h4>Install tools</h4>
+            <div class="hint">Pick a tool to see what it installs and where, before anything runs.</div>
             <div class="settings-install-grid">
-              <button class="secondary" data-installer-review-button="true" data-installer-id="python" type="button">Review Python 3.12</button>
-              <button class="secondary" data-installer-review-button="true" data-installer-id="ollama" type="button">Review Ollama</button>
-              <button class="secondary" data-installer-review-button="true" data-installer-id="lmstudio" type="button">Review LM Studio</button>
-              <button class="secondary" data-installer-review-button="true" data-installer-id="comfyui" type="button">Review ComfyUI</button>
-              <button class="secondary" data-installer-review-button="true" data-installer-id="blender" type="button">Review Blender</button>
-              <button class="secondary" data-installer-review-button="true" data-installer-id="ffmpeg" type="button">Review FFmpeg</button>
+              <button class="secondary settings-tool-tile" data-installer-review-button="true" data-installer-id="python" type="button" aria-label="Review Python 3.12"><i class="bi bi-filetype-py" aria-hidden="true"></i><span><strong>Python 3.12</strong><small>Runs ComfyUI and the Blender helper scripts</small></span><i class="bi bi-chevron-right settings-tool-tile-chevron" aria-hidden="true"></i></button>
+              <button class="secondary settings-tool-tile" data-installer-review-button="true" data-installer-id="ollama" type="button" aria-label="Review Ollama"><i class="bi bi-chat-square-text" aria-hidden="true"></i><span><strong>Ollama</strong><small>Local chat models for the LLM providers</small></span><i class="bi bi-chevron-right settings-tool-tile-chevron" aria-hidden="true"></i></button>
+              <button class="secondary settings-tool-tile" data-installer-review-button="true" data-installer-id="lmstudio" type="button" aria-label="Review LM Studio"><i class="bi bi-cpu" aria-hidden="true"></i><span><strong>LM Studio</strong><small>Download and serve local models</small></span><i class="bi bi-chevron-right settings-tool-tile-chevron" aria-hidden="true"></i></button>
+              <button class="secondary settings-tool-tile" data-installer-review-button="true" data-installer-id="comfyui" type="button" aria-label="Review ComfyUI"><i class="bi bi-diagram-3" aria-hidden="true"></i><span><strong>ComfyUI</strong><small>Image, 3D, audio and video workflows</small></span><i class="bi bi-chevron-right settings-tool-tile-chevron" aria-hidden="true"></i></button>
+              <button class="secondary settings-tool-tile" data-installer-review-button="true" data-installer-id="blender" type="button" aria-label="Review Blender"><i class="bi bi-box" aria-hidden="true"></i><span><strong>Blender</strong><small>3D remesh, bake and export actions</small></span><i class="bi bi-chevron-right settings-tool-tile-chevron" aria-hidden="true"></i></button>
+              <button class="secondary settings-tool-tile" data-installer-review-button="true" data-installer-id="ffmpeg" type="button" aria-label="Review FFmpeg"><i class="bi bi-film" aria-hidden="true"></i><span><strong>FFmpeg</strong><small>Video and audio encoding</small></span><i class="bi bi-chevron-right settings-tool-tile-chevron" aria-hidden="true"></i></button>
             </div>
             <section class="installer-review-card hidden" id="installer-review-card" aria-live="polite">
               <div>
@@ -930,21 +930,21 @@ ${renderDashboardMobileNav()}
               </div>
             </section>
             <div class="hint" id="settings-install-status">Installer status: ready.</div>
-            <div class="row"><h5>ComfyUI Installer Log</h5><button class="secondary" id="comfy-installer-log-refresh-button" type="button">Refresh log</button></div>
+            <div class="row settings-section-head"><h5>ComfyUI installer log</h5><button class="secondary" id="comfy-installer-log-refresh-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button></div>
             <pre class="comfy-runtime-progress" id="comfy-installer-log-output">No ComfyUI installer log yet.</pre>
           </article>
         </div>
 ${renderLocalModelServersSettingsPanel()}
         <div class="settings-overlay-subpanel" data-settings-subpanel="ffmpeg">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>FFmpeg Path</h4>
+            <h4>FFmpeg</h4>
             <div class="hint">Leave empty to auto-detect FFmpeg from PATH, common install folders, or the winget install location.</div>
             <div class="field">
-              <label for="quick-ffmpeg-executable-path-input">FFmpeg Executable Path</label>
+              <label for="quick-ffmpeg-executable-path-input">FFmpeg program</label>
               <input id="quick-ffmpeg-executable-path-input" placeholder="C:\Program Files\Gyan\FFmpeg\bin\ffmpeg.exe or ffmpeg">
             </div>
             <div class="row">
-              <button id="quick-save-ffmpeg-settings-button" type="button">Save FFmpeg Path</button>
+              <button id="quick-save-ffmpeg-settings-button" type="button">Save FFmpeg path</button>
               <button class="secondary" id="quick-install-ffmpeg-button" type="button">Download FFmpeg</button>
             </div>
             <div class="hint" id="quick-ffmpeg-settings-status">FFmpeg path not loaded yet.</div>
@@ -952,75 +952,74 @@ ${renderLocalModelServersSettingsPanel()}
         </div>
         <div class="settings-overlay-subpanel" data-settings-subpanel="comfyui">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>ComfyUI Runtime</h4>
+            <div class="settings-card-head"><h4>ComfyUI runtime</h4><span class="settings-state-pill" id="comfy-runtime-state" role="status">Checking...</span></div>
             <div class="hint">The dashboard starts only the batch file you select. Keep <code>--listen 127.0.0.1</code> for a ComfyUI instance used only by this PC’s dashboard.</div>
             <div class="field"><label for="comfy-runtime-root-input">ComfyUI launcher folder</label><div class="row"><input id="comfy-runtime-root-input" placeholder="Choose the folder containing venv and ComfyUI"><button class="secondary" id="comfy-runtime-browse-folder-button" type="button">Browse</button></div></div>
             <div class="field"><label for="comfy-runtime-launcher-input">Launcher batch file</label><div class="row"><input id="comfy-runtime-launcher-input" value="scripts/comfyui/run-comfyui.bat" placeholder="scripts/comfyui/run-comfyui.bat"><button class="secondary" id="comfy-runtime-browse-launcher-button" type="button">Browse</button></div><div class="hint">Default: bundled launcher. Choose a custom <code>.bat</code> or <code>.cmd</code> file to override it.</div></div>
             <label class="check-row" for="comfy-runtime-autostart-checkbox"><input id="comfy-runtime-autostart-checkbox" type="checkbox"><span>Start ComfyUI automatically with the dashboard</span></label>
-            <div class="row"><button class="secondary" id="comfy-runtime-create-launchers-button" type="button">Create URage launcher batches</button><button id="comfy-runtime-save-button" type="button">Save runtime</button></div>
-            <div class="row"><button id="comfy-runtime-start-button" type="button">Start ComfyUI</button><button class="secondary" id="comfy-runtime-stop-button" type="button">Stop ComfyUI</button><button class="secondary" id="comfy-runtime-refresh-button" type="button">Refresh status</button></div>
+            <div class="row settings-actions"><button id="comfy-runtime-start-button" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Start ComfyUI</span></button><button class="secondary" id="comfy-runtime-stop-button" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop</span></button><button class="secondary" id="comfy-runtime-refresh-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button><span class="settings-actions-gap" aria-hidden="true"></span><button class="secondary" id="comfy-runtime-save-button" type="button">Save settings</button><button class="secondary" id="comfy-runtime-create-launchers-button" type="button">Create URage launchers</button></div>
             <div class="comfy-runtime-progress" id="comfy-runtime-progress" aria-live="polite"><div class="comfy-runtime-progress-bar"><span id="comfy-runtime-progress-fill"></span></div><strong id="comfy-runtime-progress-label">Waiting to start.</strong><pre id="comfy-runtime-output">No ComfyUI output yet.</pre></div>
             <div class="hint" id="comfy-runtime-status">ComfyUI runtime not loaded yet.</div>
           </article>
         </div>
         <div class="settings-overlay-subpanel" data-settings-subpanel="workflows">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Comfy Workflow Paths</h4>
+            <h4>Workflow paths</h4>
             <div class="hint">Use relative paths from the workspace root, for example <code>${comfyWorkflowPaths.image.generate}</code>.</div>
             <div class="field">
-              <label for="quick-comfy-input-dir-input">ComfyUI Input Directory</label>
+              <label for="quick-comfy-input-dir-input">ComfyUI input folder</label>
               <input id="quick-comfy-input-dir-input" placeholder="data/comfyui/input">
             </div>
             <div class="field">
-              <label for="quick-comfy-model-workflow-path-input">3D Workflow Path</label>
+              <label for="quick-comfy-model-workflow-path-input">3D model</label>
               <input id="quick-comfy-model-workflow-path-input" placeholder="${comfyWorkflowPaths.model3d.primary}">
             </div>
             <div class="field">
-              <label for="quick-comfy-image-workflow-path-input">Image Workflow Path</label>
+              <label for="quick-comfy-image-workflow-path-input">Image</label>
               <input id="quick-comfy-image-workflow-path-input" placeholder="${comfyWorkflowPaths.image.generate}">
             </div>
             <div class="field">
-              <label for="quick-comfy-image-edit-workflow-path-input">Image Edit Workflow Path</label>
+              <label for="quick-comfy-image-edit-workflow-path-input">Image edit</label>
               <input id="quick-comfy-image-edit-workflow-path-input" placeholder="${comfyWorkflowPaths.image.edit}">
             </div>
             <div class="field">
-              <label for="quick-comfy-image-upscale-workflow-path-input">Image Upscale Workflow Path</label>
+              <label for="quick-comfy-image-upscale-workflow-path-input">Image upscale</label>
               <input id="quick-comfy-image-upscale-workflow-path-input" placeholder="${comfyWorkflowPaths.image.upscale}">
             </div>
             <div class="field">
-              <label for="quick-comfy-image-layered-workflow-path-input">Image Layers Workflow Path</label>
+              <label for="quick-comfy-image-layered-workflow-path-input">Image layers</label>
               <input id="quick-comfy-image-layered-workflow-path-input" placeholder="${comfyWorkflowPaths.image.layered}">
             </div>
             <div class="field">
-              <label for="quick-comfy-audio-workflow-path-input">Audio Workflow Path</label>
+              <label for="quick-comfy-audio-workflow-path-input">Audio</label>
               <input id="quick-comfy-audio-workflow-path-input" placeholder="${comfyWorkflowPaths.audio.generate}">
             </div>
             <div class="field">
-              <label for="quick-comfy-music-workflow-path-input">Music Workflow Path</label>
+              <label for="quick-comfy-music-workflow-path-input">Music</label>
               <input id="quick-comfy-music-workflow-path-input" placeholder="${comfyWorkflowPaths.music.generate}">
             </div>
             <div class="field">
-              <label for="quick-comfy-video-workflow-path-input">Video Workflow Path</label>
+              <label for="quick-comfy-video-workflow-path-input">Video</label>
               <input id="quick-comfy-video-workflow-path-input" placeholder="${comfyWorkflowPaths.video.generate}">
             </div>
             <div class="row">
-              <button id="quick-save-comfy-path-settings-button" type="button">Save Workflow Paths</button>
-              <button class="secondary" id="quick-reload-comfy-path-settings-button" type="button">Reload Saved Paths</button>
+              <button id="quick-save-comfy-path-settings-button" type="button">Save workflow paths</button>
+              <button class="secondary" id="quick-reload-comfy-path-settings-button" type="button">Reload saved paths</button>
             </div>
             <div class="hint" id="quick-comfy-path-settings-status">Workflow paths not loaded yet.</div>
           </article>
         </div>
         <div class="settings-overlay-subpanel" data-settings-subpanel="messengers">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Messenger Startup</h4>
+            <h4>Messenger startup</h4>
             <div class="hint">Messenger bots are owned by the dashboard runtime. The separate headless server never starts them automatically, which prevents duplicate bot sessions and misleading status.</div>
             <label class="check-row" for="settings-discord-runtime-autostart">
               <input id="settings-discord-runtime-autostart" type="checkbox">
               <span>Start Discord automatically when the dashboard starts</span>
             </label>
             <div class="row">
-              <button id="settings-save-discord-runtime-autostart" type="button">Save Startup Preference</button>
-              <button class="secondary" id="settings-open-runtime-control" type="button">Open Runtime Control</button>
+              <button id="settings-save-discord-runtime-autostart" type="button">Save startup preference</button>
+              <button class="secondary" id="settings-open-runtime-control" type="button">Open runtime control</button>
             </div>
             <div class="hint" id="settings-messenger-autostart-status">Discord autostart is off by default.</div>
           </article>
@@ -1028,58 +1027,58 @@ ${renderLocalModelServersSettingsPanel()}
         </section>
         <section class="settings-overlay-tab-panel" data-settings-panel="network">
           <div class="dashboard-tabs settings-overlay-subtabs network-settings-subtabs" role="tablist" aria-label="Network settings sections">
-            <button role="tab" class="ghost active" data-network-settings-subtab="connection" type="button">Connection</button>
-            <button role="tab" class="ghost" data-network-settings-subtab="remote-access" type="button">Remote Access</button>
-            <button role="tab" class="ghost" data-network-settings-subtab="devices" type="button">Devices</button>
+            <button role="tab" class="ghost active" data-network-settings-subtab="connection" type="button"><i class="bi bi-router" aria-hidden="true"></i><span>Connection</span></button>
+            <button role="tab" class="ghost" data-network-settings-subtab="remote-access" type="button"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Remote access</span></button>
+            <button role="tab" class="ghost" data-network-settings-subtab="devices" type="button"><i class="bi bi-phone" aria-hidden="true"></i><span>Devices</span></button>
           </div>
           <div class="network-settings-subpanel active" data-network-settings-subpanel="connection">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Dashboard Network Access</h4>
+            <h4>Network access</h4>
             <div class="hint">Use LAN mode for the Android companion. The dashboard can detect this PC's addresses, save the durable configuration, and apply it without a manual restart.</div>
             <div class="settings-list" id="network-readiness-checks" aria-live="polite"><span class="hint">Checking the current listener and network interfaces...</span></div>
             <div class="field">
-              <label for="network-dashboard-mode">Access Mode</label>
+              <label for="network-dashboard-mode">Access mode</label>
               <select id="network-dashboard-mode"><option value="local">This PC</option><option value="lan">Another PC on this network</option><option value="internet">Internet server (HTTPS)</option></select>
               <div class="hint">This describes where this dashboard server is hosted. Internet mode enables the API listener but requires an HTTPS public URL; it does not create a reverse proxy or open router ports for you.</div>
             </div>
             <div class="field">
-              <label for="network-interface-select">Detected Address</label>
+              <label for="network-interface-select">Detected address</label>
               <select id="network-interface-select"><option value="">Detecting network interfaces...</option></select>
               <div class="hint">Choose the private Wi-Fi or Ethernet address shared with the phone. VPN and virtual adapter addresses usually should not be used.</div>
             </div>
             <div class="field">
-              <label for="network-dashboard-public-url">Dashboard Public URL</label>
+              <label for="network-dashboard-public-url">Dashboard public URL</label>
               <input id="network-dashboard-public-url" placeholder="http://192.168.1.20:4782">
             </div>
             <div class="field">
-              <label for="network-companion-certificate-pin">Companion HTTPS Certificate SHA-256</label>
+              <label for="network-companion-certificate-pin">Companion HTTPS certificate (SHA-256)</label>
               <input id="network-companion-certificate-pin" placeholder="sha256/base64-pin or hexadecimal fingerprint">
               <div class="hint">Optional additional leaf-certificate pin advertised during LAN discovery. Android still requires a normally trusted certificate and valid hostname.</div>
             </div>
             <div class="field">
-              <label for="network-dashboard-token">Dashboard Access Token</label>
+              <label for="network-dashboard-token">Dashboard access token</label>
               <input id="network-dashboard-token" type="password" autocomplete="new-password" placeholder="Keep the current token">
               <div class="hint">Protects other dashboard API access. Android receives its own revocable device token when pairing.</div>
             </div>
             <div class="field">
-              <label for="network-dashboard-allowed-clients">Allowed Machines / IPs</label>
+              <label for="network-dashboard-allowed-clients">Allowed machines and IPs</label>
               <textarea id="network-dashboard-allowed-clients" rows="3" placeholder="192.168.1.21, 192.168.1.0/24"></textarea>
               <div class="hint">Use comma-separated exact IPs, IPv6 addresses, or IPv4 CIDR ranges. Leave empty to allow any client that has the token.</div>
             </div>
             <div class="field">
-              <label for="network-worker-url">Remote Worker URL</label>
+              <label for="network-worker-url">Remote worker URL</label>
               <input id="network-worker-url" placeholder="http://192.168.1.30:5581">
             </div>
             <div class="row">
-              <button class="secondary" id="network-detect-button" type="button"><i class="bi bi-radar" aria-hidden="true"></i><span>Detect This PC</span></button>
-              <button class="secondary" id="network-use-recommended-button" type="button"><i class="bi bi-wifi" aria-hidden="true"></i><span>Use Recommended</span></button>
-              <button class="secondary" id="network-generate-token-button" type="button"><i class="bi bi-key" aria-hidden="true"></i><span>Generate Token</span></button>
-              <button class="secondary" id="network-copy-token-button" type="button"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span>Copy Token</span></button>
-              <button class="secondary" id="network-show-token-qr-button" type="button" aria-expanded="false"><i class="bi bi-qr-code" aria-hidden="true"></i><span>Show Token QR</span></button>
+              <button class="secondary" id="network-detect-button" type="button"><i class="bi bi-radar" aria-hidden="true"></i><span>Detect this PC</span></button>
+              <button class="secondary" id="network-use-recommended-button" type="button"><i class="bi bi-wifi" aria-hidden="true"></i><span>Use recommended</span></button>
+              <button class="secondary" id="network-generate-token-button" type="button"><i class="bi bi-key" aria-hidden="true"></i><span>Generate token</span></button>
+              <button class="secondary" id="network-copy-token-button" type="button"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span>Copy token</span></button>
+              <button class="secondary" id="network-show-token-qr-button" type="button" aria-expanded="false"><i class="bi bi-qr-code" aria-hidden="true"></i><span>Show token QR</span></button>
               <button class="secondary" id="network-register-urage-now-protocol-button" type="button"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Enable URage NOW links</span></button>
               <button class="secondary" id="network-test-urage-now-protocol-button" type="button"><i class="bi bi-activity" aria-hidden="true"></i><span>Test URage NOW link</span></button>
               <button id="network-save-apply-button" type="button"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Save &amp; Apply</span></button>
-              <button class="secondary" id="network-copy-env-button" type="button">Copy Network Config</button>
+              <button class="secondary" id="network-copy-env-button" type="button"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy network config</span></button>
             </div>
             <div class="network-token-qr" id="network-dashboard-token-qr" hidden>
               <img alt="QR code containing the dashboard access token" width="240" height="240">
@@ -1090,14 +1089,14 @@ ${renderLocalModelServersSettingsPanel()}
             <div class="field">
               <label>Windows Firewall (if discovery still fails)</label>
               <div class="hint">Run these commands in an Administrator terminal on the dashboard PC. They only open the dashboard and discovery ports on Private networks.</div>
-              <div class="row"><button class="secondary" id="network-copy-firewall-button" type="button"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy Firewall Commands</span></button></div>
+              <div class="row"><button class="secondary" id="network-copy-firewall-button" type="button"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy firewall commands</span></button></div>
               <pre class="output" id="network-firewall-preview">Detect this PC to generate commands.</pre>
             </div>
           </article>
           </div>
           <div class="network-settings-subpanel" data-network-settings-subpanel="remote-access">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Remote Access Policy</h4>
+            <h4>Remote access policy</h4>
             <div class="hint">Permissions are capability-based so allowing one upload action cannot accidentally authorize every POST endpoint. Existing paired devices inherit these defaults unless you save an explicit device override.</div>
             <details class="network-settings-accordion" open>
               <summary>Default media permissions</summary>
@@ -1116,8 +1115,8 @@ ${renderLocalModelServersSettingsPanel()}
                 <label><input type="checkbox" data-companion-default-permission="application.3d-print.launch"><span><strong>Open 3D models in Bambu Studio</strong><small>POST · launches the configured desktop slicer on this dashboard host</small></span></label>
               </div>
               <div class="row">
-                <button id="network-save-default-permissions-button" type="button"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Save Defaults</span></button>
-                <button class="secondary" id="network-refresh-access-policy-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Reload Policy</span></button>
+                <button id="network-save-default-permissions-button" type="button"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Save defaults</span></button>
+                <button class="secondary" id="network-refresh-access-policy-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Reload policy</span></button>
               </div>
               <div class="hint" id="network-access-policy-status" aria-live="polite">Policy not loaded yet.</div>
             </details>
@@ -1129,13 +1128,13 @@ ${renderLocalModelServersSettingsPanel()}
           </div>
           <div class="network-settings-subpanel" data-network-settings-subpanel="devices">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Paired Devices</h4>
+            <h4>Paired devices</h4>
             <details class="network-settings-accordion" open>
               <summary>Pair an Android companion</summary>
               <div class="hint">Keep both devices on the same trusted network. Pairing codes are short-lived and each phone receives an independently revocable token.</div>
               <div class="row">
-                <button class="secondary" id="network-companion-pairing-code-button" type="button"><i class="bi bi-qr-code" aria-hidden="true"></i><span>Create Pairing QR</span></button>
-                <a class="secondary" href="/android-companion" target="_blank" rel="noopener"><i class="bi bi-android2" aria-hidden="true"></i><span>Download Android App</span></a>
+                <button class="secondary" id="network-companion-pairing-code-button" type="button"><i class="bi bi-qr-code" aria-hidden="true"></i><span>Create pairing QR</span></button>
+                <a class="secondary" href="/android-companion" target="_blank" rel="noopener"><i class="bi bi-android2" aria-hidden="true"></i><span>Download Android app</span></a>
                 <strong class="chip" id="network-companion-pairing-code" aria-live="polite">No active code shown</strong>
               </div>
               <div class="companion-pairing-qr" id="network-companion-pairing-qr" hidden>
@@ -1147,17 +1146,17 @@ ${renderLocalModelServersSettingsPanel()}
             <details class="network-settings-accordion" open>
               <summary>Device-specific permissions</summary>
               <div class="row">
-                <button class="secondary" id="network-companion-devices-refresh-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh Devices</span></button>
+                <button class="secondary" id="network-companion-devices-refresh-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh devices</span></button>
               </div>
               <div class="settings-list" id="network-companion-devices" aria-live="polite"><span class="hint">Load paired devices to review permissions or revoke access.</span></div>
             </details>
             <details class="network-settings-accordion">
               <summary>Policy backup and access audit</summary>
               <div class="row">
-                <a class="secondary" href="/api/companion/access-policy/export" download><i class="bi bi-download" aria-hidden="true"></i><span>Export Policy</span></a>
-                <button class="secondary" id="network-import-access-policy-button" type="button"><i class="bi bi-upload" aria-hidden="true"></i><span>Import Policy</span></button>
+                <a class="secondary" href="/api/companion/access-policy/export" download><i class="bi bi-download" aria-hidden="true"></i><span>Export policy</span></a>
+                <button class="secondary" id="network-import-access-policy-button" type="button"><i class="bi bi-upload" aria-hidden="true"></i><span>Import policy</span></button>
                 <input id="network-import-access-policy-input" type="file" accept="application/json,.json" hidden>
-                <button class="secondary" id="network-refresh-access-audit-button" type="button"><i class="bi bi-journal-text" aria-hidden="true"></i><span>Refresh Audit</span></button>
+                <button class="secondary" id="network-refresh-access-audit-button" type="button"><i class="bi bi-journal-text" aria-hidden="true"></i><span>Refresh audit</span></button>
               </div>
               <div class="settings-list companion-access-audit" id="network-companion-access-audit" aria-live="polite"><span class="hint">Load recent device access decisions and policy changes.</span></div>
             </details>
@@ -1166,10 +1165,10 @@ ${renderLocalModelServersSettingsPanel()}
         </section>
         <section class="settings-overlay-tab-panel" data-settings-panel="ui">
           <article class="status-card settings-overlay-card settings-subtab-card">
-            <h4>Sidebar Behaviour</h4>
+            <h4>Sidebar behaviour</h4>
             <div class="hint">Hover navigation is off by default, so rail categories stay stable. Enable it only if you prefer hover-driven category previews.</div>
             <div class="field">
-              <label for="settings-sidebar-hover-mode-select">Rail Category Hover</label>
+              <label for="settings-sidebar-hover-mode-select">Rail category hover</label>
               <select id="settings-sidebar-hover-mode-select">
                 <option value="off">Off (stable rail)</option>
                 <option value="temp-expand">Temp Expand</option>
@@ -1183,19 +1182,19 @@ ${renderLocalModelServersSettingsPanel()}
         <section class="settings-overlay-tab-panel" data-settings-panel="themes">
           <div class="settings-overlay-grid overlay-manager-grid">
             <article class="status-card settings-overlay-card overlay-manager-sidebar-card theme-manager-sidebar-card">
-              <h4>Theme Manager</h4>
+              <h4>Theme</h4>
               <div class="dashboard-tabs theme-manager-group-tabs" role="tablist" aria-label="Theme groups">
                 ${dashboardThemeGroups.map((group, index) => `<button role="tab" class="ghost${index === 0 ? " active" : ""}" data-theme-manager-group="${group.id}" type="button">${group.label}</button>`).join("")}
               </div>
               <div class="theme-manager-meta-list">
-                <div><strong>Total Themes</strong><span>${dashboardThemes.length}</span></div>
+                <div><strong>Themes</strong><span>${dashboardThemes.length}</span></div>
                 <div><strong>Default</strong><span>${dashboardThemes.find(theme => theme.id === defaultDashboardTheme)?.label || "URage"}</span></div>
                 <div><strong>Config</strong><span><code>dashboard/dashboard-theme-studio.json</code></span></div>
               </div>
               <div class="theme-appearance-controls">
                 <h4>Appearance</h4>
                 <label class="field theme-radius-field theme-appearance-range-field" for="dashboard-border-radius-input">
-                  <span>Border Radius</span>
+                  <span>Border radius</span>
                   <input id="dashboard-border-radius-input" type="range" min="0" max="18" step="1" value="0">
                 </label>
                 <div class="theme-appearance-value" id="dashboard-border-radius-value">0px</div>
@@ -1212,14 +1211,14 @@ ${renderLocalModelServersSettingsPanel()}
                   <div class="theme-appearance-value" id="dashboard-margin-value">0px</div>
                 </div>
                 <div class="theme-appearance-component-heading">
-                  <span>Component Overrides</span>
+                  <span>Component overrides</span>
                   <small>${dashboardAppearanceComponentOptions.length} components</small>
                 </div>
                 <div class="theme-appearance-component-list">
                   ${dashboardAppearanceComponentOptions.map(([componentLabel, key], index) => renderAppearanceComponentFoldout(componentLabel, key, index === 0)).join("")}
                 </div>
                 <div class="row theme-appearance-actions">
-                  <button class="secondary mini-button" id="dashboard-border-radius-reset-button" type="button">Reset Appearance</button>
+                  <button class="secondary mini-button" id="dashboard-border-radius-reset-button" type="button">Reset appearance</button>
                 </div>
                 <div class="hint" id="dashboard-appearance-status">Appearance settings loaded locally.</div>
               </div>

@@ -100,7 +100,7 @@ assert.match(overlay, /access-token\/qr\.svg/);
 assert.match(readRoutes, /handlePostDashboardAccessTokenQr/);
 assert.match(overlay, /\/api\/settings\/network\/access-token/);
 assert.match(overlay, /\/api\/companion\/access-policy\/defaults/);
-assert.match(overlay, /Save Permissions/);
+assert.match(overlay, /Save permissions/);
 assert.match(networkConfiguration, /\.env\.main\.local/);
 assert.match(networkConfiguration, /DASHBOARD_BIND_HOST/);
 assert.match(networkConfiguration, /netsh advfirewall/);

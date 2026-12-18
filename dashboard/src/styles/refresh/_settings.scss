@@ -1,0 +1,1136 @@
+@use "tokens" as *;
+
+// Settings and the other settings-style overlays (Resources, Skills, Command
+// palette, Console, About) share one set of building blocks: quiet secondary
+// buttons sized to their label, one filled primary action, sentence-case
+// labels, filled inputs, underline tabs and no boxes inside boxes.
+//
+// Settings itself is laid out as a settings window: a sidebar with the
+// sections (icon + name) and the "open as page" link, and a work area with
+// the section title, its sub-tabs and one scrolling content column.
+
+$overlays: "#settings-overlay, #resources-overlay, #skills-overlay, #quick-actions-overlay, #console-overlay, #about-overlay";
+// The doubled id outranks the legacy overlay rules that use !important.
+$settings: "body #settings-overlay#settings-overlay";
+
+// ---------------------------------------------------------------- shared parts
+
+:is(#{$overlays}) {
+  --set-field-bg: color-mix(in srgb, var(--rf-ink) 5%, var(--rf-surface-panel));
+  --set-field-bg-hover: color-mix(in srgb, var(--rf-ink) 8%, var(--rf-surface-panel));
+  --set-gap: 16px;
+
+  .runtime-overlay-panel {
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: 12px !important;
+    background: var(--rf-surface-panel) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .5) !important;
+    color: var(--rf-ink);
+    font-size: var(--rf-font-size-body);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--rf-ink) 22%, transparent) transparent;
+  }
+
+  .runtime-overlay-header {
+    .panel-kicker { @include label; font-size: 12px; }
+
+    h3 {
+      margin: 0;
+      color: var(--rf-ink);
+      font-size: var(--rf-font-size-title);
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+  }
+
+  #close-settings-overlay-button,
+  .runtime-overlay-header > button.compact {
+    display: inline-grid !important;
+    place-items: center;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 15px;
+
+    &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  }
+
+  // Cards: content sections, not framed boxes.
+  .settings-overlay-card,
+  .settings-subtab-card {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  h4 {
+    margin: 0 0 2px !important;
+    color: var(--rf-ink) !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  h5 {
+    margin: 0 !important;
+    color: var(--rf-ink) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .hint {
+    max-width: 78ch;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    code { font-size: 11.5px; }
+  }
+
+  // Field labels: sentence case, readable, never tracked caps.
+  .field > label,
+  .field > span:first-child,
+  label[for]:not(.check-row):not(.toggle) {
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  .field {
+    display: grid !important;
+    align-content: start !important;
+    gap: 6px !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+    min-height: 36px !important;
+    padding: 7px 11px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: var(--set-field-bg) !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+
+    &::placeholder { color: var(--rf-ink-3); }
+    &:hover { border-color: var(--rf-line-strong) !important; }
+    &:focus { outline: none; border-color: var(--rf-primary) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rf-primary) 22%, transparent) !important; }
+  }
+
+  textarea { min-height: 76px !important; }
+
+  input[type="checkbox"], input[type="radio"] {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    accent-color: var(--rf-primary);
+    flex: 0 0 auto;
+  }
+
+  input[type="range"] { accent-color: var(--rf-primary); }
+
+  // Buttons: sized to their label. `.secondary` is quiet, a plain button is the
+  // view's primary action.
+  :is(button, a.secondary):not([role="tab"]):not(.runtime-overlay-backdrop):not(.runtime-overlay-header > button):not(.settings-tool-tile):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color .12s ease, border-color .12s ease;
+
+    i { font-size: 14px; color: var(--rf-ink-2); }
+    &:hover:not(:disabled) { background: var(--rf-surface-hover) !important; }
+    &:disabled { opacity: .45; cursor: default; }
+
+    &.danger {
+      border-color: color-mix(in srgb, #f85149 45%, transparent) !important;
+      color: #ff7b72 !important;
+
+      i { color: inherit; }
+      &:hover:not(:disabled) { background: color-mix(in srgb, #f85149 12%, transparent) !important; }
+    }
+
+    &:not(.secondary):not(.ghost):not(.mini-button):not(.danger) {
+      border-color: transparent !important;
+      background: var(--rf-primary) !important;
+      color: var(--rf-primary-ink) !important;
+      font-weight: 650 !important;
+
+      i { color: inherit; }
+      &:hover:not(:disabled) { background: color-mix(in srgb, var(--rf-primary) 86%, white) !important; }
+    }
+  }
+
+  .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    grid-template-columns: none !important;
+    margin: 0 !important;
+  }
+
+  // An input with its Browse button sits on one line.
+  .field > .row {
+    flex-wrap: nowrap !important;
+
+    > :is(input, select) { flex: 1 1 auto; min-width: 0; width: auto !important; }
+  }
+
+  .check-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: fit-content;
+    color: var(--rf-ink) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    cursor: pointer;
+
+    > span { color: inherit !important; font: inherit !important; text-transform: none !important; letter-spacing: 0 !important; }
+  }
+
+  pre, .output {
+    max-height: 220px;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    overflow: auto;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, black 22%, var(--rf-surface-panel)) !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .chip {
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  // Foldouts read as section headers with a chevron.
+  details.network-settings-accordion {
+    display: grid;
+    gap: 12px;
+
+    > :not(summary) { margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+    padding: 4px 0 18px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+
+    > summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--rf-ink) !important;
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+      &::before {
+        content: "\F285"; // bootstrap-icons chevron-right
+        font-family: "bootstrap-icons";
+        font-size: 12px;
+        color: var(--rf-ink-3);
+        transition: transform .15s ease;
+      }
+    }
+
+    &[open] > summary::before { transform: rotate(90deg); }
+  }
+
+  // Underline tabs for every tab strip inside an overlay.
+  .dashboard-tabs.settings-overlay-subtabs,
+  .theme-manager-group-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+
+    > button[role="tab"] {
+      display: inline-flex !important;
+      flex: 0 0 auto !important;
+      align-items: center;
+      gap: 7px;
+      width: auto !important;
+      min-width: 0 !important;
+      min-height: 40px !important;
+      margin: 0 0 -1px !important;
+      padding: 0 1px !important;
+      border: 0 !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--rf-ink-2) !important;
+      font-size: 13.5px !important;
+      font-weight: 550 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      white-space: nowrap;
+      transition: color .12s ease, border-color .12s ease;
+
+      i { font-size: 14px; }
+      &:hover { color: var(--rf-ink) !important; }
+
+      &.active {
+        border-bottom-color: var(--rf-primary) !important;
+        color: var(--rf-ink) !important;
+      }
+    }
+  }
+
+  .theme-manager-group-tabs { gap: 18px !important; }
+}
+
+// ------------------------------------------------------------ settings window
+
+#{$settings} {
+  .settings-overlay-panel {
+    display: grid !important;
+    grid-template-columns: 216px minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "nav head"
+      "nav main"
+      "foot main" !important;
+    gap: 0 !important;
+    width: min(1440px, calc(100vw - 48px)) !important;
+    max-width: none !important;
+    // The overlay sits under the 38px title bar and keeps 20px of air.
+    height: min(960px, calc(100vh - 80px)) !important;
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .runtime-overlay-header {
+    grid-area: head !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 20px 20px 10px 32px !important;
+    border: 0 !important;
+  }
+
+  // Sidebar: the sections, with an icon each.
+  .settings-overlay-tabs {
+    grid-area: nav !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 2px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 20px 12px !important;
+    overflow: auto;
+    border: 0 !important;
+    border-right: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: var(--rf-surface) !important;
+    box-shadow: none !important;
+
+    &::before {
+      content: "Settings";
+      display: block;
+      margin: 2px 10px 14px;
+      color: var(--rf-ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    > button[role="tab"] {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 11px !important;
+      width: 100% !important;
+      min-height: 38px !important;
+      margin: 0 !important;
+      padding: 0 12px !important;
+      border: 0 !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--rf-ink-2) !important;
+      font-size: 13.5px !important;
+      font-weight: 550 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      text-align: left;
+      transition: background-color .1s ease, color .1s ease;
+
+      i { width: 18px; font-size: 15px; text-align: center; }
+      &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+
+      &.active {
+        background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+        color: var(--rf-ink) !important;
+
+        i { color: var(--rf-primary); }
+      }
+    }
+  }
+
+  // "Open as a page" sits at the foot of the sidebar; the footer Close only
+  // repeated the X in the header.
+  .settings-overlay-footer {
+    grid-area: foot !important;
+    display: grid !important;
+    align-content: end;
+    padding: 12px !important;
+    border: 0 !important;
+    border-right: 1px solid var(--rf-line) !important;
+    background: var(--rf-surface) !important;
+
+    #close-settings-overlay-footer-button { display: none !important; }
+
+    #open-full-settings-view-button {
+      justify-content: flex-start !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      border-color: transparent !important;
+      color: var(--rf-ink-2) !important;
+
+      &::before { content: "\F1C5"; font-family: "bootstrap-icons"; font-size: 13px; } // box-arrow-up-right
+    }
+  }
+
+  // Work area: title, sub-tabs, one scrolling column.
+  .settings-overlay-tab-panel {
+    grid-area: main !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    &.active {
+      display: grid !important;
+      grid-template-rows: auto minmax(0, 1fr) !important;
+      gap: 0 !important;
+    }
+
+    // Interface and Themes have no sub-tabs: their content starts on the same
+    // line as the other sections' tab strip.
+    &:is([data-settings-panel="ui"], [data-settings-panel="themes"]).active {
+      grid-template-rows: minmax(0, 1fr) !important;
+      border-top: 1px solid var(--rf-line) !important;
+      margin: 0 32px !important;
+    }
+  }
+
+  .dashboard-tabs.settings-overlay-subtabs {
+    width: auto !important;
+    margin: 0 32px !important;
+  }
+
+  .settings-overlay-subpanel,
+  .network-settings-subpanel {
+    min-height: 0 !important;
+    overflow: hidden !important;
+
+    &.active { display: grid !important; grid-template-rows: minmax(0, 1fr); height: 100%; }
+  }
+
+  // The scrolling column.
+  :is(.settings-overlay-subpanel, .network-settings-subpanel) > :is(article, .settings-overlay-card),
+  [data-settings-panel="ui"] > article,
+  .settings-overlay-subpanel.active[data-settings-subpanel="local-ai"] {
+    display: grid !important;
+    align-content: start !important;
+    gap: var(--set-gap) !important;
+    height: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 24px 32px 40px !important;
+    overflow: auto !important;
+    scrollbar-gutter: stable;
+  }
+
+  [data-settings-panel="ui"] > article { padding: 24px 0 40px !important; }
+
+  // Title + intro form one block.
+  .settings-subtab-card > h4 + .hint { margin-top: -10px !important; }
+
+  .settings-section-head {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    margin-top: 12px !important;
+    padding-top: 18px !important;
+    border-top: 1px solid var(--rf-line);
+
+    h5 { flex: 1 1 auto; width: auto !important; min-width: 0; padding: 0 !important; }
+    > button { flex: 0 0 auto; }
+  }
+
+  // A card title with its status pill on the right.
+  .settings-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    h4 { margin: 0 !important; }
+  }
+
+  // Run actions first, then the quieter setup actions after a gap.
+  .settings-actions .settings-actions-gap { flex: 1 1 12px; }
+
+  // ---- Install: tool tiles
+  .settings-install-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .settings-tool-tile {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100% !important;
+    min-height: 64px !important;
+    padding: 12px 14px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    text-align: left;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    cursor: pointer;
+    transition: border-color .12s ease, background-color .12s ease;
+
+    > i:first-child {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: color-mix(in srgb, var(--rf-primary) 15%, transparent);
+      color: var(--rf-primary);
+      font-size: 17px;
+    }
+
+    > span { display: grid; gap: 2px; min-width: 0; }
+    strong { font-size: 13.5px; font-weight: 650; }
+    small { color: var(--rf-ink-2); font-size: 12px; font-weight: 400; line-height: 1.35; white-space: normal; }
+    .settings-tool-tile-chevron { color: var(--rf-ink-3); font-size: 12px; }
+
+    &:hover:not(:disabled) { border-color: var(--rf-line-strong) !important; background: var(--rf-surface-hover) !important; }
+    &:disabled { opacity: .5; }
+  }
+
+  .installer-review-card:not(.hidden) {
+    display: grid !important;
+    gap: 14px !important;
+    padding: 18px !important;
+    border: 1px solid color-mix(in srgb, var(--rf-primary) 40%, var(--rf-line)) !important;
+    border-radius: 10px !important;
+    background: var(--rf-surface-raised) !important;
+  }
+
+  #settings-install-status { color: var(--rf-ink-3) !important; }
+
+  // ---- Workflows and Connection: long forms in two columns.
+  [data-settings-subpanel="workflows"] > article,
+  [data-network-settings-subpanel="connection"] > article {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+    column-gap: 24px !important;
+
+    > :is(h4, .hint, .row, .settings-list, pre, .network-token-qr, .field:last-child, .field:has(textarea)) { grid-column: 1 / -1; }
+  }
+
+  // ---- ComfyUI: progress block
+  #comfy-runtime-progress:not(.is-running):not(.has-error) .comfy-runtime-progress-bar { display: none; }
+
+  .comfy-runtime-progress {
+    display: grid;
+    gap: 8px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    max-height: none;
+  }
+
+  #comfy-installer-log-output.comfy-runtime-progress {
+    padding: 10px 12px !important;
+    border: 1px solid var(--rf-line) !important;
+    background: color-mix(in srgb, black 22%, var(--rf-surface-panel)) !important;
+  }
+
+  .comfy-runtime-progress-bar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--rf-ink) 10%, transparent);
+
+    > span { display: block; height: 100%; border-radius: inherit; background: var(--rf-primary); }
+  }
+
+  #comfy-runtime-progress-label { color: var(--rf-ink-2); font-size: 12.5px; font-weight: 550; }
+
+  // ---- Network: readiness checks as a status list.
+  .settings-list {
+    display: grid !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+
+    > .hint { padding: 12px 14px; }
+  }
+
+  .settings-list-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 40px;
+    padding: 8px 14px !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    color: var(--rf-ink) !important;
+    font-size: 13px;
+
+    &:last-child { border-bottom: 0 !important; }
+    > * { width: auto !important; margin: 0 !important; }
+    .bi-check-circle-fill { color: #3fb950; }
+    .bi-exclamation-triangle-fill { color: #e3b341; }
+  }
+
+  // Remote access permission toggles.
+  .network-permission-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    gap: 8px !important;
+
+    > label {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 12px !important;
+      padding: 12px 14px !important;
+      border: 1px solid var(--rf-line) !important;
+      border-radius: 10px !important;
+      background: transparent !important;
+      cursor: pointer;
+
+      &:has(input:checked) {
+        border-color: color-mix(in srgb, var(--rf-primary) 45%, var(--rf-line)) !important;
+        background: color-mix(in srgb, var(--rf-primary) 7%, transparent) !important;
+      }
+
+      > input { margin-top: 2px !important; }
+      > span { display: grid; gap: 3px; }
+
+      strong {
+        color: var(--rf-ink) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+      }
+
+      small {
+        color: var(--rf-ink-3) !important;
+        font-size: 11.5px !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+      }
+    }
+  }
+
+  .network-token-qr,
+  .companion-pairing-qr {
+    &:not([hidden]) { display: flex; align-items: center; gap: 16px; }
+    img { border-radius: 8px; background: #fff; padding: 8px; }
+  }
+
+  // Save & Apply ends the Connection actions instead of sitting in the middle.
+  #network-save-apply-button { order: 2; }
+  #network-copy-env-button { order: 1; }
+
+  // Paired devices: one card per phone.
+  #network-companion-devices.settings-list {
+    gap: 12px !important;
+    border: 0 !important;
+  }
+
+  .companion-device-policy {
+    display: grid;
+    gap: 14px;
+    padding: 16px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 12px !important;
+    background: var(--rf-surface-raised) !important;
+
+    > .row:first-child > span {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+
+      strong { color: var(--rf-ink); font-size: 14px; font-weight: 650; }
+      small { color: var(--rf-ink-3); font-size: 12px; }
+    }
+  }
+
+  // A single setting does not need the full width.
+  [data-settings-panel="ui"] .field { max-width: 560px; }
+
+  // ---- Themes: settings column + theme grid.
+  [data-settings-panel="themes"] > .settings-overlay-grid {
+    display: grid !important;
+    grid-template-columns: 300px minmax(0, 1fr) !important;
+    gap: 0 !important;
+    height: 100%;
+    min-height: 0;
+    margin: 0 !important;
+
+    > article {
+      min-height: 0 !important;
+      height: 100% !important;
+      margin: 0 !important;
+      overflow: auto !important;
+      scrollbar-gutter: stable;
+    }
+
+    > .theme-manager-sidebar-card {
+      display: grid !important;
+      grid-template-rows: none !important;
+      grid-auto-rows: auto !important;
+      align-content: start;
+      gap: 16px !important;
+      padding: 24px 24px 40px 0 !important;
+      border-right: 1px solid var(--rf-line) !important;
+    }
+
+    > .theme-manager-grid-card { padding: 24px 0 40px 24px !important; }
+  }
+
+  .theme-manager-group-tabs {
+    flex: 0 0 auto;
+    min-height: 38px !important;
+  }
+
+  // The config file path is developer detail, not a setting.
+  .theme-manager-meta-list > div:has(code) { display: none !important; }
+
+  .theme-manager-meta-list {
+    display: grid !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    > div {
+      display: flex !important;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--rf-line) !important;
+      background: transparent !important;
+    }
+
+    strong { color: var(--rf-ink-2) !important; font-size: 12.5px !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; }
+    span { color: var(--rf-ink) !important; font-size: 12.5px; text-align: right; }
+    code { color: var(--rf-ink-3) !important; background: none !important; font-size: 11px; word-break: break-all; }
+  }
+
+  .theme-appearance-controls {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    > h4, > .theme-appearance-component-heading, > .theme-appearance-component-list, > .row, > .hint { grid-column: 1 / -1; }
+    > h4 { margin-top: 8px !important; }
+  }
+
+  .theme-appearance-global-grid {
+    display: contents !important;
+  }
+
+  .theme-appearance-range-field {
+    display: grid !important;
+    gap: 6px !important;
+
+    > span {
+      color: var(--rf-ink-2) !important;
+      font-size: 12.5px !important;
+      font-weight: 550 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+  }
+
+  .theme-appearance-value {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    align-self: end;
+    min-width: 40px;
+    padding-bottom: 2px;
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .theme-appearance-component-heading {
+    display: flex !important;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 6px;
+
+    span { color: var(--rf-ink) !important; font-size: 13px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; }
+    small { color: var(--rf-ink-3) !important; font-size: 12px !important; }
+  }
+
+  .theme-appearance-component-list {
+    display: grid !important;
+    gap: 0 !important;
+    border-top: 1px solid var(--rf-line);
+  }
+
+  .theme-appearance-component-foldout {
+    border: 0 !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+
+    > summary {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker { display: none; }
+      span { flex: 1 1 auto; color: var(--rf-ink) !important; font-size: 13px !important; font-weight: 550 !important; letter-spacing: 0 !important; text-transform: none !important; }
+      small { color: var(--rf-ink-3) !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; }
+    }
+
+    .theme-appearance-component-controls { display: grid; gap: 8px; padding: 0 0 12px !important; }
+  }
+
+  .theme-component-slider-row {
+    display: grid !important;
+    grid-template-columns: 64px minmax(0, 1fr) 52px;
+    align-items: center;
+    gap: 10px;
+
+    > span { color: var(--rf-ink-2) !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+    > output {
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--rf-ink-3) !important;
+      font-size: 11.5px !important;
+      letter-spacing: 0 !important;
+      text-align: right;
+      text-transform: none !important;
+    }
+  }
+
+  .theme-manager-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .theme-manager-card {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .theme-manager-card-button {
+    display: grid !important;
+    gap: 0;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 12px !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+    aspect-ratio: auto !important;
+    cursor: pointer;
+    transition: border-color .12s ease, transform .12s ease;
+
+    img {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1;
+      object-fit: contain;
+      padding: 14px;
+      background: var(--theme-swatch-start, transparent);
+      background: color-mix(in srgb, var(--theme-swatch-start, transparent) 22%, var(--rf-surface));
+    }
+
+    .theme-manager-card-name {
+      padding: 9px 12px;
+      color: var(--rf-ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    &:hover { border-color: var(--rf-line-strong) !important; transform: translateY(-1px); }
+
+    &.active {
+      border-color: var(--rf-primary) !important;
+      box-shadow: 0 0 0 1px var(--rf-primary) !important;
+
+      .theme-manager-card-name::after {
+        content: "\F26E"; // bootstrap-icons check-lg
+        float: right;
+        font-family: "bootstrap-icons";
+        color: var(--rf-primary);
+      }
+    }
+  }
+
+  // ---- Local AI: one card per server, two side by side when there is room.
+  .local-model-servers-intro { margin: 0 !important; }
+
+  .local-model-servers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    align-items: start;
+    gap: 14px;
+  }
+
+  .local-model-server-card {
+    display: grid !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 12px !important;
+    background: var(--rf-surface-raised) !important;
+  }
+
+  .local-model-server-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    h4 { font-size: 15px !important; margin: 0 !important; }
+  }
+
+  .settings-state-pill,
+  .local-model-server-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border: 1px solid var(--rf-line-strong);
+    border-radius: 999px;
+    color: var(--rf-ink-2);
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+
+    &::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .7; }
+
+    &.is-running { border-color: color-mix(in srgb, #3fb950 45%, transparent); color: #56d364; }
+    &.is-starting { border-color: color-mix(in srgb, #d29922 45%, transparent); color: #e3b341; }
+    &.has-error { border-color: color-mix(in srgb, #f85149 45%, transparent); color: #ff7b72; }
+  }
+
+  .local-model-server-card [data-local-server-message]:empty { display: none; }
+}
+
+// --------------------------------------------------------------- small windows
+
+@media (max-width: 760px) {
+  #{$settings} {
+    .settings-overlay-panel {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto auto minmax(0, 1fr) !important;
+      grid-template-areas: "head" "nav" "main" !important;
+      width: calc(100vw - 16px) !important;
+      height: calc(100vh - 16px) !important;
+    }
+
+    .runtime-overlay-header { padding: 14px 12px 6px 16px !important; }
+
+    // Sections become a scrolling icon strip under the title.
+    .settings-overlay-tabs {
+      flex-direction: row !important;
+      gap: 4px !important;
+      padding: 4px 12px 8px !important;
+      overflow-x: auto;
+      border-right: 0 !important;
+      background: transparent !important;
+      scrollbar-width: none;
+
+      &::before { display: none; }
+      > button[role="tab"] { width: auto !important; flex: 0 0 auto; }
+    }
+
+    .settings-overlay-footer { display: none !important; }
+
+    // Sub-tabs stay one swipeable row on phones instead of a squeezed grid.
+    .dashboard-tabs.settings-overlay-subtabs {
+      display: flex !important;
+      grid-template-columns: none !important;
+      gap: 18px !important;
+      width: auto !important;
+      margin: 0 16px !important;
+      padding: 0 !important;
+
+      > button[role="tab"] { flex: 0 0 auto !important; width: auto !important; font-size: 13px !important; }
+    }
+
+    .settings-overlay-tab-panel:is([data-settings-panel="ui"], [data-settings-panel="themes"]).active { margin: 0 16px !important; }
+
+    :is(.settings-overlay-subpanel, .network-settings-subpanel) > :is(article, .settings-overlay-card),
+    .settings-overlay-subpanel.active[data-settings-subpanel="local-ai"] { padding: 18px 16px 32px !important; }
+
+    // Only the selected tab keeps its name; the others show their icon, so
+    // every strip fits without cutting a label off.
+    :is(.settings-overlay-tabs, .dashboard-tabs.settings-overlay-subtabs) > button[role="tab"]:not(.active) > span {
+      display: none;
+    }
+
+    :is(.settings-overlay-tabs, .dashboard-tabs.settings-overlay-subtabs) > button[role="tab"] > i { font-size: 16px !important; }
+
+    .theme-manager-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-template-rows: none !important;
+      grid-auto-rows: max-content !important;
+    }
+
+    .theme-manager-card,
+    .theme-manager-card-button { height: auto !important; }
+
+    // Slider and its value stay on one line.
+    .theme-appearance-controls { grid-template-columns: minmax(0, 1fr) 52px !important; }
+
+    // The panel scrolls as a whole here, so neither column keeps a fixed height.
+    :is(.theme-manager-grid-card, .theme-manager-grid, .theme-manager-sidebar-card) {
+      flex: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    [data-settings-panel="themes"] > .settings-overlay-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: none !important;
+      grid-auto-rows: max-content !important;
+      align-content: start !important;
+      overflow-y: auto !important;
+
+      > article { height: auto !important; overflow: visible !important; }
+      > .theme-manager-sidebar-card { padding: 18px 0 !important; border-right: 0 !important; border-bottom: 1px solid var(--rf-line) !important; }
+      > .theme-manager-grid-card { padding: 18px 0 32px !important; }
+    }
+  }
+}

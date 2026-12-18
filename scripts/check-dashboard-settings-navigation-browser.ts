@@ -71,10 +71,18 @@ try {
 
   const footerButtons = page.locator("#settings-overlay .settings-overlay-footer button");
   assert.equal(await footerButtons.count(), 2);
+  // The footer Close duplicates the header X and is hidden; what stays visible must be compact.
+  let visibleFooterButtons = 0;
   for (let index = 0; index < await footerButtons.count(); index += 1) {
     const box = await footerButtons.nth(index).boundingBox();
-    assert.ok(box && box.width < 240, "Settings footer actions should remain compact.");
+    if (!box) {
+      continue;
+    }
+    visibleFooterButtons += 1;
+    assert.ok(box.width < 240, "Settings footer actions should remain compact.");
   }
+  assert.ok(visibleFooterButtons >= 1, "Settings footer should keep the Studio view link.");
+  assert.ok(await page.locator("#close-settings-overlay-button").isVisible(), "Settings header close button should stay visible.");
   if (process.env.SETTINGS_NAV_SCREENSHOT) {
     await page.screenshot({path: process.env.SETTINGS_NAV_SCREENSHOT});
   }

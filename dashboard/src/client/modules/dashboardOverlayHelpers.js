@@ -1083,7 +1083,7 @@ function createDashboardOverlayHelpers(input) {
       ["media.upload", "Upload", "POST / PATCH"],
       ["media.metadata.update", "Metadata", "PATCH / PUT"],
       ["media.delete", "Delete", "DELETE"],
-      ["tools.browse", "Browse Tools", "GET"],
+      ["tools.browse", "Browse tools", "GET"],
       ["workflow.chat", "Chat Studio", "POST"],
       ["workflow.image.generate", "Image Studio", "POST"],
       ["workflow.audio.generate", "Audio Studio", "POST"],
@@ -1154,7 +1154,7 @@ function createDashboardOverlayHelpers(input) {
           const save = document.createElement("button");
           save.type = "button";
           save.className = "compact";
-          save.innerHTML = '<i class="bi bi-shield-check" aria-hidden="true"></i><span>Save Permissions</span>';
+          save.innerHTML = '<i class="bi bi-shield-check" aria-hidden="true"></i><span>Save permissions</span>';
           save.addEventListener("click", async () => {
             save.disabled = true;
             try {
@@ -1170,7 +1170,7 @@ function createDashboardOverlayHelpers(input) {
           const inherit = document.createElement("button");
           inherit.type = "button";
           inherit.className = "secondary compact";
-          inherit.innerHTML = '<i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Use Defaults</span>';
+          inherit.innerHTML = '<i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Use defaults</span>';
           inherit.addEventListener("click", async () => {
             inherit.disabled = true;
             try {
@@ -1412,6 +1412,13 @@ function createDashboardOverlayHelpers(input) {
       const node = document.getElementById("comfy-runtime-status");
       if (!node) return;
       node.textContent = runtime?.error || (runtime?.status === "running" ? `Running${runtime.pid ? ` · PID ${runtime.pid}` : ""}` : "Stopped") + (runtime?.launcherPath ? ` · ${runtime.launcherPath}` : " · choose a launcher batch.");
+      const pill = document.getElementById("comfy-runtime-state");
+      if (pill) {
+        const running = !runtime?.error && runtime?.status === "running";
+        pill.textContent = runtime?.error ? "Error" : running ? "Running" : "Stopped";
+        pill.classList.toggle("is-running", running);
+        pill.classList.toggle("has-error", Boolean(runtime?.error));
+      }
     };
     const setComfyRuntimeProgress = runtime => {
       const progress = document.getElementById("comfy-runtime-progress");
