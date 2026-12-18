@@ -12,8 +12,30 @@ function inlineAsset(path: string): string {
   return readFileSync(new URL(path, import.meta.url), "utf8").replace(/<\/script/gi, "<\\/script");
 }
 
+// Guild, Moderation and Automation reuse the main window's helper modules:
+// they read this page's DOM by id, so the Bots page builds them itself.
+const botsWorkspaceModules = [
+  "./client/modules/clientState.js",
+  "./client/modules/dashboard/shared/presentationHelpers.js",
+  "./client/modules/automationRecipeHelpers.js",
+  "./client/modules/scheduledModelPostOptions.js",
+  "./client/modules/automationViewHelpers.js",
+  "./client/modules/automationTextSourceHelpers.js",
+  "./client/modules/automationChannelHelpers.js",
+  "./client/modules/automationStudioHelpers.js",
+  "./client/modules/automationBootstrapHelpers.js",
+  "./client/modules/guildSettingsUiHelpers.js",
+  "./client/modules/guildChannelWorkspaceHelpers.js"
+];
+
+function renderBotsWorkspaceScripts(): string {
+  const modules = botsWorkspaceModules.map(path => inlineAsset(path)).join("\n;\n");
+  return `<script>${modules}</script><script>${inlineAsset("./botsDiscordWorkspaceClient.js")}</script>`;
+}
+
 /** The standalone host composes the same bot view functions used by Studio. */
 export function renderBotsDashboardHtml(): string {
+  const botsWorkspaceScripts = renderBotsWorkspaceScripts();
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><title>URage Now · Bots</title><style>${inlineAsset("./generated.css")}</style>
 <style>
@@ -65,7 +87,7 @@ ${renderDashboardModerationView()}
 ${renderDashboardGamesView()}
 ${renderDashboardAutomationView({ model3dInitialThreadExtraText: "", model3dDestinationExtraText: "" })}
 ${renderDashboardActivityView()}
-</main><script>${inlineAsset("./botsDashboardClient.js")}</script><script>${inlineAsset("./botsDiscordMessagingClient.js")}</script><script>${inlineAsset("./client/modules/gamesDashboard.js")}</script></body></html>`;
+</main><script>${inlineAsset("./botsDashboardClient.js")}</script><script>${inlineAsset("./botsDiscordMessagingClient.js")}</script>${botsWorkspaceScripts}<script>${inlineAsset("./client/modules/gamesDashboard.js")}</script></body></html>`;
 }
 
 export function renderBotsDashboardHostView(): string {

@@ -423,19 +423,22 @@ function createGuildChannelWorkspaceHelpers(input) {
   }
 
   function bindEvents() {
-    bindClick("refresh-bot-messages-button", async () => {
-      await refreshSelectedChannelBotMessages("Loaded recent bot messages for the selected channel.");
-    });
-    bindClick("save-bot-message-button", async () => {
-      await saveSelectedBotMessage();
-    });
-    document.getElementById("bot-message-edit-text")?.addEventListener("input", event => {
-      renderMarkdownInto(
-        "bot-message-preview",
-        event && event.target ? event.target.value || "" : "",
-        "Select a recent bot message to preview it here."
-      );
-    });
+    // The Bots page has its own Messages tab script; it skips these three.
+    if (input?.bindMessagingControls !== false) {
+      bindClick("refresh-bot-messages-button", async () => {
+        await refreshSelectedChannelBotMessages("Loaded recent bot messages for the selected channel.");
+      });
+      bindClick("save-bot-message-button", async () => {
+        await saveSelectedBotMessage();
+      });
+      document.getElementById("bot-message-edit-text")?.addEventListener("input", event => {
+        renderMarkdownInto(
+          "bot-message-preview",
+          event && event.target ? event.target.value || "" : "",
+          "Select a recent bot message to preview it here."
+        );
+      });
+    }
     bindClick("detail-open-messaging-button", () => {
       switchView("messaging");
     });

@@ -278,6 +278,10 @@ function createDashboardDiscordWorkspaceHelpers(input) {
     if (event.origin === window.location.origin && event.data?.type === "urage:bot-status" && event.data.messenger === "discord") {
       postDiscordSelectionToBotsFrame();
     }
+    // The Bots page created, renamed or refreshed channels: reload the rail.
+    if (event.origin === window.location.origin && ["urage:discord-channels-changed", "urage:discord-refresh"].includes(event.data?.type)) {
+      void loadChannels().then(postDiscordSelectionToBotsFrame).catch(() => {});
+    }
   });
 
   // The Bots view is an embedded page; tell it which server and channel the
