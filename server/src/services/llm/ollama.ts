@@ -1299,9 +1299,16 @@ async function listProviderModels(provider: LlmProvider): Promise<string[]> {
   return [...new Set(names)].sort((left, right) => left.localeCompare(right));
 }
 
+// Embedding models (for example LM Studio's bundled nomic-embed-text) cannot
+// chat. Listing them let the automatic pick choose one, so every chat failed
+// with a 400 from the provider.
+export function isEmbeddingModelName(model: string): boolean {
+  return /(^|[\/_.:-])(text-)?embed(ding)?s?([\/_.:-]|$)|embedding|(^|\/)bge-/i.test(model);
+}
+
 async function listProviderModelsSafely(provider: LlmProvider): Promise<string[]> {
   try {
-    return await listProviderModels(provider);
+    return (await listProviderModels(provider)).filter(model => !isEmbeddingModelName(model));
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     console.warn(`[${getProviderLabel(provider)}] model listing unavailable: ${detail}`);

@@ -12,8 +12,17 @@ async function runDashboardAskStreamRequest(input) {
     signal
   });
   if (!response.ok) {
-    const detail = (await response.text()).trim();
-    throw new Error(detail || "Ask stream failed with status " + response.status + ".");
+    const raw = (await response.text()).trim();
+    let detail = raw;
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.error === "string" && parsed.error.trim()) {
+        detail = parsed.error.trim();
+      }
+    } catch {
+      // Plain-text error body.
+    }
+    throw new Error(detail || "The chat request failed (status " + response.status + ").");
   }
   if (!response.body) {
     throw new Error("Ask stream response body is unavailable.");

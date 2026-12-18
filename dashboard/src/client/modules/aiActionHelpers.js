@@ -3356,7 +3356,7 @@ function createDashboardAiActionHelpers(input) {
         return;
       }
       askSendQueue.push(queued);
-      input.setOutput("Rod request queued. It will run after the current task finishes.");
+      input.setOutput("LazyDev request queued. It will run after the current task finishes.");
       return;
     }
     if (!askRequestInFlight) {
@@ -3701,7 +3701,7 @@ function createDashboardAiActionHelpers(input) {
       if (assistantMessage && askStreamingSessionId && askStreamingAssistantMessageId) {
         const failedDurationMs = Math.max(0, failedAt - assistantMessage.createdAt);
         updateAskMessage(askStreamingSessionId, askStreamingAssistantMessageId, {
-          text: stopped ? "Rod request stopped." : "Rod request failed: " + detail,
+          text: stopped ? "LazyDev request stopped." : "LazyDev couldn't answer. " + detail,
           pending: false,
           error: !stopped,
           usedSkill: null,
@@ -3716,7 +3716,7 @@ function createDashboardAiActionHelpers(input) {
       }
       renderAskChatMessages();
       scrollAskFeedToBottom();
-      input.setOutput(stopped ? "Stopped LazyDev response." : "Rod request failed: " + detail);
+      input.setOutput(stopped ? "Stopped LazyDev response." : "LazyDev couldn't answer. " + detail);
     } finally {
       askStreamingSessionId = "";
       askStreamingAssistantMessageId = "";

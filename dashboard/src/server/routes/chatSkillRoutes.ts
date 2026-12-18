@@ -186,11 +186,42 @@ async function handlePostApiAsk(request: IncomingMessage, response: ServerRespon
   sendJson(response, 200, { response: answer, reasoning: "", usedSkill: context.usedSkill, clarification: optionalSuggestion });
 }
 
+// Provider errors arrive as "LM Studio request ... failed with status 400:
+// { "error": { "message": ... } }". Chat shows one plain sentence instead.
+export function describeChatFailure(detail: string): string {
+  const text = String(detail || "").trim();
+  if (!text) {
+    return "The chat model did not answer.";
+  }
+  const provider = /^(LM Studio|Ollama|llama\.cpp|Strata)\b/i.exec(text)?.[1] || "The model server";
+  if (/no models? loaded/i.test(text)) {
+    return `${provider} has no model loaded. Load a chat model there, or pick one in Settings > Local AI.`;
+  }
+  if (/ECONNREFUSED|fetch failed|connect ECONN|ENOTFOUND|socket hang up/i.test(text)) {
+    return `${provider} is not reachable. Start it in Settings > Local AI, then try again.`;
+  }
+  const nested = /"message"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(text)?.[1];
+  const reason = (nested ? nested.replace(/\\"/g, '"') : (text.split("\n")[0] || text)).trim();
+  return reason.length > 220 ? `${reason.slice(0, 217)}...` : reason;
+}
+
 async function handlePostApiAskStream(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
   const body = await parseJsonBody(request);
   const requestBody = body as Record<string, unknown>;
   const dashboardRequest = registerDashboardRequest({ requestId: requestBody.dashboardRequestId });
-  const context = await resolveChatRequestContext({ body: requestBody, dependencies });
+  let context: Awaited<ReturnType<typeof resolveChatRequestContext>>;
+  try {
+    context = await resolveChatRequestContext({ body: requestBody, dependencies });
+  } catch (error) {
+    dashboardRequest.finish();
+    if (isDashboardAbortError(error)) {
+      throw error;
+    }
+    const detail = error instanceof Error ? error.message : String(error);
+    console.warn(`[ask-stream] request setup failed: ${detail.split("\n")[0]}`);
+    sendJson(response, 502, { error: describeChatFailure(detail) });
+    return;
+  }
   if (!context.prompt && !context.requestedSkillId && context.images.length === 0 && context.modelUploads.length === 0 && context.fileUploads.length === 0) {
     dashboardRequest.finish();
     sendJson(response, 400, { error: "Prompt is required." });
@@ -338,7 +369,7 @@ async function handlePostApiAskStream(request: IncomingMessage, response: Server
     response.end();
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    writeEvent({ type: isDashboardAbortError(error) ? "stopped" : "error", message: isDashboardAbortError(error) ? "Ask request stopped." : (detail || "Ask stream failed.") });
+    writeEvent({ type: isDashboardAbortError(error) ? "stopped" : "error", message: isDashboardAbortError(error) ? "Ask request stopped." : describeChatFailure(detail) });
     response.end();
   } finally {
     dashboardRequest.finish();
