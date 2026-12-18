@@ -1152,8 +1152,8 @@ function createDashboardAiStudioLayoutHelpers(input) {
     }
     const separateImages = document.getElementById("image-identify-objects-toggle")?.checked === true;
     const label = input.state.imageStudioTab === "edit"
-      ? "Apply Edit"
-      : (separateImages ? "Generate separate Images" : "Generate Image");
+      ? "Apply edit"
+      : (separateImages ? "Generate separate images" : "Generate image");
     const labelNode = generateImageButton.querySelector("span:not(.button-icon)");
     if (labelNode) {
       labelNode.textContent = label;

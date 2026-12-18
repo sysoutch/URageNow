@@ -165,7 +165,7 @@ function createDashboardStudioPostTargets(input) {
     }
     if (selectedMessengerRow) selectedMessengerRow.classList.toggle("hidden", messenger !== "discord" && messenger !== "telegram");
     if (selectedMessengerButton) {
-      selectedMessengerButton.textContent = messenger === "telegram" ? "Use Selected Telegram Chat" : "Use Selected Discord Channel";
+      selectedMessengerButton.textContent = messenger === "telegram" ? "Use selected Telegram chat" : "Use selected Discord channel";
     }
     if (hintNode) {
       hintNode.textContent = messenger === "discord"

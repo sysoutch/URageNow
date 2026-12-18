@@ -6,34 +6,38 @@ body.view-tools-active .tools-workspace-card .workspace-tabs-new {
   max-width: 100%;
   gap: 2px !important;
   padding: 3px !important;
-  border: 1px solid color-mix(in srgb, var(--studio-panel-border, var(--line)) 82%, transparent);
-  border-radius: var(--dashboard-tabs-radius, 10px);
-  background: color-mix(in srgb, var(--studio-panel-bg-soft, var(--panel-alt)) 88%, black 12%);
+  border: 1px solid var(--rf-line, var(--line));
+  border-radius: 8px;
+  background: var(--rf-surface, var(--panel-alt));
 }
 
 body.view-tools-active .tools-workspace-card .workspace-tabs-new > .dashboard-tab {
-  min-width: 66px !important;
-  min-height: 30px !important;
-  padding: 0 9px !important;
+  min-width: 0 !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
   border: 0 !important;
-  border-radius: calc(var(--dashboard-tabs-radius, 10px) - 3px) !important;
+  border-radius: 6px !important;
   background: transparent !important;
-  color: var(--muted) !important;
-  font-size: 10px !important;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--rf-ink-2, var(--muted)) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
-body.view-tools-active .tools-workspace-card .workspace-tabs-new > .dashboard-tab:is(:hover, :focus-visible, .active) {
-  background: color-mix(in srgb, var(--studio-accent-1, var(--accent)) 20%, var(--studio-panel-bg, var(--panel))) !important;
-  box-shadow: inset 0 -2px 0 var(--studio-accent-1, var(--accent));
-  color: var(--ink) !important;
+body.view-tools-active .tools-workspace-card .workspace-tabs-new > .dashboard-tab:is(:hover, :focus-visible) {
+  color: var(--rf-ink, var(--ink)) !important;
+}
+
+body.view-tools-active .tools-workspace-card .workspace-tabs-new > .dashboard-tab.active {
+  background: var(--rf-surface-hover, var(--panel)) !important;
+  box-shadow: none;
+  color: var(--rf-ink, var(--ink)) !important;
 }
 
 @media (max-width: 560px) {
   body.view-tools-active .tools-workspace-card .workspace-tabs-new > .dashboard-tab {
-    min-width: 58px !important;
-    padding: 0 7px !important;
+    padding: 0 9px !important;
   }
 }
 

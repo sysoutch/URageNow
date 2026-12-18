@@ -314,18 +314,51 @@ $scope: "body.view-ai-active :is(#{$cards}).ai-detail-card.panel-card";
   color: var(--rf-ink) !important;
 }
 
-#{$scope} > .studio-card-header {
-  padding: 14px var(--rf-space-5) 12px !important;
+$plain: "body.view-ai-active :is(#ask-rod-card, #audio-studio-card, #music-studio-card).ai-detail-card.panel-card";
+
+// Audio, Music and Chat use a plain header; it matches the app bar row:
+// app icon tile, 16px title, actions on the right.
+#{$plain} > :is(.studio-card-header, .chat-header-topline) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--rf-space-4) !important;
+  min-height: 52px !important;
+  margin: 0 !important;
+  padding: 0 var(--rf-space-4) 0 var(--rf-space-5) !important;
   border-bottom: 1px solid var(--rf-line) !important;
 }
 
-#{$scope} > .studio-card-header h3 {
+#{$plain} > :is(.studio-card-header, .chat-header-topline) > :is(.panel-heading, .chat-header-copy) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+#{$scope} .studio-app-logo,
+#{$scope} > :is(.image-editor-appbar, .model3d-editor-appbar, .video-editor-appbar) :is(.image-app-logo, .video-app-logo, .model3d-app-logo) {
+  flex: 0 0 auto !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-primary) 16%, transparent) !important;
+  color: var(--rf-primary) !important;
+  font-size: 15px !important;
+  box-shadow: none !important;
+}
+
+#{$plain} > :is(.studio-card-header, .chat-header-topline) h3 {
   margin: 0 !important;
   color: var(--rf-ink) !important;
-  font-size: var(--rf-font-size-title) !important;
+  font-size: 16px !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
   letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
 }
 
 #{$scope} > .studio-card-header :is(p, .panel-subtitle, .hint) {
@@ -370,4 +403,16 @@ $scope: "body.view-ai-active :is(#{$cards}).ai-detail-card.panel-card";
 // Dock tabs (Recent / Favorites) stay on one line.
 #{$scope} :is([class*="dock-panel"], [class*="filmstrip-panel"]) .studio-tabs > button {
   white-space: nowrap !important;
+}
+
+// Status: the progress track shows only while a job runs (an empty grey bar
+// read as broken when idle).
+#{$scope} .studio-status:not(:has(.is-running)) .studio-status-progress {
+  display: none !important;
+}
+
+// Queue title lines up with the panel's content gutter.
+#{$scope} .studio-generation-queue-title {
+  padding: 0 4px !important;
+  margin: 0 !important;
 }

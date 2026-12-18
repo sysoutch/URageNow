@@ -44,7 +44,7 @@ vm.runInContext(`${source}\nthis.createFoldouts = createDashboardStudioSidebarFo
 const foldouts = context.createFoldouts({setupSplitPanes() {}});
 
 assert.equal(foldouts.getTitle("image-sidebar-panel", new TestElement({id: "image-sidebar-advanced-stack"})), "Image Tools");
-assert.equal(foldouts.getTitle("audio-sidebar-panel", new TestElement({classes: ["audio-preview-card"]})), "Latest Preview");
+assert.equal(foldouts.getTitle("audio-sidebar-panel", new TestElement({classes: ["audio-preview-card"]})), "Latest preview");
 
 const label = new TestElement();
 label.textContent = "Custom Controls";
@@ -60,8 +60,8 @@ assert.match(source, /data-sidebar-foldout-generated='true'/);
 assert.match(source, /sidebarFoldoutToggleBound/);
 assert.match(aiViewSource, /class="studio-side-foldout chat-sidebar-foldout"/);
 assert.equal((aiViewSource.match(/data-studio-inspector-panel="true"/g) || []).length, 6);
-assert.match(aiViewSource, /<summary><span>Personality \+ Memory<\/span><small>SOUL\.md and USER\.md<\/small><\/summary>/);
-assert.match(aiViewSource, /<summary><span>Recent Generated Media<\/span><small>Outputs<\/small><\/summary>/);
+assert.match(aiViewSource, /<summary><span>Personality \+ memory<\/span><small>SOUL\.md and USER\.md<\/small><\/summary>/);
+assert.match(aiViewSource, /<summary><span>Recent generated media<\/span><small>Outputs<\/small><\/summary>/);
 assert.doesNotMatch(aiViewSource, /class="resources-foldout-body ask-personality-body"/);
 
 assert.match(sidebarStyles, /#ask-rod-sidebar-panel\[data-studio-sidebar-relocated="true"\]\s*\{[\s\S]*?display:\s*flex\s*!important;[\s\S]*?overflow-y:\s*auto\s*!important;/);

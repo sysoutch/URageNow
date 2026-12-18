@@ -1974,7 +1974,7 @@
   .model3d-bottom-dock {
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 34%);
+    grid-template-columns: minmax(0, 3fr) minmax(180px, 2fr);
     gap: 10px;
   }
 

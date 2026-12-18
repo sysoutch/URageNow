@@ -160,7 +160,7 @@ function renderImageList(containerId, images, emptyText, removeImage) {
   clearChildren(container);
   if (images.length === 0) {
     const empty = document.createElement("div");
-    empty.className = "item";
+    empty.className = "item is-empty";
     empty.textContent = emptyText;
     container.appendChild(empty);
     return;

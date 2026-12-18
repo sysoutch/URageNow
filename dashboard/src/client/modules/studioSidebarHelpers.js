@@ -467,7 +467,7 @@ function createDashboardStudioSidebarHelpers(input) {
               : target === "video"
                 ? "Video Studio"
                 : "Studio";
-    const buttonLabel = collapsed ? "Show Sidebar" : "Hide Sidebar";
+    const buttonLabel = collapsed ? "Show sidebar" : "Hide sidebar";
     const buttonTitle = (collapsed ? "Show" : "Hide") + " " + targetLabel + " right sidebar";
     document.querySelectorAll("[data-workflow-sidebar-toggle=\"" + target + "\"]").forEach(button => {
       button.classList.toggle("is-collapsed", collapsed);

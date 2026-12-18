@@ -167,9 +167,9 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-image-
   background: transparent !important;
   box-shadow: none !important;
   color: color-mix(in srgb, var(--muted) 74%, white 26%) !important;
-  font-size: 11px !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-source-field {
@@ -427,11 +427,11 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-previe
   min-width: max-content !important;
   margin: 0 !important;
   color: color-mix(in srgb, var(--editor-muted) 74%, var(--editor-accent) 26%) !important;
-  font-size: 9px !important;
+  font-size: 12px !important;
   font-weight: 900 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0 !important;
   line-height: 1 !important;
-  text-transform: uppercase !important;
+  text-transform: none !important;
   white-space: nowrap !important;
 }
 
@@ -509,11 +509,11 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-visibl
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-visible-viewer-slider label {
   margin: 0 !important;
   color: var(--model3d-overlay-muted) !important;
-  font-size: 9px !important;
+  font-size: 12px !important;
   font-weight: 900 !important;
   line-height: 1.1 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-visible-viewer-options .mini-button {
@@ -623,10 +623,10 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-bottom
   background: transparent !important;
   color: color-mix(in srgb, var(--editor-text) 72%, var(--editor-muted) 28%) !important;
   box-shadow: none !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 900 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-bottom-dock .studio-subtabs :is(button, .ghost):is(:hover, .active, .is-active, [aria-selected="true"], [aria-pressed="true"]) {

@@ -89,18 +89,18 @@ function createDashboardShellLayoutHelpers(input) {
   function enhanceShellChrome() {
     const settingsButton = document.getElementById("open-guild-settings-button");
     if (settingsButton) {
-      settingsButton.innerHTML = "<span class='icon-only' aria-hidden='true'>&#9881;</span>";
+      settingsButton.innerHTML = "<span class='icon-only' aria-hidden='true'><i class='bi bi-gear'></i></span>";
     }
     const refreshButton = document.getElementById("refresh-workspace");
     if (refreshButton) {
-      refreshButton.innerHTML = "<span class='icon-only' aria-hidden='true'>&#10227;</span>";
+      refreshButton.innerHTML = "<span class='icon-only' aria-hidden='true'><i class='bi bi-arrow-clockwise'></i></span>";
     }
     const tabConfig = [
-      ["messaging", "&#9993;", "Messaging"],
-      ["automation", "&#9201;", "Automation"],
-      ["guild", "&#9881;", "Guild"],
-      ["moderation", "&#128737;", "Moderation"],
-      ["activity", "&#128203;", "Activity"]
+      ["messaging", "<i class='bi bi-chat-left-text'></i>", "Messaging"],
+      ["automation", "<i class='bi bi-stopwatch'></i>", "Automation"],
+      ["guild", "<i class='bi bi-gear'></i>", "Guild"],
+      ["moderation", "<i class='bi bi-shield-check'></i>", "Moderation"],
+      ["activity", "<i class='bi bi-clipboard-data'></i>", "Activity"]
     ];
     for (const [view, icon, label] of tabConfig) {
       const tab = document.querySelector(".tab-link[data-view='" + view + "']");

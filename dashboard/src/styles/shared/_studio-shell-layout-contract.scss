@@ -80,23 +80,24 @@ body.view-dashboard-active .rail-resource-sections[data-resource-rail-group="bot
 }
 
 // The focused-workflow layer loads before this final shell contract. Keep
-// Chat's local three-column workspace intact at compact desktop widths.
+// Chat's local three-column workspace intact at compact desktop widths. The
+// conversation list stays readable (titles, not cut-off squares).
 @media (min-width: 981px) and (max-width: 1520px) {
   body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-rod-workspace {
-    grid-template-columns: 48px minmax(0, 1fr) minmax(280px, 320px) !important;
+    grid-template-columns: 152px minmax(0, 1fr) minmax(280px, 320px) !important;
     grid-template-rows: minmax(0, 1fr) !important;
   }
 
   body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-rod-workspace.workflow-side-collapsed {
-    grid-template-columns: 48px minmax(0, 1fr) !important;
+    grid-template-columns: 152px minmax(0, 1fr) !important;
   }
 
   body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-chat-tabs {
     display: grid !important;
     grid-column: 1 !important;
     grid-row: 1 !important;
-    width: 48px !important;
-    min-width: 48px !important;
+    width: 152px !important;
+    min-width: 152px !important;
   }
 
   body.view-ai-active.studio-workflow-focused #ask-rod-card .ask-rod-main {

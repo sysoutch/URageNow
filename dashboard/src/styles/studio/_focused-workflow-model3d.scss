@@ -253,10 +253,10 @@ body.view-ai-active.studio-workflow-focused #model3d-tool-picker-menu .studio-to
   border: 1px solid color-mix(in srgb, var(--editor-border) 76%, transparent) !important;
   background: color-mix(in srgb, var(--editor-panel-bg) 72%, black 28%) !important;
   color: var(--editor-text) !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 820 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 body.view-ai-active.studio-workflow-focused #model3d-tool-picker-menu :is(.studio-tool-picker-select, .studio-tool-picker-pin) {

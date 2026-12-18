@@ -16,7 +16,7 @@ assert.match(page, /data-suite-main-nav="scripts"/);
 assert.match(page, /global-scripts-panel/);
 assert.match(page, /data-blender-script-catalog-list/);
 assert.match(page, /global-scripts-panel[\s\S]*resource-hub-section active/);
-assert.match(page, /Local Starter Collections/);
+assert.match(page, /Local starter collections/);
 assert.match(page, /maya-scripts/);
 assert.match(page, /3dsmax-scripts/);
 assert.match(page, /houdini-scripts/);

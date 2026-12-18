@@ -28,7 +28,7 @@ const defaultChatSoulPersonalities: ChatSoulPersonality[] = [
 ];
 
 const defaultChatReplyStyles: ChatReplyStyle[] = [
-  { id: "empty", label: "<empty>", prompt: "" },
+  { id: "empty", label: "Default", prompt: "" },
   { id: "markdown", label: "Always Markdown", prompt: "Format the entire reply as GitHub-Flavored Markdown. Use headings, lists, tables, links, and fenced code blocks when they improve clarity." },
   { id: "plain-text", label: "Plain Text Only", prompt: "Return plain text only. Do not use Markdown, HTML, XML, or code fences." },
   { id: "json", label: "JSON Only", prompt: "Return exactly one valid JSON value with no surrounding commentary and no Markdown code fence." },
@@ -77,7 +77,9 @@ function mergePromptOptions<T extends ChatSoulPersonality | ChatReplyStyle>(defa
 export function normalizeChatSoulSettings(value: unknown): ChatSoulSettings {
   const record = value && typeof value === "object" ? value as Record<string, unknown> : {};
   const personalities = mergePromptOptions(defaultChatSoulPersonalities, record.personalities);
-  const replyStyles = mergePromptOptions(defaultChatReplyStyles, record.replyStyles);
+  // Older saves named the built-in style "<empty>"; it is shown as "Default" now.
+  const replyStyles = mergePromptOptions(defaultChatReplyStyles, record.replyStyles)
+    .map(entry => entry.id === "empty" && entry.label === "<empty>" ? {...entry, label: "Default"} : entry);
   const requestedPersonalityId = normalizeSoulId(record.activePersonalityId) || "normal";
   const requestedReplyStyleId = normalizeSoulId(record.activeReplyStyleId) || "empty";
   return {
@@ -109,7 +111,7 @@ export function renderChatSoulMarkdown(settings: ChatSoulSettings): string {
     "LazyDev personality and reply-style settings. Edit through the dashboard or adjust the JSON block directly.",
     "",
     `Active Personality: ${activePersonality?.label || "Normal"}`,
-    `Active Reply Style: ${activeReplyStyle?.label || "<empty>"}`,
+    `Active Reply Style: ${activeReplyStyle?.label || "Default"}`,
     "",
     "```json",
     JSON.stringify(settings, null, 2),

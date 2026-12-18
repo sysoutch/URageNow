@@ -316,7 +316,7 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
           <span class="rail-bottom-label">Console</span>
         </button>
         <button class="nav-link rail-settings-button" id="rail-settings-button" type="button" title="Settings" aria-label="Open Settings">
-          <span aria-hidden="true">&#9881;</span>
+          <span aria-hidden="true"><i class="bi bi-gear"></i></span>
           <span class="rail-bottom-label">Settings</span>
         </button>
       </div>
@@ -538,14 +538,14 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
           </div>
           <div class="content-header-view-row">
             <div class="dashboard-tabs">
-              <button class="nav-link tab-link" data-view="dashboard" title="Dashboard">&#127968; Dashboard</button>
-              <button class="nav-link tab-link" data-view="messaging" title="Messages">&#128172; Messages</button>
-              <button class="nav-link tab-link" data-ai-scroll-target="ask-rod-card" title="Chat">&#9993; Chat</button>
-              <button class="nav-link tab-link" data-view="automation" title="Automation">&#9201; Automation</button>
-              <button class="nav-link tab-link" data-view="guild" data-discord-only="true" title="Guild">&#9881; Guild</button>
-              <button class="nav-link tab-link" data-view="moderation" data-discord-only="true" title="Moderation">&#128737; Moderation</button>
-              <button class="nav-link tab-link" data-view="games" data-discord-only="true" title="Games">&#127918; Games</button>
-              <button class="nav-link tab-link" data-view="activity" title="Activity">&#128203; Activity</button>
+              <button class="nav-link tab-link" data-view="dashboard" title="Dashboard"><i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard</button>
+              <button class="nav-link tab-link" data-view="messaging" title="Messages"><i class="bi bi-chat-left-text" aria-hidden="true"></i> Messages</button>
+              <button class="nav-link tab-link" data-ai-scroll-target="ask-rod-card" title="Chat"><i class="bi bi-chat-dots" aria-hidden="true"></i> Chat</button>
+              <button class="nav-link tab-link" data-view="automation" title="Automation"><i class="bi bi-stopwatch" aria-hidden="true"></i> Automation</button>
+              <button class="nav-link tab-link" data-view="guild" data-discord-only="true" title="Guild"><i class="bi bi-gear" aria-hidden="true"></i> Guild</button>
+              <button class="nav-link tab-link" data-view="moderation" data-discord-only="true" title="Moderation"><i class="bi bi-shield-check" aria-hidden="true"></i> Moderation</button>
+              <button class="nav-link tab-link" data-view="games" data-discord-only="true" title="Games"><i class="bi bi-controller" aria-hidden="true"></i> Games</button>
+              <button class="nav-link tab-link" data-view="activity" title="Activity"><i class="bi bi-clipboard-data" aria-hidden="true"></i> Activity</button>
             </div>
           </div>
         </div>

@@ -21,10 +21,10 @@ $vid-primary-height: 40px;
   display: block !important;
   margin: 12px 0 6px !important;
   color: var(--muted, var(--ink)) !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 #{$vid-form} label .label-soft,
@@ -143,13 +143,19 @@ $vid-primary-height: 40px;
 
 // ---------------------------------------------------------------- primary action
 
+// The form scrolls with no bottom padding, so the sticky Generate row sits
+// on the real bottom edge and nothing scrolls into view below it.
+#{$vid-form} { padding-bottom: 0 !important; }
+
 #{$vid-form} > .studio-component-toolbar {
   position: sticky !important;
   bottom: 0 !important;
   z-index: 5 !important;
   margin-top: 10px !important;
   padding: 10px 0 12px !important;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--panel, #1a1a1a) 94%, black 6%) 30%) !important;
+  border-top: 1px solid var(--rf-line, var(--line)) !important;
+  // Solid, so presets scrolling underneath never show through the button row.
+  background: var(--editor-bg, var(--rf-surface, var(--panel))) !important;
 }
 
 #{$vid-form} #generate-video-button {

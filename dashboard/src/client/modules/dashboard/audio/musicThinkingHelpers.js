@@ -28,7 +28,7 @@ function createDashboardMusicThinkingHelpers(input) {
       event.preventDefault();
       const tagsNode = document.getElementById("musicgen-tags");
       const existingTags = String(tagsNode?.value || "").trim();
-      setButtonState("musicgen-think-tags-button", true, "Let LLM Think About Music Tags");
+      setButtonState("musicgen-think-tags-button", true, "Let LLM think about music tags");
       setMusicGenerationStatus("Asking LazyDev to expand music tags...");
       try {
         const response = await request("/api/music-think", { kind: "tags", existing: existingTags });
@@ -46,14 +46,14 @@ function createDashboardMusicThinkingHelpers(input) {
         setMusicGenerationStatus("Music tag suggestion failed.");
         setOutput("Failed to expand music tags: " + detail);
       } finally {
-        setButtonState("musicgen-think-tags-button", false, "Let LLM Think About Music Tags");
+        setButtonState("musicgen-think-tags-button", false, "Let LLM think about music tags");
       }
     });
     document.getElementById("musicgen-think-lyrics-button")?.addEventListener("click", async event => {
       event.preventDefault();
       const lyricsNode = document.getElementById("musicgen-lyrics");
       const existingLyrics = String(lyricsNode?.value || "").trim();
-      setButtonState("musicgen-think-lyrics-button", true, "Let LLM Think About Lyrics");
+      setButtonState("musicgen-think-lyrics-button", true, "Let LLM think about lyrics");
       setMusicGenerationStatus("Asking LazyDev to develop lyrics...");
       try {
         const response = await request("/api/music-think", { kind: "lyrics", existing: existingLyrics });
@@ -71,7 +71,7 @@ function createDashboardMusicThinkingHelpers(input) {
         setMusicGenerationStatus("Lyrics draft failed.");
         setOutput("Failed to develop lyrics: " + detail);
       } finally {
-        setButtonState("musicgen-think-lyrics-button", false, "Let LLM Think About Lyrics");
+        setButtonState("musicgen-think-lyrics-button", false, "Let LLM think about lyrics");
       }
     });
   }

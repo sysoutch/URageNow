@@ -223,7 +223,6 @@ function renderSuiteStarterCollectionCard(collection: SuiteStarterCollection): s
                 <article class="resource-hub-card asset-resource-card" data-suite-starter-collection="${escapeHtml(collection.suite)}">
                   <div class="resource-hub-card-icon" aria-hidden="true">${renderBootstrapIcon("code-slash")}</div>
                   <div class="resource-hub-card-copy">
-                    <span class="panel-kicker">Starter Collection</span>
                     <h4>${escapeHtml(collection.displayName)}</h4>
                     <p>${escapeHtml(collection.scripts.map(script => script.title).join(", ") || "No starter scripts.")}</p>
                     <code title="${escapeHtml(collection.absolutePath)}">${escapeHtml(collection.relativePath)}</code>
@@ -232,13 +231,14 @@ function renderSuiteStarterCollectionCard(collection: SuiteStarterCollection): s
                 </article>`;
 }
 
-function renderResourceHubHomeTile(input: { title: string; description: string; iconKey: "download" | "sparkle" | "folder" | "wand" | "box" | "refresh" | "expand"; actionLabel: string; actionAttribute: string; actionValue: string; }): string {
+function renderResourceHubHomeTile(input: { title: string; countKey?: string; description: string; iconKey: "download" | "sparkle" | "folder" | "wand" | "box" | "refresh" | "expand"; actionLabel: string; actionAttribute: string; actionValue: string; }): string {
   return `
               <article class="resource-hub-home-tile">
                 <div class="resource-hub-home-tile-icon" aria-hidden="true">${renderButtonIcon(input.iconKey)}</div>
                 <div class="resource-hub-home-tile-copy">
                   <h4>${escapeHtml(input.title)}</h4>
                   <p>${escapeHtml(input.description)}</p>
+                  ${input.countKey ? `<small><strong data-remote-asset-count="${escapeHtml(input.countKey)}">0</strong> packages</small>` : ""}
                 </div>
                 <button class="secondary resource-hub-home-tile-action" ${escapeHtml(input.actionAttribute)}="${escapeHtml(input.actionValue)}" type="button">${renderButtonIcon("expand")}<span>${escapeHtml(input.actionLabel)}</span></button>
               </article>`;
@@ -249,14 +249,12 @@ function renderBlenderAddonsHome(entries: ResourceHubEntry[]): string {
             <section class="resource-manager-panel resource-hub-section active resource-hub-home-panel" data-blender-section-panel="home" data-blender-addon-section-panel="home" id="blender-home-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">Home</span>
                   <h4>3D Suites Home</h4>
                 </div>
                 <span class="resource-manager-status">Start here to install, inspect, and manage addons.</span>
               </div>
               <div class="resource-hub-home-hero">
                 <div class="resource-hub-home-copy">
-                  <span class="panel-kicker">Blender</span>
                   <h3>Addon Manager Home</h3>
                   <p>Jump into GitHub installs, curated recommendations, local sources, or installed addons without hunting through the whole sidebar.</p>
                   <div class="resource-hub-home-stats">
@@ -291,39 +289,17 @@ function renderAssetsHome(): string {
             <section class="resource-manager-panel resource-hub-section active resource-hub-home-panel" data-asset-platform-panel="home" data-asset-platform-tab="home" id="asset-home-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">Home</span>
-                  <h4>Assets Home</h4>
+                  <h4>Choose an engine</h4>
+                  <p class="hint">Browse URage packages and import GitHub repositories per engine.</p>
                 </div>
-                <span class="resource-manager-status">Start here to browse Unity, Godot, and Unreal sources.</span>
               </div>
-              <div class="resource-hub-home-hero">
-                <div class="resource-hub-home-copy">
-                  <span class="panel-kicker">Game Engines</span>
-                  <h3>Assets Workspace Home</h3>
-                  <p>Keep the engine-specific sources close at hand. Use the home view to jump to Unity, Godot, or Unreal without opening every platform stack first.</p>
-                  <div class="resource-hub-home-stats">
-                    <article class="resource-hub-home-stat">
-                      <strong data-remote-asset-count="unity">0</strong>
-                      <span>Unity sources</span>
-                    </article>
-                    <article class="resource-hub-home-stat">
-                      <strong data-remote-asset-count="godot">0</strong>
-                      <span>Godot sources</span>
-                    </article>
-                    <article class="resource-hub-home-stat">
-                      <strong data-remote-asset-count="unreal">0</strong>
-                      <span>Unreal sources</span>
-                    </article>
-                  </div>
-                </div>
-                <div class="resource-hub-home-grid">
+              <div class="resource-hub-home-grid">
 ${[
-  { title: "Unity", description: "Browse URage Unity packages and repository sources.", iconKey: "box" as const, actionLabel: "Open Unity", actionAttribute: "data-asset-platform", actionValue: "unity" },
-  { title: "Godot", description: "Open the Godot mirror and its curated sources.", iconKey: "box" as const, actionLabel: "Open Godot", actionAttribute: "data-asset-platform", actionValue: "godot" },
-  { title: "Unreal", description: "Inspect Unreal plugin sources and local package folders.", iconKey: "box" as const, actionLabel: "Open Unreal", actionAttribute: "data-asset-platform", actionValue: "unreal" }
+  { title: "Unity", countKey: "unity", description: "URage Unity packages and repository imports.", iconKey: "box" as const, actionLabel: "Open", actionAttribute: "data-asset-platform", actionValue: "unity" },
+  { title: "Godot", countKey: "godot", description: "URage Godot packages and repository imports.", iconKey: "box" as const, actionLabel: "Open", actionAttribute: "data-asset-platform", actionValue: "godot" },
+  { title: "Unreal", countKey: "unreal", description: "URage Unreal plugins and repository imports.", iconKey: "box" as const, actionLabel: "Open", actionAttribute: "data-asset-platform", actionValue: "unreal" }
 ].map(tile => renderResourceHubHomeTile(tile)).join("\n")}
                 </div>
-              </div>
             </section>`;
 }
 
@@ -332,11 +308,9 @@ function renderBlenderAddonCard(entry: ResourceHubEntry): string {
               <article class="resource-hub-card blender-addon-card" id="resource-hub-card-${escapeHtml(entry.id)}" data-resource-hub-card="${escapeHtml(entry.id)}">
                 <div class="resource-hub-card-icon" aria-hidden="true">${renderButtonIcon("wand")}</div>
                 <div class="resource-hub-card-copy">
-                  <span class="panel-kicker">${escapeHtml(entry.kind)}</span>
                   <h4>${escapeHtml(entry.title)}</h4>
-                  <p>${escapeHtml(entry.description)}</p>
                   <code title="${escapeHtml(entry.absolutePath)}">${escapeHtml(entry.relativePath)}</code>
-                  <small>${entry.fileCount} files Â· ${entry.directoryCount} folders</small>
+                  <small>${escapeHtml(entry.kind.replace(/^Blender /, ""))} · ${entry.fileCount} ${entry.fileCount === 1 ? "file" : "files"} · ${entry.directoryCount} ${entry.directoryCount === 1 ? "folder" : "folders"}</small>
                 </div>
                 <button class="secondary resource-hub-card-action" data-blender-install-local="${escapeHtml(entry.absolutePath)}" type="button">${renderButtonIcon("download")}<span>Install</span></button>
               </article>`;
@@ -362,34 +336,32 @@ function renderAssetImportPanel(engine: Exclude<ResourceKind, "blender">): strin
             <section class="resource-manager-panel resource-hub-section" data-asset-platform-panel="${engine}" data-asset-platform-tab="${engine}" id="asset-${engine}-import-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">GitHub</span>
-                  <h4>Import ${engineLabel} Repository</h4>
+                  <h4>Import a ${engineLabel} repository</h4>
                 </div>
               </div>
               <div class="tool-import-form">
                 <div class="field">
-                  <label for="asset-github-repo-input-${engine}">GitHub Repository</label>
+                  <label for="asset-github-repo-input-${engine}">GitHub repository</label>
                   <input id="asset-github-repo-input-${engine}" data-asset-github-repo-input="${engine}" placeholder="owner/repo or https://github.com/owner/repo">
                 </div>
                 <div class="tool-import-actions">
-                  <button data-asset-github-import-button="${engine}" type="button">${renderButtonIcon("download")}<span>Clone Repo</span></button>
-                  <button class="secondary" data-asset-github-release-button="${engine}" type="button">${renderButtonIcon("download")}<span>Download Release</span></button>
+                  <button data-asset-github-import-button="${engine}" type="button">${renderButtonIcon("download")}<span>Clone repository</span></button>
+                  <button class="secondary" data-asset-github-release-button="${engine}" type="button">${renderButtonIcon("download")}<span>Download release</span></button>
                 </div>
               </div>
               <div class="tool-release-select-row hidden" data-asset-release-select-row="${engine}">
                 <div class="field">
-                  <label for="asset-github-release-asset-select-${engine}">Latest Release Asset</label>
+                  <label for="asset-github-release-asset-select-${engine}">Latest release asset</label>
                   <select id="asset-github-release-asset-select-${engine}" data-asset-github-release-asset-select="${engine}"></select>
                 </div>
-                <button class="secondary" data-asset-github-release-download-selected-button="${engine}" type="button">${renderButtonIcon("download")}<span>Download Selected Asset</span></button>
+                <button class="secondary" data-asset-github-release-download-selected-button="${engine}" type="button">${renderButtonIcon("download")}<span>Download selected asset</span></button>
               </div>
               <div class="hint" data-asset-github-import-status="${engine}">Clone a GitHub repo or download the latest release into the ${engineLabel} asset workspace.</div>
             </section>
             <section class="resource-manager-panel resource-hub-section" data-asset-platform-panel="${engine}" data-asset-platform-tab="${engine}" id="asset-${engine}-imported-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">Imported</span>
-                  <h4>${engineLabel} GitHub Imports</h4>
+                  <h4>Imported from GitHub</h4>
                 </div>
               </div>
               <div class="desktop-tool-card-grid" data-imported-asset-list="${engine}"></div>
@@ -402,10 +374,9 @@ function renderRemoteAssetCatalogPanel(engine: Exclude<ResourceKind, "blender">)
             <section class="resource-manager-panel resource-hub-section" data-asset-platform-panel="${engine}" data-asset-platform-tab="${engine}" id="asset-${engine}-catalog-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">Cached GitHub Catalog</span>
-                  <h4>${engineLabel} Packages</h4>
+                  <h4>${engineLabel} packages</h4>
                 </div>
-                <button class="secondary" data-remote-asset-refetch type="button">${renderButtonIcon("refresh")}<span>Refetch</span></button>
+                <button class="secondary" data-remote-asset-refetch type="button">${renderButtonIcon("refresh")}<span>Refresh</span></button>
               </div>
               <div class="hint" data-remote-asset-catalog-status="${engine}">Loading ${engineLabel} packages from sysoutch/URage-Assets...</div>
               <div class="resource-hub-grid asset-platform-grid" data-remote-asset-catalog-list="${engine}">
@@ -421,8 +392,7 @@ function renderGameEngineProjects(): string {
             <section class="resource-manager-panel resource-hub-section${engine === "unity" ? " active" : ""}" data-asset-platform-panel="${engine}" data-asset-platform-tab="${engine}">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">${escapeHtml(engine)}</span>
-                  <h4>${escapeHtml(toTitleCase(engine))} Projects</h4>
+                  <h4>${escapeHtml(toTitleCase(engine))} projects</h4>
                 </div>
                 <span class="resource-manager-status" data-game-engine-project-count="${engine}">Loading projects...</span>
               </div>
@@ -449,8 +419,8 @@ function render3DSuiteDownloadButton(suite: typeof THREE_D_SUITE_INFO[0]): strin
     // Houdini: show both try and buy buttons
     return `
                 <div class="resource-hub-download-actions">
-                  <a class="primary resource-hub-card-action" href="${escapeHtml(suite.tryUrl)}" target="_blank" rel="noopener">${renderButtonIcon("download")}<span>Try / Free Download</span></a>
-                  <a class="secondary resource-hub-card-action" href="${escapeHtml(suite.buyUrl)}" target="_blank" rel="noopener">${renderButtonIcon("expand")}<span>Buy License</span></a>
+                  <a class="primary resource-hub-card-action" href="${escapeHtml(suite.tryUrl)}" target="_blank" rel="noopener">${renderButtonIcon("download")}<span>Free download</span></a>
+                  <a class="secondary resource-hub-card-action" href="${escapeHtml(suite.buyUrl)}" target="_blank" rel="noopener">${renderButtonIcon("expand")}<span>Buy license</span></a>
                 </div>`;
   }
   
@@ -477,22 +447,8 @@ function render3DSuiteHome(): string {
             <section class="resource-manager-panel resource-hub-section active resource-hub-home-panel" data-3d-suite-section="home" id="3d-suites-home-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">Home</span>
-                  <h4>3D Suites Home</h4>
-                </div>
-                <span class="resource-manager-status">Select a 3D suite to get started.</span>
-              </div>
-              <div class="resource-hub-home-hero">
-                <div class="resource-hub-home-copy">
-                  <span class="panel-kicker">3D Suites</span>
-                  <h3>Choose Your 3D Suite</h3>
-                  <p>Manage applications, addons, scripts, and projects from one focused workspace.</p>
-                  <div class="resource-hub-home-stats resource-hub-suite-stats">
-                    <article class="resource-hub-home-stat"><strong>4</strong><span>supported suites</span></article>
-                    <article class="resource-hub-home-stat"><strong>Projects</strong><span>open a suite to browse</span></article>
-                    <article class="resource-hub-home-stat"><strong>Addons</strong><span>managed in one workspace</span></article>
-                    <article class="resource-hub-home-stat"><strong>Scripts</strong><span>curated automation</span></article>
-                  </div>
+                  <h4>Choose a suite</h4>
+                  <p class="hint">Open a suite to browse its projects, addons and scripts.</p>
                 </div>
               </div>
               <div class="resource-hub-grid resource-hub-suite-grid">
@@ -512,8 +468,7 @@ function render3DSuiteView(suiteKey: string): string {
             <section class="resource-manager-panel resource-hub-section hidden" data-3d-suite-section="${escapeHtml(suiteKey)}" id="3d-suites-${escapeHtml(suiteKey)}-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">${escapeHtml(suite.label)}</span>
-                  <h4>${escapeHtml(suite.label)} Projects</h4>
+                  <h4>${escapeHtml(suite.label)} projects</h4>
                 </div>
                 <span class="resource-manager-status" id="${suiteKey}-project-status">Ready to browse ${escapeHtml(suite.label)} projects.</span>
               </div>
@@ -553,8 +508,7 @@ ${render3DSuiteHome()}
 <section class="resource-manager-panel resource-hub-section hidden" data-3d-suite-section="blender" id="3d-suites-blender-panel">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">${escapeHtml("Blender")}</span>
-                    <h4>${escapeHtml("Blender")} Projects</h4>
+                    <h4>Blender projects</h4>
                   </div>
                   <span class="resource-manager-status" id="blender-project-status">Ready to browse ${escapeHtml("Blender")} projects.</span>
                 </div>
@@ -570,11 +524,8 @@ ${otherSuiteSections}
 <!-- Global Addons Panel (always visible when Addons tab is selected) -->
 <div class="resource-hub-content-wrap global-addons-panel hidden" data-dashboard-layout-panel="3d-suites-addons">
 ${renderDashboardLayoutSwitcher("3d-suites-addons")}
-            <section class="resource-hub-command-center resource-hub-3d-command-center" aria-labelledby="three-d-command-center-title">
-              <header><div><span class="panel-kicker">3D Suites</span><h3 id="three-d-command-center-title">Create across your suites</h3><p>Choose a suite, manage its executable, then work with addons and automation.</p></div></header>
-              <div class="resource-hub-command-metrics"><article><div class="resource-hub-command-icon">${renderButtonIcon("cube")}</div><span>Supported suites</span><strong>4</strong><small>Blender, 3ds Max, Houdini, Cinema 4D</small></article><article><div class="resource-hub-command-icon">${renderButtonIcon("wand")}</div><span>Workspace</span><strong>Addons</strong><small>Install, inspect, and update</small></article><article><div class="resource-hub-command-icon">${renderButtonIcon("sparkle")}</div><span>Automation</span><strong>Scripts</strong><small>Curated runnable tools</small></article><article><div class="resource-hub-command-icon">${renderButtonIcon("folder")}</div><span>Projects</span><strong>Browse</strong><small>Switch to project workspace</small></article></div>
-              <div class="resource-hub-suite-quick-grid"><button type="button" data-3d-suite="blender">${renderBlenderIconSvg()}<span>Blender</span><small>Addons and scripts</small></button><button type="button" data-3d-suite="3ds-max">${renderButtonIcon("cube")}<span>3ds Max</span><small>Projects and setup</small></button><button type="button" data-3d-suite="houdini">${renderButtonIcon("sparkle")}<span>Houdini</span><small>Projects and setup</small></button><button type="button" data-3d-suite="cinema-4d">${renderButtonIcon("cube")}<span>Cinema 4D</span><small>Projects and setup</small></button></div>
-            </section><!-- The selected suite owns its executable choice; Blender reuses it for addon actions. -->
+            <header class="resource-hub-page-head"><div><h3 id="three-d-command-center-title">Addons</h3><p>Pick a suite and the installation to manage, then install addons from GitHub, recommendations or your own folders.</p></div></header>
+            <div class="resource-hub-suite-quick-grid" role="group" aria-label="Suite"><button type="button" class="active" data-3d-suite="blender">${renderBlenderIconSvg()}<span>Blender</span><small>Addons and scripts</small></button><button type="button" data-3d-suite="3ds-max">${renderButtonIcon("cube")}<span>3ds Max</span><small>Projects and setup</small></button><button type="button" data-3d-suite="houdini">${renderButtonIcon("sparkle")}<span>Houdini</span><small>Projects and setup</small></button><button type="button" data-3d-suite="cinema-4d">${renderButtonIcon("cube")}<span>Cinema 4D</span><small>Projects and setup</small></button></div><!-- The selected suite owns its executable choice; Blender reuses it for addon actions. -->
             <section class="resource-manager-toolbar" id="blender-toolbar">
               <label class="resource-manager-field">
                 <span id="suite-executable-label">Blender executable</span>
@@ -587,7 +538,6 @@ ${renderDashboardLayoutSwitcher("3d-suites-addons")}
             <section class="resource-manager-panel resource-hub-section hidden" id="non-blender-addon-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker" id="non-blender-addon-kicker">3D Suite</span>
                   <h4 id="non-blender-addon-title">Addon management is coming soon</h4>
                 </div>
               </div>
@@ -599,27 +549,25 @@ ${renderDashboardLayoutSwitcher("3d-suites-addons")}
               <div class="workspace-tabs blender-subtabs" role="tablist" aria-label="Blender addon sections">
                 <button class="dashboard-tab active" data-blender-nav="online" type="button" role="tab" aria-selected="true">${renderButtonIcon("download")}<span>Online</span></button>
                 <button class="dashboard-tab" data-blender-nav="recommended" type="button" role="tab" aria-selected="false">${renderButtonIcon("sparkle")}<span>Recommended</span></button>
-                <button class="dashboard-tab" data-blender-nav="local-sources" type="button" role="tab" aria-selected="false">${renderButtonIcon("folder")}<span>Local Sources</span></button>
+                <button class="dashboard-tab" data-blender-nav="local-sources" type="button" role="tab" aria-selected="false">${renderButtonIcon("folder")}<span>Local sources</span></button>
                 <button class="dashboard-tab" data-blender-nav="local" type="button" role="tab" aria-selected="false">${renderButtonIcon("wand")}<span>Installed</span></button>
 </div>
               <section class="resource-manager-panel resource-hub-section blender-sub-panel active" data-blender-addon-section="online" id="blender-online-panel">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Download</span>
-                    <h4>Install From GitHub</h4>
+                    <h4>Install from GitHub</h4>
                   </div>
                 </div>
                 <div class="resource-manager-inline-form">
                   <input id="blender-github-addon-url" type="url" placeholder="https://github.com/user/blender-addon">
                   <label class="compact-toggle"><input id="blender-github-addon-enable" type="checkbox" checked><span>Enable after install</span></label>
-                  <button class="secondary" id="blender-install-github-addon-button" type="button">${renderButtonIcon("download")}<span>Download + Install</span></button>
+                  <button class="secondary" id="blender-install-github-addon-button" type="button">${renderButtonIcon("download")}<span>Download and install</span></button>
                 </div>
               </section>
               <section class="resource-manager-panel resource-hub-section blender-sub-panel" data-blender-addon-section="recommended" id="blender-recommended-panel">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Recommended</span>
-                    <h4>Recommended Addons</h4>
+                    <h4>Recommended addons</h4>
                   </div>
                 </div>
                 <div class="resource-hub-grid resource-recommendation-grid">
@@ -629,8 +577,7 @@ ${recommendedBlenderAddons.map(renderRecommendedBlenderAddonCard).join("\n")}
               <section class="resource-manager-panel resource-hub-section blender-sub-panel" data-blender-addon-section="local" id="blender-local-panel">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Installed</span>
-                    <h4>Installed Addons</h4>
+                    <h4>Installed addons</h4>
                   </div>
                   <span class="resource-manager-status" id="blender-addon-status">Select a Blender executable.</span>
                 </div>
@@ -639,8 +586,7 @@ ${recommendedBlenderAddons.map(renderRecommendedBlenderAddonCard).join("\n")}
               <section class="resource-manager-panel resource-hub-section blender-sub-panel" data-blender-addon-section="local-sources" id="blender-local-sources-panel">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Local Sources</span>
-                    <h4>Your Addon Repositories</h4>
+                    <h4>Your addon folders</h4>
                   </div>
                 </div>
                 <div class="resource-hub-grid resource-hub-suite-grid">
@@ -656,15 +602,15 @@ ${renderDashboardLayoutSwitcher("3d-suites-scripts")}
             <div class="global-scripts-scroll">
             <section class="resource-manager-panel resource-hub-section active">
               <div class="resource-manager-panel-head">
-                <div><span class="panel-kicker">Cached GitHub Catalog</span><h4>Blender Scripts</h4></div>
-                <button class="secondary" data-blender-script-refetch type="button">${renderButtonIcon("refresh")}<span>Refetch</span></button>
+                <div><h4>Blender scripts</h4></div>
+                <button class="secondary" data-blender-script-refetch type="button">${renderButtonIcon("refresh")}<span>Refresh</span></button>
               </div>
               <div class="hint" data-blender-script-catalog-status>Loading Blender scripts from sysoutch/URage-Blender-Scripts...</div>
               <div class="resource-hub-grid" data-blender-script-catalog-list><div class="tools-workspace-empty">Loading cached Blender script catalog...</div></div>
             </section>
             <section class="resource-manager-panel resource-hub-section active">
               <div class="resource-manager-panel-head">
-                <div><span class="panel-kicker">Repository Starters</span><h4>Local Starter Collections</h4></div>
+                <div><h4>Local starter collections</h4></div>
               </div>
               <div class="resource-hub-grid">${collectSuiteStarterCollections().map(renderSuiteStarterCollectionCard).join("") || `<div class="tools-workspace-empty">No local starter collections found.</div>`}</div>
             </section>
@@ -682,22 +628,22 @@ function renderAssetsMain(): string {
             </div>
             <div class="resource-hub-content-wrap game-engine-workspace-panel" data-game-engine-workspace-panel="projects" data-dashboard-layout-panel="game-engines-projects">
 ${renderDashboardLayoutSwitcher("game-engines-projects")}
-              <section class="resource-hub-command-center resource-hub-engine-command-center" aria-labelledby="engine-command-center-title"><header><div><span class="panel-kicker">Game Engines</span><h3 id="engine-command-center-title">Build and launch your projects</h3><p>Discover projects locally, open them in the matching editor, and keep asset work in one place.</p></div></header><div class="resource-hub-command-metrics"><article><div class="resource-hub-command-icon">${renderButtonIcon("cube")}</div><span>Supported engines</span><strong>3</strong><small>Unity, Godot, Unreal</small></article><article><div class="resource-hub-command-icon">${renderButtonIcon("folder")}</div><span>Projects</span><strong id="game-engine-overview-project-count">0</strong><small>cached locally</small></article><article><div class="resource-hub-command-icon">${renderButtonIcon("sparkle")}</div><span>Project workspace</span><strong>Ready</strong><small>Scan or browse a folder</small></article><article><div class="resource-hub-command-icon">${renderButtonIcon("box")}</div><span>Assets</span><strong>Catalog</strong><small>Switch to asset workflows</small></article></div></section><section class="game-engine-project-toolbar">
+              <header class="resource-hub-page-head"><div><h3 id="engine-command-center-title">Game engines</h3><p>Find your Unity, Godot and Unreal projects and open them in the right editor.</p></div><span class="resource-hub-page-meta"><strong id="game-engine-overview-project-count">0</strong> projects found</span></header><section class="game-engine-project-toolbar">
                 <div class="game-engine-select-tabs" role="tablist" aria-label="Selected game engine">
                   <button type="button" data-game-engine-select="unity" class="active" title="Unity projects"><img src="/assets/game-engines/unity.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /><span>Unity</span></button>
                   <button type="button" data-game-engine-select="godot" title="Godot projects"><img src="/assets/game-engines/godot.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /><span>Godot</span></button>
                   <button type="button" data-game-engine-select="unreal" title="Unreal Engine projects"><img src="/assets/game-engines/unreal.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /><span>Unreal</span></button>
                 </div>
                 <div class="field game-engine-scan-path-field">
-                  <label for="game-engine-project-scan-root">Project scan folder</label>
+                  <label for="game-engine-project-scan-root">Folder to scan</label>
                   <input id="game-engine-project-scan-root" value="C:\\Files\\git" placeholder="C:\\Projects">
                 </div>
                 <label class="toggle"><span>Include subfolders</span><input id="game-engine-project-scan-recursive" type="checkbox" checked></label>
-                <button class="secondary" id="game-engine-project-browse-button" type="button">${renderButtonIcon("folder")}<span>Browse for Project</span></button>
-                <button class="secondary" id="game-engine-project-scan-button" type="button">${renderButtonIcon("sparkle")}<span>Scan for Projects</span></button>
-                <button class="secondary" id="game-engine-project-fetch-unity-hub-button" type="button">${renderButtonIcon("refresh")}<span>Fetch Unity Hub Projects</span></button>
+                <button class="secondary" id="game-engine-project-browse-button" type="button">${renderButtonIcon("folder")}<span>Add project folder</span></button>
+                <button class="secondary" id="game-engine-project-scan-button" type="button">${renderButtonIcon("sparkle")}<span>Scan folder</span></button>
+                <button class="secondary" id="game-engine-project-fetch-unity-hub-button" type="button">${renderButtonIcon("refresh")}<span>Import from Unity Hub</span></button>
               </section>
-              <div class="game-engine-project-status" id="game-engine-project-status" role="status">Ready to launch a configured project.</div>
+              <div class="game-engine-project-status" id="game-engine-project-status" role="status"></div>
 ${renderGameEngineProjects()}
             </div>
             <div class="resource-hub-content-wrap game-engine-workspace-panel hidden" data-game-engine-workspace-panel="assets" data-dashboard-layout-panel="game-engines-assets">

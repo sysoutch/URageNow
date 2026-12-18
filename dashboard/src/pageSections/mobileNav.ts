@@ -8,13 +8,13 @@ interface MobileNavItem {
 }
 
 const mobileNavItems: readonly MobileNavItem[] = [
-  {label: "Studio", title: "Studio", icon: "R", targetAttribute: "data-view", target: "ai"},
-  {label: "Dash", title: "Dashboard", icon: "&#127968;", targetAttribute: "data-view", target: "dashboard"},
-  {label: "Chat", title: "Chat", icon: "&#9993;", targetAttribute: "data-ai-scroll-target", target: "ask-rod-card"},
-  {label: "Auto", title: "Automation", icon: "&#9201;", targetAttribute: "data-view", target: "automation"},
-  {label: "Guild", title: "Guild", icon: "&#9881;", targetAttribute: "data-view", target: "guild", discordOnly: true},
-  {label: "Mod", title: "Moderation", icon: "&#128737;", targetAttribute: "data-view", target: "moderation", discordOnly: true},
-  {label: "Profile", title: "Profile", icon: "@", targetAttribute: "data-view", target: "profile"}
+  {label: "Studio", title: "Studio", icon: '<i class="bi bi-stars"></i>', targetAttribute: "data-view", target: "ai"},
+  {label: "Dash", title: "Dashboard", icon: '<i class="bi bi-speedometer2"></i>', targetAttribute: "data-view", target: "dashboard"},
+  {label: "Chat", title: "Chat", icon: '<i class="bi bi-chat-dots"></i>', targetAttribute: "data-ai-scroll-target", target: "ask-rod-card"},
+  {label: "Auto", title: "Automation", icon: '<i class="bi bi-stopwatch"></i>', targetAttribute: "data-view", target: "automation"},
+  {label: "Guild", title: "Guild", icon: '<i class="bi bi-gear"></i>', targetAttribute: "data-view", target: "guild", discordOnly: true},
+  {label: "Mod", title: "Moderation", icon: '<i class="bi bi-shield-check"></i>', targetAttribute: "data-view", target: "moderation", discordOnly: true},
+  {label: "Profile", title: "Profile", icon: '<i class="bi bi-person-circle"></i>', targetAttribute: "data-view", target: "profile"}
 ];
 
 function renderMobileNavItem(item: MobileNavItem, index: number): string {

@@ -38,7 +38,7 @@ function createDashboardStudioSidebarFoldouts(input) {
       if (cardTitle instanceof HTMLElement) return String(cardTitle.textContent || "").trim();
     }
     if (child.classList.contains("image-side-card")) {
-      if (child.querySelector(":scope #image-variant-gallery")) return "Image Variants";
+      if (child.querySelector(":scope #image-variant-gallery")) return "Image variants";
       const cardTitle = child.querySelector(":scope > .image-side-card-head label, :scope > label");
       if (cardTitle instanceof HTMLElement) return String(cardTitle.textContent || "").trim();
     }
@@ -50,8 +50,8 @@ function createDashboardStudioSidebarFoldouts(input) {
       const askTitle = child.querySelector(":scope > label, :scope > strong, :scope .section-label");
       if (askTitle instanceof HTMLElement) return String(askTitle.textContent || "").trim();
     }
-    if (sidebarId === "audio-sidebar-panel" && child.classList.contains("audio-preview-card")) return "Latest Preview";
-    if (sidebarId === "music-sidebar-panel" && child.classList.contains("music-side-card")) return "Latest Preview";
+    if (sidebarId === "audio-sidebar-panel" && child.classList.contains("audio-preview-card")) return "Latest preview";
+    if (sidebarId === "music-sidebar-panel" && child.classList.contains("music-side-card")) return "Latest preview";
     return "";
   }
 
@@ -69,13 +69,15 @@ function createDashboardStudioSidebarFoldouts(input) {
     });
   }
 
-  function isInitiallyOpen(sidebarId, title) {
-    if (title === "Status") return true;
-    if (sidebarId === "ask-rod-sidebar-panel") return title === "Images" || title === "Models";
-    if (sidebarId === "image-sidebar-panel") return title === "Inspector" || title === "History Search";
-    if (sidebarId === "audio-sidebar-panel" || sidebarId === "music-sidebar-panel") return title === "Latest Preview";
-    if (sidebarId === "video-sidebar-panel") return title === "Latest Images" || title === "Video Info";
-    if (sidebarId === "model3d-sidebar-panel") return title === "Model Preview" || title === "Model Variants" || title === "Status";
+  // Titles are compared without case, so label copy can change case freely.
+  function isInitiallyOpen(sidebarId, rawTitle) {
+    const title = String(rawTitle || "").trim().toLowerCase();
+    if (title === "status") return true;
+    if (sidebarId === "ask-rod-sidebar-panel") return title === "images" || title === "models";
+    if (sidebarId === "image-sidebar-panel") return title === "inspector" || title === "history search";
+    if (sidebarId === "audio-sidebar-panel" || sidebarId === "music-sidebar-panel") return title === "latest preview";
+    if (sidebarId === "video-sidebar-panel") return title === "latest images" || title === "video info";
+    if (sidebarId === "model3d-sidebar-panel") return title === "model preview" || title === "model variants";
     return false;
   }
 

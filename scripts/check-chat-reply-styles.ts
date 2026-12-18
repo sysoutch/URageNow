@@ -8,7 +8,7 @@ import {
 
 const defaults = normalizeChatSoulSettings({});
 assert.equal(defaults.activeReplyStyleId, "empty");
-assert.equal(defaults.replyStyles.find(entry => entry.id === "empty")?.label, "<empty>");
+assert.equal(defaults.replyStyles.find(entry => entry.id === "empty")?.label, "Default");
 assert.equal(defaults.replyStyles.find(entry => entry.id === "markdown")?.label, "Always Markdown");
 assert.match(defaults.replyStyles.find(entry => entry.id === "html")?.prompt || "", /Do not include scripts/);
 

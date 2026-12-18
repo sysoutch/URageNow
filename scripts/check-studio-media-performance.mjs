@@ -21,7 +21,7 @@ assert.ok(mediaHelpers.includes("releaseImagePreviewGifFrames"));
 assert.ok(mediaHelpers.includes("videoHistoryInitialRenderLimit"));
 assert.ok(mediaHelpers.includes("disableImageObjectIdentificationMode();"));
 assert.equal(mediaHelpers.includes('document.getElementById("image-identify-objects-toggle")?.checked === true || imageObjectPromptState.items.length > 0'), false);
-assert.ok(objectPromptCollection.includes('hasMultiplePrompts ? "Generate Multiple Images"'));
+assert.ok(objectPromptCollection.includes('hasMultiplePrompts ? "Generate multiple images"'));
 assert.ok(mediaHelpers.includes('document.getElementById("image-identify-objects-toggle")?.checked === true || imageObjectPromptState.items.length > 1'));
 assert.equal(mediaHelpers.includes("thumb.src = input.getGeneratedImageFileUrl(entry.id, entry.imageFileName)"), false);
 assert.equal(mediaHelpers.includes("image.src = sourceUrl;"), false);

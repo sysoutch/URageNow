@@ -11,27 +11,7 @@ $scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
 
 #{$scope} {
   // Header: aligned to the content gutter instead of touching the rail.
-  .chat-header-topline {
-    align-items: center !important;
-    gap: var(--rf-space-4) !important;
-    margin: 0 !important;
-    padding: 14px var(--rf-space-6) 12px !important;
-    border-bottom: 1px solid var(--rf-line) !important;
-  }
-
-  .chat-header-copy h3 {
-    margin: 0 !important;
-    font-size: var(--rf-font-size-title) !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em !important;
-    line-height: 1.2 !important;
-  }
-
-  .chat-header-copy .panel-subtitle {
-    margin-top: 2px !important;
-    color: var(--rf-ink-2) !important;
-    font-size: var(--rf-font-size-body) !important;
-  }
+  // Header row: shared with Audio and Music in _studio-shell.
 
   .chat-header-actions {
     gap: var(--rf-space-2) !important;
@@ -439,7 +419,26 @@ $scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
     background: var(--rf-surface-hover) !important;
   }
 
+  // The title always shows in full; the meta note gives way first.
+  .ask-rod-side > .studio-side-foldout > summary {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .ask-rod-side > .studio-side-foldout > summary > span {
+    flex: 0 0 auto !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
   .ask-rod-side > .studio-side-foldout > summary > small {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-align: right !important;
     color: var(--rf-ink-3) !important;
     font-size: var(--rf-font-size-meta) !important;
     font-weight: 400 !important;
@@ -508,15 +507,6 @@ $scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
 }
 
 @media (max-width: 1280px) {
-  #{$scope} .ask-chat-tab {
-    justify-content: center !important;
-    padding: 0 !important;
-  }
-
-  #{$scope} .ask-chat-tab-close {
-    display: none;
-  }
-
   #{$scope} .ask-chat-empty-starters {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -645,4 +635,24 @@ $scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
   #{$scope} #ask-chat-messages .chat-bubble-action-row {
     opacity: 1;
   }
+}
+
+// Inputs panel: the empty note is a quiet line, not a large bordered pill,
+// and Clear sits as a small action instead of a full-width bar.
+#{$scope} .ask-rod-side .item.is-empty {
+  padding: 4px 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+
+#{$scope} .ask-rod-side :is(#clear-ai-images-button, #ask-model-upload-clear-button, #ask-file-upload-clear-button) {
+  justify-self: start !important;
+  width: auto !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 10px !important;
 }

@@ -107,11 +107,11 @@ body:is(#{$rail-category-views}) [data-rail-category="bots"] { --rail-category-c
   body:is(#{$rail-category-views}).studio-rail-expanded [data-rail-category] .rail-assets-label {
     display: block !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 900 !important;
-    letter-spacing: .1em !important;
+    letter-spacing: 0 !important;
     line-height: 1.1 !important;
-    text-transform: uppercase !important;
+    text-transform: none !important;
   }
 
   body:is(#{$rail-category-views}).studio-rail-expanded [data-rail-category] :is(.rail-home-mark, .rail-tools-mark, .rail-profile-mark) {

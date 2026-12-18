@@ -103,10 +103,10 @@ body.view-ai-active :is(.studio-tabs,
   background: transparent !important;
   color: color-mix(in srgb, var(--muted) 78%, white 22%) !important;
   box-shadow: none !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 900 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 body.view-ai-active :is(.studio-tabs,
@@ -616,20 +616,29 @@ body.view-ai-active .studio-sidebar-split-main .studio-side-foldout-content {
   overflow: visible !important;
 }
 
+// A quiet hairline with a small grip; the accent shows only while dragging.
 body.view-ai-active .studio-sidebar-split-resizer {
-  min-height: 8px;
+  position: relative;
+  min-height: 9px;
   cursor: row-resize;
-  border-top: 1px solid color-mix(in srgb, var(--studio-control-border) 70%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--studio-control-border) 70%, transparent);
-  background:
-    linear-gradient(90deg, transparent, color-mix(in srgb, var(--studio-control-accent) 38%, transparent), transparent),
-    color-mix(in srgb, var(--studio-control-bg-soft) 82%, transparent);
+  border: 0;
+  background: linear-gradient(var(--rf-line, var(--line)), var(--rf-line, var(--line))) center / 100% 1px no-repeat;
 }
 
-body.view-ai-active .studio-sidebar-split-resizer:is(:hover, .is-dragging) {
-  background:
-    linear-gradient(90deg, transparent, color-mix(in srgb, var(--studio-control-accent) 74%, transparent), transparent),
-    color-mix(in srgb, var(--studio-control-bg-soft) 70%, var(--studio-control-accent) 12%);
+body.view-ai-active .studio-sidebar-split-resizer::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rf-line-strong, var(--line));
+  transform: translateX(-50%);
+}
+
+body.view-ai-active .studio-sidebar-split-resizer:is(:hover, .is-dragging)::after {
+  background: var(--rf-primary, var(--accent));
 }
 
 body.view-ai-active.studio-sidebar-split-resizing,
@@ -1666,7 +1675,12 @@ body .theme-appearance-component-foldout > summary::-webkit-details-marker {
 }
 
 body .theme-appearance-component-foldout > summary::after {
-  content: "+";
+  content: "\f282";
+  font-family: "bootstrap-icons" !important;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 140ms ease;
   color: color-mix(in srgb, var(--studio-accent-1, var(--accent)) 86%, white 8%);
   font-weight: 950;
   text-align: center;
@@ -1678,7 +1692,7 @@ body .theme-appearance-component-foldout[open] > summary {
 }
 
 body .theme-appearance-component-foldout[open] > summary::after {
-  content: "-";
+  transform: rotate(180deg);
 }
 
 body .theme-appearance-component-foldout summary span {
@@ -2044,7 +2058,7 @@ body:is(.view-ai-active, .view-tools-active, .view-profile-active, .view-blender
 body:is(.view-ai-active, .view-tools-active, .view-profile-active, .view-blender-addons-active, .view-assets-active).studio-rail-expanded .rail-home .rail-home-label,
 body:is(.view-ai-active, .view-tools-active, .view-profile-active, .view-blender-addons-active, .view-assets-active).studio-rail-expanded .rail-tools-button .rail-home-label,
 body:is(.view-ai-active, .view-tools-active, .view-profile-active, .view-blender-addons-active, .view-assets-active).studio-rail-expanded .rail-profile-button .rail-home-label {
-  text-transform: uppercase !important;
+  text-transform: none !important;
   letter-spacing: 0.06em !important;
   color: color-mix(in srgb, var(--rail-nav-color, var(--rail-sidebar-accent)) 82%, var(--ink) 18%) !important;
 }

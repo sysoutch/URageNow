@@ -18,7 +18,7 @@ const [
 for (const id of ["musicgen-steps", "musicgen-cfg", "musicgen-seed", "musicgen-seed-control"]) {
   assert.match(pageSource, new RegExp(`id="${id}"`), `Music Studio is missing #${id}.`);
 }
-assert.match(pageSource, /for="musicgen-seed-control">Control After Generation</);
+assert.match(pageSource, /for="musicgen-seed-control">Control after generation</);
 assert.match(clientSource, /request\("\/api\/music-generate", \{[\s\S]*?steps,[\s\S]*?cfg,[\s\S]*?seed,/);
 assert.match(clientSource, /applySeedControlAfterGenerate\("musicgen-seed", "musicgen-seed-control", seed\)/);
 assert.match(routeSource, /generateMusicFromPrompt\(\{[\s\S]*?steps,[\s\S]*?cfg,[\s\S]*?seed,/);

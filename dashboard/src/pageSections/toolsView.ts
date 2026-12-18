@@ -290,11 +290,12 @@ function renderSuggestedToolCards(suggestions: SuggestedTool[], iconName: string
                     <article class="desktop-tool-card desktop-tool-suggestion-card">
                       <div class="desktop-tool-card-icon" aria-hidden="true">${renderBootstrapIcon(iconName)}</div>
                       <div class="desktop-tool-card-copy">
-                        <span class="resource-flair">Recommended</span>
                         <h4>${escapeHtml(suggestion.title)}</h4>
                         <p>${escapeHtml(suggestion.description)}</p>
                       </div>
-                      <a class="secondary desktop-tool-card-action" href="${escapeHtml(suggestion.url)}" target="_blank" rel="noopener">GitHub</a>
+                      <div class="desktop-tool-card-actions">
+                        <a class="secondary desktop-tool-card-action" href="${escapeHtml(suggestion.url)}" target="_blank" rel="noopener">${renderBootstrapIcon("github")}<span>GitHub</span></a>
+                      </div>
                     </article>`).join("\n");
 }
 
@@ -392,17 +393,17 @@ ${entries.map(entry => renderToolsCatalogButton(entry, false)).join("\n")}
         <article class="panel-card tools-workspace-card">
             <div class="tools-workspace-head">
               <div class="panel-heading">
-                <div class="panel-kicker" id="tools-active-category">Tools Dashboard</div>
+                <div class="panel-kicker" id="tools-active-category"></div>
                 <h3 id="tools-active-title">Tools</h3>
                 <div class="panel-subtitle" id="tools-active-description">Your workspace for practical creative tools.</div>
               </div>
               <div class="tools-workspace-actions" aria-label="Tool catalogue actions">
                 <button class="secondary tools-workspace-action" id="tools-download-catalog-button" type="button" data-tools-catalog-download title="Download or update the URage tool catalog" aria-label="Download or update the URage tool catalog">${renderButtonIcon("download")}<span class="tools-workspace-action-label" data-tools-catalog-download-label>Get Tools</span></button>
-                <button class="secondary tools-workspace-action" id="tools-add-tool-button" type="button" title="Add Tool" aria-label="Add Tool">${renderButtonIcon("plus")}<span class="tools-workspace-action-label">Add Tool</span></button>
-                <button class="secondary tools-workspace-action" id="tools-edit-tool-button" type="button" title="Edit Tool" aria-label="Edit Tool">${renderButtonIcon("settings")}<span class="tools-workspace-action-label">Edit Tool</span></button>
-                <button class="secondary tools-workspace-action" id="tools-manage-metadata-button" type="button" title="Categories and Tags" aria-label="Categories and Tags">${renderButtonIcon("tags")}<span class="tools-workspace-action-label">Categories & Tags</span></button>
+                <button class="secondary tools-workspace-action" id="tools-add-tool-button" type="button" title="Add tool" aria-label="Add tool">${renderButtonIcon("plus")}<span class="tools-workspace-action-label">Add tool</span></button>
+                <button class="secondary tools-workspace-action" id="tools-edit-tool-button" type="button" title="Edit tool" aria-label="Edit tool">${renderButtonIcon("settings")}<span class="tools-workspace-action-label">Edit tool</span></button>
+                <button class="secondary tools-workspace-action" id="tools-manage-metadata-button" type="button" title="Categories and tags" aria-label="Categories and tags">${renderButtonIcon("tags")}<span class="tools-workspace-action-label">Categories and tags</span></button>
               </div>
-              <a class="secondary tools-workspace-open-link hidden" id="tools-workspace-open-link" href="#" target="_blank" rel="noopener">Open In New Tab</a>
+              <a class="secondary tools-workspace-open-link hidden" id="tools-workspace-open-link" href="#" target="_blank" rel="noopener">Open in new tab</a>
               <div class="workspace-tabs-new" role="tablist" aria-label="Tool mode">
                 <button class="dashboard-tab active" data-tools-mode-tab="browser" type="button" role="tab" aria-selected="true">Browser</button>
                 <button class="dashboard-tab" data-tools-mode-tab="desktop" type="button" role="tab" aria-selected="false">Desktop</button>
@@ -421,34 +422,33 @@ ${filterChipsMarkup}
             <section class="resource-manager-panel tool-import-panel">
               <div class="resource-manager-panel-head">
                 <div>
-                  <span class="panel-kicker">GitHub</span>
-                  <h4>Import Tool Repository</h4>
+                  <h4>Import a tool repository</h4>
                 </div>
               </div>
               <div class="tool-import-form">
                 <div class="field">
-                  <label for="tool-github-repo-input">GitHub Repository</label>
+                  <label for="tool-github-repo-input">GitHub repository</label>
                   <input id="tool-github-repo-input" data-tool-github-repo-input placeholder="owner/repo or https://github.com/owner/repo">
                 </div>
                 <div class="field">
-                  <label for="tool-github-type-select">Tool Type</label>
+                  <label for="tool-github-type-select">Tool type</label>
                   <select id="tool-github-type-select" data-tool-github-type-select>
-                    <option value="">Auto Detect</option>
-                    <option value="web">Web Tool</option>
-                    <option value="desktop">Desktop Tool</option>
+                    <option value="">Detect automatically</option>
+                    <option value="web">Web tool</option>
+                    <option value="desktop">Desktop tool</option>
                   </select>
                 </div>
                 <div class="tool-import-actions">
-                  <button id="tool-github-import-button" data-tool-github-import-button type="button">${renderButtonIcon("download")}<span>Clone Repo</span></button>
-                  <button class="secondary" id="tool-github-release-button" data-tool-github-release-button type="button">${renderButtonIcon("download")}<span>Download Release</span></button>
+                  <button id="tool-github-import-button" data-tool-github-import-button type="button">${renderButtonIcon("download")}<span>Clone repository</span></button>
+                  <button class="secondary" id="tool-github-release-button" data-tool-github-release-button type="button">${renderButtonIcon("download")}<span>Download release</span></button>
                 </div>
               </div>
               <div class="tool-release-select-row hidden" data-tool-release-select-row>
                 <div class="field">
-                  <label for="tool-github-release-asset-select">Latest Release Asset</label>
+                  <label for="tool-github-release-asset-select">Latest release asset</label>
                   <select id="tool-github-release-asset-select" data-tool-github-release-asset-select></select>
                 </div>
-                <button class="secondary" id="tool-github-release-download-selected-button" data-tool-github-release-download-selected-button type="button">${renderButtonIcon("download")}<span>Download Selected Asset</span></button>
+                <button class="secondary" id="tool-github-release-download-selected-button" data-tool-github-release-download-selected-button type="button">${renderButtonIcon("download")}<span>Download selected asset</span></button>
               </div>
               <div class="hint" data-tool-github-import-status>Clone a GitHub repo into the dashboard workspace. If detection is not clear, the dashboard will ask you to choose Web or Desktop.</div>
             </section>
@@ -505,7 +505,7 @@ ${renderDashboardLayoutSwitcher("tools-desktop")}
               <section class="desktop-tool-dropzone" data-desktop-tool-dropzone>
                 <div class="desktop-tool-dropzone-icon" aria-hidden="true">${renderButtonIcon("download")}</div>
                 <div class="desktop-tool-dropzone-copy">
-                  <h4>Pin Desktop Tool</h4>
+                  <h4>Pin a desktop tool</h4>
                   <p>Drop a desktop launcher here, browse for it, or paste an absolute path.</p>
                   <small>.exe, .bat, .cmd, .sh, .ps1, .lnk, .app, .command, .py</small>
                 </div>
@@ -514,14 +514,13 @@ ${renderDashboardLayoutSwitcher("tools-desktop")}
               </section>
               <section class="desktop-tool-path-row">
                 <input id="desktop-tool-path-input" data-desktop-tool-path-input placeholder="C:\\Tools\\MyTool\\tool.exe or C:\\Tools\\MyTool\\tool.py">
-                <button class="secondary" data-desktop-tool-add-path type="button">${renderButtonIcon("download")}<span>Pin Tool</span></button>
+                <button class="secondary" data-desktop-tool-add-path type="button">${renderButtonIcon("download")}<span>Pin tool</span></button>
               </section>
               <div class="desktop-tool-status" data-desktop-tool-status>Desktop tools are stored locally in this browser.</div>
               <section class="desktop-tool-section">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Imported</span>
-                    <h4>Imported GitHub Repositories</h4>
+                    <h4>Imported from GitHub</h4>
                   </div>
                 </div>
                 <div class="desktop-tool-card-grid" data-imported-tool-list></div>
@@ -529,8 +528,7 @@ ${renderDashboardLayoutSwitcher("tools-desktop")}
               <section class="desktop-tool-section">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Pinned</span>
-                    <h4>Your Desktop Tools</h4>
+                    <h4>Your desktop tools</h4>
                   </div>
                 </div>
                 <div class="desktop-tool-card-grid" data-desktop-tool-pinned-list></div>
@@ -538,8 +536,7 @@ ${renderDashboardLayoutSwitcher("tools-desktop")}
               <section class="desktop-tool-section">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Suggested</span>
-                    <h4>Recommended Desktop Tools</h4>
+                    <h4>Recommended desktop tools</h4>
                   </div>
                 </div>
                 <div class="desktop-tool-card-grid">
@@ -551,8 +548,7 @@ ${renderDesktopSuggestionCards()}
               <section class="desktop-tool-section" aria-labelledby="tools-mobile-recommended-title">
                 <div class="resource-manager-panel-head">
                   <div>
-                    <span class="panel-kicker">Suggested</span>
-                    <h4 id="tools-mobile-recommended-title">Recommended Mobile Tools</h4>
+                    <h4 id="tools-mobile-recommended-title">Recommended mobile tools</h4>
                   </div>
                 </div>
                 <div class="desktop-tool-card-grid">
@@ -562,14 +558,14 @@ ${renderMobileSuggestionCards()}
             </div>
             <footer class="tools-workspace-footer hidden" id="tools-workspace-footer" aria-label="Tool workspace controls">
               <div class="tools-workspace-footer-label">
-                <span id="tools-workspace-footer-title">Tool Controls</span>
+                <span id="tools-workspace-footer-title">Tool controls</span>
                 <small id="tools-workspace-footer-status">Use dashboard bridges with the active tool.</small>
               </div>
               <div class="tools-workspace-footer-actions">
-                <button class="secondary tools-workspace-footer-button" id="tools-workspace-export-toggle" type="button">Send Resource</button>
-                <button class="secondary tools-workspace-footer-button" id="tools-workspace-pools-toggle" type="button" aria-pressed="true">Image Pools</button>
-                <button class="secondary tools-workspace-footer-button" id="tools-workspace-recent-toggle" type="button" aria-pressed="true">Recent Media</button>
-                <button class="secondary tools-workspace-footer-button" id="tools-workspace-show-readme-button" type="button">Show README.md</button>
+                <button class="secondary tools-workspace-footer-button" id="tools-workspace-export-toggle" type="button">Send resource</button>
+                <button class="secondary tools-workspace-footer-button" id="tools-workspace-pools-toggle" type="button" aria-pressed="true">Image pools</button>
+                <button class="secondary tools-workspace-footer-button" id="tools-workspace-recent-toggle" type="button" aria-pressed="true">Recent media</button>
+                <button class="secondary tools-workspace-footer-button" id="tools-workspace-show-readme-button" type="button">Show README</button>
               </div>
             </footer>
           </article>

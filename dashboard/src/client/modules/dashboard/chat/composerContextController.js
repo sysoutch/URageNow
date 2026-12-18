@@ -26,7 +26,7 @@ function createDashboardChatComposerContextController(input) {
     const snapshot = replyStyleEditor?.getSnapshot?.() || {activeReplyStyleId: "empty", replyStyles: []};
     const styles = Array.isArray(snapshot.replyStyles) ? snapshot.replyStyles : [];
     const globalId = normalizeId(snapshot.activeReplyStyleId || "empty");
-    const globalLabel = getStyleLabel(styles, globalId, "<empty>");
+    const globalLabel = getStyleLabel(styles, globalId, "Default");
     const session = getActiveSession();
     let overrideId = normalizeId(session?.replyStyleOverrideId);
     if (overrideId && styles.length > 0 && !styles.some(style => normalizeId(style?.id) === overrideId)) {

@@ -515,7 +515,7 @@ function createDashboardDiscordWorkspaceHelpers(input) {
             const settingsButton = document.createElement("button");
             settingsButton.className = "channel-settings-button";
             settingsButton.title = "Channel settings";
-            settingsButton.innerHTML = "<span class='channel-settings-button-text'>&#9881;</span>";
+            settingsButton.innerHTML = "<span class='channel-settings-button-text'><i class='bi bi-gear' aria-hidden='true'></i></span>";
             settingsButton.addEventListener("click", event => {
               event.stopPropagation();
               input.openChannelSettings(channel.id);

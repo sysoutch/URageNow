@@ -402,7 +402,7 @@ function getToolQuickActionUi(kind) {
     const hasSurfaceTabs = normalizedKind === "image" || normalizedKind === "model3d";
     const activeTab = hasSurfaceTabs ? getToolQuickActionPickerTab(normalizedKind) : "web";
     if (labelNode) {
-      labelNode.textContent = selected ? selected.title : "Select Tool";
+      labelNode.textContent = selected ? selected.title : "Select tool";
     }
     if (!menuNode) {
       return;
@@ -1408,7 +1408,7 @@ function getToolQuickActionUi(kind) {
         sidebarToggleButton.setAttribute("title", collapsed ? "Expand tools sidebar" : "Collapse tools sidebar");
         const label = sidebarToggleButton.querySelector("[data-tools-catalog-toggle-label]");
         if (label) {
-          label.textContent = collapsed ? "Show Sidebar" : "Hide Sidebar";
+          label.textContent = collapsed ? "Show sidebar" : "Hide sidebar";
         }
       }
     };
@@ -1469,12 +1469,12 @@ function getToolQuickActionUi(kind) {
     };
     const getToolsWorkspaceFilterLabel = filter => {
       const normalizedFilter = String(filter || "all").trim() || "all";
-      if (normalizedFilter === "all") return "Tools Dashboard";
-      if (normalizedFilter === "favorites") return "Favorite Tools";
-      if (normalizedFilter === "recent") return "Recent Tools";
+      if (normalizedFilter === "all") return "";
+      if (normalizedFilter === "favorites") return "Favorite tools";
+      if (normalizedFilter === "recent") return "Recent tools";
       const matchingButton = filterButtons.find(button => String(button.getAttribute("data-tools-filter") || "") === normalizedFilter);
       const label = matchingButton ? String(matchingButton.textContent || "").trim().replace(/\s+\d+\s*$/, "") : "";
-      return label || "Filtered Tools";
+      return label || "Filtered tools";
     };
     const setToolsWorkspaceFilter = filter => {
       toolsWorkspaceState.activeFilter = String(filter || "all").trim() || "all";
@@ -1506,12 +1506,18 @@ function getToolQuickActionUi(kind) {
         titleNode.textContent = toolsWorkspaceState.activeFilter === "all" ? "Tools" : filterLabel;
       }
       if (categoryNode) {
-        categoryNode.textContent = filterLabel;
+        // The title already names the filter; no second label above it.
+        categoryNode.textContent = "";
       }
       if (descriptionNode) {
-        descriptionNode.textContent = toolsWorkspaceState.activeFilter === "all"
+        const activeFilter = toolsWorkspaceState.activeFilter;
+        descriptionNode.textContent = activeFilter === "all"
           ? "Search, pin, and open local tools in the workspace."
-          : "Browsing tools in the " + filterLabel + " category.";
+          : activeFilter === "favorites"
+            ? "Tools you starred."
+            : activeFilter === "recent"
+              ? "Tools you opened recently."
+              : "Tools in the " + filterLabel + " category.";
       }
       renderToolsToolbarState();
       renderToolsSidebarList();
@@ -1906,7 +1912,7 @@ function getToolQuickActionUi(kind) {
         return;
       }
       if (query || activeFilter !== "all") {
-        const label = activeFilter === "favorites" ? "Favorites" : activeFilter === "recent" ? "Recent" : "Matching Tools";
+        const label = activeFilter === "favorites" ? "Favorites" : activeFilter === "recent" ? "Recent" : "Matching tools";
         appendHomeSection(label, filteredEntries.length + " tools found", filteredEntries, { featured: true });
         homeGridNode.appendChild(homeContent);
         return;
@@ -1955,7 +1961,7 @@ function getToolQuickActionUi(kind) {
         titleNode.textContent = "Tools";
       }
       if (categoryNode) {
-        categoryNode.textContent = "Tools Dashboard";
+        categoryNode.textContent = "";
       }
       if (descriptionNode) {
         descriptionNode.textContent = "Your workspace for practical creative tools.";
@@ -2661,7 +2667,7 @@ function getToolQuickActionUi(kind) {
       footer.classList.toggle("hidden", !hasEntry);
     }
     if (titleNode) {
-      titleNode.textContent = hasEntry ? (entry.title || "Tool Controls") : "Tool Controls";
+      titleNode.textContent = hasEntry ? (entry.title || "Tool controls") : "Tool controls";
     }
     if (statusNode) {
       statusNode.textContent = supportsPools
@@ -2671,19 +2677,19 @@ function getToolQuickActionUi(kind) {
     if (exportButton) {
       exportButton.disabled = !hasEntry;
       exportButton.classList.toggle("hidden", !hasEntry);
-      exportButton.textContent = isInteractiveBook ? "Send Resource" : "Send Resource";
+      exportButton.textContent = "Send resource";
     }
     if (poolsButton) {
       poolsButton.disabled = !supportsPools;
       poolsButton.classList.toggle("hidden", !supportsPools);
       poolsButton.setAttribute("aria-pressed", toolWorkspaceBridgeState.poolsVisible === false ? "false" : "true");
-      poolsButton.textContent = isInteractiveBook ? "Media Tray Pools" : "Image Pools";
+      poolsButton.textContent = isInteractiveBook ? "Media tray pools" : "Image pools";
     }
     if (recentButton) {
       recentButton.disabled = !supportsRecent;
       recentButton.classList.toggle("hidden", !supportsRecent);
       recentButton.setAttribute("aria-pressed", toolWorkspaceBridgeState.recentVisible === false ? "false" : "true");
-      recentButton.textContent = isInteractiveBook ? "Media Tray Recent" : "Recent Media";
+      recentButton.textContent = isInteractiveBook ? "Media tray recent" : "Recent media";
     }
     if (showReadmeButton) {
       showReadmeButton.disabled = !hasEntry || !entry.readmePath;

@@ -1,0 +1,525 @@
+@use "tokens" as rf;
+
+// Tools view: one calm page in the same system as 3D Suites and Game
+// Engines. A frameless page, a 20px title row with icon actions and the
+// Browser/Desktop/Mobile switch, one search row with quiet filter chips,
+// hairline metric tiles, activity bench and cards.
+
+$v: ":is(#rf-tools, .tools-view):is(#rf-tools, .tools-view)";
+$card: "#{$v} .tools-workspace-card";
+
+// Frame: no glowing border around the whole page.
+#{$card} {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+// Title row ------------------------------------------------------------------
+#{$card} .tools-workspace-head {
+  align-items: center !important;
+  gap: 12px 16px !important;
+}
+
+#{$card} .tools-workspace-head .panel-heading {
+  display: grid !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+#{$card} .tools-workspace-head .panel-kicker:empty { display: none !important; }
+
+#{$card} .tools-workspace-head .panel-kicker {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$card} .tools-workspace-head h3 {
+  margin: 0 !important;
+  color: var(--rf-ink) !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#{$card} .tools-workspace-head .panel-subtitle {
+  margin: 0 !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 13px !important;
+}
+
+#{$card} .tools-workspace-actions { gap: 4px !important; }
+
+#{$card} :is(.tools-workspace-action, .tools-workspace-open-link) {
+  height: 32px !important;
+  min-height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  box-shadow: none !important;
+}
+
+#{$card} :is(.tools-workspace-action, .tools-workspace-open-link):is(:hover, :focus-visible) {
+  border-color: var(--rf-line-strong) !important;
+  background: var(--rf-surface-hover) !important;
+  color: var(--rf-ink) !important;
+}
+
+// Search and filters -----------------------------------------------------------
+#{$card} .tools-dashboard-toolbar {
+  gap: 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#{$card} .tools-search-field {
+  min-height: 36px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$card} .tools-search-field:focus-within {
+  border-color: var(--rf-primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rf-primary) 18%, transparent) !important;
+}
+
+#{$card} .tools-search-field input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+}
+
+#{$card} .tools-filter-chip-row { gap: 4px !important; }
+
+#{$card} .tools-filter-chip {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+#{$card} .tools-filter-chip:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+
+#{$card} .tools-filter-chip:is(.active, [aria-pressed="true"]) {
+  border-color: color-mix(in srgb, var(--rf-primary) 45%, transparent) !important;
+  background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+// Metrics, activity and home sections ----------------------------------------------
+#{$card} :is(.tools-home-metric, .tools-home-analytics, .tools-home-launcher) {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$card} .tools-home-metric strong {
+  color: var(--rf-ink) !important;
+  font-size: 22px !important;
+  font-weight: 650 !important;
+}
+
+#{$card} .tools-home-metric > span:not(.tools-home-metric-icon) {
+  color: var(--rf-ink-2) !important;
+  font-size: 13px !important;
+}
+
+#{$card} :is(.tools-home-metric-icon, .tools-workspace-home-card-icon:not(:has(img))) {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+  color: var(--rf-primary) !important;
+  box-shadow: none !important;
+}
+
+#{$card} :is(.tools-home-section-head, .tools-home-launcher-heading) h3 {
+  color: var(--rf-ink) !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$card} :is(.tools-home-section-head, .tools-home-launcher-heading) p {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+#{$card} .tools-home-period {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+}
+
+#{$card} .tools-workspace-home-card {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+  transition: border-color 120ms ease, background-color 120ms ease !important;
+}
+
+#{$card} .tools-workspace-home-card:hover {
+  border-color: var(--rf-line-strong) !important;
+  background: var(--rf-surface-hover) !important;
+  transform: none !important;
+}
+
+// Import panel, desktop and mobile -----------------------------------------------
+#{$card} :is(.tool-import-panel, .desktop-tool-dropzone) {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$card} .desktop-tool-dropzone { border-style: dashed !important; }
+
+#{$card} .resource-manager-panel-head {
+  border-bottom: 0 !important;
+  padding-bottom: 4px !important;
+}
+
+#{$card} .resource-manager-panel-head h4 {
+  color: var(--rf-ink) !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+}
+
+#{$card} :is(.desktop-tool-card, .desktop-tool-suggestion-card) {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$card} :is(.desktop-tool-status, [data-tool-github-import-status]) {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+}
+
+#{$card} :is(.tool-import-form, .tool-release-select-row) :is(input, select),
+#{$card} .desktop-tool-path-row input {
+  min-height: 34px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: var(--rf-surface-raised, var(--rf-surface)) !important;
+  color: var(--rf-ink) !important;
+  box-shadow: none !important;
+}
+
+#{$card} :is(.tool-import-form, .tool-release-select-row) .field > label {
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$card} .tool-import-actions > button:not(.secondary) {
+  border-color: var(--rf-primary) !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+}
+
+// Section labels inside the catalogue (group names) ------------------------------
+#{$card} .tools-catalog-group > .section-label {
+  color: var(--rf-ink) !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+// Footer bar under an open tool ----------------------------------------------------
+#{$card} .tools-workspace-footer {
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+}
+
+#{$card} .tools-workspace-footer-button {
+  height: 30px !important;
+  min-height: 30px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$card} .tools-workspace-footer-button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--rf-primary) 45%, transparent) !important;
+  background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+// Desktop tab and import panel geometry --------------------------------------------
+#{$card} .tool-import-panel {
+  margin: 0 20px !important;
+  padding: 16px 18px !important;
+  gap: 12px !important;
+}
+
+#{$card} .tool-import-form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 220px) auto !important;
+  align-items: end !important;
+  gap: 12px !important;
+}
+
+#{$card} .tool-import-form .field,
+#{$card} .tool-release-select-row .field {
+  display: grid !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+#{$card} :is(.tool-import-form, .tool-release-select-row) :is(input, select),
+#{$card} .desktop-tool-path-row input {
+  height: 34px !important;
+  padding: 0 10px !important;
+  font-size: 13px !important;
+}
+
+#{$card} .tool-import-actions,
+#{$card} .desktop-tool-path-row,
+#{$card} .tool-release-select-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: end !important;
+  gap: 8px !important;
+}
+
+#{$card} .desktop-tool-path-row > input { flex: 1 1 280px !important; width: auto !important; }
+
+#{$card} :is(.tool-import-actions, .tool-release-select-row, .desktop-tool-dropzone, .desktop-tool-path-row, .desktop-tool-card-actions) > :is(button, a) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: var(--rf-radius-control) !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+#{$card} :is(.tool-import-actions, .tool-release-select-row, .desktop-tool-dropzone, .desktop-tool-path-row, .desktop-tool-card-actions) > :is(button.secondary, a.secondary) {
+  border: 1px solid var(--rf-line-strong) !important;
+  background: transparent !important;
+  color: var(--rf-ink) !important;
+}
+
+#{$card} :is(.tool-import-actions, .tool-release-select-row, .desktop-tool-dropzone, .desktop-tool-path-row, .desktop-tool-card-actions) > :is(button.secondary, a.secondary):hover {
+  background: var(--rf-surface-hover) !important;
+}
+
+#{$card} .desktop-tool-dropzone {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  // The panel is a fixed-height scrolling grid; a 0 minimum let its row
+  // collapse to the button height, so the minimum is the content.
+  min-height: min-content !important;
+  padding: 16px 18px !important;
+}
+
+#{$card} .desktop-tool-dropzone-icon {
+  flex: 0 0 auto !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+  color: var(--rf-primary) !important;
+}
+
+#{$card} .desktop-tool-dropzone-copy {
+  flex: 1 1 auto !important;
+  display: grid !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+
+  h4 { margin: 0 !important; color: var(--rf-ink) !important; font-size: 15px !important; font-weight: 650 !important; }
+  p { margin: 0 !important; color: var(--rf-ink-2) !important; font-size: 13px !important; }
+  small { color: var(--rf-ink-3) !important; font-size: 12px !important; }
+}
+
+#{$card} :is(.tools-desktop-panel, .tools-mobile-panel) {
+  gap: 14px !important;
+}
+
+@media (max-width: 760px) {
+  #{$card} .tool-import-form { grid-template-columns: minmax(0, 1fr) !important; }
+  #{$card} .desktop-tool-dropzone { flex-wrap: wrap !important; }
+}
+
+// Hidden rows stay hidden even with the flex rules above.
+#{$card} :is(.tool-release-select-row, .tool-import-panel, .desktop-tool-dropzone).hidden { display: none !important; }
+
+// Desktop and Mobile line up with the title and search row. A plain column
+// (not a fixed-height grid) so each block keeps its own content height.
+#{$card} :is(.tools-desktop-panel, .tools-mobile-panel):not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 16px 20px 28px !important;
+
+  > * { flex: 0 0 auto !important; }
+}
+
+#{$card} .desktop-tool-dropzone {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+// The layout bar sits in the flow at the top right of the panel.
+#{$card} :is(.tools-desktop-panel, .tools-main-catalog) > .dashboard-layout-toolbar {
+  position: static !important;
+  justify-content: flex-end !important;
+  min-height: 30px !important;
+
+  > * { position: static !important; }
+}
+
+// Tool cards (Desktop suggestions, pinned, imported, Mobile) --------------------------
+// Same card as the hubs: icon tile, title and short copy, small actions in
+// one row. The platform note is a quiet pill, not a caps stamp.
+#{$card} .desktop-tool-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important;
+  gap: 12px !important;
+}
+
+#{$card} .desktop-tool-card {
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 4px 12px !important;
+  padding: 14px !important;
+}
+
+#{$card} .desktop-tool-card-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important;
+  color: var(--rf-primary) !important;
+  font-size: 16px !important;
+}
+
+#{$card} .desktop-tool-card-copy {
+  display: grid !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+
+  h4 {
+    margin: 0 !important;
+    overflow: hidden !important;
+    color: var(--rf-ink) !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  p {
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  .resource-flair {
+    justify-self: start !important;
+    order: 3;
+    padding: 1px 8px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--rf-ink-3) !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+}
+
+#{$card} .desktop-tool-card-actions {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 8px !important;
+}
+
+#{$card} .desktop-tool-card-actions > :is(a, button) {
+  height: 30px !important;
+  min-height: 30px !important;
+  text-decoration: none !important;
+}
+
+#{$card} .desktop-tool-card-actions > :is(a, button).ghost {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+}
+
+// Empty lists: one quiet dashed line that spans the grid, not a tall void.
+#{$card} .desktop-tool-empty {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 14px 16px !important;
+  border: 1px dashed var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: transparent !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 13px !important;
+  text-align: left !important;
+}

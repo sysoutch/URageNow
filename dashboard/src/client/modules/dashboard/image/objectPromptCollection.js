@@ -190,8 +190,8 @@ function createDashboardImageObjectPromptCollection(input) {
     const separateImages = document.getElementById("image-identify-objects-toggle")?.checked === true;
     const hasMultiplePrompts = state.items.length > 1;
     const label = input.getStudioTab() === "edit"
-      ? "Apply Edit"
-      : (hasMultiplePrompts ? "Generate Multiple Images" : (separateImages ? "Generate Separate Images" : "Generate Image"));
+      ? "Apply edit"
+      : (hasMultiplePrompts ? "Generate multiple images" : (separateImages ? "Generate separate images" : "Generate image"));
     const labelNode = button.querySelector("span:not(.button-icon)");
     if (labelNode) {
       labelNode.textContent = label;

@@ -130,7 +130,7 @@ overlay.setTab("game-engine");
 assert.equal(state.activeTab, "game-engine");
 assert.equal(engineTab.classList.contains("active"), true);
 assert.equal(toolPanel.classList.contains("hidden"), true);
-assert.equal(getNode("tools-workspace-export-submit-button").textContent, "Queue Export");
+assert.equal(getNode("tools-workspace-export-submit-button").textContent, "Queue export");
 
 overlay.open();
 assert.equal(getNode("tools-workspace-export-overlay").getAttribute("aria-hidden"), "false");

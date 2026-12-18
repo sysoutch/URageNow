@@ -88,7 +88,7 @@ function createDashboardToolExportOverlay(input) {
     });
     const submitButton = document.getElementById("tools-workspace-export-submit-button");
     if (submitButton) {
-      submitButton.textContent = nextTab === "game-engine" ? "Queue Export" : nextTab === "lazydev" ? "Send To LazyDev" : "Send To Tool";
+      submitButton.textContent = nextTab === "game-engine" ? "Queue export" : nextTab === "lazydev" ? "Send to LazyDev" : "Send to tool";
     }
     updateUi();
   }

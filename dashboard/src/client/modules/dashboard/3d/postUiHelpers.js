@@ -336,7 +336,7 @@ function createDashboardThreeDPostUiHelpers(input) {
       postDestinationNode.disabled = options.postMessenger === "none" || options.postMessenger === "matrix";
     }
     if (useSelectedButton) {
-      useSelectedButton.textContent = postToTelegram ? "Use Selected Telegram Chat" : "Use Selected Discord Channel";
+      useSelectedButton.textContent = postToTelegram ? "Use selected Telegram chat" : "Use selected Discord channel";
     }
     const createLowPolyAfterGeneration = readChecked("model3d-create-lowpoly-after-generation");
     const isEditTabActive = document.getElementById("model3d-studio-panel-edit")?.classList.contains("active") === true;

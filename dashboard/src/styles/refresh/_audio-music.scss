@@ -158,3 +158,23 @@ $scope: "body.view-ai-active :is(#audio-studio-card, #music-studio-card).ai-deta
   color: var(--rf-ink-3) !important;
   font-size: 11px !important;
 }
+
+// The prompt box was 270px tall and pushed the options under the sticky
+// Generate bar, where only a sliver of them showed. A compact box that can
+// grow keeps every option in view at laptop height.
+#{$scope} #audiogen-prompt {
+  height: 150px !important;
+  min-height: 110px !important;
+  max-height: 360px !important;
+  resize: vertical !important;
+}
+
+// Lyrics: a sized box instead of one that stretches to fill the column and
+// pushes "Let LLM think about lyrics" under the Generate bar.
+#{$scope} #musicgen-lyrics {
+  height: 180px !important;
+  min-height: 110px !important;
+  max-height: 420px !important;
+  flex: 0 0 auto !important;
+  resize: vertical !important;
+}

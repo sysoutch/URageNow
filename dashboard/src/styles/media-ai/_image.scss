@@ -559,14 +559,19 @@
   }
 
   .studio-side-foldout>summary::after {
-    content: "+";
+    content: "\f282";
+    font-family: "bootstrap-icons" !important;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 140ms ease;
     margin-left: auto;
     color: var(--muted);
     font-size: 14px;
   }
 
   .studio-side-foldout[open]>summary::after {
-    content: "-";
+    transform: rotate(180deg);
   }
 
   .studio-side-foldout-content {

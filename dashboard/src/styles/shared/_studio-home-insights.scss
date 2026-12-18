@@ -31,9 +31,9 @@ body.view-ai-active .lazydev-home-panel-filter-tabs {
   max-width: calc(100% - 24px) !important;
   padding: 3px !important;
   overflow: auto hidden !important;
-  border: 1px solid color-mix(in srgb, var(--studio-control-border) 82%, transparent) !important;
-  border-radius: 999px !important;
-  background: color-mix(in srgb, var(--studio-control-bg) 88%, black 12%) !important;
+  border: 1px solid var(--rf-line, var(--line)) !important;
+  border-radius: 8px !important;
+  background: var(--rf-surface, var(--panel-alt)) !important;
   scrollbar-width: none !important;
 }
 
@@ -44,22 +44,27 @@ body.view-ai-active .lazydev-home-panel-filter-tabs::-webkit-scrollbar {
 body.view-ai-active .lazydev-home-panel-filter-tabs button {
   min-width: 0 !important;
   min-height: 26px !important;
-  padding: 0 9px !important;
-  border: 1px solid transparent !important;
-  border-radius: 999px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
   background: transparent !important;
-  color: color-mix(in srgb, var(--muted) 82%, white 18%) !important;
+  color: var(--rf-ink-2, var(--muted)) !important;
   box-shadow: none !important;
-  font-size: 9px !important;
-  font-weight: 900 !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
   line-height: 1 !important;
+  text-transform: none !important;
   white-space: nowrap !important;
 }
 
-body.view-ai-active .lazydev-home-panel-filter-tabs button:is(:hover, .active, [aria-selected="true"]) {
-  border-color: color-mix(in srgb, var(--studio-control-accent) 54%, white 8%) !important;
-  background: color-mix(in srgb, var(--studio-control-accent) 28%, var(--studio-control-bg)) !important;
-  color: var(--ink) !important;
+body.view-ai-active .lazydev-home-panel-filter-tabs button:hover {
+  color: var(--rf-ink, var(--ink)) !important;
+}
+
+body.view-ai-active .lazydev-home-panel-filter-tabs button:is(.active, [aria-selected="true"]) {
+  background: var(--rf-surface-hover, var(--panel)) !important;
+  color: var(--rf-ink, var(--ink)) !important;
 }
 
 body.view-ai-active .lazydev-home-panel-filter-tabs.lazydev-home-usage-filters {
@@ -68,7 +73,7 @@ body.view-ai-active .lazydev-home-panel-filter-tabs.lazydev-home-usage-filters {
 }
 
 body.view-ai-active [role="tablist"].lazydev-home-usage-filters > button {
-  flex: 1 1 0 !important;
+  flex: 0 0 auto !important;
   padding-inline: 7px !important;
 }
 

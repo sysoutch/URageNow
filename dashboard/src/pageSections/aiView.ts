@@ -72,11 +72,11 @@ function renderWorkflowSettingsFooter(buttons: WorkflowSettingsButtonInput[]): s
   return `
             <div class="studio-workflow-settings-footer">
               <div class="studio-workflow-settings-footer-copy">
-                <span class="studio-workflow-settings-footer-label">Workflow Settings</span>
+                <span class="studio-workflow-settings-footer-label">Workflow settings</span>
                 <span class="studio-workflow-settings-footer-hint">Open connection, path, and shared pool tools in focused overlay windows.</span>
               </div>
               <div class="studio-workflow-settings-footer-actions">
-                <button class="secondary studio-workflow-settings-button studio-workflow-settings-button-global" data-workflow-global-action="image-pools" type="button">${renderButtonIcon("folder")}<span>Image Pools</span></button>
+                <button class="secondary studio-workflow-settings-button studio-workflow-settings-button-global" data-workflow-global-action="image-pools" type="button">${renderButtonIcon("folder")}<span>Image pools</span></button>
                 ${buttons.map(button => `
                   <button
                     class="secondary studio-workflow-settings-button"
@@ -96,19 +96,19 @@ function renderWorkflowSettingsOverlay(): string {
           <div class="runtime-overlay-panel settings-overlay-panel workflow-settings-overlay-panel">
             <div class="runtime-overlay-header">
               <div class="runtime-overlay-title-wrap">
-                <div class="panel-kicker" id="workflow-settings-overlay-kicker">Workflow Settings</div>
-                <h3 id="workflow-settings-overlay-title">Connection And Path Settings</h3>
+                <div class="panel-kicker" id="workflow-settings-overlay-kicker">Workflow settings</div>
+                <h3 id="workflow-settings-overlay-title">Connection and path settings</h3>
               </div>
               <button class="ghost compact" id="close-workflow-settings-overlay-button" aria-label="Close workflow settings">&#10005;</button>
             </div>
             <div class="settings-overlay-grid workflow-settings-overlay-grid">
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="ask-models">
-                <h4>Model + Connection Settings</h4>
+                <h4>Model + connection settings</h4>
                 <div class="field">
-                  <label for="ollama-text-model-select">Rod Text Model</label>
+                  <label for="ollama-text-model-select">Rod text model</label>
                   <select id="ollama-text-model-select"></select>
                   <div class="row">
-                    <button class="secondary" id="load-text-model-button">${renderButtonIcon("download")}<span>Load Text Model</span></button>
+                    <button class="secondary" id="load-text-model-button">${renderButtonIcon("download")}<span>Load text model</span></button>
                   </div>
                 </div>
                 <div class="toggle">
@@ -116,19 +116,19 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="ollama-text-model-visual" type="checkbox">
                 </div>
                 <div class="field" id="ollama-vision-model-field">
-                  <label for="ollama-vision-model-select">Rod Vision Model</label>
+                  <label for="ollama-vision-model-select">Rod vision model</label>
                   <select id="ollama-vision-model-select"></select>
                   <div class="row">
-                    <button class="secondary" id="load-vision-model-button">${renderButtonIcon("download")}<span>Load Vision Model</span></button>
+                    <button class="secondary" id="load-vision-model-button">${renderButtonIcon("download")}<span>Load vision model</span></button>
                   </div>
                 </div>
                 <div class="row">
-                  <button id="refresh-ollama-models-button">${renderButtonIcon("refresh")}<span>Refresh LazyDev Models</span></button>
-                  <button class="secondary" id="save-ollama-models-button">${renderButtonIcon("save")}<span>Save LazyDev Models</span></button>
+                  <button id="refresh-ollama-models-button">${renderButtonIcon("refresh")}<span>Refresh LazyDev models</span></button>
+                  <button class="secondary" id="save-ollama-models-button">${renderButtonIcon("save")}<span>Save LazyDev models</span></button>
                 </div>
                 <div class="hint" id="ollama-models-refresh-status">Rod models not loaded yet.</div>
                 <div class="field">
-                  <label for="llm-provider-select">LLM Provider</label>
+                  <label for="llm-provider-select">LLM provider</label>
                   <select id="llm-provider-select" data-llm-provider-select>
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
@@ -141,20 +141,20 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="ollama-url-input" placeholder="http://127.0.0.1:11434">
                 </div>
                 <div class="field" data-llm-providers="lmstudio llamacpp">
-                  <label for="lmstudio-base-url-input">OpenAI-compatible Base URL</label>
+                  <label for="lmstudio-base-url-input">OpenAI-compatible base URL</label>
                   <input id="lmstudio-base-url-input" placeholder="http://127.0.0.1:1234/v1">
                 </div>
                 <div class="field" data-llm-providers="strata">
-                  <label for="strata-base-url-input">Strata Base URL</label>
+                  <label for="strata-base-url-input">Strata base URL</label>
                   <input id="strata-base-url-input" placeholder="http://127.0.0.1:8080/v1">
                   <div class="hint">Strata runs its own local server (START-HERE.bat). Its models appear in the model lists while it runs.</div>
                 </div>
                 <div class="field" data-llm-providers="lmstudio llamacpp">
-                  <label for="lmstudio-api-key-input">OpenAI-compatible API Key</label>
+                  <label for="lmstudio-api-key-input">OpenAI-compatible API key</label>
                   <input id="lmstudio-api-key-input" placeholder="lm-studio">
                 </div>
                 <div class="field" data-llm-providers="lmstudio">
-                  <label for="lmstudio-context-length-input">LM Studio Context Length</label>
+                  <label for="lmstudio-context-length-input">LM Studio context length</label>
                   <input id="lmstudio-context-length-input" type="number" min="0" step="1" placeholder="0 = LM Studio default">
                   <div class="hint">Used when loading models from the dashboard. Set 0 to keep LM Studio's default context length.</div>
                 </div>
@@ -163,8 +163,8 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="lmstudio-text-reasoning-enabled" type="checkbox" checked>
                 </div>
                 <div class="row">
-                  <button id="save-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save LLM Connection</span></button>
-                  <button class="secondary" id="reload-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Connection</span></button>
+                  <button id="save-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save LLM connection</span></button>
+                  <button class="secondary" id="reload-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload saved connection</span></button>
                 </div>
                 <div class="hint">Use LAN host/IP URLs to run LLM on another machine. No remote worker is required for LLM-only networking.</div>
                 <div class="hint" id="llm-connection-settings-status">LLM connection settings not loaded yet.</div>
@@ -180,7 +180,7 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="comfy-model-base-url-input" placeholder="http://127.0.0.1:8188">
                 </div>
                 <div class="field">
-                  <label for="comfy-input-dir-input">ComfyUI Input Directory</label>
+                  <label for="comfy-input-dir-input">ComfyUI input directory</label>
                   <input id="comfy-input-dir-input" placeholder="data/comfyui/input">
                 </div>
                 <div class="field">
@@ -188,8 +188,8 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="comfy-model-workflow-path-input" placeholder="${comfyWorkflowPaths.model3d.primary}">
                 </div>
                 <div class="row">
-                  <button id="save-comfy-model-path-settings-button">${renderButtonIcon("save")}<span>Save 3D Comfy Settings</span></button>
-                  <button class="secondary" id="reload-comfy-model-path-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Settings</span></button>
+                  <button id="save-comfy-model-path-settings-button">${renderButtonIcon("save")}<span>Save 3D Comfy settings</span></button>
+                  <button class="secondary" id="reload-comfy-model-path-settings-button">${renderButtonIcon("refresh")}<span>Reload saved settings</span></button>
                 </div>
                 <div class="hint">This section applies to 3D only. Configure other media studios in their own cards.</div>
                 <div class="hint" id="comfy-model-path-settings-status">3D Comfy settings not loaded yet.</div>
@@ -227,8 +227,8 @@ function renderWorkflowSettingsOverlay(): string {
                 </div>
                 <div class="hint" data-llm-providers="strata">Strata uses the Strata Base URL from Model + Connection Settings.</div>
                 <div class="row">
-                  <button id="save-model3d-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save 3D LLM Connection</span></button>
-                  <button class="secondary" id="reload-model3d-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved 3D LLM Connection</span></button>
+                  <button id="save-model3d-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save 3D LLM connection</span></button>
+                  <button class="secondary" id="reload-model3d-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload saved 3D LLM connection</span></button>
                 </div>
                 <div class="hint" id="model3d-llm-connection-settings-status">3D LLM connection settings not loaded yet.</div>
               </article>
@@ -237,38 +237,38 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="studio-settings-eyebrow">ComfyUI workflow settings</div>
                 <div class="hint">These settings only choose the ComfyUI server and workflow JSON. They do not change prompt presets or generation fields above.</div>
                 <div class="field">
-                  <label for="comfy-image-base-url-input">Image ComfyUI Base URL</label>
+                  <label for="comfy-image-base-url-input">Image ComfyUI base URL</label>
                   <input id="comfy-image-base-url-input" placeholder="http://127.0.0.1:8188">
                 </div>
                 <div class="field">
-                  <label for="comfy-image-workflow-path-input">Image Workflow Path</label>
+                  <label for="comfy-image-workflow-path-input">Image workflow path</label>
                   <input id="comfy-image-workflow-path-input" placeholder="${comfyWorkflowPaths.image.generate}">
                 </div>
                 <div class="field">
-                  <label for="comfy-image-edit-workflow-path-input">Image Edit Workflow Path</label>
+                  <label for="comfy-image-edit-workflow-path-input">Image edit workflow path</label>
                   <input id="comfy-image-edit-workflow-path-input" placeholder="${comfyWorkflowPaths.image.edit}">
                   <div class="hint">Used when the image slash command or other bot flows include a base/source image.</div>
                 </div>
                 <div class="field">
-                  <label for="comfy-image-upscale-workflow-path-input">Image Upscale Workflow Path</label>
+                  <label for="comfy-image-upscale-workflow-path-input">Image upscale workflow path</label>
                   <input id="comfy-image-upscale-workflow-path-input" placeholder="${comfyWorkflowPaths.image.upscale}">
                   <div class="hint">Used by the Upscale quick action to increase the resolution of an image.</div>
                 </div>
                 <div class="field">
-                  <label for="comfy-image-layered-workflow-path-input">Image Layers Workflow Path</label>
+                  <label for="comfy-image-layered-workflow-path-input">Image layers workflow path</label>
                   <input id="comfy-image-layered-workflow-path-input" placeholder="${comfyWorkflowPaths.image.layered}">
                   <div class="hint">Used by the Layers quick action to split one source image into multiple separated outputs.</div>
                 </div>
                 <div class="row">
-                  <button id="save-comfy-image-path-settings-button">${renderButtonIcon("save")}<span>Save Image Comfy Settings</span></button>
-                  <button class="secondary" id="reload-comfy-image-path-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Settings</span></button>
+                  <button id="save-comfy-image-path-settings-button">${renderButtonIcon("save")}<span>Save image Comfy settings</span></button>
+                  <button class="secondary" id="reload-comfy-image-path-settings-button">${renderButtonIcon("refresh")}<span>Reload saved settings</span></button>
                 </div>
                 <div class="hint" id="comfy-image-path-settings-status">Image Comfy settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="image-llm">
-                <h4>Image LLM Connection Settings (Prompt + Filename)</h4>
+                <h4>Image LLM connection settings (prompt + filename)</h4>
                 <div class="field">
-                  <label for="image-llm-provider-select">Image LLM Provider</label>
+                  <label for="image-llm-provider-select">Image LLM provider</label>
                   <select id="image-llm-provider-select" data-llm-provider-select>
                     <option value="ollama">Ollama</option>
                     <option value="lmstudio">LM Studio</option>
@@ -277,11 +277,11 @@ function renderWorkflowSettingsOverlay(): string {
                   </select>
                 </div>
                 <div class="field">
-                  <label for="image-llm-text-model-select">Image LLM Text Model</label>
+                  <label for="image-llm-text-model-select">Image LLM text model</label>
                   <select id="image-llm-text-model-select"></select>
                 </div>
                 <div class="field">
-                  <label for="image-llm-vision-model-select">Image LLM Vision Model</label>
+                  <label for="image-llm-vision-model-select">Image LLM vision model</label>
                   <select id="image-llm-vision-model-select"></select>
                 </div>
                 <div class="field" data-llm-providers="ollama">
@@ -289,17 +289,17 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="image-ollama-url-input" placeholder="Leave empty to use Ask LazyDev global Ollama URL">
                 </div>
                 <div class="field" data-llm-providers="lmstudio llamacpp">
-                  <label for="image-lmstudio-base-url-input">Image LM Studio Base URL</label>
+                  <label for="image-lmstudio-base-url-input">Image LM Studio base URL</label>
                   <input id="image-lmstudio-base-url-input" placeholder="Leave empty to use Ask LazyDev global LM Studio URL">
                 </div>
                 <div class="field" data-llm-providers="lmstudio llamacpp">
-                  <label for="image-lmstudio-api-key-input">Image LM Studio API Key</label>
+                  <label for="image-lmstudio-api-key-input">Image LM Studio API key</label>
                   <input id="image-lmstudio-api-key-input" placeholder="Leave empty to use Ask LazyDev global API key">
                 </div>
                 <div class="hint" data-llm-providers="strata">Strata uses the Strata Base URL from Model + Connection Settings.</div>
                 <div class="row">
-                  <button id="save-image-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save Image LLM Connection</span></button>
-                  <button class="secondary" id="reload-image-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Image LLM Connection</span></button>
+                  <button id="save-image-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save image LLM connection</span></button>
+                  <button class="secondary" id="reload-image-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload saved image LLM connection</span></button>
                 </div>
                 <div class="hint" id="image-llm-connection-settings-status">Image LLM connection settings not loaded yet.</div>
               </article>
@@ -308,32 +308,32 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="studio-settings-eyebrow">ComfyUI workflow settings</div>
                 <div class="hint">These settings only choose the ComfyUI server and workflow JSON for audio generation.</div>
                 <div class="field">
-                  <label for="comfy-audio-base-url-input">Audio ComfyUI Base URL</label>
+                  <label for="comfy-audio-base-url-input">Audio ComfyUI base URL</label>
                   <input id="comfy-audio-base-url-input" placeholder="http://127.0.0.1:8188">
                 </div>
                 <div class="field">
-                  <label for="comfy-audio-workflow-path-input">Audio Workflow Path</label>
+                  <label for="comfy-audio-workflow-path-input">Audio workflow path</label>
                   <input id="comfy-audio-workflow-path-input" placeholder="${comfyWorkflowPaths.audio.generate}">
                 </div>
                 <div class="row">
-                  <button id="save-comfy-audio-path-settings-button">${renderButtonIcon("save")}<span>Save Audio Comfy Settings</span></button>
-                  <button class="secondary" id="reload-comfy-audio-path-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Settings</span></button>
+                  <button id="save-comfy-audio-path-settings-button">${renderButtonIcon("save")}<span>Save audio Comfy settings</span></button>
+                  <button class="secondary" id="reload-comfy-audio-path-settings-button">${renderButtonIcon("refresh")}<span>Reload saved settings</span></button>
                 </div>
                 <div class="hint" id="comfy-audio-path-settings-status">Audio Comfy settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="music-comfy">
-                <h4>Music ComfyUI Endpoint + Path Settings</h4>
+                <h4>Music ComfyUI endpoint + path settings</h4>
                 <div class="field">
-                  <label for="comfy-music-base-url-input">Music ComfyUI Base URL</label>
+                  <label for="comfy-music-base-url-input">Music ComfyUI base URL</label>
                   <input id="comfy-music-base-url-input" placeholder="http://127.0.0.1:8188">
                 </div>
                 <div class="field">
-                  <label for="comfy-music-workflow-path-input">Music Workflow Path</label>
+                  <label for="comfy-music-workflow-path-input">Music workflow path</label>
                   <input id="comfy-music-workflow-path-input" placeholder="${comfyWorkflowPaths.music.generate}">
                 </div>
                 <div class="row">
-                  <button id="save-comfy-music-path-settings-button">${renderButtonIcon("save")}<span>Save Music Comfy Settings</span></button>
-                  <button class="secondary" id="reload-comfy-music-path-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Settings</span></button>
+                  <button id="save-comfy-music-path-settings-button">${renderButtonIcon("save")}<span>Save music Comfy settings</span></button>
+                  <button class="secondary" id="reload-comfy-music-path-settings-button">${renderButtonIcon("refresh")}<span>Reload saved settings</span></button>
                 </div>
                 <div class="hint" id="comfy-music-path-settings-status">Music Comfy settings not loaded yet.</div>
               </article>
@@ -342,21 +342,21 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="studio-settings-eyebrow">ComfyUI workflow settings</div>
                 <div class="hint">These settings only choose the ComfyUI server and workflow JSON. Use the presets below for width, height, frame length, FPS, and steps.</div>
                 <div class="field">
-                  <label for="comfy-video-base-url-input">Video ComfyUI Base URL</label>
+                  <label for="comfy-video-base-url-input">Video ComfyUI base URL</label>
                   <input id="comfy-video-base-url-input" placeholder="http://127.0.0.1:8188">
                 </div>
                 <div class="field">
-                  <label for="comfy-video-workflow-path-input">Text To Video Workflow Path</label>
+                  <label for="comfy-video-workflow-path-input">Text to video workflow path</label>
                   <input id="comfy-video-workflow-path-input" placeholder="${comfyWorkflowPaths.video.generate}">
                 </div>
                 <div class="field">
-                  <label for="comfy-video-image-workflow-path-input">Image + Text Workflow Path</label>
+                  <label for="comfy-video-image-workflow-path-input">Image + text workflow path</label>
                   <input id="comfy-video-image-workflow-path-input" value="${comfyWorkflowPaths.video.imageText}" readonly>
                   <div class="hint">Used automatically when Image + Text mode is selected.</div>
                 </div>
                 <div class="row">
-                  <button id="save-comfy-video-path-settings-button">${renderButtonIcon("save")}<span>Save Video Comfy Settings</span></button>
-                  <button class="secondary" id="reload-comfy-video-path-settings-button">${renderButtonIcon("refresh")}<span>Reload Saved Settings</span></button>
+                  <button id="save-comfy-video-path-settings-button">${renderButtonIcon("save")}<span>Save video Comfy settings</span></button>
+                  <button class="secondary" id="reload-comfy-video-path-settings-button">${renderButtonIcon("refresh")}<span>Reload saved settings</span></button>
                 </div>
                 <div class="hint" id="comfy-video-path-settings-status">Video Comfy settings not loaded yet.</div>
               </article>
@@ -375,14 +375,14 @@ function renderGameEngineSendOverlay(): string {
           <div class="runtime-overlay-panel game-engine-send-panel">
             <div class="runtime-overlay-header">
               <div class="runtime-overlay-title-wrap">
-                <div class="panel-kicker">Game Engine Export</div>
-                <h3>Send Resource To Engine</h3>
+                <div class="panel-kicker">Game engine export</div>
+                <h3>Send resource to engine</h3>
               </div>
               <button class="ghost compact" id="game-engine-send-close-button" aria-label="Close game engine export">&#10005;</button>
             </div>
             <div class="game-engine-send-body">
               <article class="status-card settings-overlay-card game-engine-send-source-card">
-                <h4>Selected Resource</h4>
+                <h4>Selected resource</h4>
                 <strong id="game-engine-send-source-name">No resource selected</strong>
                 <div class="hint" id="game-engine-send-source-detail">Choose a studio item first.</div>
                 <div class="game-engine-send-preview-card">
@@ -394,9 +394,9 @@ function renderGameEngineSendOverlay(): string {
                 </div>
               </article>
               <article class="status-card settings-overlay-card game-engine-send-settings-card">
-                <h4>Export Settings</h4>
+                <h4>Export settings</h4>
                 <div class="field">
-                  <label for="game-engine-send-engine">Target Engine</label>
+                  <label for="game-engine-send-engine">Target engine</label>
                   <select id="game-engine-send-engine">
                     <option value="unity">Unity</option>
                     <option value="unreal">Unreal</option>
@@ -417,7 +417,7 @@ function renderGameEngineSendOverlay(): string {
             </div>
             <div class="row settings-overlay-footer">
               <button class="secondary" id="game-engine-send-cancel-button" type="button">Cancel</button>
-              <button id="game-engine-send-submit-button" type="button">Queue Export</button>
+              <button id="game-engine-send-submit-button" type="button">Queue export</button>
             </div>
           </div>
         </div>`;
@@ -439,7 +439,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
         <div class="studio-view-shell">
           <div class="studio-home-topbar studio-home-overview-only">
             <div class="studio-home-welcome-copy">
-              <div class="panel-kicker">Command center</div>
               <h2>Welcome to URage NOW</h2>
               <p>Create with AI, manage your tools, and keep every workflow moving.</p>
             </div>
@@ -453,7 +452,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
           <article class="panel-card studio-workflow-quick-card studio-home-overview-only" id="studio-home-card">
             <div class="studio-workflow-quick-head">
               <div class="panel-heading">
-                <div class="panel-kicker">Quick launch</div>
                 <h3>Start a new creation</h3>
                 <p>Choose a studio and jump straight into your next idea.</p>
               </div>
@@ -506,12 +504,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
           </article>
           <section class="studio-home-workbench studio-home-overview-only" aria-label="Current work and recent outputs">
             <article class="studio-home-workbench-panel studio-home-current-panel">
-              <div class="studio-home-section-head"><div><div class="panel-kicker">Workspace</div><h3>Continue working</h3></div></div>
+              <div class="studio-home-section-head"><div><h3>Continue working</h3></div></div>
               <div class="studio-home-empty" id="studio-home-current-project-empty">Loading your most recent project...</div>
               <div class="studio-home-current-project" id="studio-home-current-project"></div>
             </article>
             <article class="studio-home-workbench-panel studio-home-output-panel">
-              <div class="studio-home-section-head"><div><div class="panel-kicker">Recent outputs</div><h3>Pick up where you left off</h3></div><button class="ghost compact" data-view="ai" data-studio-home-view="workflow" type="button">View all</button></div>
+              <div class="studio-home-section-head"><div><h3>Pick up where you left off</h3></div><button class="ghost compact" data-view="ai" data-studio-home-view="workflow" type="button">View all</button></div>
               <div class="studio-home-project-grid studio-home-project-grid-list">
                 <div class="studio-home-empty" id="studio-home-recent-projects-empty">Loading recent projects...</div>
                 <div class="studio-home-project-list" id="studio-home-recent-projects"></div>
@@ -525,7 +523,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <h3>Tools</h3>
                 <span>Utilities</span>
                 <p>Enhance your workflow with powerful AI tools and utilities.</p>
-                <button class="secondary studio-home-feature-button" data-view="tools" type="button">${renderButtonIcon("wand")}<span>Open Tools</span></button>
+                <button class="secondary studio-home-feature-button" data-view="tools" type="button">${renderButtonIcon("wand")}<span>Open tools</span></button>
               </div>
               <div class="studio-home-feature-art is-tools" aria-hidden="true">${renderToolsIcon()}</div>
             </article>
@@ -535,20 +533,20 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <span>Blender workflows</span>
                 <p>Extend Blender's functionality with powerful AI-driven addons.</p>
                 <div>
-                  <button class="secondary studio-home-feature-button" data-view="blender-projects" type="button">${renderButtonIcon("box")}<span>Open Projects</span></button>
-                  <button class="secondary studio-home-feature-button" data-view="blender-addons" type="button">${renderButtonIcon("box")}<span>Open Addons</span></button>
+                  <button class="secondary studio-home-feature-button" data-view="blender-projects" type="button">${renderButtonIcon("box")}<span>Open projects</span></button>
+                  <button class="secondary studio-home-feature-button" data-view="blender-addons" type="button">${renderButtonIcon("box")}<span>Open addons</span></button>
                 </div>
               </div>
               <div class="studio-home-feature-art is-addons" aria-hidden="true">${renderBlenderIconSvg()}</div>
             </article>
             <article class="panel-card studio-home-feature-card is-assets">
               <div class="studio-home-feature-copy">
-                <h3>Game Engines</h3>
+                <h3>Game engines</h3>
                 <span>Projects & assets</span>
                 <p>Launch projects and manage engine assets.</p>
                 <div>
-                  <button class="secondary studio-home-feature-button" data-view="projects" type="button">${renderButtonIcon("box")}<span>Open Projects</span></button>
-                  <button class="secondary studio-home-feature-button" data-view="assets" type="button">${renderButtonIcon("box")}<span>Open Assets</span></button>
+                  <button class="secondary studio-home-feature-button" data-view="projects" type="button">${renderButtonIcon("box")}<span>Open projects</span></button>
+                  <button class="secondary studio-home-feature-button" data-view="assets" type="button">${renderButtonIcon("box")}<span>Open assets</span></button>
                 </div>
               </div>
               <div class="studio-home-feature-art is-assets" aria-hidden="true">${renderAssetsIcon()}</div>
@@ -558,7 +556,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <h3>Bots</h3>
                 <span>Automation</span>
                 <p>Create and manage AI bots that work for you.</p>
-                <button class="secondary studio-home-feature-button" data-view="dashboard" type="button">${renderButtonIcon("box")}<span>Open Bots</span></button>
+                <button class="secondary studio-home-feature-button" data-view="dashboard" type="button">${renderButtonIcon("box")}<span>Open bots</span></button>
               </div>
               <div class="studio-home-feature-art is-bots" aria-hidden="true">${renderDashboardNavigationIcon("discord")}</div>
             </article>
@@ -566,7 +564,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
           <article class="panel-card lazydev-home-card lazydev-home-only">
             <div class="lazydev-home-hero">
               <div class="lazydev-home-hero-copy">
-                <div class="panel-kicker">URage NOW / LazyDev</div>
                 <h2>Your creative workspace</h2>
                 <p>Start a workflow, track what you made, and continue where you left off.</p>
               </div>
@@ -591,7 +588,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             <div class="lazydev-home-dashboard-grid">
               <section class="lazydev-home-panel lazydev-home-usage-panel">
                 <div class="studio-home-section-head lazydev-home-usage-head">
-                  <div><div class="panel-kicker">Insights</div><h3>Usage Overview</h3></div>
+                  <div><h3>Usage overview</h3></div>
                   <div class="lazydev-home-usage-controls">
                     <small class="lazydev-home-range-label" id="lazydev-home-usage-range">Loading activity...</small>
                     <div class="lazydev-home-panel-filter-tabs lazydev-home-usage-filters" data-lazydev-home-filter-tabs="usage" role="tablist" aria-label="Usage media filter">
@@ -621,16 +618,16 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 </div>
               </section>
               <section class="lazydev-home-panel lazydev-home-recent-panel">
-                <div class="studio-home-section-head"><div><div class="panel-kicker">Workspace</div><h3>Continue working</h3></div></div>
+                <div class="studio-home-section-head"><div><h3>Continue working</h3></div></div>
                 <div class="studio-home-empty" id="lazydev-home-recent-projects-empty">Loading recent work...</div>
                 <div class="lazydev-home-current-project" id="lazydev-home-current-project"></div>
               </section>
               <section class="lazydev-home-panel lazydev-home-recent-work-panel">
-                <div class="studio-home-section-head"><div><div class="panel-kicker">Library</div><h3>Recent work</h3></div></div>
+                <div class="studio-home-section-head"><div><h3>Recent work</h3></div></div>
                 <div class="studio-home-project-list lazydev-home-recent-project-list" id="lazydev-home-recent-projects"></div>
               </section>
               <section class="lazydev-home-panel lazydev-home-activity-panel">
-                <div class="studio-home-section-head"><div><div class="panel-kicker">Timeline</div><h3>Recent activity</h3></div></div>
+                <div class="studio-home-section-head"><div><h3>Recent activity</h3></div></div>
                 <div class="lazydev-home-activity-list" id="lazydev-home-activity-list"><div class="studio-home-empty">Loading recent activity...</div></div>
                 <div class="lazydev-home-panel-filter-tabs" data-lazydev-home-filter-tabs="activity" role="tablist" aria-label="Recent activity media filter">
                   <button class="active" data-lazydev-home-filter-scope="activity" data-lazydev-home-filter="all" type="button">All</button>
@@ -645,7 +642,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
           <article class="panel-card studio-workflow-quick-card studio-home-secondary-card studio-home-legacy-card messenger-connections-card hidden">
             <div class="studio-workflow-quick-head">
               <div class="panel-heading">
-                <div class="panel-kicker">Messenger Connections</div>
                 <h3>Connected messenger platforms</h3>
               </div>
             </div>
@@ -687,13 +683,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
           <article class="panel-card studio-workflow-quick-card studio-home-secondary-card studio-home-legacy-card studio-tools-quick-card hidden">
             <div class="studio-workflow-quick-head">
               <div class="panel-heading">
-                <div class="panel-kicker">Studio Tools</div>
                 <h3>Open local tools from Studio Home</h3>
               </div>
-              <button class="secondary studio-workflow-quick-open-all" data-view="tools" type="button">${renderButtonIcon("expand")}<span>Open Tools Workspace</span></button>
+              <button class="secondary studio-workflow-quick-open-all" data-view="tools" type="button">${renderButtonIcon("expand")}<span>Open tools workspace</span></button>
             </div>
             <div class="studio-workflow-quick-grid studio-tools-quick-grid" id="studio-tools-quick-grid">
-              <div class="hint" id="studio-tools-quick-empty"><span>No tools installed yet.</span> <button class="secondary compact tools-catalog-download-inline" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download URage Tools</span></button></div>
+              <div class="hint" id="studio-tools-quick-empty"><span>No tools installed yet.</span> <button class="secondary compact tools-catalog-download-inline" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download URage tools</span></button></div>
             </div>
           </article>
         </div>
@@ -701,12 +696,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
           <article class="panel-card ai-section-target ai-detail-card ask-rod-chat-card" id="ask-rod-card">
             <div class="chat-header-topline">
               <div class="chat-header-copy">
+                <span class="studio-app-logo" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
                 <h3>Ask LazyDev</h3>
-                <div class="panel-subtitle">Local text or vision answers without posting to any messenger.</div>
               </div>
               <div class="chat-header-actions">
-                <button class="secondary chat-new-button" id="ask-new-chat-button" type="button">${renderButtonIcon("plus")}<span>New Chat</span></button>
-                <button class="secondary workflow-sidebar-toggle-button" id="ask-rod-sidebar-toggle-button" data-workflow-sidebar-toggle="ask" aria-controls="ask-rod-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide Sidebar</span></button>
+                <button class="secondary chat-new-button" id="ask-new-chat-button" type="button">${renderButtonIcon("plus")}<span>New chat</span></button>
+                <button class="secondary workflow-sidebar-toggle-button" id="ask-rod-sidebar-toggle-button" data-workflow-sidebar-toggle="ask" aria-controls="ask-rod-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide sidebar</span></button>
               </div>
             </div>
             <div class="ask-rod-workspace" data-workflow-sidebar-workspace="ask">
@@ -732,7 +727,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <label class="ask-composer-reply-override" for="ask-chat-reply-style-override">
                         <span>This chat</span>
                         <select id="ask-chat-reply-style-override" aria-label="Reply style for this chat">
-                          <option value="">Use global (&lt;empty&gt;)</option>
+                          <option value="">Use global (Default)</option>
                         </select>
                       </label>
                     </div>
@@ -761,7 +756,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </div>
                     </div>
                     <details class="fold-card ask-prompt-presets-foldout">
-                      <summary>Prompt Presets</summary>
+                      <summary>Prompt presets</summary>
                       <div class="fold-content">
                         <div class="ask-user-prompt-presets ask-user-prompt-presets-grouped is-dense">
                           ${[
@@ -808,13 +803,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <div class="ask-chat-settings-header">
                         <div>
                           <div class="eyebrow">Chat Studio</div>
-                          <h3 id="ask-chat-settings-title">Chat Settings</h3>
+                          <h3 id="ask-chat-settings-title">Chat settings</h3>
                         </div>
                         <button class="secondary mini-button" id="ask-chat-settings-close-button" type="button" title="Close chat settings" aria-label="Close chat settings">${renderButtonIcon("close")}</button>
                       </div>
                       <div class="ask-send-mode-row">
                       <label class="ask-tts-voice-picker" for="ask-chat-provider">
-                        <span>Chat Provider</span>
+                        <span>Chat provider</span>
                         <select id="ask-chat-provider" disabled aria-describedby="ask-chat-provider-hint">
                           <option value="dashboard-local">Dashboard local model</option>
                           <option value="openai" disabled>ChatGPT / OpenAI — planned</option>
@@ -824,34 +819,34 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </label>
                       <div class="hint" id="ask-chat-provider-hint">Chat currently uses the dashboard model selected in Settings. Cloud providers will be configured centrally so Android never stores provider API keys.</div>
                       <label class="toggle compact-toggle ask-send-mode-toggle" for="ask-auto-enter-send">
-                        <span>Auto Enter Send</span>
+                        <span>Auto enter send</span>
                         <input id="ask-auto-enter-send" type="checkbox" checked>
                       </label>
                       <label class="toggle compact-toggle ask-send-mode-toggle" for="ask-auto-trigger-skills">
-                        <span>Auto Trigger Skills</span>
+                        <span>Auto trigger skills</span>
                         <input id="ask-auto-trigger-skills" type="checkbox" checked>
                       </label>
                       <label class="toggle compact-toggle ask-send-mode-toggle" for="ask-auto-run-skills">
-                        <span>Auto Run Skills</span>
+                        <span>Auto run skills</span>
                         <input id="ask-auto-run-skills" type="checkbox" checked>
                       </label>
                       <label class="toggle compact-toggle ask-send-mode-toggle" for="ask-auto-tts">
-                        <span>Auto Text To Speech</span>
+                        <span>Auto text to speech</span>
                         <input id="ask-auto-tts" type="checkbox">
                       </label>
                       <label class="toggle compact-toggle ask-send-mode-toggle" for="ask-delete-sent-voice">
-                        <span>Delete Sent Voice Recordings</span>
+                        <span>Delete sent voice recordings</span>
                         <input id="ask-delete-sent-voice" type="checkbox" checked>
                       </label>
                       <label class="ask-tts-voice-picker" for="ask-tts-voice">
-                        <span>TTS Voice</span>
+                        <span>TTS voice</span>
                         <select id="ask-tts-voice">
                           <option value="female">Female</option>
                           <option value="male">Male</option>
                         </select>
                       </label>
                       <label class="ask-tts-voice-picker" for="ask-tts-mode">
-                        <span>TTS Mode</span>
+                        <span>TTS mode</span>
                         <select id="ask-tts-mode">
                           <option value="builtin">Built-in browser</option>
                           <option value="comfyui">ComfyUI tts.json</option>
@@ -866,7 +861,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="studio-workflow-side-resizer" data-workflow-sidebar-resizer="ask" aria-hidden="true"></div>
               <aside class="ask-rod-side" id="ask-rod-sidebar-panel" data-workflow-sidebar-panel="ask" data-studio-inspector-panel="true">
                 <details class="studio-side-foldout chat-sidebar-foldout" open>
-                  <summary><span>Chat Image Inputs</span><small>Images</small></summary>
+                  <summary><span>Chat image inputs</span><small>Images</small></summary>
                   <div class="studio-side-foldout-content">
                     <div class="field ask-rod-images-panel studio-sidebar-form">
                       <div class="ai-dropzone" id="ai-dropzone" tabindex="0">
@@ -875,40 +870,40 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </div>
                       <input id="ai-image-input" type="file" accept="image/*" multiple hidden>
                       <div class="row studio-sidebar-actions">
-                        <button class="secondary" id="clear-ai-images-button">${renderButtonIcon("trash")}<span>Clear Images</span></button>
+                        <button class="secondary" id="clear-ai-images-button">${renderButtonIcon("trash")}<span>Clear images</span></button>
                       </div>
                       <div class="list compact-list" id="ai-image-list"></div>
                     </div>
                   </div>
                 </details>
                 <details class="studio-side-foldout chat-sidebar-foldout">
-                  <summary><span>Chat 3D Model Inputs</span><small>Models</small></summary>
+                  <summary><span>Chat 3D model inputs</span><small>Models</small></summary>
                   <div class="studio-side-foldout-content">
                     <div class="field ask-rod-models-panel studio-sidebar-form">
                       <div class="panel-subtitle">Upload one or more source models for skills like low poly generation.</div>
                       <input id="ask-model-upload-input" type="file" accept=".glb,.gltf,.fbx,.obj,.stl,.ply,.usdz" multiple hidden>
                       <div class="row studio-sidebar-actions">
-                        <button class="secondary" id="ask-model-upload-clear-button" type="button">${renderButtonIcon("trash")}<span>Clear 3D Models</span></button>
+                        <button class="secondary" id="ask-model-upload-clear-button" type="button">${renderButtonIcon("trash")}<span>Clear 3D models</span></button>
                       </div>
                       <div class="list compact-list" id="ask-model-upload-list"></div>
                     </div>
                   </div>
                 </details>
                 <details class="studio-side-foldout chat-sidebar-foldout">
-                  <summary><span>Chat File Inputs</span><small>Files</small></summary>
+                  <summary><span>Chat file inputs</span><small>Files</small></summary>
                   <div class="studio-side-foldout-content">
                     <div class="field ask-rod-files-panel studio-sidebar-form">
                       <div class="panel-subtitle">Upload README, markdown, text, JSON, code, CSV, or other small reference files for chat context.</div>
                       <input id="ask-file-upload-input" type="file" multiple hidden>
                       <div class="row studio-sidebar-actions">
-                        <button class="secondary" id="ask-file-upload-clear-button" type="button">${renderButtonIcon("trash")}<span>Clear Files</span></button>
+                        <button class="secondary" id="ask-file-upload-clear-button" type="button">${renderButtonIcon("trash")}<span>Clear files</span></button>
                       </div>
                       <div class="list compact-list" id="ask-file-upload-list"></div>
                     </div>
                   </div>
                 </details>
                 <details class="ask-personality-panel studio-side-foldout chat-sidebar-foldout">
-                  <summary><span>Personality + Memory</span><small>SOUL.md and USER.md</small></summary>
+                  <summary><span>Personality + memory</span><small>SOUL.md and USER.md</small></summary>
                   <div class="studio-side-foldout-content">
                     <div class="ask-personality-body studio-sidebar-form">
                     <div class="field">
@@ -916,16 +911,16 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <select id="ask-personality-select"></select>
                     </div>
                     <div class="field">
-                      <label for="ask-personality-label">Option Name</label>
+                      <label for="ask-personality-label">Option name</label>
                       <input id="ask-personality-label" placeholder="Normal">
                     </div>
                     <div class="field">
-                      <label for="ask-personality-prompt">System Prompt</label>
+                      <label for="ask-personality-prompt">System prompt</label>
                       <textarea id="ask-personality-prompt" spellcheck="false" placeholder="Write the selected personality prompt."></textarea>
                     </div>
                     <div class="row ask-personality-actions studio-sidebar-actions">
                       <button class="secondary" id="ask-personality-save-button" type="button">${renderButtonIcon("save")}<span>Save</span></button>
-                      <button class="secondary" id="ask-personality-add-button" type="button">${renderButtonIcon("plus")}<span>Add Option</span></button>
+                      <button class="secondary" id="ask-personality-add-button" type="button">${renderButtonIcon("plus")}<span>Add option</span></button>
                       <button class="secondary" id="ask-personality-delete-button" type="button">${renderButtonIcon("trash")}<span>Delete</span></button>
                     </div>
                     <div class="field">
@@ -937,32 +932,32 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                 </details>
                 <details class="ask-personality-panel ask-reply-style-panel studio-side-foldout chat-sidebar-foldout">
-                  <summary><span>Reply Style</span><small>Output format from SOUL.md</small></summary>
+                  <summary><span>Reply style</span><small>Output format from SOUL.md</small></summary>
                   <div class="studio-side-foldout-content">
                     <div class="ask-personality-body studio-sidebar-form">
                     <div class="field">
-                      <label for="ask-reply-style-select">Output / Reply Style</label>
+                      <label for="ask-reply-style-select">Output / reply style</label>
                       <select id="ask-reply-style-select"></select>
                     </div>
                     <div class="field">
-                      <label for="ask-reply-style-label">Style Name</label>
+                      <label for="ask-reply-style-label">Style name</label>
                       <input id="ask-reply-style-label" placeholder="Custom Reply Style">
                     </div>
                     <div class="field">
-                      <label for="ask-reply-style-prompt">Formatting Instruction</label>
+                      <label for="ask-reply-style-prompt">Formatting instruction</label>
                       <textarea id="ask-reply-style-prompt" spellcheck="false" placeholder="Describe exactly how LazyDev should format every reply."></textarea>
                     </div>
                     <div class="row ask-personality-actions studio-sidebar-actions">
                       <button class="secondary" id="ask-reply-style-save-button" type="button">${renderButtonIcon("save")}<span>Save</span></button>
-                      <button class="secondary" id="ask-reply-style-add-button" type="button">${renderButtonIcon("plus")}<span>Add Custom</span></button>
-                      <button class="secondary" id="ask-reply-style-delete-button" type="button">${renderButtonIcon("trash")}<span>Delete Custom</span></button>
+                      <button class="secondary" id="ask-reply-style-add-button" type="button">${renderButtonIcon("plus")}<span>Add custom</span></button>
+                      <button class="secondary" id="ask-reply-style-delete-button" type="button">${renderButtonIcon("trash")}<span>Delete custom</span></button>
                     </div>
                       <div class="hint studio-sidebar-status-note" id="ask-reply-style-status">Reply styles not loaded yet.</div>
                     </div>
                   </div>
                 </details>
                 <details class="studio-side-foldout chat-sidebar-foldout">
-                  <summary><span>Recent Generated Media</span><small>Outputs</small></summary>
+                  <summary><span>Recent generated media</span><small>Outputs</small></summary>
                   <div class="studio-side-foldout-content">
                     <div class="field ask-rod-recent-media-panel">
                       <div class="studio-bounded-section compact-media-section">
@@ -979,9 +974,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "ask-models",
-                title: "Model + Connection Settings",
+                title: "Model + connection settings",
                 kicker: "Ask LazyDev Settings",
-                label: "Model + Connection Settings"
+                label: "Model + connection settings"
               }
             ])}
           </article>
@@ -1010,7 +1005,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="panel-subtitle">Generate GLB models from images, preview them in real time, and send them straight into your workflow tools.</div>
               </div>
               <div class="studio-card-header-actions">
-                <button class="secondary workflow-sidebar-toggle-button" id="model3d-sidebar-toggle-button" data-workflow-sidebar-toggle="model3d" aria-controls="model3d-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide Sidebar</span></button>
+                <button class="secondary workflow-sidebar-toggle-button" id="model3d-sidebar-toggle-button" data-workflow-sidebar-toggle="model3d" aria-controls="model3d-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide sidebar</span></button>
                 <button class="secondary studio-history-button" data-ai-scroll-target="model3d-history-list" type="button">${renderButtonIcon("history")}<span>History</span></button>
               </div>
             </div>
@@ -1034,7 +1029,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="field model3d-generate-workflow-field" id="model3d-generate-workflow-field">
                     <label for="model3d-generate-workflow-select">Workflow</label>
                     <select id="model3d-generate-workflow-select">
-                      <option value="single-image">Single Image</option>
+                      <option value="single-image">Single image</option>
                       <option value="multiview">MultiView</option>
                     </select>
                     <div class="hint" id="model3d-generate-workflow-hint">Single Image uses the standard 3D model workflow.</div>
@@ -1045,10 +1040,10 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <div class="field studio-step-card model3d-source-card">
                           <div class="model3d-image-prompt-head">
                             ${renderButtonIcon("image")}
-                            <span>Image Prompt</span>
+                            <span>Image prompt</span>
                           </div>
                           <div class="model3d-source-field model3d-source-panel">
-                            <label for="model3d-image-file">Source Image</label>
+                            <label for="model3d-image-file">Source image</label>
                             <input id="model3d-image-source" type="hidden">
                             <input id="model3d-image-file" type="file" accept="image/*" multiple hidden>
                             <button class="secondary model3d-image-upload-button" id="model3d-image-browse-button" type="button">
@@ -1062,7 +1057,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <div class="model3d-source-actions" role="group" aria-label="Other image sources">
                               <button class="secondary mini-button" id="model3d-image-paste-button" type="button" title="Paste an image from the clipboard">${renderButtonIcon("copy")}<span>Paste</span></button>
                               <button class="secondary mini-button" id="model3d-image-webcam-button" type="button" title="Take a photo with the webcam">${renderButtonIcon("camera")}<span>Webcam</span></button>
-                              <button class="secondary mini-button" id="model3d-prepare-source-split-combine-button" type="button" title="Split one image into views, or combine several into one source">${renderButtonIcon("wand")}<span>Split / Combine</span></button>
+                              <button class="secondary mini-button" id="model3d-prepare-source-split-combine-button" type="button" title="Split one image into views, or combine several into one source">${renderButtonIcon("wand")}<span>Split / combine</span></button>
                             </div>
                             <div class="hint model3d-image-source-hint" id="model3d-image-source-hint">No source image selected yet.</div>
                             <div class="hint model3d-source-help">Several images make a batch: one model each, in order.</div>
@@ -1073,13 +1068,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <select id="model3d-image-pool-select"></select>
                             <div class="hint">Adds the pool's images to the source picker.</div>
                             <div class="row model3d-pool-select-actions">
-                              <button class="secondary mini-button hidden" id="model3d-pool-select-all-button" type="button" hidden><span>Select All</span></button>
+                              <button class="secondary mini-button hidden" id="model3d-pool-select-all-button" type="button" hidden><span>Select all</span></button>
                               <button class="secondary mini-button hidden" id="model3d-pool-clear-selection-button" type="button" hidden><span>Clear</span></button>
                             </div>
                             <div class="model3d-source-list model3d-pool-source-list" id="model3d-image-pool-list"></div>
                           </div>
                           <div class="studio-component-toolbar model3d-generate-actions">
-                            <button class="primary" id="generate-model3d-button" disabled>${renderButtonIcon("sparkle")}<span>Generate 3D Model</span></button>
+                            <button class="primary" id="generate-model3d-button" disabled>${renderButtonIcon("sparkle")}<span>Generate 3D model</span></button>
                             <button class="secondary hidden" id="model3d-image-clear-button" type="button" hidden>${renderButtonIcon("close")}<span>Clear</span></button>
                             <button class="secondary hidden" id="stop-model3d-generation-button" type="button" hidden><span>Stop</span></button>
                             <button class="secondary" id="model3d-advanced-settings-button" type="button" title="Generation and post-processing options">${renderButtonIcon("settings")}<span>Options</span></button>
@@ -1089,7 +1084,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     </div>
                     <div class="model3d-primary-stack" id="model3d-advanced-stack">
                       <details class="fold-card model3d-advanced-options studio-component-advanced-settings">
-                        <summary>Generation + Post Options</summary>
+                        <summary>Generation + post options</summary>
                         <div class="fold-content">
                           <div class="toggle">
                             <span>Ask LLM if model should be metallic</span>
@@ -1110,7 +1105,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-llm-description" type="checkbox" checked>
                           </div>
                           <div class="field">
-                            <label for="model3d-llm-metadata-timing">LLM Metadata Timing</label>
+                            <label for="model3d-llm-metadata-timing">LLM metadata timing</label>
                             <select id="model3d-llm-metadata-timing">
                               <option value="before">Before 3D generation</option>
                               <option value="after">After 3D generation</option>
@@ -1152,7 +1147,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-seed" type="number" min="0" step="1" placeholder="Random">
                           </div>
                           <div class="field">
-                            <label for="model3d-seed-control">Control After Generate</label>
+                            <label for="model3d-seed-control">Control after generate</label>
                             <select id="model3d-seed-control">
                               <option value="fixed">Fixed</option>
                               <option value="increase">Increase</option>
@@ -1170,14 +1165,14 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                               <input id="model3d-lowpoly-use-llm-target-faces" type="checkbox" checked>
                             </div>
                             <div class="field" id="model3d-lowpoly-llm-decision-source-field">
-                              <label for="model3d-lowpoly-llm-decision-source">Low Poly LLM Decision Source</label>
+                              <label for="model3d-lowpoly-llm-decision-source">Low poly LLM decision source</label>
                               <select id="model3d-lowpoly-llm-decision-source">
                                 <option value="input-image">Input image</option>
                                 <option value="model-render">Generated 3D model render</option>
                               </select>
                             </div>
                             <div class="field" id="model3d-lowpoly-target-face-preset-field">
-                              <label for="model3d-lowpoly-target-face-preset">Low Poly Target Preset</label>
+                              <label for="model3d-lowpoly-target-face-preset">Low poly target preset</label>
                               <select id="model3d-lowpoly-target-face-preset">
                                 <option value="500">Tiny (500 faces)</option>
                                 <option value="1000">Small (1000 faces)</option>
@@ -1188,7 +1183,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                               </select>
                             </div>
                             <div class="field" id="model3d-lowpoly-target-face-count-field">
-                              <label for="model3d-lowpoly-target-face-count">Low Poly Target Faces</label>
+                              <label for="model3d-lowpoly-target-face-count">Low poly target faces</label>
                               <input id="model3d-lowpoly-target-face-count" type="number" min="1" step="1" value="1500">
                             </div>
                             <div class="toggle" id="model3d-lowpoly-max-colors-toggle">
@@ -1209,12 +1204,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                               <option value="">Choose destination</option>
                             </select>
                             <div class="row" id="model3d-post-use-selected-discord-row">
-                        <button class="secondary" id="model3d-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use Selected Discord Channel</span></button>
+                        <button class="secondary" id="model3d-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use selected Discord channel</span></button>
                             </div>
                             <div class="hint" id="model3d-post-destination-hint">Pick a messenger and provide the destination ID.</div>
                           </div>
                           <div class="field" id="model3d-post-target-field">
-                            <label for="model3d-post-target-mode">Post Target</label>
+                            <label for="model3d-post-target-mode">Post target</label>
                             <select id="model3d-post-target-mode">
                               <option value="channel">Selected channel message</option>
                               <option value="thread">Create new thread in selected channel</option>
@@ -1223,7 +1218,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             </select>
                           </div>
                           <div class="field" id="model3d-thread-name-mode-field">
-                            <label for="model3d-thread-name-mode">Thread Name Mode</label>
+                            <label for="model3d-thread-name-mode">Thread name mode</label>
                             <select id="model3d-thread-name-mode">
                               <option value="fixed">Specific name</option>
                               <option value="increment">Base name + increasing number</option>
@@ -1231,29 +1226,29 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             </select>
                           </div>
                           <div class="field" id="model3d-model-name-source-field">
-                            <label for="model3d-model-name-source">Model Name Source</label>
+                            <label for="model3d-model-name-source">Model name source</label>
                             <select id="model3d-model-name-source">
                               <option value="llm">LLM</option>
                               <option value="filename">Filename</option>
                             </select>
                           </div>
                           <div class="field" id="model3d-thread-name-field">
-                            <label for="model3d-thread-name">Thread Name</label>
+                            <label for="model3d-thread-name">Thread name</label>
                             <input id="model3d-thread-name" placeholder="Model Thread">
                           </div>
                           <div class="field" id="model3d-thread-base-field">
-                            <label for="model3d-thread-base">Thread Base Name</label>
+                            <label for="model3d-thread-base">Thread base name</label>
                             <input id="model3d-thread-base" placeholder="Day">
                             <div class="hint">Creates names like Day 1, Day 2, Day 3...</div>
                           </div>
                           <div class="field" id="model3d-forum-channel-id-field">
-                            <label for="model3d-forum-channel-id">Forum Channel</label>
+                            <label for="model3d-forum-channel-id">Forum channel</label>
                             <select id="model3d-forum-channel-id">
                               <option value="">Choose forum channel below</option>
                             </select>
                           </div>
                           <div class="field" id="model3d-forum-channel-name-field">
-                            <label for="model3d-forum-channel-name">Forum Channel Name</label>
+                            <label for="model3d-forum-channel-name">Forum channel name</label>
                             <input id="model3d-forum-channel-name" placeholder="textures">
                           </div>
                           <div class="toggle" id="model3d-send-initial-toggle">
@@ -1261,11 +1256,11 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-send-initial" type="checkbox">
                           </div>
                           <div class="field" id="model3d-initial-extra-field">
-                            <label for="model3d-initial-extra">Extra Message In Initial Channel Post</label>
+                            <label for="model3d-initial-extra">Extra message in initial channel post</label>
                             <textarea id="model3d-initial-extra" placeholder="Optional extra text for the initial selected-channel post.">${input.model3dInitialThreadExtraText}</textarea>
                           </div>
                           <div class="field" id="model3d-model-upload-target-field">
-                            <label for="model3d-model-upload-target">Model Upload Location</label>
+                            <label for="model3d-model-upload-target">Model upload location</label>
                             <select id="model3d-model-upload-target">
                               <option value="selected">Upload in selected channel message</option>
                               <option value="target">Upload in target thread/forum post</option>
@@ -1277,7 +1272,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-embed-in-initial" type="checkbox" checked>
                           </div>
                           <div class="field" id="model3d-destination-extra-field">
-                            <label for="model3d-destination-extra">Extra Message In Destination</label>
+                            <label for="model3d-destination-extra">Extra message in destination</label>
                             <textarea id="model3d-destination-extra" placeholder="Optional extra text appended to the destination model post.">${input.model3dDestinationExtraText}</textarea>
                           </div>
                           <div class="toggle" id="model3d-include-model-toggle">
@@ -1301,7 +1296,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-upload-textures" type="checkbox">
                           </div>
                           <div class="field" id="model3d-texture-upload-target-field">
-                            <label for="model3d-texture-upload-target">Texture Upload Location</label>
+                            <label for="model3d-texture-upload-target">Texture upload location</label>
                             <select id="model3d-texture-upload-target">
                               <option value="target">Target channel/thread/post</option>
                               <option value="selected">Selected channel</option>
@@ -1324,7 +1319,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             <input id="model3d-generate-lowpoly" type="checkbox">
                           </div>
                           <div class="field" id="model3d-lowpoly-forum-channel-id-field">
-                            <label for="model3d-lowpoly-forum-channel-id">Low Poly Forum Channel</label>
+                            <label for="model3d-lowpoly-forum-channel-id">Low poly forum channel</label>
                             <select id="model3d-lowpoly-forum-channel-id">
                               <option value="">Post lowpoly in same destination</option>
                             </select>
@@ -1356,7 +1351,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <input id="model3d-edit-upload-source-name" placeholder="No file selected." readonly>
                         <input id="model3d-edit-upload-source-file" type="file" accept=".obj,.glb,.gltf,.stl,.3mf,.ply" multiple hidden>
                         <div class="row model3d-edit-button-row">
-                          <button class="secondary" id="model3d-edit-upload-browse-button">${renderButtonIcon("file")}<span>Choose Files</span></button>
+                          <button class="secondary" id="model3d-edit-upload-browse-button">${renderButtonIcon("file")}<span>Choose files</span></button>
                           <button class="secondary" id="model3d-edit-upload-clear-button">${renderButtonIcon("trash")}<span>Clear</span></button>
                         </div>
                         <div class="hint">OBJ, GLB, GLTF, STL, 3MF or PLY. Used instead of the selected model.</div>
@@ -1365,8 +1360,8 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <input id="model3d-edit-batch-enabled" type="checkbox">
                         </div>
                         <div class="row compact-row model3d-edit-batch-controls hidden" id="model3d-edit-batch-controls">
-                          <button class="secondary mini-button" id="model3d-edit-select-all-button" type="button">Select All</button>
-                          <button class="secondary mini-button" id="model3d-edit-deselect-all-button" type="button">Deselect All</button>
+                          <button class="secondary mini-button" id="model3d-edit-select-all-button" type="button">Select all</button>
+                          <button class="secondary mini-button" id="model3d-edit-deselect-all-button" type="button">Deselect all</button>
                         </div>
                         <div class="model3d-source-list model3d-edit-upload-source-list" id="model3d-edit-upload-source-list"></div>
                       </div>
@@ -1391,7 +1386,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <button class="secondary mini-button" id="model3d-texture-source-image-browse-button" type="button">Browse image</button>
                           <button class="secondary mini-button" id="model3d-texture-source-image-clear-button" type="button">${renderButtonIcon("close")}<span>Remove image</span></button>
                         </div>
-                        <button class="primary model3d-texture-submit" id="texture-model3d-button" type="button">${renderButtonIcon("wand")}<span>Texture Model</span></button>
+                        <button class="primary model3d-texture-submit" id="texture-model3d-button" type="button">${renderButtonIcon("wand")}<span>Texture model</span></button>
                       </div>
                     </section>
                     <details class="model3d-edit-section model3d-edit-section-fold">
@@ -1413,7 +1408,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           </select>
                         </div>
                         <div class="field">
-                          <label for="model3d-edit-target-height">Target Height (m)</label>
+                          <label for="model3d-edit-target-height">Target height (m)</label>
                           <input id="model3d-edit-target-height" type="number" min="0.03" max="4000" step="0.01" value="1.80">
                         </div>
                         <div class="field">
@@ -1450,7 +1445,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <input id="model3d-lowpoly-upload-source-name" placeholder="No file selected." readonly>
                           <input id="model3d-lowpoly-upload-source-file" type="file" accept=".glb,.gltf,.fbx,.obj,.stl,.ply,.dae,.3ds,.blend,.usd,.usdz" hidden>
                           <div class="row model3d-edit-button-row">
-                            <button class="secondary" id="model3d-lowpoly-upload-browse-button">${renderButtonIcon("file")}<span>Choose File</span></button>
+                            <button class="secondary" id="model3d-lowpoly-upload-browse-button">${renderButtonIcon("file")}<span>Choose file</span></button>
                             <button class="secondary" id="model3d-lowpoly-upload-clear-button">${renderButtonIcon("trash")}<span>Clear</span></button>
                           </div>
                         </div>
@@ -1462,22 +1457,22 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <label for="model3d-lowpoly-upload-target-faces">Target faces</label>
                           <input id="model3d-lowpoly-upload-target-faces" type="number" min="1" step="1" value="1500">
                         </div>
-                        <button class="primary model3d-edit-apply" id="generate-model3d-lowpoly-upload-button">${renderButtonIcon("lowpoly")}<span>Create Low Poly</span></button>
+                        <button class="primary model3d-edit-apply" id="generate-model3d-lowpoly-upload-button">${renderButtonIcon("lowpoly")}<span>Create low poly</span></button>
                       </div>
                     </details>
                   </div>
                   <div class="model3d-studio-panel studio-component-form-section" id="model3d-studio-panel-rigging">
                     <div class="model3d-generate-panel-head">
                       <strong>Rigging</strong>
-                      <button class="secondary mini-button" id="model3d-rigging-open-panel-button" type="button">${renderButtonIcon("settings")}<span>Open Rig Panel</span></button>
+                      <button class="secondary mini-button" id="model3d-rigging-open-panel-button" type="button">${renderButtonIcon("settings")}<span>Open rig panel</span></button>
                     </div>
                     <div class="field studio-step-card model3d-rigging-card">
-                      <label>AutoRig Setup</label>
+                      <label>AutoRig setup</label>
                       <div class="model3d-rigging-actions">
-                        <button class="secondary mini-button" id="model3d-rigging-open-markers-button" type="button">${renderButtonIcon("settings")}<span>Manual Markers</span></button>
-                        <button class="secondary mini-button" id="model3d-rigging-preview-button" type="button">${renderButtonIcon("sparkle")}<span>LLM Preview</span></button>
+                        <button class="secondary mini-button" id="model3d-rigging-open-markers-button" type="button">${renderButtonIcon("settings")}<span>Manual markers</span></button>
+                        <button class="secondary mini-button" id="model3d-rigging-preview-button" type="button">${renderButtonIcon("sparkle")}<span>LLM preview</span></button>
                         <button class="secondary mini-button" id="model3d-rigging-update-preview-button" type="button">${renderButtonIcon("refresh")}<span>Manual + LLM</span></button>
-                        <button class="primary mini-button" id="model3d-rigging-finalize-button" type="button">${renderButtonIcon("save")}<span>Finalize Rig</span></button>
+                        <button class="primary mini-button" id="model3d-rigging-finalize-button" type="button">${renderButtonIcon("save")}<span>Finalize rig</span></button>
                       </div>
                       <div class="hint">Open the marker panel first for a no-LLM estimate, optionally run an LLM pass, then finalize with the verified marker positions.</div>
                     </div>
@@ -1536,7 +1531,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </div>
                     </div>
                     <div class="model3d-viewport-stats" id="model3d-viewport-stats" aria-label="Model stats">
-                      <strong>Model Stats</strong>
+                      <strong>Model stats</strong>
                       <span>Vertices <b>248,531</b></span>
                       <span>Triangles <b>497,062</b></span>
                       <span>Faces <b>497,062</b></span>
@@ -1592,8 +1587,8 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <div class="model3d-viewer-flyout-card">
                         <div class="model3d-viewer-flyout-label">Variant</div>
                         <div class="studio-chip-grid">
-                          <button class="secondary mini-button active" id="model3d-three-variant-lowpoly" type="button" title="Low Poly" aria-label="Show low poly variant">${renderButtonIcon("box")}<span>Low Poly</span></button>
-                          <button class="secondary mini-button" id="model3d-three-variant-albedo" type="button" title="Geometry From Albedo" aria-label="Show geometry from albedo variant">${renderButtonIcon("sparkle")}<span>Albedo Geo</span></button>
+                          <button class="secondary mini-button active" id="model3d-three-variant-lowpoly" type="button" title="Low Poly" aria-label="Show low poly variant">${renderButtonIcon("box")}<span>Low poly</span></button>
+                          <button class="secondary mini-button" id="model3d-three-variant-albedo" type="button" title="Geometry From Albedo" aria-label="Show geometry from albedo variant">${renderButtonIcon("sparkle")}<span>Albedo geo</span></button>
                           <button class="secondary mini-button" id="model3d-three-variant-current" type="button" title="Merged" aria-label="Show merged current variant">${renderButtonIcon("settings")}<span>Merged</span></button>
                           <button class="secondary mini-button" id="model3d-three-variant-original" type="button" title="Original" aria-label="Show original variant">${renderButtonIcon("cube")}<span>Original</span></button>
                         </div>
@@ -1637,10 +1632,10 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <span class="studio-quick-action-group-label" aria-hidden="true">Mesh</span>
                       <button class="secondary" id="model3d-remesh-button" type="button" title="Rebuild as a clean, lighter mesh that keeps its look (saved as a new model)">${renderButtonIcon("remesh")}<span>Remesh</span></button>
                       <button class="secondary" id="model3d-bake-button" type="button" title="Bake textures (albedo, normal, roughness, AO...) from this model or a high-poly model, with Blender or BakeLab2">${renderButtonIcon("bake")}<span>Bake</span></button>
-                      <button class="secondary" id="model3d-create-lowpoly-button" type="button" title="Create a stylized low-poly version with a colour-palette texture">${renderButtonIcon("lowpoly")}<span>Low Poly</span></button>
+                      <button class="secondary" id="model3d-create-lowpoly-button" type="button" title="Create a stylized low-poly version with a colour-palette texture">${renderButtonIcon("lowpoly")}<span>Low poly</span></button>
                       <button class="secondary" id="model3d-combine-button" type="button" title="Fuse overlapping objects or parts with a boolean union, like Bool Tool; the rest stays as it is (saved as a new model)">${renderButtonIcon("combine")}<span>Combine</span></button>
-                      <button class="secondary" id="model3d-separate-by-loose-parts-button" type="button" title="Separate the model by loose parts">${renderButtonIcon("split")}<span>Split Parts</span></button>
-                      <button class="secondary" id="model3d-albedo-to-geometry-button" type="button" title="Displace the mesh from its albedo texture (albedo to geometry)">${renderButtonIcon("relief")}<span>Albedo Relief</span></button>
+                      <button class="secondary" id="model3d-separate-by-loose-parts-button" type="button" title="Separate the model by loose parts">${renderButtonIcon("split")}<span>Split parts</span></button>
+                      <button class="secondary" id="model3d-albedo-to-geometry-button" type="button" title="Displace the mesh from its albedo texture (albedo to geometry)">${renderButtonIcon("relief")}<span>Albedo relief</span></button>
                     </div>
                     <div class="studio-quick-action-group" role="group" aria-label="Capture">
                       <span class="studio-quick-action-group-label" aria-hidden="true">Capture</span>
@@ -1649,7 +1644,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     </div>
                     <div class="studio-quick-action-group" role="group" aria-label="Setup">
                       <span class="studio-quick-action-group-label" aria-hidden="true">Setup</span>
-                      <button class="secondary" id="model3d-llm-real-height-button" data-model3d-llm-real-height-action type="button" title="Ask the LLM for the real-life height and scale the model to it">${renderButtonIcon("ruler")}<span>Real Scale</span></button>
+                      <button class="secondary" id="model3d-llm-real-height-button" data-model3d-llm-real-height-action type="button" title="Ask the LLM for the real-life height and scale the model to it">${renderButtonIcon("ruler")}<span>Real scale</span></button>
                       <button class="secondary" id="model3d-autorig-button" type="button" title="Open the auto-rig panel">${renderButtonIcon("rig")}<span>Rig</span></button>
                     </div>
                     <div class="studio-quick-action-group studio-quick-action-group-end" role="group" aria-label="Open and share">
@@ -1856,7 +1851,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="model3d-bottom-dock">
                   <section class="model3d-dock-panel model3d-recent-models-panel">
                     <div class="studio-tabs">
-                      <button class="active" type="button">Recent Models</button>
+                      <button class="active" type="button">Recent models</button>
                       <button type="button">Favorites</button>
                     </div>
                     <div class="recent-media-controls" id="model3d-recent-media-controls"></div>
@@ -1865,7 +1860,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     </div>
                   </section>
                   <section class="model3d-dock-panel model3d-queue-panel studio-component-queue" aria-labelledby="model3d-generation-queue-title">
-                    <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="model3d-generation-queue-title">Generation Queue</h3></div>
+                    <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="model3d-generation-queue-title">Generation queue</h3></div>
                     <div class="model3d-queue-list" id="model3d-bottom-queue-list" role="status" aria-live="polite"></div>
                   </section>
                 </div>
@@ -1887,8 +1882,8 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                 </div>
                 <div class="model3d-inspector-section" data-foldout-title="Mesh">
-                  <div class="field"><label for="model3d-inspector-mesh-name">Mesh Name</label><input id="model3d-inspector-mesh-name" placeholder="Select a model" value=""></div>
-                  <div class="field"><label for="model3d-inspector-lod-group">LOD Group</label><select id="model3d-inspector-lod-group"><option>None</option><option>Prop</option><option>Hero Asset</option></select></div>
+                  <div class="field"><label for="model3d-inspector-mesh-name">Mesh name</label><input id="model3d-inspector-mesh-name" placeholder="Select a model" value=""></div>
+                  <div class="field"><label for="model3d-inspector-lod-group">LOD group</label><select id="model3d-inspector-lod-group"><option>None</option><option>Prop</option><option value="Hero Asset">Hero asset</option></select></div>
                   <label class="toggle compact-toggle"><span>Auto LOD</span><input id="model3d-inspector-auto-lod" type="checkbox" checked></label>
                   <button class="secondary" id="model3d-inspector-generate-lods-button" type="button">Generate LODs</button>
                   <div class="model3d-inspector-lod-results" id="model3d-inspector-lod-results"></div>
@@ -1899,30 +1894,30 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                 </div>
                 <div class="model3d-inspector-section" data-foldout-title="UV &amp; Textures">
-                  <div class="field"><label for="model3d-inspector-uv">UV Sets</label><select id="model3d-inspector-uv"><option>Unknown</option><option>1</option><option>2</option></select></div>
-                  <div class="field"><label for="model3d-inspector-texture-resolution">Texture Resolution</label><select id="model3d-inspector-texture-resolution"><option>4096 x 4096</option><option>2048 x 2048</option></select></div>
-                  <label class="toggle compact-toggle"><span>Channel Packing</span><input type="checkbox" checked></label>
-                  <button class="secondary" id="model3d-inspector-rebuild-textures-button" type="button">Rebuild Textures</button>
+                  <div class="field"><label for="model3d-inspector-uv">UV sets</label><select id="model3d-inspector-uv"><option>Unknown</option><option>1</option><option>2</option></select></div>
+                  <div class="field"><label for="model3d-inspector-texture-resolution">Texture resolution</label><select id="model3d-inspector-texture-resolution"><option>4096 x 4096</option><option>2048 x 2048</option></select></div>
+                  <label class="toggle compact-toggle"><span>Channel packing</span><input type="checkbox" checked></label>
+                  <button class="secondary" id="model3d-inspector-rebuild-textures-button" type="button">Rebuild textures</button>
                 </div>
                 <div class="field studio-step-card model3d-side-card model3d-recent-images-card">
-                  <label>Recent Images</label>
+                  <label>Recent images</label>
                   <div class="model3d-recent-image-list" id="model3d-recent-image-list"></div>
                 </div>
                 <div class="field studio-step-card model3d-side-card model3d-side-card-tools">
-                  <label>Studio Tools</label>
+                  <label>Studio tools</label>
                   <div class="row model3d-preview-actions">
-                    <button class="secondary" id="generate-model3d-lowpoly-selected-button">${renderButtonIcon("box")}<span>Generate Low Poly From Selected Model</span></button>
-                    <button class="secondary" id="model3d-open-in-blender-selected-button" type="button">${renderButtonIcon("cube")}<span>Open In Blender</span></button>
-                    <button class="secondary" id="model3d-autorig-selected-button">${renderButtonIcon("settings")}<span>Open Rig Panel</span></button>
-                    <button class="secondary" id="model3d-export-gif-button">${renderButtonIcon("video")}<span>Export Preview GIF</span></button>
-                    <button class="secondary" id="comfy-free-button">${renderButtonIcon("trash")}<span>Unload ComfyUI Models</span></button>
+                    <button class="secondary" id="generate-model3d-lowpoly-selected-button">${renderButtonIcon("box")}<span>Generate low poly from selected model</span></button>
+                    <button class="secondary" id="model3d-open-in-blender-selected-button" type="button">${renderButtonIcon("cube")}<span>Open in Blender</span></button>
+                    <button class="secondary" id="model3d-autorig-selected-button">${renderButtonIcon("settings")}<span>Open rig panel</span></button>
+                    <button class="secondary" id="model3d-export-gif-button">${renderButtonIcon("video")}<span>Export preview GIF</span></button>
+                    <button class="secondary" id="comfy-free-button">${renderButtonIcon("trash")}<span>Unload ComfyUI models</span></button>
                   </div>
                   <div class="model3d-sidebar-advanced-stack" id="model3d-sidebar-advanced-stack"></div>
                 </div>
                 <div class="field studio-step-card model3d-side-card model3d-autorig-card hidden" id="model3d-autorig-verification-card">
                   <div class="model3d-autorig-modal-head">
                     <button class="secondary mini-button" id="model3d-autorig-back-button" type="button"><span>Back</span></button>
-                    <strong>Rig Panel</strong>
+                    <strong>Rig panel</strong>
                     <button class="secondary mini-button" id="model3d-autorig-clear-button" type="button">${renderButtonIcon("trash")}<span>Close</span></button>
                   </div>
                   <div class="studio-tabs studio-subtabs" role="tablist" aria-label="Rigging mode">
@@ -1935,15 +1930,15 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <div class="model3d-autorig-stage" id="model3d-autorig-stage"></div>
                     </div>
                     <aside class="model3d-autorig-help-panel">
-                      <h4>Place Markers</h4>
+                      <h4>Place markers</h4>
                       <p>Drag each colored ring onto the matching body joint, then finish the AutoRig pass.</p>
                       <div class="model3d-autorig-help-preview" id="model3d-autorig-help-preview"></div>
                       <div class="model3d-autorig-mode-panel" data-autorig-panel="basic">
-                        <h4>Basic Rig</h4>
+                        <h4>Basic rig</h4>
                         <p>Standard humanoid marker fitting for body, arms, legs, hands, and feet.</p>
                       </div>
                       <div class="model3d-autorig-mode-panel hidden" data-autorig-panel="advanced">
-                        <h4>Advanced Rigging</h4>
+                        <h4>Advanced rigging</h4>
                         <p>Add extended humanoid controls after the basic body landmarks look correct.</p>
                         <div class="model3d-autorig-option-stack">
                           <label><input id="model3d-autorig-advanced-face" type="checkbox"> Face controls</label>
@@ -1952,33 +1947,33 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <label><input id="model3d-autorig-advanced-eyes" type="checkbox"> Eye controls</label>
                         </div>
                       </div>
-                      <h4>LLM Debug</h4>
+                      <h4>LLM debug</h4>
                       <pre class="model3d-autorig-debug" id="model3d-autorig-debug-output">No rig payload prepared yet.</pre>
                     </aside>
                   </div>
                   <div class="model3d-autorig-modal-foot">
                     <label class="model3d-autorig-symmetry-toggle">
                       <input id="model3d-autorig-symmetry" type="checkbox" checked>
-                      <span>Use Symmetry</span>
+                      <span>Use symmetry</span>
                     </label>
                     <label class="model3d-autorig-lod-field" for="model3d-autorig-lod-select">
                       <span>Skeleton LOD</span>
                       <select id="model3d-autorig-lod-select">
                         <option value="auto">Auto</option>
-                        <option value="basic_human">Standard Skeleton</option>
+                        <option value="basic_human">Standard skeleton</option>
                         <option value="cat">Cat</option>
-                        <option value="wolf">Wolf / Dog</option>
+                        <option value="wolf">Wolf / dog</option>
                         <option value="horse">Horse</option>
-                        <option value="basic_quadruped">Basic Quadruped</option>
+                        <option value="basic_quadruped">Basic quadruped</option>
                         <option value="bird">Bird</option>
-                        <option value="shark">Shark / Fish</option>
-                        <option value="basic_bones">Basic Bones</option>
-                        <option value="human" data-autorig-advanced-option="true">Extended Human</option>
+                        <option value="shark">Shark / fish</option>
+                        <option value="basic_bones">Basic bones</option>
+                        <option value="human" data-autorig-advanced-option="true">Extended human</option>
                       </select>
                     </label>
                     <div class="row model3d-autorig-editor-actions">
-                      <button class="secondary mini-button" id="model3d-autorig-refresh-preview-button" type="button">${renderButtonIcon("refresh")}<span>Run LLM Pass</span></button>
-                      <button class="secondary mini-button" id="model3d-autorig-manual-refresh-button" type="button">${renderButtonIcon("settings")}<span>Manual Preview</span></button>
+                      <button class="secondary mini-button" id="model3d-autorig-refresh-preview-button" type="button">${renderButtonIcon("refresh")}<span>Run LLM pass</span></button>
+                      <button class="secondary mini-button" id="model3d-autorig-manual-refresh-button" type="button">${renderButtonIcon("settings")}<span>Manual preview</span></button>
                       <button class="primary mini-button" id="model3d-autorig-finalize-button" type="button"><span>Finalize</span></button>
                     </div>
                   </div>
@@ -1991,14 +1986,14 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   })}
                 </div>
                 <div class="field studio-step-card model3d-side-card studio-component-preview-card">
-                  <label>Model Preview</label>
+                  <label>Model preview</label>
                   <div class="model3d-viewer-shell model3d-side-preview-shell">
                     <img id="model3d-preview-media" alt="Generated model preview">
                     <div class="model3d-viewer-overlay" id="model3d-viewer-status">Select a generated model to preview it here.</div>
                   </div>
                 </div>
                 <div class="field studio-step-card model3d-side-card">
-                  <label>Source Image</label>
+                  <label>Source image</label>
                   <div class="model3d-source-preview-shell" id="model3d-source-image-shell">
                     <img class="hidden" id="model3d-source-image-preview" alt="Stored source image used for 3D model generation">
                     <div class="model3d-source-preview-empty" id="model3d-source-image-empty">Select a generated model to view its stored source image.</div>
@@ -2070,7 +2065,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                 </div>
                 <div class="field studio-step-card model3d-side-card model3d-meta-card studio-component-metadata">
-                  <label>Model Details</label>
+                  <label>Model details</label>
                   <div class="output simulation-output studio-component-metadata" id="model3d-meta-output">No model selected.</div>
                 </div>
               </aside>
@@ -2114,7 +2109,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="panel-subtitle">Generate single images from prompts, keep previews in view, and trigger follow-up workflows quickly.</div>
               </div>
               <div class="studio-card-header-actions">
-                <button class="secondary workflow-sidebar-toggle-button" id="image-sidebar-toggle-button" data-workflow-sidebar-toggle="image" aria-controls="image-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide Sidebar</span></button>
+                <button class="secondary workflow-sidebar-toggle-button" id="image-sidebar-toggle-button" data-workflow-sidebar-toggle="image" aria-controls="image-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide sidebar</span></button>
                 <button class="secondary studio-history-button" data-ai-scroll-target="image-bottom-filmstrip" type="button">${renderButtonIcon("history")}<span>History</span></button>
               </div>
             </div>
@@ -2122,13 +2117,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="studio-workflow-main studio-component-form image-studio-main">
                 <div class="image-studio-preview-panel image-studio-preview-panel-main studio-component-preview-card" id="image-studio-preview-panel">
                   <div class="image-canvas-toolbar">
-                    <button class="secondary mini-button image-canvas-current-button" type="button" title="Current image" aria-label="Current image">${renderButtonIcon("image")}<span>Current Image</span></button>
+                    <button class="secondary mini-button image-canvas-current-button" type="button" title="Current image" aria-label="Current image">${renderButtonIcon("image")}<span>Current image</span></button>
                     <span class="image-canvas-toolbar-spacer"></span>
                     <button class="secondary mini-button" type="button"><span>100%</span></button>
                     <button class="secondary mini-button" type="button" title="Zoom out" aria-label="Zoom out"><span>-</span></button>
                     <button class="secondary mini-button" type="button" title="Zoom in" aria-label="Zoom in"><span>+</span></button>
                     <button class="secondary mini-button" type="button" title="Pan" aria-label="Pan">${renderButtonIcon("hand")}</button>
-                    <button class="secondary mini-button" id="image-preview-reveal-button" data-reveal-slider-button="image" type="button" title="Compare selected variant with original" aria-label="Reveal slider">${renderButtonIcon("copy")}<span>Reveal Slider</span></button>
+                    <button class="secondary mini-button" id="image-preview-reveal-button" data-reveal-slider-button="image" type="button" title="Compare selected variant with original" aria-label="Reveal slider">${renderButtonIcon("copy")}<span>Reveal slider</span></button>
                     <button class="secondary mini-button" id="image-preview-focus-button" type="button" title="Focus preview" aria-label="Focus preview">${renderButtonIcon("expand")}</button>
                   </div>
                   <div class="image-studio-preview-header">
@@ -2169,7 +2164,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <div class="image-preview-reveal-divider" id="image-preview-reveal-divider" aria-hidden="true"></div>
                     </div>
                     <label class="image-preview-reveal-control" for="image-preview-reveal-slider">
-                      <span>Reveal Slider</span>
+                      <span>Reveal slider</span>
                       <input id="image-preview-reveal-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Reveal comparison split">
                       <span><span id="image-preview-reveal-value">50</span>%</span>
                     </label>
@@ -2185,15 +2180,15 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="studio-quick-action-group" role="group" aria-label="Edit image">
                       <span class="studio-quick-action-group-label" aria-hidden="true">Edit</span>
                       <button class="secondary mini-button" id="image-remove-background-button" type="button" title="Remove the background">${renderButtonIcon("wand")}<span>Remove BG</span></button>
-                      <button class="secondary mini-button" id="image-remove-background-crop-button" type="button" title="Remove the background and crop to the subject">${renderButtonIcon("crop")}<span>Remove BG + Crop</span></button>
+                      <button class="secondary mini-button" id="image-remove-background-crop-button" type="button" title="Remove the background and crop to the subject">${renderButtonIcon("crop")}<span>Remove BG + crop</span></button>
                       <button class="secondary mini-button" id="image-separate-layers-button" type="button" title="Separate the image into layers">${renderButtonIcon("layers")}<span>Layers</span></button>
                       <button class="secondary mini-button" id="image-upscale-button" type="button" title="Upscale the image">${renderButtonIcon("expand")}<span>Upscale</span></button>
                       <button class="secondary mini-button" id="image-delight-button" type="button" title="Remove baked lighting and shadows (delight)">${renderButtonIcon("sun")}<span>Delight</span></button>
                     </div>
                     <div class="studio-quick-action-group" role="group" aria-label="Convert image">
                       <span class="studio-quick-action-group-label" aria-hidden="true">Convert</span>
-                      <button class="secondary mini-button" id="image-pixel-art-button" type="button" title="Convert to pixel art">${renderButtonIcon("palette")}<span>Pixel Art</span></button>
-                      <button class="secondary mini-button" id="image-normal-map-button" type="button" title="Create a normal map">${renderButtonIcon("relief")}<span>Normal Map</span></button>
+                      <button class="secondary mini-button" id="image-pixel-art-button" type="button" title="Convert to pixel art">${renderButtonIcon("palette")}<span>Pixel art</span></button>
+                      <button class="secondary mini-button" id="image-normal-map-button" type="button" title="Create a normal map">${renderButtonIcon("relief")}<span>Normal map</span></button>
                     </div>
                   </div>
                   <div class="row image-studio-preview-tools studio-component-toolbar studio-quick-actions studio-quick-actions-export" role="toolbar" aria-label="Export image">
@@ -2233,7 +2228,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         </div>
                       </div>
                     </div>
-                    <button class="secondary mini-button" id="image-use-as-tool-logo-button" type="button" title="Use this image as a tool logo">${renderButtonIcon("save")}<span>Use As Tool Logo</span></button>
+                    <button class="secondary mini-button" id="image-use-as-tool-logo-button" type="button" title="Use this image as a tool logo">${renderButtonIcon("save")}<span>Use as tool logo</span></button>
                   </div>
                   <div class="row image-studio-preview-tools image-tool-quick-actions" id="image-tool-quick-actions"></div>
                   <div class="hint" id="image-preview-quick-action-hint">Select a generated image or uploaded source to unlock preview quick actions.</div>
@@ -2476,7 +2471,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <span>Maximum objects</span>
                           <input id="image-identify-max-amount" type="number" min="1" max="20" step="1" value="5">
                         </label>
-                        <button class="secondary mini-button image-prompt-interpret-submit" id="image-interpret-with-llm-button" type="button" disabled>${renderButtonIcon("sparkle")}<span>Write Prompt From Image</span></button>
+                        <button class="secondary mini-button image-prompt-interpret-submit" id="image-interpret-with-llm-button" type="button" disabled>${renderButtonIcon("sparkle")}<span>Write prompt from image</span></button>
                       </div>
                     </div>
                     <div class="image-prompt-interpret-preview" id="image-prompt-interpret-preview" tabindex="0">
@@ -2503,7 +2498,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </div>
                       <div class="image-prompt-processing-controls hidden" id="image-prompt-processing-controls" hidden>
                         <label for="image-prompt-processing-mode">
-                          <span>LLM Processing</span>
+                          <span>LLM processing</span>
                           <select id="image-prompt-processing-mode">
                             <option value="all">All at once</option>
                             <option value="batch">Batch</option>
@@ -2526,20 +2521,20 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="field">
                       <label for="imagegen-negative-prompt">Avoid <span class="label-soft">(negative prompt, optional)</span></label>
                       <textarea id="imagegen-negative-prompt" rows="2" placeholder="Blurry, text, watermark..."></textarea>
-                      <button class="secondary mini-button" id="image-generate-from-prompt-button" type="button" title="Generate from the prompt text only, ignoring the prompt list">${renderButtonIcon("sparkle")}<span>Generate From This Prompt Only</span></button>
+                      <button class="secondary mini-button" id="image-generate-from-prompt-button" type="button" title="Generate from the prompt text only, ignoring the prompt list">${renderButtonIcon("sparkle")}<span>Generate from this prompt only</span></button>
                     </div>
                   </div>
                   <div class="image-creative-control-stack">
                     <div class="image-creative-group image-control-section studio-control-section">
                       <label>Presets</label>
                       <div class="image-creative-subgroup">
-                        <div class="image-creative-subtitle">Prompt Presets</div>
+                        <div class="image-creative-subtitle">Prompt presets</div>
                         <div class="studio-prompt-presets" data-prompt-preset-block="image">
                           <div class="studio-prompt-preset-category">
                             <div class="studio-prompt-preset-label">Photo</div>
                             <div class="studio-prompt-preset-buttons">
                               <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="imagegen-prompt" data-prompt-preset-value="Cinematic portrait, soft key light, shallow depth of field, highly detailed skin texture, realistic lens rendering." type="button">${renderButtonIcon("image")}<span>Portrait</span></button>
-                              <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="imagegen-prompt" data-prompt-preset-value="Street photography at night in the rain, neon reflections, high contrast, realistic film grain." type="button">${renderButtonIcon("image")}<span>Street Night</span></button>
+                              <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="imagegen-prompt" data-prompt-preset-value="Street photography at night in the rain, neon reflections, high contrast, realistic film grain." type="button">${renderButtonIcon("image")}<span>Street night</span></button>
                               <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="imagegen-prompt" data-prompt-preset-value="Product photo on clean studio table, soft box lighting, realistic shadows, premium commercial look." type="button">${renderButtonIcon("box")}<span>Product</span></button>
                             </div>
                           </div>
@@ -2569,19 +2564,19 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         </div>
                       </div>
                       <div class="image-creative-subgroup">
-                        <div class="image-creative-subtitle">Style Presets</div>
+                        <div class="image-creative-subtitle">Style presets</div>
                         <div class="studio-chip-grid">
                           <button class="active" data-image-style-preset="3d-render" type="button">3D Render</button>
                           <button data-image-style-preset="photography" type="button">Photography</button>
-                          <button data-image-style-preset="digital-art" type="button">Digital Art</button>
+                          <button data-image-style-preset="digital-art" type="button">Digital art</button>
                           <button data-image-style-preset="anime" type="button">Anime</button>
-                          <button data-image-style-preset="concept-art" type="button">Concept Art</button>
+                          <button data-image-style-preset="concept-art" type="button">Concept art</button>
                           <button data-image-style-preset="painting" type="button">Painting</button>
                         </div>
                       </div>
                     </div>
                     <div class="image-creative-group image-control-section studio-control-section">
-                      <label>Aspect Ratio</label>
+                      <label>Aspect ratio</label>
                       <div class="studio-segmented-control">
                         <button class="active" data-image-aspect-ratio="1:1" data-image-aspect-width="512" data-image-aspect-height="512" type="button">1:1</button>
                         <button data-image-aspect-ratio="16:9" data-image-aspect-width="768" data-image-aspect-height="432" type="button">16:9</button>
@@ -2618,19 +2613,19 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     </div>
                   </div>
                   <div class="row image-studio-action-row image-studio-prompt-action-row studio-component-toolbar">
-                    <button id="generate-image-button">${renderButtonIcon("sparkle")}<span>Generate Image</span></button>
+                    <button id="generate-image-button">${renderButtonIcon("sparkle")}<span>Generate image</span></button>
                     <button class="secondary hidden" id="stop-image-generation-button" type="button" hidden><span>Stop</span></button>
                   </div>
                 </div>
                 <details class="image-studio-panel active studio-step-card image-generation-controls studio-component-advanced-settings" id="image-studio-panel-generate">
                   <summary class="image-generation-controls-summary">
-                    <span>Generation Options</span>
+                    <span>Generation options</span>
                     <span class="hint">Prompt source, dimensions, seed, posting, and automation toggles.</span>
                   </summary>
                   <div class="image-generation-controls-content">
                     <div class="image-studio-option-grid">
                       <div class="field">
-                        <label for="imagegen-prompt-text-file">Prompt Text Source</label>
+                        <label for="imagegen-prompt-text-file">Prompt text source</label>
                         <select id="imagegen-prompt-text-file" data-text-source-select="single" data-text-source-empty-label="No prompt text source selected"></select>
                         <div class="hint">Optional. One random line is picked for each generation.</div>
                         <div class="toggle compact-toggle">
@@ -2639,7 +2634,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         </div>
                       </div>
                       <div class="field">
-                        <label for="imagegen-auto-filename-timing">Image Filename LLM Timing</label>
+                        <label for="imagegen-auto-filename-timing">Image filename LLM timing</label>
                         <select id="imagegen-auto-filename-timing">
                           <option value="before">Before image generation</option>
                           <option value="after">After image generation</option>
@@ -2660,7 +2655,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           <option value="">Choose destination</option>
                         </select>
                         <div class="row" id="imagegen-post-use-selected-discord-row">
-                          <button class="secondary" id="imagegen-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use Selected Discord Channel</span></button>
+                          <button class="secondary" id="imagegen-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use selected Discord channel</span></button>
                         </div>
                         <div class="hint" id="imagegen-post-destination-hint">Pick a messenger and provide the destination ID.</div>
                       </div>
@@ -2684,7 +2679,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <input id="imagegen-seed" type="number" min="0" step="1" value="">
                       </div>
                       <div class="field">
-                        <label for="imagegen-seed-control">Control After Generate</label>
+                        <label for="imagegen-seed-control">Control after generate</label>
                         <select id="imagegen-seed-control">
                           <option value="fixed">Fixed</option>
                           <option value="increase">Increase</option>
@@ -2729,14 +2724,14 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="image-edit-source-layout">
                     <div class="field image-studio-edit-hint-panel">
                       <label>Edit an image</label>
-                      <div class="hint">Add a source image, describe the change in the prompt below, then <strong>Apply Edit</strong>.</div>
+                      <div class="hint">Add a source image, describe the change in the prompt below, then <strong>Apply edit</strong>.</div>
                       <div class="toggle compact-toggle">
                         <span>Apply edit to all loaded sources</span>
                         <input id="image-edit-batch-enabled" type="checkbox">
                       </div>
                       <div class="row compact-row image-edit-batch-controls hidden" id="image-edit-batch-controls">
-                        <button class="secondary mini-button" id="image-edit-select-all-button" type="button">Select All</button>
-                        <button class="secondary mini-button" id="image-edit-deselect-all-button" type="button">Deselect All</button>
+                        <button class="secondary mini-button" id="image-edit-select-all-button" type="button">Select all</button>
+                        <button class="secondary mini-button" id="image-edit-deselect-all-button" type="button">Deselect all</button>
                       </div>
                     </div>
                     <div class="image-edit-source-main-grid">
@@ -2815,27 +2810,27 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                 </div>
                 <div class="field">
-                  <label>Latest Videos</label>
+                  <label>Latest videos</label>
                   <div class="studio-bounded-section compact-media-section">
                     <div class="latest-media-grid" id="image-latest-video-list"></div>
                   </div>
                 </div>
                 <div class="field">
-                  <label for="image-pool-library-select">Image Pool Browser</label>
+                  <label for="image-pool-library-select">Image pool browser</label>
                   <div class="studio-bounded-section">
                     <select id="image-pool-library-select"></select>
                     <div class="row">
-                    <button class="secondary" id="image-pool-library-new-button">${renderButtonIcon("plus")}<span>Create New Image Pool</span></button>
-                    <button class="secondary" id="image-pool-library-delete-button">${renderButtonIcon("trash")}<span>Delete Selected Pool</span></button>
+                    <button class="secondary" id="image-pool-library-new-button">${renderButtonIcon("plus")}<span>Create new image pool</span></button>
+                    <button class="secondary" id="image-pool-library-delete-button">${renderButtonIcon("trash")}<span>Delete selected pool</span></button>
                     </div>
                     <div class="list medium-list" id="image-pool-library-list"></div>
                   </div>
                 </div>
                 <div class="field">
-                  <label for="imagegen-image-pool-select">Add Selected Image To Pool</label>
+                  <label for="imagegen-image-pool-select">Add selected image to pool</label>
                   <select id="imagegen-image-pool-select"></select>
                   <div class="row">
-                    <button class="secondary" id="imagegen-add-selected-to-pool-button">${renderButtonIcon("image")}<span>Add Selected Image To Pool</span></button>
+                    <button class="secondary" id="imagegen-add-selected-to-pool-button">${renderButtonIcon("image")}<span>Add selected image to pool</span></button>
                   </div>
                   <div class="hint">Pick an image from history first, then add it to the pool you select here.</div>
                 </div>
@@ -2844,14 +2839,14 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="image-bottom-dock">
                 <section class="image-dock-panel image-filmstrip-panel">
                   <div class="studio-tabs">
-                    <button class="active" type="button">Recent Images</button>
+                    <button class="active" type="button">Recent images</button>
                     <button type="button">Favorites</button>
                   </div>
                   <div class="recent-media-controls" id="image-recent-media-controls"></div>
                   <div class="image-filmstrip" id="image-bottom-filmstrip"></div>
                 </section>
                 <section class="image-dock-panel image-queue-panel studio-component-queue" aria-labelledby="image-generation-queue-title">
-                  <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="image-generation-queue-title">Generation Queue</h3></div>
+                  <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="image-generation-queue-title">Generation queue</h3></div>
                   <div class="image-queue-list" id="image-bottom-queue-list" role="status" aria-live="polite"></div>
                 </section>
               </div>
@@ -2861,24 +2856,24 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 panel: "image-comfy",
                 title: "Separate Setting: Image ComfyUI Workflow",
                 kicker: "Image Studio",
-                label: "Image ComfyUI Workflow"
+                label: "Image ComfyUI workflow"
               },
               {
                 panel: "image-llm",
-                title: "Image LLM Connection Settings (Prompt + Filename)",
+                title: "Image LLM connection settings (prompt + filename)",
                 kicker: "Image Studio",
-                label: "Image LLM Connection"
+                label: "Image LLM connection"
               }
             ])}
           </article>
           <article class="panel-card ai-section-target ai-detail-card" id="audio-studio-card">
             <div class="studio-card-header">
               <div class="panel-heading">
+                <span class="studio-app-logo" aria-hidden="true"><i class="bi bi-soundwave"></i></span>
                 <h3>Audio Studio</h3>
-                <div class="panel-subtitle">Generate audio clips from a text prompt and optionally post them to a selected messenger destination.</div>
               </div>
               <div class="studio-card-header-actions">
-                <button class="secondary workflow-sidebar-toggle-button" id="audio-sidebar-toggle-button" data-workflow-sidebar-toggle="audio" aria-controls="audio-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide Sidebar</span></button>
+                <button class="secondary workflow-sidebar-toggle-button" id="audio-sidebar-toggle-button" data-workflow-sidebar-toggle="audio" aria-controls="audio-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide sidebar</span></button>
                 <button class="secondary studio-history-button" data-ai-scroll-target="audiogen-history-list" type="button">${renderButtonIcon("history")}<span>History</span></button>
               </div>
             </div>
@@ -2893,11 +2888,11 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             <div class="audio-studio-panel studio-component-form-section active" id="audio-studio-panel-sfx">
               <div class="audio-studio-prompt-card studio-step-card">
                 <div class="field audio-prompt-field">
-                  <label for="audiogen-prompt">Audio Prompt</label>
+                  <label for="audiogen-prompt">Audio prompt</label>
                   <textarea id="audiogen-prompt" placeholder="Describe the audio clip you want."></textarea>
                 </div>
                 <div class="field">
-                  <label for="audiogen-prompt-text-file">Prompt Text Source</label>
+                  <label for="audiogen-prompt-text-file">Prompt text source</label>
                   <select id="audiogen-prompt-text-file" data-text-source-select="single" data-text-source-empty-label="No prompt text source selected"></select>
                   <div class="hint">Optional. One random line is merged with the prompt for each audio generation.</div>
                   <div class="toggle compact-toggle">
@@ -2906,13 +2901,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                 </div>
                 <div class="audio-action-stack studio-component-toolbar">
-                  <button id="generate-audio-button">${renderButtonIcon("audio")}<span>Generate Audio</span></button>
+                  <button id="generate-audio-button">${renderButtonIcon("audio")}<span>Generate audio</span></button>
                   <button class="secondary hidden" id="stop-audio-generation-button" type="button"><span>Stop</span></button>
                   <button class="secondary" id="reset-audio-form-button" type="button">${renderButtonIcon("refresh")}<span>Reset</span></button>
                 </div>
                 <div class="audio-option-row studio-component-advanced-settings">
                   <div class="field">
-                    <label for="audiogen-seconds">Length In Seconds</label>
+                    <label for="audiogen-seconds">Length in seconds</label>
                     <input id="audiogen-seconds" type="number" min="1" max="120" step="1" placeholder="12">
                   </div>
                   <div class="field">
@@ -2924,7 +2919,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <input id="audiogen-cfg" type="number" min="0" max="30" step="0.01" value="4.98">
                   </div>
                   <div class="field">
-                    <label for="audiogen-post-messenger-select">Post Generated Audio To</label>
+                    <label for="audiogen-post-messenger-select">Post generated audio to</label>
                     <select id="audiogen-post-messenger-select">
                       <option value="none" selected>Do not post</option>
                       <option value="discord">Discord</option>
@@ -2939,29 +2934,29 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <option value="">Choose destination</option>
                     </select>
                     <div class="row" id="audiogen-post-use-selected-discord-row">
-                      <button class="secondary mini-button" id="audiogen-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use Selected Discord Channel</span></button>
+                      <button class="secondary mini-button" id="audiogen-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use selected Discord channel</span></button>
                     </div>
                     <div class="hint" id="audiogen-post-destination-hint">Pick a messenger and provide the destination ID.</div>
                   </div>
                 </div>
                 <div class="studio-field-preset-strip">
                   <button class="secondary mini-button" data-field-preset-label="Short SFX" data-field-preset-values="audiogen-seconds:4" type="button">${renderButtonIcon("audio")}<span>Short SFX</span></button>
-                  <button class="secondary mini-button" data-field-preset-label="Loop Bed" data-field-preset-values="audiogen-seconds:12" type="button">${renderButtonIcon("audio")}<span>Loop Bed</span></button>
+                  <button class="secondary mini-button" data-field-preset-label="Loop Bed" data-field-preset-values="audiogen-seconds:12" type="button">${renderButtonIcon("audio")}<span>Loop bed</span></button>
                   <button class="secondary mini-button" data-field-preset-label="Long Atmosphere" data-field-preset-values="audiogen-seconds:30" type="button">${renderButtonIcon("audio")}<span>Atmosphere</span></button>
                 </div>
               </div>
             </div>
             <div class="audio-studio-panel studio-component-form-section" id="audio-studio-panel-tts">
               <div class="field studio-step-card">
-                <label for="speech-tts-text">Text To Speech</label>
+                <label for="speech-tts-text">Text to speech</label>
                 <div class="hint">Supports Kokoro standard TTS plus Qwen voice clone, custom voice, and voice design workflows under <code>comfyui-workflows/audio/tts</code>.</div>
                 <div class="field">
-                  <label for="speech-tts-mode">TTS Mode</label>
+                  <label for="speech-tts-mode">TTS mode</label>
                   <select id="speech-tts-mode">
                     <option value="standard">Standard</option>
-                    <option value="voice-clone">Voice Clone</option>
-                    <option value="custom-voice">Custom Voice</option>
-                    <option value="design-voice">Design Voice</option>
+                    <option value="voice-clone">Voice clone</option>
+                    <option value="custom-voice">Custom voice</option>
+                    <option value="design-voice">Design voice</option>
                   </select>
                 </div>
                 <textarea id="speech-tts-text" placeholder="Enter text for speech synthesis."></textarea>
@@ -2976,7 +2971,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </label>
                 </div>
                 <div class="field hidden" id="speech-tts-voice-clone-file-field">
-                  <label for="speech-tts-voice-clone-file">Reference Audio</label>
+                  <label for="speech-tts-voice-clone-file">Reference audio</label>
                   <input id="speech-tts-voice-clone-file" type="file" accept="audio/*,video/*">
                 </div>
                 <div class="field hidden" id="speech-tts-reference-text-field">
@@ -2984,7 +2979,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <textarea id="speech-tts-reference-text" placeholder="Optional transcript or phonetic hint for the reference audio."></textarea>
                 </div>
                 <div class="field hidden" id="speech-tts-instruct-field">
-                  <label for="speech-tts-instruct">Voice Instructions</label>
+                  <label for="speech-tts-instruct">Voice instructions</label>
                   <textarea id="speech-tts-instruct" placeholder="Describe the target voice, tone, and character."></textarea>
                 </div>
                 <div class="row">
@@ -2996,23 +2991,23 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             </div>
             <div class="audio-studio-panel studio-component-form-section" id="audio-studio-panel-stt">
               <div class="field studio-step-card">
-                <label for="speech-stt-file">Speech To Text</label>
+                <label for="speech-stt-file">Speech to text</label>
                 <div class="hint">Upload audio or video and transcribe it through the moved STT workflow in <code>comfyui-workflows/audio/stt</code>.</div>
                 <div class="audio-mic-capture-card">
                   <div class="audio-mic-capture-head">
                     <strong>Microphone</strong>
-                    <button class="secondary mini-button" id="speech-stt-refresh-mics-button" type="button">Refresh Mics</button>
+                    <button class="secondary mini-button" id="speech-stt-refresh-mics-button" type="button">Refresh mics</button>
                   </div>
                   <div class="row audio-mic-capture-row">
                     <select id="speech-stt-mic-device" aria-label="Microphone"></select>
-                    <button class="secondary" id="speech-stt-record-button" type="button">Record Mic</button>
+                    <button class="secondary" id="speech-stt-record-button" type="button">Record mic</button>
                     <button class="secondary hidden" id="speech-stt-stop-button" type="button">Stop</button>
                   </div>
                   <div class="hint" id="speech-stt-mic-status">Mic idle.</div>
                 </div>
                 <input id="speech-stt-file" type="file" accept="audio/*,video/*">
                 <div class="field">
-                  <label for="speech-stt-language">Recognition Language</label>
+                  <label for="speech-stt-language">Recognition language</label>
                   <input id="speech-stt-language" list="speech-stt-language-options" value="auto" placeholder="auto">
                   <datalist id="speech-stt-language-options">
                     <option value="auto"></option>
@@ -3041,16 +3036,16 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             </div>
             <div class="audio-studio-panel studio-component-form-section" id="audio-studio-panel-sts">
               <div class="field studio-step-card">
-                <label for="speech-sts-file">Speech To Speech</label>
+                <label for="speech-sts-file">Speech to speech</label>
                 <div class="hint">Upload speech and transform it with the STS workflow now stored under <code>comfyui-workflows/audio/sts</code>.</div>
                 <div class="audio-mic-capture-card">
                   <div class="audio-mic-capture-head">
                     <strong>Microphone</strong>
-                    <button class="secondary mini-button" id="speech-sts-refresh-mics-button" type="button">Refresh Mics</button>
+                    <button class="secondary mini-button" id="speech-sts-refresh-mics-button" type="button">Refresh mics</button>
                   </div>
                   <div class="row audio-mic-capture-row">
                     <select id="speech-sts-mic-device" aria-label="Microphone"></select>
-                    <button class="secondary" id="speech-sts-record-button" type="button">Record Mic</button>
+                    <button class="secondary" id="speech-sts-record-button" type="button">Record mic</button>
                     <button class="secondary hidden" id="speech-sts-stop-button" type="button">Stop</button>
                   </div>
                   <div class="hint" id="speech-sts-mic-status">Mic idle.</div>
@@ -3080,28 +3075,28 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   progressLabel: "Audio generation progress"
                 })}
                 <div class="field studio-step-card audio-side-card audio-history-card">
-                  <label>Recent Generations</label>
+                  <label>Recent generations</label>
                   <div class="studio-bounded-section">
                     <div class="list medium-list" id="audiogen-history-list"></div>
                   </div>
                 </div>
                 <div class="field studio-step-card audio-side-card audio-preview-card studio-component-preview-card">
-                  <label>Latest Preview</label>
+                  <label>Latest preview</label>
                   <audio id="audiogen-preview" controls style="width: 100%;"></audio>
                   <div class="row image-studio-preview-tools audio-preview-actions studio-component-toolbar">
-                    <button class="secondary mini-button" id="audio-send-to-game-engine-button" type="button">${renderButtonIcon("upload")}<span>Send To Game Engine</span></button>
+                    <button class="secondary mini-button" id="audio-send-to-game-engine-button" type="button">${renderButtonIcon("upload")}<span>Send to game engine</span></button>
                   </div>
                   <div class="output simulation-output studio-component-metadata" id="audiogen-meta-output">No audio selected.</div>
                 </div>
               </aside>
               <div class="audio-bottom-dock">
                 <section class="audio-dock-panel audio-filmstrip-panel">
-                  <div class="studio-tabs"><button class="active" type="button">Recent Audio</button><button type="button">Favorites</button></div>
+                  <div class="studio-tabs"><button class="active" type="button">Recent audio</button><button type="button">Favorites</button></div>
                   <div class="recent-media-controls" id="audio-recent-media-controls"></div>
                   <div class="audio-filmstrip" id="audio-bottom-filmstrip"></div>
                 </section>
                 <section class="audio-dock-panel audio-queue-panel studio-component-queue" aria-labelledby="audio-generation-queue-title">
-                  <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="audio-generation-queue-title">Generation Queue</h3></div>
+                  <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="audio-generation-queue-title">Generation queue</h3></div>
                   <div class="audio-queue-list" id="audio-bottom-queue-list" role="status" aria-live="polite"></div>
                 </section>
               </div>
@@ -3111,18 +3106,18 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 panel: "audio-comfy",
                 title: "Separate Setting: Audio ComfyUI Workflow",
                 kicker: "Audio Studio",
-                label: "Audio ComfyUI Workflow"
+                label: "Audio ComfyUI workflow"
               }
             ])}
           </article>
           <article class="panel-card ai-section-target ai-detail-card" id="music-studio-card">
             <div class="studio-card-header">
               <div class="panel-heading">
+                <span class="studio-app-logo" aria-hidden="true"><i class="bi bi-music-note-beamed"></i></span>
                 <h3>Music Studio</h3>
-                <div class="panel-subtitle">Generate music with optional style tags and lyrics, then post it directly if you want.</div>
               </div>
               <div class="studio-card-header-actions">
-                <button class="secondary workflow-sidebar-toggle-button" id="music-sidebar-toggle-button" data-workflow-sidebar-toggle="music" aria-controls="music-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide Sidebar</span></button>
+                <button class="secondary workflow-sidebar-toggle-button" id="music-sidebar-toggle-button" data-workflow-sidebar-toggle="music" aria-controls="music-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide sidebar</span></button>
                 <button class="secondary studio-history-button" data-ai-scroll-target="musicgen-history-list" type="button">${renderButtonIcon("history")}<span>History</span></button>
               </div>
             </div>
@@ -3130,9 +3125,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="studio-workflow-main studio-component-form music-studio-main">
                 <div class="studio-step-card music-prompt-card studio-component-form-section">
                   <div class="field">
-                    <label for="musicgen-tags">Music Tags</label>
+                    <label for="musicgen-tags">Music tags</label>
                     <input id="musicgen-tags" placeholder="electronic, cinematic, ambient">
-                    <div class="row music-llm-action-row"><button class="secondary" id="musicgen-think-tags-button" type="button">${renderButtonIcon("sparkle")}<span data-music-thinking-label>Let LLM Think About Music Tags</span></button></div>
+                    <div class="row music-llm-action-row"><button class="secondary" id="musicgen-think-tags-button" type="button">${renderButtonIcon("sparkle")}<span data-music-thinking-label>Let LLM think about music tags</span></button></div>
                     <div class="hint">Expands the current tags instead of replacing them.</div>
                     <select id="musicgen-tags-text-file" data-text-source-select="single" data-text-source-empty-label="No tag text source selected"></select>
                     <div class="toggle compact-toggle">
@@ -3143,7 +3138,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="field">
                     <label for="musicgen-lyrics">Lyrics</label>
                     <textarea id="musicgen-lyrics" placeholder="Optional lyrics for the generated track."></textarea>
-                    <div class="row music-llm-action-row"><button class="secondary" id="musicgen-think-lyrics-button" type="button">${renderButtonIcon("sparkle")}<span data-music-thinking-label>Let LLM Think About Lyrics</span></button></div>
+                    <div class="row music-llm-action-row"><button class="secondary" id="musicgen-think-lyrics-button" type="button">${renderButtonIcon("sparkle")}<span data-music-thinking-label>Let LLM think about lyrics</span></button></div>
                     <div class="hint">Develops your existing lyrics and uses section labels such as <code>[verse]</code>, <code>[chorus]</code>, <code>[bridge]</code>, and <code>[outro]</code>.</div>
                     <select id="musicgen-lyrics-text-file" data-text-source-select="single" data-text-source-empty-label="No lyric text source selected"></select>
                     <div class="toggle compact-toggle">
@@ -3153,7 +3148,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                   <div class="music-option-row studio-component-advanced-settings">
                     <div class="field">
-                      <label for="musicgen-seconds">Length In Seconds</label>
+                      <label for="musicgen-seconds">Length in seconds</label>
                       <input id="musicgen-seconds" type="number" min="1" max="120" step="1" value="20">
                     </div>
                     <div class="field">
@@ -3169,7 +3164,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <input id="musicgen-seed" type="number" min="0" step="1" placeholder="Random">
                     </div>
                     <div class="field">
-                      <label for="musicgen-seed-control">Control After Generation</label>
+                      <label for="musicgen-seed-control">Control after generation</label>
                       <select id="musicgen-seed-control">
                         <option value="fixed">Fixed</option>
                         <option value="increase">Increase</option>
@@ -3178,7 +3173,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </select>
                     </div>
                     <div class="field">
-                      <label for="musicgen-post-messenger-select">Post Generated Music To</label>
+                      <label for="musicgen-post-messenger-select">Post generated music to</label>
                       <select id="musicgen-post-messenger-select">
                         <option value="none" selected>Do not post</option>
                         <option value="discord">Discord</option>
@@ -3193,13 +3188,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <option value="">Choose destination</option>
                       </select>
                       <div class="row" id="musicgen-post-use-selected-discord-row">
-                        <button class="secondary mini-button" id="musicgen-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use Selected Discord Channel</span></button>
+                        <button class="secondary mini-button" id="musicgen-post-use-selected-discord-button" type="button">${renderButtonIcon("copy")}<span>Use selected Discord channel</span></button>
                       </div>
                       <div class="hint" id="musicgen-post-destination-hint">Pick a messenger and provide the destination ID.</div>
                     </div>
                   </div>
                   <div class="row studio-component-toolbar">
-                    <button id="generate-music-button">${renderButtonIcon("audio")}<span>Generate Music</span></button>
+                    <button id="generate-music-button">${renderButtonIcon("audio")}<span>Generate music</span></button>
                     <button class="secondary hidden" id="stop-music-generation-button" type="button"><span>Stop</span></button>
                   </div>
                 </div>
@@ -3212,28 +3207,28 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   progressLabel: "Music generation progress"
                 })}
                 <div class="field studio-step-card music-side-card studio-component-preview-card">
-                  <label>Recent Generated Music</label>
+                  <label>Recent generated music</label>
                   <div class="studio-bounded-section">
                     <div class="list medium-list" id="musicgen-history-list"></div>
                   </div>
                 </div>
                 <div class="field studio-step-card music-side-card">
-                  <label>Latest Preview</label>
+                  <label>Latest preview</label>
                   <audio id="musicgen-preview" controls style="width: 100%;"></audio>
                   <div class="row image-studio-preview-tools music-preview-actions studio-component-toolbar">
-                    <button class="secondary mini-button" id="music-send-to-game-engine-button" type="button">${renderButtonIcon("upload")}<span>Send To Game Engine</span></button>
+                    <button class="secondary mini-button" id="music-send-to-game-engine-button" type="button">${renderButtonIcon("upload")}<span>Send to game engine</span></button>
                   </div>
                 </div>
                 <div class="output simulation-output studio-component-metadata" id="musicgen-meta-output">No music selected.</div>
               </aside>
               <div class="music-bottom-dock">
                 <section class="music-dock-panel music-filmstrip-panel">
-                  <div class="studio-tabs"><button class="active" type="button">Recent Music</button><button type="button">Favorites</button></div>
+                  <div class="studio-tabs"><button class="active" type="button">Recent music</button><button type="button">Favorites</button></div>
                   <div class="recent-media-controls" id="music-recent-media-controls"></div>
                   <div class="music-filmstrip" id="music-bottom-filmstrip"></div>
                 </section>
                 <section class="music-dock-panel music-queue-panel studio-component-queue" aria-labelledby="music-generation-queue-title">
-                  <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="music-generation-queue-title">Generation Queue</h3></div>
+                  <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="music-generation-queue-title">Generation queue</h3></div>
                   <div class="music-queue-list" id="music-bottom-queue-list" role="status" aria-live="polite"></div>
                 </section>
               </div>
@@ -3241,9 +3236,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "music-comfy",
-                title: "Music ComfyUI Endpoint + Path Settings",
+                title: "Music ComfyUI endpoint + path settings",
                 kicker: "Music Studio",
-                label: "Music ComfyUI + Paths"
+                label: "Music ComfyUI + paths"
               }
             ])}
           </article>
@@ -3271,13 +3266,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="panel-subtitle">Generate text-to-video or image-plus-text motion clips with the dedicated Hunyuan workflows.</div>
               </div>
               <div class="studio-card-header-actions">
-                <button class="secondary workflow-sidebar-toggle-button" id="video-sidebar-toggle-button" data-workflow-sidebar-toggle="video" aria-controls="video-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide Sidebar</span></button>
+                <button class="secondary workflow-sidebar-toggle-button" id="video-sidebar-toggle-button" data-workflow-sidebar-toggle="video" aria-controls="video-sidebar-panel" aria-expanded="true" aria-pressed="false" type="button">${renderButtonIcon("expand")}<span data-workflow-sidebar-toggle-label>Hide sidebar</span></button>
               </div>
             </div>
             <div class="studio-workflow-layout video-studio-workspace" data-workflow-sidebar-workspace="video">
               <div class="studio-workflow-main studio-component-form video-studio-main">
                 <div class="field studio-step-card video-side-card video-preview-card-main studio-component-preview-card">
-                  <label>Latest Preview</label>
+                  <label>Latest preview</label>
                   <video id="videogen-preview" controls></video>
                   <div class="hint video-preview-scrub-hint" id="videogen-preview-scrub-hint">Pause and drag left or right on the preview to scrub frames.</div>
                   <div class="row video-studio-preview-tools studio-component-toolbar studio-quick-actions" role="toolbar" aria-label="Video quick actions">
@@ -3289,17 +3284,17 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <button class="secondary mini-button" data-video-preview-action="delight" type="button">${renderButtonIcon("sun")}<span>Delight</span></button>
                       <button class="secondary mini-button" data-video-preview-action="remove-bg" type="button">${renderButtonIcon("wand")}<span>Remove BG</span></button>
                       <button class="secondary mini-button" data-video-preview-action="reframe" type="button">${renderButtonIcon("crop")}<span>Reframe</span></button>
-                      <button class="secondary mini-button" data-video-preview-action="add-audio" type="button">${renderButtonIcon("audio")}<span>Add Audio</span></button>
+                      <button class="secondary mini-button" data-video-preview-action="add-audio" type="button">${renderButtonIcon("audio")}<span>Add audio</span></button>
                     </div>
                     <div class="video-preview-tool-group video-preview-export-tools studio-quick-action-group" role="group" aria-label="Export video">
                       <span class="studio-quick-action-group-label" aria-hidden="true">Export</span>
                       <button class="secondary mini-button" id="video-convert-gif-button" type="button" title="Convert the video to an animated GIF">${renderButtonIcon("image")}<span>Create GIF</span></button>
                       <div class="studio-tool-picker" id="video-tool-picker">
-                        <button class="secondary mini-button" id="video-tool-picker-toggle" type="button" aria-expanded="false">${renderButtonIcon("settings")}<span id="video-tool-picker-label">Select Tool</span></button>
+                        <button class="secondary mini-button" id="video-tool-picker-toggle" type="button" aria-expanded="false">${renderButtonIcon("settings")}<span id="video-tool-picker-label">Select tool</span></button>
                         <div class="studio-tool-picker-menu hidden" id="video-tool-picker-menu"></div>
                       </div>
-                      <button class="secondary mini-button" id="video-send-to-tool-button" type="button">${renderButtonIcon("expand")}<span>Send To Tool</span></button>
-                      <button class="secondary mini-button" id="video-send-to-game-engine-button" type="button">${renderButtonIcon("send")}<span>Send To Engine</span></button>
+                      <button class="secondary mini-button" id="video-send-to-tool-button" type="button">${renderButtonIcon("expand")}<span>Send to tool</span></button>
+                      <button class="secondary mini-button" id="video-send-to-game-engine-button" type="button">${renderButtonIcon("send")}<span>Send to engine</span></button>
                     </div>
                   </div>
                   <div class="row video-studio-preview-tools video-tool-quick-actions" id="video-tool-quick-actions"></div>
@@ -3307,17 +3302,17 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="field video-prompt-field-card studio-component-form-section">
                   <div class="workspace-tabs-new studio-primary-tabs" role="tablist" aria-label="Video workflow mode">
                     <button class="dashboard-tab active" data-video-workflow-mode="text" type="button" role="tab" aria-selected="true">${renderButtonIcon("file")}<span>Text</span></button>
-                    <button class="dashboard-tab" data-video-workflow-mode="image-text" type="button" role="tab" aria-selected="false">${renderButtonIcon("image")}<span>Image + Text</span></button>
+                    <button class="dashboard-tab" data-video-workflow-mode="image-text" type="button" role="tab" aria-selected="false">${renderButtonIcon("image")}<span>Image + text</span></button>
                   </div>
 
                   <!-- Start Image Source -->
                   <div class="field hidden" id="videogen-image-source-field" tabindex="0">
-                    <label for="videogen-source-image-input">Start Image</label>
+                    <label for="videogen-source-image-input">Start image</label>
                     <input id="videogen-source-image-input" type="file" accept="image/*">
                     <div class="video-source-preview hidden" id="videogen-source-image-preview">
                       <img id="videogen-source-image-preview-image" alt="Selected Video Studio start image preview">
                       <div class="video-source-preview-meta">
-                        <div class="video-source-preview-label">Current Start Image</div>
+                        <div class="video-source-preview-label">Current start image</div>
                         <div class="video-source-preview-name" id="videogen-source-image-preview-name">No start image selected.</div>
                       </div>
                     </div>
@@ -3348,11 +3343,11 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="video-section-label">Camera motion</div>
                   <div class="video-motion-grid">
                     <button class="video-motion-item" data-video-motion="orbit" type="button">${renderButtonIcon("rotate")}<span>Orbit</span></button>
-                    <button class="video-motion-item" data-video-motion="zoom-in" type="button">${renderButtonIcon("zoomIn")}<span>Zoom In</span></button>
-                    <button class="video-motion-item" data-video-motion="pan-left" type="button">${renderButtonIcon("arrowLeft")}<span>Pan Left</span></button>
-                    <button class="video-motion-item" data-video-motion="pan-right" type="button">${renderButtonIcon("arrowRight")}<span>Pan Right</span></button>
-                    <button class="video-motion-item" data-video-motion="tilt-up" type="button">${renderButtonIcon("arrowUp")}<span>Tilt Up</span></button>
-                    <button class="video-motion-item" data-video-motion="tilt-down" type="button">${renderButtonIcon("arrowDown")}<span>Tilt Down</span></button>
+                    <button class="video-motion-item" data-video-motion="zoom-in" type="button">${renderButtonIcon("zoomIn")}<span>Zoom in</span></button>
+                    <button class="video-motion-item" data-video-motion="pan-left" type="button">${renderButtonIcon("arrowLeft")}<span>Pan left</span></button>
+                    <button class="video-motion-item" data-video-motion="pan-right" type="button">${renderButtonIcon("arrowRight")}<span>Pan right</span></button>
+                    <button class="video-motion-item" data-video-motion="tilt-up" type="button">${renderButtonIcon("arrowUp")}<span>Tilt up</span></button>
+                    <button class="video-motion-item" data-video-motion="tilt-down" type="button">${renderButtonIcon("arrowDown")}<span>Tilt down</span></button>
                   </div>
 
                   <!-- Video Presets Cards -->
@@ -3367,15 +3362,15 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <!-- Prompt Presets Strip -->
                   <div class="video-section-label">Shot presets</div>
                   <div class="studio-field-preset-strip video-preset-strips">
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A cinematic orbital camera shot around the subject, camera quickly circling the subject while the subject remains stationary, stable geometry, consistent lighting, smooth turntable motion, clean background, high consistency." type="button">${renderButtonIcon("video")}<span>Orbit Camera</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A cinematic orbital camera shot around the subject, camera quickly circling the subject while the subject remains stationary, stable geometry, consistent lighting, smooth turntable motion, clean background, high consistency." type="button">${renderButtonIcon("video")}<span>Orbit camera</span></button>
                     <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The subject performs a fast in-place 360 degree rotation, physically turning its body around its vertical axis, consistent proportions, stable anatomy, rigid object motion, no deformation, clean turntable spin, even lighting, fixed camera." type="button">${renderButtonIcon("video")}<span>Turn 360°</span></button>
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A slow cinematic push-in toward the subject with perfectly smooth stabilized camera motion, subtle parallax, consistent framing, stable geometry, and natural cinematic depth." type="button">${renderButtonIcon("sparkle")}<span>Push In</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A slow cinematic push-in toward the subject with perfectly smooth stabilized camera motion, subtle parallax, consistent framing, stable geometry, and natural cinematic depth." type="button">${renderButtonIcon("sparkle")}<span>Push in</span></button>
                     <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A clean cinematic hero turntable shot, camera smoothly orbiting around the character with even pacing, locked framing, studio-style stabilization, consistent lighting, and stable character details." type="button">${renderButtonIcon("box")}<span>Turntable</span></button>
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The character remains mostly still with subtle idle breathing, gentle cloth and hair motion, tiny natural body sway, stable anatomy, and a calm locked cinematic camera." type="button">${renderButtonIcon("image")}<span>Idle Motion</span></button>
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The character performs a clean in-place walk cycle with readable leg motion, balanced timing, natural arm swing, stable anatomy, and a smooth locked side-view cinematic camera." type="button">${renderButtonIcon("expand")}<span>Walk Cycle</span></button>
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The shot begins wider and slowly reveals the character with a smooth cinematic arc camera move, gentle parallax, stable composition, consistent lighting, and polished cinematic motion." type="button">${renderButtonIcon("wand")}<span>Reveal Arc</span></button>
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A dynamic action shot with fast camera movement, dramatic angles, motion blur, and a sense of speed and energy." type="button">${renderButtonIcon("sparkle")}<span>Action Shot</span></button>
-                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A cinematic treasure chest slowly creaks open like a heavy ancient door, revealing an intense glowing light and mysterious artifacts inside. Brilliant golden rays burst outward through the cracks, illuminating the surrounding scene with dramatic volumetric lighting, floating dust particles, soft smoke, and high-contrast shadows. The camera stays in place, creating an epic magical reveal with realistic reflections and atmospheric effects." type="button">${renderButtonIcon("box")}<span>Chest Open</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The character remains mostly still with subtle idle breathing, gentle cloth and hair motion, tiny natural body sway, stable anatomy, and a calm locked cinematic camera." type="button">${renderButtonIcon("image")}<span>Idle motion</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The character performs a clean in-place walk cycle with readable leg motion, balanced timing, natural arm swing, stable anatomy, and a smooth locked side-view cinematic camera." type="button">${renderButtonIcon("expand")}<span>Walk cycle</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="The shot begins wider and slowly reveals the character with a smooth cinematic arc camera move, gentle parallax, stable composition, consistent lighting, and polished cinematic motion." type="button">${renderButtonIcon("wand")}<span>Reveal arc</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A dynamic action shot with fast camera movement, dramatic angles, motion blur, and a sense of speed and energy." type="button">${renderButtonIcon("sparkle")}<span>Action shot</span></button>
+                    <button class="secondary mini-button studio-prompt-preset-button" data-prompt-preset-button="true" data-prompt-preset-target="videogen-prompt" data-prompt-preset-value="A cinematic treasure chest slowly creaks open like a heavy ancient door, revealing an intense glowing light and mysterious artifacts inside. Brilliant golden rays burst outward through the cracks, illuminating the surrounding scene with dramatic volumetric lighting, floating dust particles, soft smoke, and high-contrast shadows. The camera stays in place, creating an epic magical reveal with realistic reflections and atmospheric effects." type="button">${renderButtonIcon("box")}<span>Chest open</span></button>
                   </div>
 
                   <!-- AI Prompt Toggle -->
@@ -3393,7 +3388,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <div class="video-advanced-content">
                           <!-- Aspect Ratio Segmented Control -->
                           <div class="video-setting-row">
-                            <label>Aspect Ratio</label>
+                            <label>Aspect ratio</label>
                             <div class="studio-segmented-control">
                               <button class="active" data-video-aspect-ratio="16:9" type="button">16:9</button>
                               <button data-video-aspect-ratio="9:16" type="button">9:16</button>
@@ -3452,7 +3447,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
 
                   <!-- Generate Button -->
                   <div class="studio-component-toolbar">
-                    <button class="primary" id="generate-video-button">${renderButtonIcon("sparkle")}<span>Generate Video</span></button>
+                    <button class="primary" id="generate-video-button">${renderButtonIcon("sparkle")}<span>Generate video</span></button>
                     <button class="secondary hidden" id="stop-video-generation-button" type="button" hidden>Stop</button>
                   </div>
                 </div>
@@ -3461,11 +3456,11 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <textarea id="videogen-negative-prompt" rows="2" placeholder="Blurry, flicker, text..."></textarea>
                 </div>
                 <div class="studio-step-card studio-preset-card">
-                  <label>Video Presets</label>
+                  <label>Video presets</label>
                   <div class="studio-field-preset-strip">
-                    <button class="secondary mini-button" data-field-preset-label="Sprite Animation" data-field-preset-values="videogen-width:512|videogen-height:512|videogen-frames:13|videogen-fps:6|videogen-steps:25" type="button">${renderButtonIcon("video")}<span>Sprite Animation</span></button>
-                    <button class="secondary mini-button" data-field-preset-label="Short Portrait Clip" data-field-preset-values="videogen-width:480|videogen-height:720|videogen-frames:49|videogen-fps:8|videogen-steps:25" type="button">${renderButtonIcon("video")}<span>Portrait Clip</span></button>
-                    <button class="secondary mini-button" data-field-preset-label="Wide Scene Clip" data-field-preset-values="videogen-width:832|videogen-height:480|videogen-frames:49|videogen-fps:8|videogen-steps:25" type="button">${renderButtonIcon("video")}<span>Wide Scene</span></button>
+                    <button class="secondary mini-button" data-field-preset-label="Sprite Animation" data-field-preset-values="videogen-width:512|videogen-height:512|videogen-frames:13|videogen-fps:6|videogen-steps:25" type="button">${renderButtonIcon("video")}<span>Sprite animation</span></button>
+                    <button class="secondary mini-button" data-field-preset-label="Short Portrait Clip" data-field-preset-values="videogen-width:480|videogen-height:720|videogen-frames:49|videogen-fps:8|videogen-steps:25" type="button">${renderButtonIcon("video")}<span>Portrait clip</span></button>
+                    <button class="secondary mini-button" data-field-preset-label="Wide Scene Clip" data-field-preset-values="videogen-width:832|videogen-height:480|videogen-frames:49|videogen-fps:8|videogen-steps:25" type="button">${renderButtonIcon("video")}<span>Wide scene</span></button>
                   </div>
                 </div>
                 <div class="image-workflow-input-grid">
@@ -3495,18 +3490,18 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <option value="">Choose destination</option>
                   </select>
                   <div class="row" id="videogen-post-use-selected-discord-row">
-                    <button class="secondary" id="videogen-post-use-selected-discord-button" type="button">Use Selected Discord Channel</button>
+                    <button class="secondary" id="videogen-post-use-selected-discord-button" type="button">Use selected Discord channel</button>
                   </div>
                   <div class="hint" id="videogen-post-destination-hint">Pick a messenger and provide the destination ID.</div>
                 </div>
                 <div class="video-bottom-dock">
                   <section class="video-dock-panel video-filmstrip-panel">
-                    <div class="studio-tabs"><button class="active" type="button">Project Videos</button><button type="button">Favorites</button></div>
+                    <div class="studio-tabs"><button class="active" type="button">Project videos</button><button type="button">Favorites</button></div>
                     <div class="recent-media-controls" id="video-recent-media-controls"></div>
                     <div class="video-filmstrip" id="video-bottom-filmstrip"></div>
                   </section>
                   <section class="video-dock-panel video-queue-panel studio-component-queue" aria-labelledby="video-generation-queue-title">
-                    <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="video-generation-queue-title">Generation Queue</h3></div>
+                    <div class="studio-tabs"><h3 class="studio-generation-queue-title" id="video-generation-queue-title">Generation queue</h3></div>
                     <div class="video-queue-list" id="video-bottom-queue-list" role="status" aria-live="polite"></div>
                   </section>
                 </div>
@@ -3519,7 +3514,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   progressLabel: "Video generation progress"
                 })}
                 <div class="field studio-step-card video-side-card">
-                  <label>Latest Images</label>
+                  <label>Latest images</label>
                   <div class="studio-bounded-section compact-media-section">
                     <div class="latest-media-grid" id="video-latest-image-list"></div>
                   </div>
@@ -3540,7 +3535,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 panel: "video-comfy",
                 title: "Separate Setting: Video ComfyUI Workflow",
                 kicker: "Video Studio",
-                label: "Video ComfyUI Workflow"
+                label: "Video ComfyUI workflow"
               }
             ])}
           </article>

@@ -1,0 +1,983 @@
+// 3D Suites and Game Engines: one calm workspace per hub.
+// Underline tabs, a slim layout bar, plain section headings, hairline cards
+// and real empty states, in the same system as Settings, Bots and popups.
+// Listing #rf-hub (it does not exist) gives these rules id weight, so they
+// beat the legacy tools/collection layers without touching them.
+
+$v: ":is(#rf-hub, .resource-hub-view):is(#rf-hub, .resource-hub-view)";
+$scale: var(--dashboard-collection-scale, 1);
+
+// ------------------------------------------------------------------ frame
+
+#{$v} .resource-hub-layout {
+  display: block !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#{$v} .resource-hub-main {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+// Each tab's content scrolls on its own, below the fixed tab strip.
+#{$v} .resource-hub-content-wrap {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 18px 28px 40px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  &.hidden { display: none !important; }
+}
+
+// No lists that scroll inside the scrolling page.
+#{$v} :is(.blender-sub-panel, #blender-home-panel, .resource-installed-list, .resource-hub-grid, .game-engine-project-list) {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#{$v} .global-scripts-scroll {
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+// ------------------------------------------------------------------- tabs
+
+#{$v} :is(.workspace-tabs, .workspace-tabs-new):not(.blender-subtabs) {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  gap: 24px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 28px !important;
+  overflow-x: auto;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  scrollbar-width: none;
+
+  > .dashboard-tab {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    margin: 0 0 -1px !important;
+    padding: 0 2px !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    transition: color 0.15s ease, border-color 0.15s ease !important;
+
+    &::before, &::after { display: none !important; }
+    svg, i { width: 15px; height: 15px; opacity: 0.85; }
+    &:hover { color: var(--rf-ink) !important; }
+
+    &.active {
+      border-bottom-color: var(--rf-primary) !important;
+      color: var(--rf-ink) !important;
+    }
+  }
+}
+
+// Second level (Blender addon sections) reads as a segmented control.
+#{$v} .blender-subtabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  justify-self: start !important;
+  max-width: max-content !important;
+  gap: 2px !important;
+  width: auto !important;
+  margin: 4px 0 18px !important;
+  padding: 3px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 8px !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+
+  > .dashboard-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: auto !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    &::before, &::after { display: none !important; }
+    svg, i { width: 14px; height: 14px; }
+    &:hover { color: var(--rf-ink) !important; }
+
+    &.active {
+      background: var(--rf-surface-hover) !important;
+      color: var(--rf-ink) !important;
+    }
+  }
+}
+
+// ------------------------------------------------------------- layout bar
+
+// The layout controls sit at the right end of the tab row, so they never
+// take a row of their own or squeeze the content (the main panel is their
+// containing block, outside the scrolling area).
+#{$v} .dashboard-layout-toolbar {
+  position: absolute !important;
+  top: 8px;
+  right: 28px;
+  z-index: 2;
+}
+
+// The bar itself looks the same in every view that has one (hubs, Tools,
+// Bots): no frame, a segmented Cards/List/Table switch, a quiet size slider.
+$layout-bar: ":is(#rf-layout, .dashboard-layout-toolbar):is(#rf-layout, .dashboard-layout-toolbar)";
+
+#{$layout-bar} {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px 16px !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  .dashboard-layout-label { display: none !important; }
+
+  .dashboard-layout-switcher {
+    display: inline-flex !important;
+    gap: 2px !important;
+    padding: 2px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 7px !important;
+    background: var(--rf-surface) !important;
+    box-shadow: none !important;
+
+    > button {
+      min-height: 26px !important;
+      min-width: 0 !important;
+      padding: 0 10px !important;
+      border: 0 !important;
+      border-radius: 5px !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--rf-ink-2) !important;
+      font-size: 12px !important;
+      font-weight: 550 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+
+      &:hover { color: var(--rf-ink) !important; }
+
+      &.active {
+        background: var(--rf-surface-hover) !important;
+        color: var(--rf-ink) !important;
+      }
+    }
+  }
+
+  .dashboard-density-control {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: var(--rf-ink-3) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    input { width: 96px !important; accent-color: var(--rf-primary); }
+    output { min-width: 36px; color: var(--rf-ink-2) !important; font-size: 12px !important; }
+  }
+}
+
+// -------------------------------------------------------------- headings
+
+#{$v} .resource-hub-page-head {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 10px 24px !important;
+  margin: 0 0 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+
+  h3 {
+    margin: 0 0 4px !important;
+    color: var(--rf-ink) !important;
+    font-size: 20px !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+  }
+
+  p {
+    max-width: 68ch;
+    margin: 0 !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+#{$v} .resource-hub-page-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--rf-ink-2);
+  font-size: 12.5px;
+
+  strong { color: var(--rf-ink); font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+}
+
+// Sections are open areas, not boxes: their cards carry the borders.
+#{$v} :is(.resource-manager-panel, .resource-hub-section) {
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+
+  &:last-child { margin-bottom: 0 !important; }
+}
+
+#{$v} :is(.resource-manager-panel, .resource-hub-section).hidden,
+#{$v} .blender-sub-panel:not(.active) {
+  display: none !important;
+}
+
+// A tab's own sub-section (inside the Blender addon panel).
+#{$v} .resource-manager-panel .resource-manager-panel {
+  margin-bottom: 0 !important;
+}
+
+#{$v} .resource-manager-panel-head {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px 16px !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+
+  h4 {
+    margin: 0 !important;
+    color: var(--rf-ink) !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  p.hint { margin: 3px 0 0 !important; }
+}
+
+#{$v} :is(.resource-manager-status, .game-engine-project-status, .hint) {
+  color: var(--rf-ink-3) !important;
+  font-size: 12.5px !important;
+  font-weight: 450 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.5 !important;
+}
+
+#{$v} .game-engine-project-status {
+  margin: -6px 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+
+  &:empty { display: none !important; }
+}
+
+#{$v} .resource-hub-section > .hint {
+  margin: -4px 0 12px !important;
+}
+
+#{$v} .panel-kicker {
+  color: var(--rf-ink-3) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$v} .resource-hub-download-section {
+  margin: 20px 0 0 !important;
+  padding: 16px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  background: transparent !important;
+
+  h5 {
+    margin: 0 0 10px !important;
+    color: var(--rf-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+// ----------------------------------------------------------------- forms
+
+#{$v} :is(label, .field > label, .resource-manager-field > span) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+#{$v} :is(.field, .resource-manager-field) {
+  display: grid !important;
+  gap: 6px !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+
+  > :is(label, span) {
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    font-weight: 550 !important;
+  }
+}
+
+#{$v} :is(input:not([type="checkbox"]):not([type="range"]), select) {
+  min-height: 34px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: var(--rf-surface) !important;
+  color: var(--rf-ink) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+
+  &:focus, &:focus-visible {
+    outline: none !important;
+    border-color: var(--rf-primary) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--rf-primary) 22%, transparent) !important;
+  }
+}
+
+// Buttons are content-sized everywhere in the hubs.
+#{$v} :is(button, a):is(.secondary, .primary, .ghost, .resource-hub-card-action, .resource-hub-home-tile-action),
+#{$v} :is(.tool-import-actions, .game-engine-project-toolbar, .resource-manager-toolbar, .resource-manager-inline-form, .resource-manager-panel-head, .game-engine-project-actions, .desktop-tool-card-actions) > :is(button, a) {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+
+  svg, i { width: 14px; height: 14px; flex: 0 0 auto; }
+  &:hover:not(:disabled) { background: var(--rf-surface-hover) !important; border-color: var(--rf-line-strong) !important; }
+  &:disabled { opacity: 0.45 !important; cursor: not-allowed !important; }
+}
+
+// The one main action of a form uses the accent.
+#{$v} .tool-import-actions > button:not(.secondary),
+#{$v} [data-game-engine-project-launch]:not(:disabled) {
+  border-color: transparent !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+
+  &:hover { background: color-mix(in srgb, var(--rf-primary) 88%, #fff) !important; }
+}
+
+// Switches match the popups and Settings.
+#{$v} label.toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+
+  &::before, &::after { display: none !important; content: none !important; }
+
+  > input[type="checkbox"] {
+    appearance: none !important;
+    position: relative !important;
+    order: -1;
+    flex: 0 0 auto !important;
+    width: 36px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: color-mix(in srgb, var(--rf-ink) 22%, transparent) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--rf-ink);
+      transition: transform 0.15s ease;
+    }
+
+    &::after { display: none !important; }
+    &:checked { background: var(--rf-primary) !important; }
+    &:checked::before { transform: translateX(16px); background: var(--rf-primary-ink); }
+    &:focus-visible { outline: 2px solid var(--rf-primary); outline-offset: 2px; }
+  }
+}
+
+#{$v} label.compact-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  white-space: nowrap;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+// -------------------------------------------------------------- toolbars
+
+#{$v} :is(.resource-manager-toolbar, .game-engine-project-toolbar) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 12px !important;
+  width: auto !important;
+  margin: 0 0 22px !important;
+  padding: 16px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface-panel) !important;
+  box-shadow: none !important;
+  grid-template-columns: none !important;
+}
+
+#{$v} .resource-manager-toolbar {
+  .resource-manager-field { flex: 0 1 360px; }
+  .resource-manager-status { flex: 1 1 200px; align-self: center; margin: 0 !important; }
+}
+
+#{$v} .game-engine-project-toolbar {
+  .game-engine-scan-path-field { flex: 1 1 260px; }
+  > label.toggle { align-self: flex-end; }
+}
+
+// Engine picker: segmented with real logos.
+#{$v} :is(.game-engine-select-tabs, .resource-hub-suite-quick-grid) {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  justify-self: start !important;
+  max-width: max-content !important;
+  align-self: flex-end;
+  gap: 2px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 3px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 8px !important;
+  background: var(--rf-surface) !important;
+  box-shadow: none !important;
+  grid-template-columns: none !important;
+
+  > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    &::before, &::after { display: none !important; }
+    img, svg { width: 15px !important; height: 15px !important; }
+    small { display: none !important; }
+    &:hover { color: var(--rf-ink) !important; }
+
+    &.active {
+      background: var(--rf-surface-hover) !important;
+      color: var(--rf-ink) !important;
+    }
+  }
+}
+
+#{$v} .resource-hub-suite-quick-grid { align-self: flex-start !important; margin: 0 0 14px !important; }
+
+#{$v} :is(.resource-manager-inline-form, .tool-import-form, .tool-release-select-row) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 12px !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  grid-template-columns: none !important;
+
+  > input, > .field { flex: 1 1 300px; min-width: 0; }
+  &.hidden { display: none !important; }
+}
+
+#{$v} .tool-import-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+// ------------------------------------------------------------------ cards
+
+#{$v} :is(.resource-hub-grid, .resource-hub-home-grid, .desktop-tool-card-grid) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(270px * #{$scale})), 1fr)) !important;
+  gap: calc(12px * #{$scale}) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#{$v} .game-engine-project-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(340px * #{$scale})), 1fr)) !important;
+  gap: calc(12px * #{$scale}) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#{$v} :is(.resource-hub-card, .resource-hub-home-tile, .game-engine-project-card) {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-rows: auto 1fr auto;
+  align-content: start;
+  gap: 4px 12px !important;
+  min-width: 0;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: calc(14px * #{$scale}) !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface-panel) !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  text-align: left !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &::before, &::after { display: none !important; }
+  &:hover { border-color: var(--rf-line-strong) !important; background: var(--rf-surface-raised) !important; }
+}
+
+#{$v} :is(.resource-hub-card-icon, .resource-hub-home-tile-icon, .game-engine-project-icon) {
+  grid-row: 1 / span 2;
+  display: grid !important;
+  place-items: center;
+  width: calc(36px * #{$scale}) !important;
+  height: calc(36px * #{$scale}) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--rf-primary) 13%, transparent) !important;
+  box-shadow: none !important;
+  color: var(--rf-primary) !important;
+  transform: none !important;
+
+  svg, img, i { width: 18px !important; height: 18px !important; font-size: 17px !important; }
+}
+
+#{$v} :is(.resource-hub-card-copy, .resource-hub-home-tile-copy, .game-engine-project-copy) {
+  display: grid !important;
+  align-content: start;
+  gap: 3px !important;
+  min-width: 0;
+
+  h4 {
+    margin: 0 !important;
+    overflow: hidden;
+    color: var(--rf-ink) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.35 !important;
+    text-overflow: ellipsis;
+    text-transform: none !important;
+    white-space: nowrap;
+  }
+
+  p {
+    display: -webkit-box;
+    margin: 2px 0 0 !important;
+    overflow: hidden;
+    color: var(--rf-ink-2) !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  code {
+    overflow: hidden;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--rf-ink-3) !important;
+    font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace) !important;
+    font-size: 11.5px !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    color: var(--rf-ink-3) !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+
+    strong { color: var(--rf-ink-2); font-weight: 600; }
+  }
+}
+
+// Ready / missing state with a colored dot instead of a sentence of caps.
+#{$v} .game-engine-project-state {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #3fb950;
+  }
+
+  &[data-available="false"]::before { background: #d29922; }
+}
+
+#{$v} .resource-flair {
+  justify-self: start;
+  margin: 0 0 2px !important;
+  padding: 1px 8px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--rf-primary) 13%, transparent) !important;
+  color: var(--rf-primary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+// Actions sit in their own row under the text, aligned left.
+#{$v} :is(.resource-hub-card, .resource-hub-home-tile, .game-engine-project-card) > :is(.resource-hub-card-action, .resource-hub-home-tile-action, .desktop-tool-card-actions, .game-engine-project-actions, .resource-hub-download-actions),
+#{$v} .resource-hub-card > .resource-hub-card-copy ~ a {
+  grid-column: 1 / -1 !important;
+  justify-self: start !important;
+  margin-top: 8px !important;
+}
+
+#{$v} :is(.desktop-tool-card-actions, .game-engine-project-actions, .resource-hub-download-actions) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  grid-template-columns: none !important;
+  gap: 8px !important;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+// Installed addons: one list with hairline rows.
+#{$v} .resource-installed-list {
+  display: grid !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface-panel) !important;
+
+  &:empty { display: none !important; }
+}
+
+#{$v} .resource-installed-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  &:last-child { border-bottom: 0 !important; }
+  &:hover { background: var(--rf-surface-raised) !important; }
+  &[data-enabled="false"] .resource-installed-copy strong { color: var(--rf-ink-2) !important; }
+
+  > button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 28px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: 12.5px !important;
+    font-weight: 550 !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+  }
+}
+
+#{$v} .resource-installed-copy {
+  display: grid !important;
+  gap: 2px !important;
+  min-width: 0;
+
+  strong { color: var(--rf-ink) !important; font-size: 13.5px !important; font-weight: 600 !important; }
+
+  span {
+    overflow: hidden;
+    color: var(--rf-ink-3) !important;
+    font-size: 11.5px !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// ------------------------------------------------------------ empty state
+
+#{$v} .tools-workspace-empty {
+  grid-column: 1 / -1;
+  display: grid !important;
+  place-items: center;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 28px 20px !important;
+  border: 1px dashed var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: transparent !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 13px !important;
+  text-align: center !important;
+}
+
+#{$v} .game-engine-project-table-header { display: none !important; }
+
+// -------------------------------------------------------- list and table
+
+#{$v} [data-dashboard-layout="list"] :is(.resource-hub-grid, .resource-hub-home-grid, .desktop-tool-card-grid, .game-engine-project-list),
+#{$v} [data-dashboard-layout="table"] :is(.resource-hub-grid, .resource-hub-home-grid, .desktop-tool-card-grid, .game-engine-project-list) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#{$v} [data-dashboard-layout="list"] :is(.resource-hub-card, .resource-hub-home-tile, .game-engine-project-card) {
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  grid-template-rows: auto !important;
+  align-items: center !important;
+
+  > :is(.resource-hub-card-icon, .resource-hub-home-tile-icon, .game-engine-project-icon) { grid-row: auto; }
+
+  > :is(.resource-hub-card-action, .resource-hub-home-tile-action, .desktop-tool-card-actions, .game-engine-project-actions, .resource-hub-download-actions),
+  > .resource-hub-card-copy ~ a {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+  }
+}
+
+#{$v} [data-dashboard-layout="table"] :is(.resource-hub-grid, .resource-hub-home-grid, .desktop-tool-card-grid, .game-engine-project-list) {
+  gap: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface-panel) !important;
+
+  > .tools-workspace-empty { border: 0 !important; }
+}
+
+#{$v} [data-dashboard-layout="table"] :is(.resource-hub-card, .resource-hub-home-tile, .game-engine-project-card) {
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  grid-template-rows: auto !important;
+  align-items: center !important;
+  padding: calc(8px * #{$scale}) 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+
+  &:last-child { border-bottom: 0 !important; }
+
+  > :is(.resource-hub-card-icon, .resource-hub-home-tile-icon, .game-engine-project-icon) {
+    grid-row: auto;
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  :is(.resource-hub-card-copy, .resource-hub-home-tile-copy, .game-engine-project-copy) {
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.4fr) auto;
+    align-items: center;
+    gap: 16px !important;
+
+    > p, > .panel-kicker, > .resource-flair { display: none !important; }
+  }
+
+  > :is(.resource-hub-card-action, .resource-hub-home-tile-action, .desktop-tool-card-actions, .game-engine-project-actions, .resource-hub-download-actions),
+  > .resource-hub-card-copy ~ a {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+  }
+}
+
+// ----------------------------------------------------------------- narrow
+
+@media (max-width: 760px) {
+  // Room for the mobile bottom bar.
+  #{$v} .resource-hub-content-wrap { padding: 14px 16px 110px !important; }
+
+  #{$v} :is(.workspace-tabs, .workspace-tabs-new, .blender-subtabs) > .dashboard-tab {
+    flex-direction: row !important;
+  }
+
+  #{$v} .dashboard-layout-switcher { display: inline-flex !important; width: auto !important; grid-template-columns: none !important; }
+  #{$v} .dashboard-layout-switcher > button { flex: 0 0 auto !important; width: auto !important; }
+
+  #{$v} .blender-subtabs > .dashboard-tab { flex: 0 0 auto !important; width: auto !important; white-space: nowrap !important; }
+
+  #{$v} :is(.resource-manager-panel-head, .resource-manager-panel-head > div, .resource-manager-status, .resource-hub-page-head, .hint, h4, h5, p) {
+    text-align: left !important;
+    justify-content: flex-start;
+    justify-items: start !important;
+  }
+
+  #{$v} :is(.resource-manager-inline-form, .tool-import-form, .tool-release-select-row) {
+    > input, > .field { flex: 0 0 auto !important; width: 100% !important; height: auto !important; }
+  }
+
+  #{$v} :is(.resource-manager-toolbar, .game-engine-project-toolbar) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 14px !important;
+
+    > :is(.resource-manager-field, .field, .game-engine-select-tabs) { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; }
+    > :is(button, label.toggle) { align-self: flex-start !important; }
+    .resource-manager-status { flex: 0 0 auto !important; }
+    :is(select, input:not([type="checkbox"])) { width: 100% !important; height: auto !important; }
+    .resource-manager-field > span, .field > label { text-align: left !important; justify-self: start !important; }
+  }
+  #{$v} :is(.workspace-tabs, .workspace-tabs-new):not(.blender-subtabs) { padding: 0 16px !important; gap: 18px !important; }
+  #{$v} .dashboard-layout-toolbar {
+    position: static !important;
+    justify-content: flex-start !important;
+    margin: 0 0 14px !important;
+  }
+
+  #{$v} [data-dashboard-layout="table"] :is(.resource-hub-card-copy, .resource-hub-home-tile-copy, .game-engine-project-copy) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2px !important;
+  }
+}
+
+// The Blender mark is a filled shape; without a fill it rendered black.
+#{$v} svg[viewBox="0 0 24 24"]:not([fill]) {
+  fill: currentColor;
+}

@@ -100,6 +100,14 @@ function setAssetImportStatus(platform, message, tone) {
 }
 
 let remoteAssetCatalogPromise = null;
+
+function formatResourceCounts(entry) {
+  const files = Number(entry && entry.fileCount || 0);
+  const folders = Number(entry && entry.directoryCount || 0);
+  const parts = [files + (files === 1 ? " file" : " files")];
+  if (folders) parts.push(folders + (folders === 1 ? " folder" : " folders"));
+  return parts.join(" · ");
+}
 let remoteBlenderScriptCatalogPromise = null;
 
 function renderRemoteBlenderScriptCatalog(catalog) {
@@ -112,10 +120,10 @@ function renderRemoteBlenderScriptCatalog(catalog) {
   if (!entries.length) { list.innerHTML = '<div class="tools-workspace-empty">No script packages were found in the cached Blender repository.</div>'; return; }
   entries.forEach(entry => {
     const card = document.createElement("article"); card.className = "resource-hub-card asset-resource-card";
-    card.innerHTML = '<div class="resource-hub-card-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></div><div class="resource-hub-card-copy"><span class="panel-kicker">Blender Script</span><h4></h4><code></code><small></small></div><div class="desktop-tool-card-actions imported-tool-card-actions"><a class="secondary resource-hub-card-action"><i class="bi bi-download"></i><span>Download</span></a><a class="ghost resource-hub-card-action" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a></div>';
+    card.innerHTML = '<div class="resource-hub-card-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></div><div class="resource-hub-card-copy"><h4></h4><code></code><small></small></div><div class="desktop-tool-card-actions imported-tool-card-actions"><a class="secondary resource-hub-card-action"><i class="bi bi-download"></i><span>Download</span></a><a class="ghost resource-hub-card-action" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>GitHub</span></a></div>';
     card.querySelector("h4").textContent = entry.title || "Blender Script";
     card.querySelector("code").textContent = entry.relativePath || "";
-    card.querySelector("small").textContent = Number(entry.fileCount || 0) + " files · " + Number(entry.directoryCount || 0) + " folders";
+    card.querySelector("small").textContent = formatResourceCounts(entry);
     card.querySelector("a.secondary").href = "/api/blender-script-catalog/download?id=" + encodeURIComponent(String(entry.id || ""));
     card.querySelector("a.ghost").href = entry.githubUrl || "https://github.com/sysoutch/URage-Blender-Scripts";
     list.appendChild(card);
@@ -123,7 +131,7 @@ function renderRemoteBlenderScriptCatalog(catalog) {
 }
 function loadRemoteBlenderScriptCatalog(refresh) {
   if (remoteBlenderScriptCatalogPromise) return remoteBlenderScriptCatalogPromise;
-  const status = document.querySelector("[data-blender-script-catalog-status]"); if (status) status.textContent = refresh ? "Refetching Blender Scripts..." : "Loading cached Blender scripts...";
+  const status = document.querySelector("[data-blender-script-catalog-status]"); if (status) status.textContent = refresh ? "Refreshing Blender scripts..." : "Loading cached Blender scripts...";
   remoteBlenderScriptCatalogPromise = fetchAssetRepoJson("/api/blender-script-catalog" + (refresh ? "?refresh=true" : ""), {cache: "no-store"}).then(renderRemoteBlenderScriptCatalog).catch(error => { if (status) status.textContent = error.message || "Failed to load Blender scripts."; throw error; }).finally(() => { remoteBlenderScriptCatalogPromise = null; });
   return remoteBlenderScriptCatalogPromise;
 }
@@ -152,16 +160,13 @@ function createRemoteAssetCatalogCard(entry) {
   }
   const copy = document.createElement("div");
   copy.className = "resource-hub-card-copy";
-  const kicker = document.createElement("span");
-  kicker.className = "panel-kicker";
-  kicker.textContent = "GitHub Package";
   const title = document.createElement("h4");
   title.textContent = entry.title || "URage Asset";
   const pathNode = document.createElement("code");
   pathNode.textContent = entry.relativePath || "";
   const counts = document.createElement("small");
-  counts.textContent = Number(entry.fileCount || 0) + " files · " + Number(entry.directoryCount || 0) + " folders";
-  copy.append(kicker, title, pathNode, counts);
+  counts.textContent = formatResourceCounts(entry);
+  copy.append(title, pathNode, counts);
   const actions = document.createElement("div");
   actions.className = "desktop-tool-card-actions imported-tool-card-actions";
   const download = document.createElement("a");
@@ -213,7 +218,7 @@ function renderRemoteAssetCatalog(catalog) {
 async function loadRemoteAssetCatalog(refresh) {
   if (remoteAssetCatalogPromise) return remoteAssetCatalogPromise;
   ["unity", "godot", "unreal"].forEach(function (platform) {
-    setRemoteAssetCatalogStatus(platform, refresh ? "Refetching sysoutch/URage-Assets..." : "Loading cached GitHub catalog...", "busy");
+    setRemoteAssetCatalogStatus(platform, refresh ? "Refreshing sysoutch/URage-Assets..." : "Loading cached GitHub catalog...", "busy");
   });
   remoteAssetCatalogPromise = fetchAssetRepoJson(
     "/api/asset-catalog" + (refresh ? "?refresh=true" : ""),
@@ -894,23 +899,23 @@ function renderGameEngineProjects(projects) {
       icon.append(createGameEngineProjectLogo(engine));
       const copy = document.createElement("div");
       copy.className = "game-engine-project-copy";
-      const kicker = document.createElement("span");
-      kicker.className = "panel-kicker";
-      kicker.textContent = [project.engine, project.version, project.source].filter(Boolean).join(" · ");
       const title = document.createElement("h4");
       title.textContent = project.title || `${engineName} Project`;
       const projectPath = document.createElement("code");
       projectPath.textContent = project.projectPath || "";
       projectPath.title = project.projectPath || "";
       const editor = document.createElement("small");
-      editor.textContent = project.available
-        ? `${engineName} ${project.version || "version unknown"} · Editor and project found`
-        : `${engineName} ${project.version || "version unknown"} · Editor or project unavailable`;
-      copy.append(kicker, title, projectPath, editor);
+      editor.className = "game-engine-project-state";
+      editor.dataset.available = project.available ? "true" : "false";
+      editor.textContent = [
+        `${engineName} ${project.version || "version unknown"}`,
+        project.available ? "Ready to open" : "Editor or project missing"
+      ].join(" · ");
+      copy.append(title, projectPath, editor);
       const actions = document.createElement("div");
       actions.className = "game-engine-project-actions";
-      const explorer = createGameEngineProjectAction("Explorer", "game-engine-project-browse-button", { "data-game-engine-project-open": project.projectPath || "" }, true);
-      const launch = createGameEngineProjectAction("Start Project", "game-engine-project-fetch-unity-hub-button", { "data-game-engine-project-launch": project.id || "" }, false);
+      const explorer = createGameEngineProjectAction("Show folder", "game-engine-project-browse-button", { "data-game-engine-project-open": project.projectPath || "" }, true);
+      const launch = createGameEngineProjectAction(`Open in ${engineName}`, "game-engine-project-fetch-unity-hub-button", { "data-game-engine-project-launch": project.id || "" }, false);
       launch.disabled = !project.available;
       actions.append(explorer, launch);
       card.append(icon, copy, actions);
@@ -925,14 +930,15 @@ function getSelectedGameEngineProject() {
 }
 
 function getGameEngineFetchLabel(engine) {
-  return engine === "unity" ? "Unity Hub" : engine === "godot" ? "Godot Project Manager" : "Unreal recent projects";
+  return engine === "unity" ? "Unity Hub" : engine === "godot" ? "Godot Project Manager" : "Unreal Engine";
 }
 async function loadGameEngineProjects(refreshUnityHub) {
   setGameEngineProjectStatus(refreshUnityHub ? "Reading Unity Hub projects..." : "Loading cached projects...", "busy");
   const suffix = refreshUnityHub ? "?refreshUnityHub=true" : "";
   const payload = await fetch("/api/game-engine-projects" + suffix, { cache: "no-store" }).then(readResourceHubJson);
   renderGameEngineProjects(payload.projects || []);
-  setGameEngineProjectStatus(`${Array.isArray(payload.projects) ? payload.projects.length : 0} projects cached persistently.`, "ok");
+  // The header and each engine section already show the counts.
+  setGameEngineProjectStatus("", "ok");
   return payload;
 }
 
@@ -1044,7 +1050,7 @@ function bindGameEngineWorkspaceControls() {
       const activeWorkspace = document.querySelector("[data-game-engine-workspace-tab].active")?.getAttribute("data-game-engine-workspace-tab");
       setSelectedGameEngineProject(button.getAttribute("data-game-engine-select"));
       const fetchLabel = document.querySelector("#game-engine-project-fetch-unity-hub-button span:last-child");
-      if (fetchLabel) fetchLabel.textContent = `Fetch ${getGameEngineFetchLabel(getSelectedGameEngineProject())} Projects`;
+      if (fetchLabel) fetchLabel.textContent = `Import from ${getGameEngineFetchLabel(getSelectedGameEngineProject())}`;
       if (activeWorkspace === "assets") void loadRemoteAssetCatalog(false).catch(function () {});
     });
   });

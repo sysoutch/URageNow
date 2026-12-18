@@ -3012,12 +3012,12 @@ function createDashboardAiActionHelpers(input) {
       const ttsButton = document.createElement("button");
       ttsButton.className = "secondary mini-button";
       ttsButton.type = "button";
-      setAskQuickActionButtonContent(ttsButton, askSpeechActive ? "Stop Speech" : "Text To Speech", askSpeechActive ? "ttsStop" : "tts");
+      setAskQuickActionButtonContent(ttsButton, askSpeechActive ? "Stop speech" : "Text to speech", askSpeechActive ? "ttsStop" : "tts");
       ttsButton.addEventListener("click", event => {
         event.preventDefault();
         if (askSpeechActive) {
           stopAskSpeech(false);
-          setAskQuickActionButtonContent(ttsButton, "Text To Speech", "tts");
+          setAskQuickActionButtonContent(ttsButton, "Text to speech", "tts");
           return;
         }
         speakAskText(text);
