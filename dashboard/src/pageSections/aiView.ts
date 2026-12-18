@@ -1867,20 +1867,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               </div>
               <div class="studio-workflow-side-resizer" data-workflow-sidebar-resizer="model3d" aria-hidden="true"></div>
               <aside class="studio-workflow-side model3d-studio-side" id="model3d-sidebar-panel" data-workflow-sidebar-panel="model3d" data-studio-inspector-panel="true">
-                <div class="studio-tabs studio-inspector-tabs" role="tablist" aria-label="3D inspector">
-                  <button class="active" type="button">Model</button>
-                  <button type="button">Generation</button>
-                  <button type="button">Materials</button>
-                  <button type="button">Export</button>
-                  <button type="button">History</button>
-                </div>
-                <div class="model3d-inspector-section" data-foldout-title="Transform">
-                  <div class="model3d-transform-grid">
-                    <span>Position</span><input value="X  0.00"><input value="Y  0.00"><input value="Z  0.00">
-                    <span>Rotation</span><input value="X  0°"><input value="Y  0°"><input value="Z  0°">
-                    <span>Scale</span><input value="X  1.00"><input value="Y  1.00"><input value="Z  1.00">
-                  </div>
-                </div>
                 <div class="model3d-inspector-section" data-foldout-title="Mesh">
                   <div class="field"><label for="model3d-inspector-mesh-name">Mesh name</label><input id="model3d-inspector-mesh-name" placeholder="Select a model" value=""></div>
                   <div class="field"><label for="model3d-inspector-lod-group">LOD group</label><select id="model3d-inspector-lod-group"><option>None</option><option>Prop</option><option value="Hero Asset">Hero asset</option></select></div>
@@ -2783,17 +2769,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               </div>
               <div class="studio-workflow-side-resizer" data-workflow-sidebar-resizer="image" aria-hidden="true"></div>
               <aside class="studio-workflow-side image-studio-side" id="image-sidebar-panel" data-workflow-sidebar-panel="image" data-studio-inspector-panel="true">
-                <div class="studio-tabs studio-inspector-tabs" role="tablist" aria-label="Image inspector">
-                  <button class="active" type="button">History</button>
-                  <button type="button">Layers</button>
-                  <button type="button">Generation</button>
-                  <button type="button">Export</button>
-                  <button type="button">Metadata</button>
-                </div>
-                <div class="image-history-search">
-                  <input placeholder="Search history...">
-                  <button class="secondary mini-button" type="button" title="Filter history" aria-label="Filter history">${renderButtonIcon("settings")}</button>
-                </div>
                 ${renderStudioStatusPanel({
                   statusKey: "imagegen",
                   initialMessage: "No image generation run yet.",

@@ -38,7 +38,7 @@ export function renderLocalModelServersSettingsPanel(): string {
               </div>
               <div class="field">
                 <label for="local-server-${server.id}-command">Program or start script</label>
-                <div class="row"><input id="local-server-${server.id}-command" data-local-server-command placeholder="${server.placeholder}"><button class="secondary" data-local-server-browse type="button">Browse</button></div>
+                <div class="row"><input id="local-server-${server.id}-command" data-local-server-command placeholder="${server.placeholder}"><button class="secondary" data-local-server-browse type="button"><i class="bi bi-folder2-open" aria-hidden="true"></i><span>Browse</span></button></div>
               </div>
               <div class="field">
                 <label for="local-server-${server.id}-args">Arguments</label>
@@ -50,15 +50,18 @@ export function renderLocalModelServersSettingsPanel(): string {
               </div>
               <div class="hint">${server.hint}</div>
               <div class="row">
-                <button data-local-server-start type="button">Start ${server.label}</button>
-                <button class="secondary" data-local-server-stop type="button">Stop</button>
-                <button class="secondary" data-local-server-save type="button">Save</button>
+                <button data-local-server-start type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Start ${server.label}</span></button>
+                <button class="secondary" data-local-server-stop type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop</span></button>
+                <button class="secondary" data-local-server-save type="button"><i class="bi bi-check2" aria-hidden="true"></i><span>Save</span></button>
               </div>
               <div class="hint" data-local-server-message aria-live="polite"></div>
             </article>`).join("");
   return `
         <div class="settings-overlay-subpanel" data-settings-subpanel="local-ai">
-          <div class="hint local-model-servers-intro">Start the local servers your LLM providers use. Each opens in its own window, so you can watch its output there; the status here turns to Running once its URL answers.</div>
+          <header class="local-model-servers-intro">
+            <h4>Local AI servers</h4>
+            <p>Start the servers your LLM providers use. Each opens in its own window and shows as Running once it answers.</p>
+          </header>
           <div class="local-model-servers-grid">${cards}
           </div>
         </div>`;

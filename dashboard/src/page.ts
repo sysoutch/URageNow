@@ -1173,6 +1173,31 @@ ${renderLocalModelServersSettingsPanel()}
               </select>
             </div>
             <div class="hint">Temp Expand previews a category without changing the selected view. Collapse+Expand also activates that category. The keep-others mode leaves other accordions open and a second click on a category collapses it.</div>
+            <div class="settings-section-head"><h5>Right sidebar sections</h5></div>
+            <div class="settings-sidebar-sections-grid">
+              <div class="field">
+                <label for="settings-sidebar-sections-mode">Open sections</label>
+                <select id="settings-sidebar-sections-mode">
+                  <option value="one">One at a time</option>
+                  <option value="many">As many as I open</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="settings-sidebar-sections-start">When the app starts</label>
+                <select id="settings-sidebar-sections-start">
+                  <option value="main">Open the section chosen below</option>
+                  <option value="last">Open what I had open last</option>
+                  <option value="closed">All closed</option>
+                  <option value="all">All open</option>
+                </select>
+              </div>
+            </div>
+            <div class="settings-sidebar-sections-grid is-studios">
+${[["ask-rod-sidebar-panel", "Chat", "chat-dots"], ["image-sidebar-panel", "Image", "image"], ["model3d-sidebar-panel", "3D", "box"], ["audio-sidebar-panel", "Audio", "soundwave"], ["music-sidebar-panel", "Music", "music-note-beamed"], ["video-sidebar-panel", "Video", "film"]].map(([id, label, icon]) => `              <div class="field">
+                <label for="settings-main-section-${id}"><i class="bi bi-${icon}" aria-hidden="true"></i> ${label} opens with</label>
+                <select id="settings-main-section-${id}" data-sidebar-main-section="${id}"></select>
+              </div>`).join("\n")}
+            </div>
           </article>
         </section>
         <section class="settings-overlay-tab-panel" data-settings-panel="themes">

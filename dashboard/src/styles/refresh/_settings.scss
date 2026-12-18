@@ -1164,3 +1164,33 @@ $settings: "body #settings-overlay#settings-overlay";
     }
   }
 }
+
+// Local AI: the intro keeps its full height above the cards.
+html body .settings-overlay-subpanel.active[data-settings-subpanel="local-ai"] {
+  grid-template-rows: max-content !important;
+  grid-auto-rows: max-content !important;
+
+  > .local-model-servers-intro {
+    h4 { margin: 0 0 4px !important; }
+    p { max-width: 80ch; margin: 0 !important; color: var(--rf-ink-2) !important; font-size: 13px !important; line-height: 1.5 !important; }
+  }
+}
+
+.settings-sidebar-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px 16px;
+
+  .field > label > .bi { margin-right: 5px; }
+
+  &.is-studios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  @media (max-width: 900px) {
+    &.is-studios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  }
+}
+
+html body .settings-overlay-subpanel code {
+  color: var(--rf-ink) !important;
+  font-size: .95em !important;
+}

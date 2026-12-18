@@ -1,0 +1,62 @@
+// Code and text blocks: one calm frame with a copy button.
+
+body .markdown-code-block {
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 10px !important;
+  background: rgb(0 0 0 / 28%) !important;
+  box-shadow: none !important;
+}
+
+html body[class] .markdown-code-block.markdown-code-block > pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+body .markdown-code-header {
+  min-height: 32px;
+  padding: 3px 5px 3px 12px !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  background: color-mix(in srgb, var(--rf-ink) 4%, transparent) !important;
+  color: var(--rf-ink-3) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html body button.text-copy-button.text-copy-button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+  padding: 0 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2, #c9ccd2) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+
+  &:hover { background: color-mix(in srgb, var(--rf-ink, #fff) 10%, transparent) !important; color: var(--rf-ink, #fff) !important; }
+  &:focus-visible { outline: 2px solid var(--rf-primary) !important; outline-offset: 1px; }
+  &.is-done { color: #6fdc98 !important; }
+  &[hidden] { display: none !important; }
+}
+
+html body button.text-copy-button.text-copy-button.is-floating {
+  position: fixed !important;
+  z-index: 100000 !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  background: var(--rf-surface-raised, #1d2025) !important;
+
+  &:hover { background: color-mix(in srgb, var(--rf-ink, #fff) 14%, var(--rf-surface-raised, #1d2025)) !important; }
+}

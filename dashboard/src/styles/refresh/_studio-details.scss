@@ -483,3 +483,65 @@ body.view-ai-active :is(.image-filmstrip-panel, .video-filmstrip-panel, .audio-f
   > .studio-tabs { grid-row: 1; }
   > :not(.studio-tabs, .recent-media-controls, .recent-media-options-popup) { grid-row: 2; min-height: 0 !important; }
 }
+
+// Sidebar sections stack from the top and take the height they need.
+html body.view-ai-active[class] :is(#ask-rod-sidebar-panel, [data-sidebar-split-main]) > .studio-side-foldout.studio-side-foldout.studio-side-foldout.studio-side-foldout {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+
+  > summary { gap: 10px !important; }
+  > summary > .studio-side-foldout-icon {
+    flex: none;
+    width: 16px;
+    color: var(--rf-ink-3);
+    font-size: 15px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  &[open] > summary > .studio-side-foldout-icon { color: var(--rf-primary); }
+}
+
+// Status: pill, one line, log. No frame inside the section.
+#{$scope} .studio-side-foldout-content .studio-status {
+  padding: 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+// The chat panel is a grid: rows follow their content, the panel scrolls.
+html body.view-ai-active[class] #ask-rod-sidebar-panel#ask-rod-sidebar-panel {
+  grid-auto-rows: max-content !important;
+  grid-template-rows: none !important;
+}
+
+// Chat sections: helper text and empty notes read as quiet lines.
+html body.view-ai-active[class] #ask-rod-sidebar-panel .chat-sidebar-foldout > .studio-side-foldout-content {
+  :is(.hint, .panel-subtitle) {
+    color: var(--rf-ink-3) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+  }
+
+  :is(.list, .compact-list) > :is(.item:only-child:not(:has(*)), .empty-state:only-child) {
+    min-height: 0 !important;
+    padding: 4px 2px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-3) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+  }
+}
+
+// The status log shows a few lines; its handle makes it taller.
+#{$scope} .studio-side-foldout-content .studio-status textarea {
+  height: 64px;
+  min-height: 48px !important;
+}

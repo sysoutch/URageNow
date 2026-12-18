@@ -93,7 +93,7 @@ function createDashboardPresentationHelpers() {
     const label = getCodeLanguageLabel(normalizedLanguage);
     return [
       "<figure class=\"markdown-code-block\" data-language=\"" + escapeHtml(normalizedLanguage) + "\">",
-      "<figcaption class=\"markdown-code-header\"><span>" + escapeHtml(label) + "</span></figcaption>",
+      "<figcaption class=\"markdown-code-header\"><span>" + escapeHtml(label) + "</span><button class=\"text-copy-button\" type=\"button\" title=\"Copy text\" aria-label=\"Copy text\"><i class=\"bi bi-clipboard\" aria-hidden=\"true\"></i><span>Copy</span></button></figcaption>",
       "<pre><code class=\"language-" + escapeHtml(normalizedLanguage) + "\">" + renderHighlightedCode(code, normalizedLanguage) + "</code></pre>",
       "</figure>"
     ].join("");

@@ -3,6 +3,132 @@ function createDashboardStudioSidebarFoldouts(input) {
   let refreshRunning = false;
   let observerBound = false;
 
+  // Which sections open is the user's choice (Settings > Interface). The
+  // default keeps one section open at a time.
+  const preferenceKey = "urage-sidebar-sections";
+  const openSectionsKey = "urage-sidebar-open-sections";
+  const modes = ["one", "many"];
+  const starts = ["main", "last", "closed", "all"];
+  const mainSections = {
+    "ask-rod-sidebar-panel": "Chat image inputs",
+    "image-sidebar-panel": "Status",
+    "model3d-sidebar-panel": "Status",
+    "audio-sidebar-panel": "Status",
+    "music-sidebar-panel": "Status",
+    "video-sidebar-panel": "Status"
+  };
+  const sectionIcons = [
+    [/^status/, "activity"], [/gif/, "filetype-gif"], [/video/, "film"], [/music/, "music-note-beamed"],
+    [/preview/, "play-circle"], [/audio|recent generations/, "soundwave"], [/variant/, "layers"],
+    [/texture|material/, "palette"], [/add selected/, "folder-plus"], [/pool/, "collection"], [/tools/, "tools"],
+    [/^mesh/, "box"], [/3d model/, "box"], [/file/, "paperclip"], [/personality/, "person-heart"],
+    [/reply style/, "chat-square-quote"], [/recent generated media/, "grid"], [/info|metadata/, "info-circle"],
+    [/queue/, "list-task"], [/image/, "image"]
+  ];
+  const sectionTitles = new Map();
+
+  function readStored(key) {
+    try {
+      const value = JSON.parse(window.localStorage.getItem(key) || "{}");
+      return value && typeof value === "object" ? value : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writeStored(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: keep the session's state */ }
+  }
+
+  function getPreferences() {
+    const stored = readStored(preferenceKey);
+    const mode = modes.includes(stored.mode) ? stored.mode : "one";
+    const start = starts.includes(stored.start) ? stored.start : "main";
+    return {
+      mode,
+      start: mode === "one" && start === "all" ? "main" : start,
+      main: { ...mainSections, ...(stored.main && typeof stored.main === "object" ? stored.main : {}) }
+    };
+  }
+
+  function getFoldoutTitle(foldout) {
+    const summary = foldout.querySelector(":scope > summary");
+    return String((summary?.querySelector(":scope > span") || summary)?.textContent || "").trim();
+  }
+
+  function addIcon(summary, title) {
+    if (!summary || typeof summary.prepend !== "function" || summary.querySelector(":scope > .bi")) return;
+    const match = sectionIcons.find(entry => entry[0].test(String(title).toLowerCase()));
+    const icon = document.createElement("i");
+    icon.className = "bi bi-" + (match ? match[1] : "sliders") + " studio-side-foldout-icon";
+    icon.setAttribute("aria-hidden", "true");
+    summary.prepend(icon);
+  }
+
+  // Browsers close the other <details> that share a name.
+  function applyMode(sidebar) {
+    const name = getPreferences().mode === "one" ? "sections-" + getSidebarId(sidebar) : "";
+    sidebar.querySelectorAll(":scope > .studio-side-foldout").forEach(foldout => {
+      if (name) foldout.setAttribute("name", name);
+      else foldout.removeAttribute("name");
+    });
+  }
+
+  function rememberOpenSections(sidebar) {
+    if (!sidebar.isConnected) return;
+    const stored = readStored(openSectionsKey);
+    stored[getSidebarId(sidebar)] = Array.from(sidebar.querySelectorAll(":scope > .studio-side-foldout[open]")).map(getFoldoutTitle);
+    writeStored(openSectionsKey, stored);
+  }
+
+  function handleToggle(sidebar) {
+    syncLayout(sidebar);
+    rememberOpenSections(sidebar);
+  }
+
+  function setPreferences(change) {
+    writeStored(preferenceKey, { ...readStored(preferenceKey), ...change });
+    getTargets().forEach(sidebar => {
+      applyMode(sidebar);
+      syncLayout(sidebar);
+    });
+    syncSettings();
+  }
+
+  function syncSettings() {
+    const modeSelect = document.getElementById?.("settings-sidebar-sections-mode");
+    const startSelect = document.getElementById?.("settings-sidebar-sections-start");
+    if (!modeSelect || !startSelect) return;
+    const preferences = getPreferences();
+    modeSelect.value = preferences.mode;
+    startSelect.querySelector("option[value='all']").disabled = preferences.mode === "one";
+    startSelect.value = preferences.start;
+    document.querySelectorAll("[data-sidebar-main-section]").forEach(select => {
+      const id = select.dataset.sidebarMainSection;
+      const titles = Array.from(new Set([preferences.main[id], ...(sectionTitles.get(id) || [])])).filter(Boolean);
+      if (Array.from(select.options).map(option => option.value).join("|") !== titles.join("|")) {
+        select.replaceChildren(...titles.map(title => new Option(title, title)));
+      }
+      select.value = preferences.main[id];
+      select.disabled = preferences.start !== "main";
+    });
+  }
+
+  function bindSettings() {
+    const modeSelect = document.getElementById("settings-sidebar-sections-mode");
+    const startSelect = document.getElementById("settings-sidebar-sections-start");
+    if (!modeSelect || !startSelect || modeSelect.dataset.bound === "true") return;
+    modeSelect.dataset.bound = "true";
+    modeSelect.addEventListener("change", () => setPreferences({ mode: modeSelect.value }));
+    startSelect.addEventListener("change", () => setPreferences({ start: startSelect.value }));
+    document.querySelectorAll("[data-sidebar-main-section]").forEach(select => {
+      select.addEventListener("change", () => setPreferences({
+        main: { ...(readStored(preferenceKey).main || {}), [select.dataset.sidebarMainSection]: select.value }
+      }));
+    });
+    syncSettings();
+  }
+
   function getSidebarId(sidebar) {
     return String(sidebar?.dataset?.sidebarId || sidebar?.id || "").trim();
   }
@@ -22,8 +148,6 @@ function createDashboardStudioSidebarFoldouts(input) {
     if (child.id === "audiogen-meta-output") return "Audio Info";
     if (child.id === "musicgen-meta-output") return "Music Info";
     if (child.id === "videogen-meta-output") return "Video Info";
-    if (child.classList.contains("studio-inspector-tabs")) return "Inspector";
-    if (child.classList.contains("image-history-search")) return "History Search";
     // Sections are re-parented into foldouts on every refresh, so a sibling
     // index cannot name them; the markup names each section explicitly.
     if (child.dataset?.foldoutTitle) return child.dataset.foldoutTitle.trim();
@@ -71,14 +195,12 @@ function createDashboardStudioSidebarFoldouts(input) {
 
   // Titles are compared without case, so label copy can change case freely.
   function isInitiallyOpen(sidebarId, rawTitle) {
-    const title = String(rawTitle || "").trim().toLowerCase();
-    if (title === "status") return true;
-    if (sidebarId === "ask-rod-sidebar-panel") return title === "images" || title === "models";
-    if (sidebarId === "image-sidebar-panel") return title === "inspector" || title === "history search";
-    if (sidebarId === "audio-sidebar-panel" || sidebarId === "music-sidebar-panel") return title === "latest preview";
-    if (sidebarId === "video-sidebar-panel") return title === "latest images" || title === "video info";
-    if (sidebarId === "model3d-sidebar-panel") return title === "model preview" || title === "model variants";
-    return false;
+    const same = value => String(value || "").trim().toLowerCase() === String(rawTitle || "").trim().toLowerCase();
+    const preferences = getPreferences();
+    if (preferences.start === "closed") return false;
+    if (preferences.start === "all") return true;
+    const last = preferences.start === "last" ? readStored(openSectionsKey)[sidebarId] : null;
+    return Array.isArray(last) ? last.some(same) : same(preferences.main[sidebarId]);
   }
 
   function syncLayout(sidebar) {
@@ -124,7 +246,10 @@ function createDashboardStudioSidebarFoldouts(input) {
       if (child.classList.contains("studio-side-foldout")) {
         if (child.dataset.sidebarFoldoutToggleBound !== "true") {
           child.dataset.sidebarFoldoutToggleBound = "true";
-          child.addEventListener("toggle", () => syncLayout(sidebar));
+          const ownTitle = getFoldoutTitle(child);
+          addIcon(child.querySelector(":scope > summary"), ownTitle);
+          child.open = isInitiallyOpen(getSidebarId(sidebar), ownTitle);
+          child.addEventListener("toggle", () => handleToggle(sidebar));
         }
         return;
       }
@@ -139,19 +264,26 @@ function createDashboardStudioSidebarFoldouts(input) {
       foldout.open = openStateByTitle.has(title) ? openStateByTitle.get(title) === true : isInitiallyOpen(sidebarId, title);
       const summary = document.createElement("summary");
       summary.textContent = title;
+      addIcon(summary, title);
       const content = document.createElement("div");
       content.className = "studio-side-foldout-content";
       sidebar.insertBefore(foldout, child);
       content.appendChild(child);
       foldout.append(summary, content);
-      foldout.addEventListener("toggle", () => syncLayout(sidebar));
+      foldout.addEventListener("toggle", () => handleToggle(sidebar));
     });
+    // Status leads the list in every studio.
+    const statusFoldout = Array.from(sidebar.querySelectorAll(":scope > .studio-side-foldout")).find(item => getFoldoutTitle(item) === "Status");
+    if (statusFoldout && sidebar.querySelector(":scope > .studio-side-foldout") !== statusFoldout) sidebar.prepend(statusFoldout);
+    sectionTitles.set(getSidebarId(sidebar), Array.from(sidebar.querySelectorAll(":scope > .studio-side-foldout")).map(getFoldoutTitle));
+    applyMode(sidebar);
     syncLayout(sidebar);
   }
 
   function initialize() {
     input.setupSplitPanes();
     getTargets().forEach(wrap);
+    syncSettings();
   }
 
   function scheduleRefresh() {
@@ -186,10 +318,11 @@ function createDashboardStudioSidebarFoldouts(input) {
 
   function start() {
     bindRefreshObserver();
+    bindSettings();
     initialize();
     scheduleRefresh();
     [120, 420, 1000].forEach(delay => window.setTimeout(scheduleRefresh, delay));
   }
 
-  return { getTitle, isInitiallyOpen, start, wrap };
+  return { getPreferences, getTitle, isInitiallyOpen, setPreferences, start, wrap };
 }

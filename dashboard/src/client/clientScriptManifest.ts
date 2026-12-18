@@ -11,6 +11,7 @@ export const dashboardClientScriptParts: DashboardClientScriptPart[] = [
   { relativePath: "client/modules/commonHelpers.js", required: false },
   { relativePath: "client/modules/dashboardLayoutSwitcherHelpers.js", required: false },
   { relativePath: "client/modules/dashboard/shared/presentationHelpers.js", required: false },
+  { relativePath: "client/modules/dashboard/shared/copyTextBlocks.js", required: false },
   { relativePath: "client/modules/dashboard/shared/mediaArtifactHelpers.js", required: false },
   { relativePath: "client/modules/dashboard/shared/imageTransferHelpers.js", required: false },
   { relativePath: "client/modules/dashboardPopupHelpers.js", required: false },

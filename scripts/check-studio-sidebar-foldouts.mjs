@@ -50,12 +50,30 @@ const label = new TestElement();
 label.textContent = "Custom Controls";
 assert.equal(foldouts.getTitle("image-sidebar-panel", new TestElement({children: {":scope > label": label}})), "Custom Controls");
 
-assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Inspector"), true);
+// One section opens by default: Status in the studios, image inputs in Chat.
+assert.equal(foldouts.getPreferences().mode, "one");
+assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Status"), true);
 assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Image Tools"), false);
-assert.equal(foldouts.isInitiallyOpen("model3d-sidebar-panel", "Model Variants"), true);
-assert.equal(foldouts.isInitiallyOpen("ask-rod-sidebar-panel", "Models"), true);
-assert.equal(foldouts.isInitiallyOpen("video-sidebar-panel", "Generation Queue"), false);
-assert.equal(foldouts.isInitiallyOpen("anything", "Status"), true);
+assert.equal(foldouts.isInitiallyOpen("model3d-sidebar-panel", "Model Variants"), false);
+assert.equal(foldouts.isInitiallyOpen("ask-rod-sidebar-panel", "Chat image inputs"), true);
+assert.equal(foldouts.isInitiallyOpen("ask-rod-sidebar-panel", "Status"), false);
+
+// The user's choice in Settings > Interface wins.
+const useSettings = (sections, open = {}) => {
+  context.window.localStorage = {getItem: key => JSON.stringify(key === "urage-sidebar-sections" ? sections : open)};
+};
+useSettings({main: {"image-sidebar-panel": "Image Tools"}});
+assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Image Tools"), true);
+assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Status"), false);
+useSettings({start: "closed"});
+assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Status"), false);
+useSettings({start: "last"}, {"image-sidebar-panel": ["Image variants"]});
+assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Image variants"), true);
+assert.equal(foldouts.isInitiallyOpen("image-sidebar-panel", "Status"), false);
+useSettings({start: "all", mode: "many"});
+assert.equal(foldouts.isInitiallyOpen("video-sidebar-panel", "Latest GIFs"), true);
+useSettings({start: "all", mode: "one"});
+assert.equal(foldouts.isInitiallyOpen("video-sidebar-panel", "Latest GIFs"), false);
 assert.match(source, /data-sidebar-foldout-generated='true'/);
 assert.match(source, /sidebarFoldoutToggleBound/);
 assert.match(aiViewSource, /class="studio-side-foldout chat-sidebar-foldout"/);

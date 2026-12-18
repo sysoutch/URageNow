@@ -568,17 +568,25 @@ $scope: "body.view-ai-active #ask-rod-card.ai-detail-card.panel-card";
     h2 { font-size: 17px !important; }
     :is(h3, h4) { font-size: 15px !important; }
     > :first-child { margin-top: 0 !important; }
-    :is(p, ul, ol, pre) { margin: 0 0 10px !important; }
+    :is(p, ul, ol, .markdown-code-block) { margin: 0 0 10px !important; }
     :is(ul, ol) { padding-left: 20px !important; }
     li + li { margin-top: 2px !important; }
     li::marker { color: var(--rf-ink-3); }
 
-    pre {
+    pre:not(.markdown-code-block > pre) {
+      margin: 0 0 10px !important;
       padding: 10px 12px !important;
       border: 1px solid var(--rf-line) !important;
       border-radius: var(--rf-radius-control) !important;
       background: var(--rf-surface) !important;
       font-size: 12.5px !important;
+    }
+
+    .markdown-code-block > pre {
+      margin: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
     }
 
     :not(pre) > code {
@@ -674,5 +682,64 @@ body.view-ai-active #ask-rod-card .chat-header-topline {
   > .chat-header-copy {
     flex: 1 1 auto !important;
     min-width: 0 !important;
+  }
+}
+
+// Message actions stay on one icon row; a short message grows to fit them.
+#{$scope} #ask-chat-messages .ask-bubble-lower-action-row {
+  flex-wrap: nowrap !important;
+  min-width: max-content;
+  margin-top: 2px !important;
+
+  .ask-quick-action-button { flex: 0 0 28px !important; }
+  .ask-quick-action-label { display: none !important; }
+}
+
+#{$scope} #ask-chat-messages .ask-bubble-lower-action-row.ask-bubble-batch-action-row {
+  flex-wrap: wrap !important;
+  min-width: 0;
+}
+
+// Composer: the text runs the full width, its buttons sit in a row below.
+#{$scope} .ask-composer-message-row.ask-composer-message-row {
+  row-gap: 0 !important;
+
+  > .ask-prompt-command-anchor { grid-row: 1 !important; grid-column: 1 / -1 !important; }
+  > .ask-upload-menu { grid-row: 2 !important; grid-column: 1 !important; }
+  > .ask-composer-send-actions { grid-row: 2 !important; grid-column: -2 !important; justify-self: end; }
+
+  #ask-prompt.ask-prompt, #ask-prompt { min-height: 46px !important; padding: 10px 10px 4px !important; }
+}
+
+// Phones: the chat list is one scrolling row, the conversation and its message
+// box fill the rest, and the input sections follow further down.
+@media (max-width: 760px) {
+  html body.view-ai-active[class] #ask-rod-card#ask-rod-card .ask-rod-workspace {
+    grid-template-rows: 48px calc(100% - 56px) auto !important;
+
+    > .ask-chat-tabs, #ask-chat-tabs {
+      display: flex !important;
+      width: 100% !important;
+      height: 48px !important;
+      min-height: 0 !important;
+      padding: 4px 10px !important;
+      border: 0 !important;
+      overflow: auto hidden !important;
+    }
+
+    .ask-chat-tab {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      max-width: 200px !important;
+    }
+
+    .ask-chat-tab-label {
+      display: block !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #ask-chat-messages { overscroll-behavior: auto !important; }
   }
 }
