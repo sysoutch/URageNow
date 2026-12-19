@@ -50,7 +50,7 @@ dialog.code-runner {
 
 .code-runner-console-head { padding: 8px 16px 4px; color: var(--rf-ink-2); font-size: 12px; font-weight: 600; }
 
-.code-runner-lines { min-height: 28px; padding: 0 16px 10px; overflow: auto; font: 12.5px/1.55 ui-monospace, Consolas, monospace; }
+.code-runner-lines { min-height: 28px; padding: 0 16px 10px; overflow: auto; font: 12.5px/1.55 var(--font-mono); }
 
 .code-runner-line {
   white-space: pre-wrap;

@@ -577,7 +577,7 @@ $b: '#{$page} .bots-host';
   border-radius: 8px;
   background: color-mix(in srgb, var(--rf-ink) 4%, transparent);
   color: var(--rf-ink-2);
-  font: 12.5px/1.5 var(--font-mono, ui-monospace, monospace);
+  font: 12.5px/1.5 var(--font-mono);
   white-space: pre-wrap;
 }
 
@@ -1009,7 +1009,7 @@ $b: '#{$page} .bots-host';
 }
 
 #{$b} .bots-more > textarea {
-  font-family: var(--font-mono, ui-monospace, monospace) !important;
+  font-family: var(--font-mono) !important;
 }
 
 #{$b} .bots-fold {

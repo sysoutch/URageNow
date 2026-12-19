@@ -20,7 +20,7 @@
   background: color-mix(in srgb, #57e39b 18%, var(--panel, #101622));
   color: #75f0ae;
   box-shadow: 0 0 0 3px color-mix(in srgb, #57e39b 10%, transparent), 0 0 12px color-mix(in srgb, #57e39b 36%, transparent);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
   pointer-events: none;
 }
@@ -40,6 +40,6 @@ body:not(.studio-rail-expanded) .rail-resource-section-button[data-messenger] .m
   width: 14px;
   height: 14px;
   transform: none;
-  font-size: 8px;
+  font-size: 11px;
 }
 

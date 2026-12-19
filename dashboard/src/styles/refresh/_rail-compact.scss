@@ -223,7 +223,9 @@ $rail: "html body:not(.studio-rail-expanded) .server-rail.server-rail";
     }
 
     :is(.rail-home-label, .rail-studio-workflow-label, .rail-tools-category-label, .rail-resource-section-label) {
-      font-size: 10px !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      letter-spacing: -.035em !important;
       line-height: 1.15 !important;
     }
   }

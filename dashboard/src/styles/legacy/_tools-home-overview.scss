@@ -99,7 +99,7 @@ body.view-tools-active .tools-home-category-action:focus-visible {
 
 body.view-tools-active .tools-home-category-action small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -156,7 +156,7 @@ body.view-tools-active :is(.tools-home-analytics, .tools-home-collection) { disp
 body.view-tools-active .tools-home-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
 body.view-tools-active .tools-home-metric { display: grid; gap: 3px; padding: 11px; border-radius: 10px; background: color-mix(in srgb, var(--panel) 88%, black 12%); }
 body.view-tools-active .tools-home-metric strong { color: var(--accent); font-size: 21px; }
-body.view-tools-active .tools-home-metric span { color: var(--muted); font-size: 10px; font-weight: 750; }
+body.view-tools-active .tools-home-metric span { color: var(--muted); font-size: 11px; font-weight: 750; }
 body.view-tools-active .tools-home-category-chart { display: grid; gap: 7px; }
 body.view-tools-active .tools-home-chart-row { display: grid; grid-template-columns: minmax(92px, 0.4fr) minmax(0, 1fr) 28px; gap: 8px; align-items: center; color: var(--muted); font-size: 11px; }
 body.view-tools-active .tools-home-chart-row > div { height: 8px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--line) 58%, transparent); }
@@ -275,7 +275,7 @@ body.view-tools-active .tools-home-overview-count strong {
 
 body.view-tools-active .tools-home-overview-count span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 750;
 }
 
@@ -901,7 +901,7 @@ body.view-tools-active .tools-home-metric-icon {
   border-radius: 8px;
   background: color-mix(in srgb, var(--accent) 11%, transparent);
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.08em;
 }
@@ -926,7 +926,7 @@ body.view-tools-active .tools-home-metric > small {
   grid-area: trend;
   align-self: start;
   color: color-mix(in srgb, var(--accent) 70%, #64df90 30%);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 body.view-tools-active .tools-home-analytics {
@@ -960,7 +960,7 @@ body.view-tools-active .tools-home-period {
   border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   border-radius: 6px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -981,7 +981,7 @@ body.view-tools-active .tools-home-activity-stat {
 
 body.view-tools-active .tools-home-activity-stat span { color: var(--muted); font-size: 11px; }
 body.view-tools-active .tools-home-activity-stat strong { color: var(--ink); font-size: 26px; font-weight: 650; }
-body.view-tools-active .tools-home-activity-stat small { color: #53d990; font-size: 10px; }
+body.view-tools-active .tools-home-activity-stat small { color: #53d990; font-size: 11px; }
 
 body.view-tools-active .tools-home-activity-plot svg {
   width: 100%;
@@ -1014,7 +1014,7 @@ body.view-tools-active .tools-home-activity-axis {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 body.view-tools-active .tools-home-category-chart {
@@ -1029,7 +1029,7 @@ body.view-tools-active .tools-home-chart-row {
   grid-template-columns: minmax(74px, 0.42fr) minmax(0, 1fr) 24px;
   min-height: 20px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 body.view-tools-active .tools-home-chart-row > div {
@@ -1078,7 +1078,7 @@ body.view-tools-active .tools-home-section-head h4 {
 body.view-tools-active .tools-home-section-head p {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 body.view-tools-active .tools-home-section-head > .dashboard-layout-toolbar {
@@ -1156,7 +1156,7 @@ body.view-tools-active .tools-workspace-home-card p {
   overflow: hidden;
   margin: 2px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.35;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1328,7 +1328,7 @@ body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-engine-o
   font-size: 22px;
 }
 body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-home-stat span,
-body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-engine-overview small { color: var(--muted); font-size: 10px; }
+body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-engine-overview small { color: var(--muted); font-size: 11px; }
 body.view-blender-addons-active .resource-hub-suite-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 body.view-blender-addons-active .resource-recommendation-card { min-height: 176px; border-radius: 10px; }
 body.view-assets-active .resource-hub-engine-overview { margin-bottom: 2px; }
@@ -1369,7 +1369,7 @@ body.view-blender-addons-active .resource-hub-suite-quick-grid button {
 }
 body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-command-metrics span,
 body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-command-metrics small,
-body.view-blender-addons-active .resource-hub-suite-quick-grid small { color:var(--muted); font-size:10px; }
+body.view-blender-addons-active .resource-hub-suite-quick-grid small { color:var(--muted); font-size:11px; }
 body:is(.view-blender-addons-active, .view-assets-active) .resource-hub-command-metrics strong { font-size:22px; color:var(--accent); }
 body.view-blender-addons-active .resource-hub-suite-quick-grid button { grid-template-columns:28px 1fr; grid-template-areas:"icon title" "icon copy"; cursor:pointer; }
 /* Icons are .button-icon spans since the Bootstrap Icons migration; a bare span selector put them in the title cell. */

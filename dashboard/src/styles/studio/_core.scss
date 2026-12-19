@@ -1,5 +1,5 @@
   :root {
-    --font-family-base: "Sora", "Exo 2", "Trebuchet MS", sans-serif;
+    --font-family-base: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --bg: #050813;
     --bg-2: #100e0b;
     --rail: #0d0b09;
@@ -452,7 +452,7 @@
     border-radius: 9px;
     display: inline-grid;
     place-items: center;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.04em;
     color: color-mix(in srgb, var(--studio-accent-1, var(--accent-3)) 78%, white 22%);
@@ -657,7 +657,7 @@
     min-width: 0;
     font-size: 11px;
     font-weight: 900;
-    letter-spacing: 0.02em;
+    letter-spacing: -.035em !important;
     text-transform: uppercase;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -666,7 +666,7 @@
 
   body.view-tools-active.studio-rail-expanded .rail-tools-category-count {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
   }
 
@@ -691,7 +691,7 @@
   body.view-blender-addons-active.studio-rail-expanded .rail-blender-addon-sub,
   body.view-assets-active.studio-rail-expanded {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
   }
 
@@ -757,7 +757,7 @@
   body.view-assets-active.studio-rail-expanded .rail-blender-addon-label,
   body.view-assets-active.studio-rail-expanded .rail-asset-label {
     display: inline;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.08em;
   }
 
@@ -802,7 +802,7 @@
   body.view-tools-active.studio-rail-expanded .rail-bottom-label,
   body.view-profile-active.studio-rail-expanded .rail-bottom-label {
     display: inline;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -962,7 +962,7 @@
   }
 
   .sidebar-messenger-list-compact .sidebar-messenger-copy span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .workspace-sidebar .sidebar-mode-panel,
@@ -1204,7 +1204,7 @@
     width: 24px;
     height: 24px;
     border-radius: 0;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.04em;
     display: inline-grid;
@@ -1230,7 +1230,7 @@
   }
 
   .studio-workflow-sidebar .sidebar-workflow-button-copy span {
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.25;
     white-space: normal;
     overflow: hidden;
@@ -2207,7 +2207,7 @@
     border-radius: 10px;
     background: color-mix(in srgb, currentColor 18%, transparent);
     color: color-mix(in srgb, var(--studio-accent-1, var(--accent)) 82%, white 18%);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0;
   }

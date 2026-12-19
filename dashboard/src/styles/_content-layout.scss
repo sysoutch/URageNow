@@ -101,7 +101,7 @@
   }
 
   .runtime-launcher-label {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -427,7 +427,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     white-space: pre-wrap;
     overflow: auto;
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.55;
     color: #e5ebf8;
@@ -830,7 +830,7 @@
   .console-detail-head span {
     color: var(--muted);
     font-size: 12px;
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
   }
 
   .console-event-list {
@@ -875,7 +875,7 @@
     max-width: 100%;
     overflow: hidden;
     color: var(--muted);
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -895,7 +895,7 @@
 
   .console-detail-block label {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -911,7 +911,7 @@
     border: 1px solid color-mix(in srgb, var(--studio-panel-border, var(--line)) 72%, transparent);
     background: color-mix(in srgb, var(--bg) 84%, black 16%);
     color: color-mix(in srgb, var(--ink) 88%, var(--muted) 12%);
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.45;
     white-space: pre-wrap;
@@ -956,7 +956,7 @@
     border: 1px solid color-mix(in srgb, var(--studio-panel-border, var(--line)) 72%, transparent);
     background: color-mix(in srgb, var(--studio-panel-bg-soft, var(--panel-alt)) 82%, black 18%);
     color: color-mix(in srgb, var(--ink) 90%, var(--muted) 10%);
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.45;
   }
@@ -1138,7 +1138,7 @@
   }
 
   .skills-list-meta {
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
   }
 
   #resources-image-pool-library-list {
@@ -1172,7 +1172,7 @@
     border: 1px solid color-mix(in srgb, var(--studio-panel-border, var(--line)) 72%, transparent);
     background: color-mix(in srgb, var(--bg, #050916) 72%, black 28%);
     color: color-mix(in srgb, var(--ink) 82%, var(--muted) 18%);
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.45;
     white-space: pre-wrap;
@@ -1187,7 +1187,7 @@
   .skills-overlay-card #skill-editor-content {
     min-height: min(54vh, 560px);
     max-height: min(58vh, 620px);
-    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.45;
   }
@@ -1648,7 +1648,7 @@
     min-width: 0;
     overflow: hidden;
     color: color-mix(in srgb, var(--muted) 84%, var(--ink) 16%);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 850;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1743,7 +1743,7 @@
     min-width: 104px !important;
     min-height: 34px !important;
     border-radius: var(--overlay-control-radius, 0) !important;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .resources-overlay-card {

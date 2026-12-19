@@ -85,7 +85,7 @@ $soft: color-mix(in srgb, var(--rf-primary) 14%, transparent);
   place-items: center !important;
   background: var(--rf-surface-raised) !important;
   color: var(--rf-ink-2) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 650 !important;
 }
 
@@ -144,7 +144,7 @@ $soft: color-mix(in srgb, var(--rf-primary) 14%, transparent);
   &:hover { color: var(--rf-ink) !important; }
 }
 
-#{$rd} .channel-group-chevron { width: 12px !important; font-size: 10px !important; }
+#{$rd} .channel-group-chevron { width: 12px !important; font-size: 11px !important; }
 
 #{$rd} .channel-row-wrap {
   gap: 2px !important;

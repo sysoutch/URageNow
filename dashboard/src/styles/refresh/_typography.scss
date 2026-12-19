@@ -1,0 +1,46 @@
+// The app's fonts (dashboard/assets/vendor/fonts/fonts.css): Inter for the
+// interface, Sora for titles, JetBrains Mono for code, logs and paths.
+// Use these tokens instead of naming a font in a rule.
+
+:root {
+  --font-family-base: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Sora", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --bs-font-monospace: var(--font-mono);
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+h1,
+h2,
+h3,
+.dashboard-wordmark {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+// Viewport buttons have a fixed width; the labels sit close to its edge.
+#model3d-viewport-perspective-button > span:last-child {
+  font-size: 11px;
+  letter-spacing: -0.02em;
+}

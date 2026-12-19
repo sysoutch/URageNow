@@ -559,7 +559,7 @@ $pad-x: 24px;
 
   #tool-editor-content#tool-editor-content, #tool-editor-request#tool-editor-request {
     min-height: 300px !important;
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace) !important;
+    font-family: var(--font-mono) !important;
     font-size: 12.5px !important;
     line-height: 1.5 !important;
   }

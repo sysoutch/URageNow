@@ -479,9 +479,9 @@ $collapsed-rail-views: ".view-ai-active, .view-tools-active, .view-profile-activ
     max-width: 74px !important;
     overflow: hidden !important;
     color: color-mix(in srgb, var(--ink) 88%, var(--muted) 12%) !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0 !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: -.035em !important;
     line-height: 1.05 !important;
     text-align: center !important;
     text-overflow: ellipsis !important;

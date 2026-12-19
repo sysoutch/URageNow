@@ -152,7 +152,7 @@
 
   .audio-queue-item small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
   }
 
   #video-studio-card .video-dock-panel>.studio-tabs {
@@ -272,7 +272,7 @@
   .video-queue-item small,
   .video-queue-item b {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .recent-media-controls {
@@ -293,7 +293,7 @@
     min-width: 96px;
     min-height: 28px;
     padding: 4px 9px;
-    font-size: 10px;
+    font-size: 11px;
     text-transform: uppercase;
   }
 
@@ -332,7 +332,7 @@
     gap: 4px;
     margin-top: 8px;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 850;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -355,7 +355,7 @@
     border-left: 3px solid var(--studio-accent-2, var(--accent));
     background: color-mix(in srgb, var(--panel-alt) 82%, black 18%);
     color: var(--ink);
-    font-size: 10px;
+    font-size: 11px;
   }
 
   :is(#image-bottom-filmstrip, #video-bottom-filmstrip, #audio-bottom-filmstrip, #music-bottom-filmstrip).is-grouped {

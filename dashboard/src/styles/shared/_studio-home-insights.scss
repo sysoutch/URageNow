@@ -86,7 +86,7 @@ body.view-ai-active .lazydev-home-range-label {
   border-radius: 999px !important;
   background: color-mix(in srgb, var(--studio-control-bg) 78%, black 22%) !important;
   color: var(--muted) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 800 !important;
   white-space: nowrap !important;
 }
@@ -130,7 +130,7 @@ body.view-ai-active .lazydev-home-chart-heading strong {
 
 body.view-ai-active .lazydev-home-chart-heading :is(small, span) {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 750;
 }
 
@@ -146,7 +146,7 @@ body.view-ai-active .lazydev-home-chart-heading .lazydev-home-chart-range-select
   background-size: 9px;
   color: var(--muted);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 750;
   letter-spacing: .02em;
   cursor: pointer;
@@ -193,7 +193,7 @@ body.view-ai-active .lazydev-home-chart-legend span {
   align-items: center;
   gap: 5px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -228,7 +228,7 @@ body.view-ai-active .lazydev-home-chart-grid line {
 
 body.view-ai-active .lazydev-home-chart-grid text {
   fill: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 body.view-ai-active .lazydev-home-chart-series path {
@@ -296,7 +296,7 @@ body.view-ai-active .lazydev-home-usage-card.is-mix { --usage-accent: var(--gree
 
 body.view-ai-active .lazydev-home-usage-label {
   color: var(--muted) !important;
-  font-size: 9px !important;
+  font-size: 11px !important;
   font-weight: 800 !important;
 }
 
@@ -312,7 +312,7 @@ body.view-ai-active .lazydev-home-usage-card > strong {
 body.view-ai-active .lazydev-home-usage-card > small {
   overflow: hidden !important;
   color: color-mix(in srgb, var(--usage-accent) 78%, white 10%) !important;
-  font-size: 8px !important;
+  font-size: 11px !important;
   font-weight: 800 !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
@@ -420,7 +420,7 @@ body.view-ai-active.studio-workflow-home-active {
       display: grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-radius: 10px !important;
-      button { min-width: 0 !important; min-height: 36px !important; font-size: 10px !important; }
+      button { min-width: 0 !important; min-height: 36px !important; font-size: 11px !important; }
     }
     .lazydev-home-chart-legend { justify-content: flex-start; }
     .lazydev-home-activity-chart-card { padding: 10px; }

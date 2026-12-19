@@ -85,7 +85,7 @@
     if (language === "js") {
       const type = /^\s*(import\s|export\s)|\bawait\b/m.test(code) ? ' type="module"' : "";
       return start("JavaScript")
-        + '</head><body style="margin:0;padding:16px;background:#141518;color:#e8e8ea;font:13px/1.5 ui-monospace,Consolas,monospace">'
+        + '</head><body style="margin:0;padding:16px;background:#141518;color:#e8e8ea;font:13px/1.5 JetBrains Mono,ui-monospace,Consolas,monospace">'
         + "<script" + type + ">\n" + code.replace(/<\/script/gi, "<\\/script") + "\n</" + "script></body></html>";
     }
     if (language === "svg") {

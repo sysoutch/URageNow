@@ -63,9 +63,9 @@
     max-height: 25px !important;
     overflow: hidden !important;
     color: currentColor !important;
-    font-size: 9px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.01em !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: -.035em !important;
     line-height: 1.12 !important;
     text-align: center !important;
     text-transform: none !important;
@@ -114,7 +114,7 @@
     gap: 3px;
     color: color-mix(in srgb, var(--ink) 82%, var(--muted) 18%);
     cursor: pointer;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 800;
     list-style: none;
   }

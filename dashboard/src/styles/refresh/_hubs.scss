@@ -726,7 +726,7 @@ $layout-bar: ":is(#rf-layout, .dashboard-layout-toolbar):is(#rf-layout, .dashboa
     border: 0 !important;
     background: transparent !important;
     color: var(--rf-ink-3) !important;
-    font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace) !important;
+    font-family: var(--font-mono) !important;
     font-size: 11.5px !important;
     text-overflow: ellipsis;
     white-space: nowrap;

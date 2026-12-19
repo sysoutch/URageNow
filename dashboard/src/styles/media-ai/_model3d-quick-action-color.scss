@@ -23,7 +23,7 @@
   .model3d-background-color-chooser output {
     padding: 0 12px;
     color: var(--ink);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: .08em;

@@ -176,7 +176,7 @@ $pad-x: 28px;
 
     strong { max-width: 100%; overflow: hidden; color: var(--rf-ink) !important; font-size: 13.5px !important; font-weight: 600 !important; text-overflow: ellipsis; white-space: nowrap; }
     > span { color: var(--rf-ink-2) !important; font-size: 12px !important; line-height: 1.45; text-transform: none !important; letter-spacing: 0 !important; }
-    .hint { color: var(--rf-ink-3) !important; font-family: var(--rf-font-mono, ui-monospace, monospace); font-size: 11.5px !important; }
+    .hint { color: var(--rf-ink-3) !important; font-family: var(--font-mono); font-size: 11.5px !important; }
 
     &:hover { background: var(--rf-surface-hover) !important; }
     &.active { background: color-mix(in srgb, var(--rf-primary) 14%, transparent) !important; }
@@ -308,7 +308,7 @@ body #skills-overlay#skills-overlay {
   #skill-editor-content {
     height: 100% !important;
     min-height: 260px !important;
-    font-family: var(--rf-font-mono, ui-monospace, monospace) !important;
+    font-family: var(--font-mono) !important;
     font-size: 12.5px !important;
     line-height: 1.55 !important;
     resize: none;
@@ -433,7 +433,7 @@ body #quick-actions-overlay#quick-actions-overlay {
     align-items: baseline;
     column-gap: 14px !important;
 
-    strong { font-family: var(--rf-font-mono, ui-monospace, monospace); font-size: 12.5px !important; font-weight: 600 !important; color: var(--rf-primary) !important; }
+    strong { font-family: var(--font-mono); font-size: 12.5px !important; font-weight: 600 !important; color: var(--rf-primary) !important; }
   }
 
   .quick-actions-tools-panel {
@@ -632,7 +632,7 @@ body #runtime-overlay#runtime-overlay {
 
   .messenger-runtime-history {
     min-height: 140px !important;
-    font-family: var(--rf-font-mono, ui-monospace, monospace) !important;
+    font-family: var(--font-mono) !important;
     font-size: 12px !important;
     resize: vertical;
   }

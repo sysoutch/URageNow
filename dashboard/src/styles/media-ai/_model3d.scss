@@ -613,7 +613,7 @@
 
   .model3d-viewer-flyout-label {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -624,7 +624,7 @@
     padding: 0 8px;
     border-radius: 8px;
     background: rgba(11, 16, 24, 0.9);
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .model3d-viewer-flyout-card .studio-chip-grid {
@@ -640,7 +640,7 @@
     max-width: 100%;
     padding: 3px 6px;
     border-radius: 8px;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.01em;
     flex: 1 1 calc(50% - 3px);
     justify-content: center;
@@ -765,7 +765,7 @@
   .model3d-preview-multi-selection-card strong {
     overflow: hidden;
     color: var(--ink);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1287,7 +1287,7 @@
 
   .model3d-quick-action-preview-label {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1372,7 +1372,7 @@
     display: grid;
     gap: 2px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .model3d-face-budget-values strong {
@@ -1678,7 +1678,7 @@
   .model3d-editor-prompt-fields .hint {
     justify-self: end;
     margin: -5px 0 0;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .model3d-editor-control-group {
@@ -1768,7 +1768,7 @@
 
   .model3d-viewport-stats strong {
     color: #fff;
-    font-size: 10px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -1833,7 +1833,7 @@
 
   .model3d-visible-viewer-group-title {
     color: color-mix(in srgb, var(--muted) 76%, white 24%);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -1856,7 +1856,7 @@
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.06);
     color: color-mix(in srgb, var(--ink) 88%, white 12%);
-    font-size: 9px;
+    font-size: 11px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
@@ -1876,7 +1876,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.05);
     color: color-mix(in srgb, var(--ink) 88%, white 12%);
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .model3d-visible-viewer-slider input {
@@ -1991,7 +1991,7 @@
 
   .model3d-queue-item small,
   .model3d-queue-item b {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .model3d-queue-thumb {
@@ -2572,5 +2572,5 @@
   .image-queue-item small,
   .image-queue-item b {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
   }

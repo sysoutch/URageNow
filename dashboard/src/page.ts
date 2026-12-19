@@ -168,6 +168,9 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
   <title>URage Now — Studio</title>
   <link rel="icon" type="image/png" data-dashboard-theme-favicon href="/assets/dashboard-theme-logo.png?theme=${defaultDashboardTheme}">
   <link rel="apple-touch-icon" data-dashboard-theme-favicon href="/assets/dashboard-theme-logo.png?theme=${defaultDashboardTheme}">
+  <link rel="preload" href="/assets/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/vendor/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <style>${latestDashboardStyles}</style>
   <script>${markedLibraryScript}</script>

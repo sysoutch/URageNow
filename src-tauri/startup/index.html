@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>URage NOW</title>
+  <link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "Inter"; font-weight: 400 700; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Sora"; font-weight: 400 700; src: url("fonts/sora-latin-wght-normal.woff2") format("woff2"); }
     :root {
       color-scheme: dark;
       --bg: #0d0a0c;
@@ -14,7 +17,7 @@
       --ember-1: #ffd36b;
       --ember-2: #ff7a2f;
       --ember-3: #d8321f;
-      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -104,6 +107,7 @@
 
     .wordmark {
       margin: 0;
+      font-family: Sora, Inter, sans-serif;
       font-size: 34px;
       font-weight: 800;
       line-height: 1;

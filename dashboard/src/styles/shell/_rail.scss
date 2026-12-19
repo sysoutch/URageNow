@@ -126,7 +126,7 @@ body:is(.view-dashboard-active, .view-messaging-active, .view-automation-active,
 .rail-direct-messages-label {
   display: none;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -174,7 +174,7 @@ body:is(.view-dashboard-active, .view-messaging-active, .view-automation-active,
   overflow: hidden;
   padding: 2px 4px 1px;
   color: var(--accent-3);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: .08em;
   text-overflow: ellipsis;
@@ -226,7 +226,7 @@ body:is(.view-dashboard-active, .view-messaging-active, .view-automation-active,
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 24%, var(--panel) 76%);
   color: var(--ink);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
 
   img {
@@ -249,14 +249,14 @@ body:is(.view-dashboard-active, .view-messaging-active, .view-automation-active,
   }
 
   strong { font-size: 11px; }
-  span { color: var(--muted); font-size: 9px; }
+  span { color: var(--muted); font-size: 11px; }
 }
 
 .rail-direct-messages-empty {
   padding: 5px 2px 8px;
   overflow: hidden;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.25;
   text-align: center;
 }
@@ -326,7 +326,7 @@ body.studio-rail-expanded {
 // Section label
 .section-label {
   color: #9aa8c2;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -478,7 +478,7 @@ body.studio-rail-expanded {
   width: 10px;
   display: inline-flex;
   justify-content: center;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .channel-group-label-draggable { cursor: grab; }

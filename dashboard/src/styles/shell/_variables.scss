@@ -23,7 +23,7 @@
   --danger: #ff667d;
   --shell-radius: 30px;
   --panel-radius: 24px;
-  --font-family-base: "Trebuchet MS", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --font-family-base: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 
   // Studio theme variables (overridden by body.view-ai-active etc.)
   --studio-accent-1: var(--accent);
@@ -51,7 +51,7 @@ body.view-tools-active,
 body.view-profile-active,
 body.view-blender-addons-active,
 body.view-assets-active {
-  --font-family-base: "Sora", "Exo 2", "Trebuchet MS", sans-serif;
+  --font-family-base: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --bg: #050813;
   --bg-2: #100e0b;
   --rail: #0d0b09;

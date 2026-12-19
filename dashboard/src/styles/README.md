@@ -51,3 +51,4 @@ The shared production baseline lives in `shared/_production-foundation.scss`. It
 ## Responsive Verification
 
 With the local dashboard running, use `npm run audit:dashboard:responsive` to check desktop and phone shell overflow and capture reference screenshots under the ignored `artifacts/dashboard-responsive-audit/` directory. An optional dashboard URL and output directory can be passed directly to `scripts/audit-dashboard-responsive.mjs`.
+- Fonts are files in `dashboard/assets/vendor/fonts` (Inter, Sora, JetBrains Mono). Use `--font-family-base`, `--font-display` and `--font-mono` from `refresh/_typography.scss`, and keep text at 11px or larger.

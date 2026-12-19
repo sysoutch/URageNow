@@ -204,7 +204,7 @@ body.view-tools-active .rail-tools-categories {
   border-radius: 9px;
   display: inline-grid;
   place-items: center;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.04em;
   color: var(--rail-category-color);
@@ -300,7 +300,7 @@ body.view-tools-active.studio-rail-expanded .rail-tools-category-label {
   min-width: 0;
   font-size: 11px;
   font-weight: 900;
-  letter-spacing: 0.02em;
+  letter-spacing: -.035em !important;
   text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -309,7 +309,7 @@ body.view-tools-active.studio-rail-expanded .rail-tools-category-label {
 
 body.view-tools-active.studio-rail-expanded .rail-tools-category-count {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
 }
 
@@ -332,7 +332,7 @@ body.view-assets-active.studio-rail-expanded .rail-asset-label {
 body.view-blender-addons-active.studio-rail-expanded .rail-blender-addon-sub,
 body.view-assets-active.studio-rail-expanded {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
 }
 
@@ -370,7 +370,7 @@ body.view-profile-active.studio-rail-expanded .rail-home-label,
 body.view-profile-active.studio-rail-expanded .rail-tools-label,
 body.view-profile-active.studio-rail-expanded .rail-profile-label {
   display: inline;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -398,7 +398,7 @@ body.view-ai-active.studio-rail-expanded .rail-bottom-label,
 body.view-tools-active.studio-rail-expanded .rail-bottom-label,
 body.view-profile-active.studio-rail-expanded .rail-bottom-label {
   display: inline;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
