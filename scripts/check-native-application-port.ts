@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {existsSync} from "node:fs";
+import {copyFile, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
 import {
   assertAllowlistedNativeApplicationRequest,
   isAllowlistedNativeApplicationExecutable
 } from "../shared/src/runtime/nativeApplicationPort.js";
+import {createRustNativeApplicationAdapter} from "../shared/src/runtime/rustNativeApplicationAdapter.js";
 
 assert.equal(
   isAllowlistedNativeApplicationExecutable("bambu-studio", "C:\\Program Files\\Bambu Studio\\bambu-studio.exe", "win32"),
@@ -44,5 +49,34 @@ assert.match(typeScriptAdapter, /shell:\s*false/);
 assert.match(rustAdapter, /--application-id/);
 assert.match(tauriSource, /URAGE_NATIVE_APPLICATION_BROKER_PATH/);
 assert.match(packagerSource, /cargo[\s\S]*native-application-broker/);
+
+// The broker refuses "--argument --python": a value that starts with a dash must stay in one token.
+assert.match(rustAdapter, /`--argument=\$\{argument\}`/);
+
+// The launched app keeps the broker's output open, so the launch must not wait for it to close.
+assert.match(rustAdapter, /stdout\.includes\("\\n"\)[\s\S]*?resolve\(stdout\)/);
+
+// Only the packaged app launches through the broker, so try the real one when it is built.
+const suffix = process.platform === "win32" ? ".exe" : "";
+const broker = fileURLToPath(new URL(`../workers/rust/target/release/native-application-broker${suffix}`, import.meta.url));
+if (existsSync(broker)) {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "urage-broker-"));
+  try {
+    const standIn = path.join(directory, `blender${suffix}`);
+    const script = path.join(directory, "import script.py");
+    const model = path.join(directory, "my model.glb");
+    await copyFile(process.execPath, standIn);
+    await Promise.all([writeFile(script, ""), writeFile(model, "")]);
+    const launched = await createRustNativeApplicationAdapter(broker).launch({
+      applicationId: "blender",
+      executablePath: standIn,
+      args: ["--python", script, "--", "--mode=model", `--filepath=${model}`, "--name", "-dashed name"]
+    });
+    assert.equal(launched.adapter, "rust");
+    assert.ok(launched.pid);
+  } finally {
+    await rm(directory, {recursive: true, force: true, maxRetries: 10, retryDelay: 200});
+  }
+}
 
 console.log("Native application port validation passed.");

@@ -28,7 +28,8 @@ export function createRustNativeApplicationAdapter(brokerPath: string): NativeAp
         brokerArgs.push("--working-directory", request.workingDirectory);
       }
       request.args.forEach(argument => {
-        brokerArgs.push("--argument", argument);
+        // One token: a separate value that starts with a dash, such as --python, is refused.
+        brokerArgs.push(`--argument=${argument}`);
       });
       if (request.detached === true) {
         brokerArgs.push("--detached");
@@ -43,6 +44,12 @@ export function createRustNativeApplicationAdapter(brokerPath: string): NativeAp
         });
         child.stdout.on("data", chunk => {
           stdout += chunk.toString();
+          // The launched app inherits this pipe on Windows, so "close" only comes when the user quits it.
+          if (stdout.includes("\n")) {
+            child.stdout.destroy();
+            child.stderr.destroy();
+            resolve(stdout);
+          }
         });
         child.stderr.on("data", chunk => {
           stderr += chunk.toString();
