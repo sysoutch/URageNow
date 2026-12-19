@@ -861,8 +861,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="studio-side-foldout-content">
                     <div class="field ask-rod-images-panel studio-sidebar-form">
                       <div class="ai-dropzone" id="ai-dropzone" tabindex="0">
-                        <div class="ai-dropzone-title">Drop, paste, or browse images</div>
-                        <div class="panel-subtitle">Accepts image files, image URLs, data URLs, and local file paths.</div>
+                        ${renderButtonIcon("image")}
+                        <div class="ai-dropzone-title">Drop, paste or click to add images</div>
+                        <div class="panel-subtitle">Files, links or local paths</div>
                       </div>
                       <input id="ai-image-input" type="file" accept="image/*" multiple hidden>
                       <div class="row studio-sidebar-actions">
@@ -1028,18 +1029,17 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       <option value="single-image">Single image</option>
                       <option value="multiview">MultiView</option>
                     </select>
-                    <div class="hint" id="model3d-generate-workflow-hint">Single Image uses the standard 3D model workflow.</div>
+                    <div class="hint" id="model3d-generate-workflow-hint" hidden></div>
                   </div>
                   <div class="model3d-studio-panel studio-component-form-section active" id="model3d-studio-panel-generate">
                     <div class="model3d-generation-grid model3d-generate-overview">
                       <div class="model3d-source-input-stack">
                         <div class="field studio-step-card model3d-source-card">
-                          <div class="model3d-image-prompt-head">
-                            ${renderButtonIcon("image")}
-                            <span>Image prompt</span>
-                          </div>
                           <div class="model3d-source-field model3d-source-panel">
-                            <label for="model3d-image-file">Source image</label>
+                            <div class="source-field-head">
+                              <label for="model3d-image-file">Source image</label>
+                              <button class="hidden" id="model3d-image-clear-button" type="button" hidden><span>Clear</span></button>
+                            </div>
                             <input id="model3d-image-source" type="hidden">
                             <input id="model3d-image-file" type="file" accept="image/*" multiple hidden>
                             <button class="secondary model3d-image-upload-button" id="model3d-image-browse-button" type="button">
@@ -1047,7 +1047,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                               <span class="model3d-image-upload-content">
                                 ${renderButtonIcon("upload")}
                                 <span class="model3d-image-upload-title">Upload source image</span>
-                                <span class="model3d-image-upload-subtitle">Click or drop &middot; PNG, JPG up to 10MB</span>
+                                <span class="model3d-image-upload-subtitle">Drop or click. Several images make one model each.</span>
                               </span>
                             </button>
                             <div class="model3d-source-actions" role="group" aria-label="Other image sources">
@@ -1055,14 +1055,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                               <button class="secondary mini-button" id="model3d-image-webcam-button" type="button" title="Take a photo with the webcam">${renderButtonIcon("camera")}<span>Webcam</span></button>
                               <button class="secondary mini-button" id="model3d-prepare-source-split-combine-button" type="button" title="Split one image into views, or combine several into one source">${renderButtonIcon("wand")}<span>Split / combine</span></button>
                             </div>
-                            <div class="hint model3d-image-source-hint" id="model3d-image-source-hint">No source image selected yet.</div>
-                            <div class="hint model3d-source-help">Several images make a batch: one model each, in order.</div>
                             <div class="model3d-source-list hidden" id="model3d-source-upload-list"></div>
+                            <div class="visually-hidden" id="model3d-image-source-hint" role="status">No source image selected yet.</div>
                           </div>
                           <div class="model3d-source-panel">
-                            <label for="model3d-image-pool-select">Image Pool <span class="label-soft">(Optional)</span></label>
-                            <select id="model3d-image-pool-select"></select>
-                            <div class="hint">Adds the pool's images to the source picker.</div>
+                            <label for="model3d-image-pool-select">Image pool <span class="label-soft">(optional)</span></label>
+                            <select id="model3d-image-pool-select" title="Pick source images from a pool"></select>
                             <div class="row model3d-pool-select-actions">
                               <button class="secondary mini-button hidden" id="model3d-pool-select-all-button" type="button" hidden><span>Select all</span></button>
                               <button class="secondary mini-button hidden" id="model3d-pool-clear-selection-button" type="button" hidden><span>Clear</span></button>
@@ -1071,7 +1069,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                           </div>
                           <div class="studio-component-toolbar model3d-generate-actions">
                             <button class="primary" id="generate-model3d-button" disabled>${renderButtonIcon("sparkle")}<span>Generate 3D model</span></button>
-                            <button class="secondary hidden" id="model3d-image-clear-button" type="button" hidden>${renderButtonIcon("close")}<span>Clear</span></button>
                             <button class="secondary hidden" id="stop-model3d-generation-button" type="button" hidden><span>Stop</span></button>
                             <button class="secondary" id="model3d-advanced-settings-button" type="button" title="Generation and post-processing options">${renderButtonIcon("settings")}<span>Options</span></button>
                           </div>
@@ -1372,16 +1369,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                       </header>
                       <div class="field model3d-texture-image-step">
                         <label for="model3d-texture-source-image-file" class="visually-hidden">Source image</label>
-                        <input id="model3d-texture-source-image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-                        <div class="model3d-texture-image-dropzone" id="model3d-texture-source-image-dropzone" tabindex="0" role="button" aria-label="Choose source image">
-                          ${renderButtonIcon("image")}
-                          <strong>Drop an image or click to browse</strong>
-                          <small id="model3d-texture-source-image-name">PNG, JPG, or WebP</small>
-                        </div>
-                        <div class="row model3d-texture-image-actions">
-                          <button class="secondary mini-button" id="model3d-texture-source-image-browse-button" type="button">Browse image</button>
-                          <button class="secondary mini-button" id="model3d-texture-source-image-clear-button" type="button">${renderButtonIcon("close")}<span>Remove image</span></button>
-                        </div>
+                        <input id="model3d-texture-source-image-file" type="file" accept="image/png,image/jpeg,image/webp" data-file-drop="Drop an image or click to browse" data-file-drop-hint="PNG, JPG or WebP">
                         <button class="primary model3d-texture-submit" id="texture-model3d-button" type="button">${renderButtonIcon("wand")}<span>Texture model</span></button>
                       </div>
                     </section>
@@ -2718,16 +2706,17 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     </div>
                     <div class="image-edit-source-main-grid">
                       <div class="field image-edit-source-import-panel">
-                        <label>Source images</label>
+                        <div class="source-field-head">
+                          <label for="image-edit-source-file">Source images</label>
+                          <button class="hidden" id="image-edit-source-clear-button" type="button"><span>Clear</span></button>
+                        </div>
                         <input id="image-edit-source-file" type="file" accept="image/*" multiple hidden>
                         <div class="media-dropzone image-edit-source-dropzone" id="image-edit-source-dropzone" tabindex="0">
+                          ${renderButtonIcon("image")}
                           <div class="media-dropzone-title">Drop, paste or click to add images</div>
                           <div class="media-dropzone-subtitle">Still images and GIFs</div>
                         </div>
-                        <div class="row">
-                          <button class="secondary" id="image-edit-source-browse-button">${renderButtonIcon("upload")}<span>Upload</span></button>
-                          <button class="secondary" id="image-edit-source-clear-button">${renderButtonIcon("trash")}<span>Clear</span></button>
-                        </div>
+                        <div class="image-edit-source-selection-list hidden" id="image-edit-source-selection-list"></div>
                         <div class="image-edit-source-grid">
                           <div class="field">
                             <label for="image-edit-source-url">From URL or file path</label>
@@ -2745,17 +2734,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                             </div>
                           </div>
                         </div>
-                      </div>
-                      <div class="field image-edit-source-preview-field">
-                        <label>Active source</label>
-                        <div class="image-edit-source-preview-card" id="image-edit-source-preview-card">
-                          <div class="image-edit-source-preview-empty studio-component-empty-state" id="image-edit-source-preview-empty">No source image selected.</div>
-                          <div class="image-edit-source-preview-meta">
-                            <div class="image-edit-source-preview-name" id="image-edit-source-preview-name">Waiting for source image.</div>
-                            <div class="image-edit-source-preview-detail" id="image-edit-source-preview-detail">Pick a source from upload, paste, URL, or image pool.</div>
-                          </div>
-                        </div>
-                        <div class="image-edit-source-selection-list" id="image-edit-source-selection-list"></div>
                       </div>
                     </div>
                   </div>
@@ -2920,7 +2898,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             <div class="audio-studio-panel studio-component-form-section" id="audio-studio-panel-tts">
               <div class="field studio-step-card">
                 <label for="speech-tts-text">Text to speech</label>
-                <div class="hint">Supports Kokoro standard TTS plus Qwen voice clone, custom voice, and voice design workflows under <code>comfyui-workflows/audio/tts</code>.</div>
+                <div class="hint">Read text aloud with a standard voice, a cloned voice, or one you describe.</div>
                 <div class="field">
                   <label for="speech-tts-mode">TTS mode</label>
                   <select id="speech-tts-mode">
@@ -2943,7 +2921,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 </div>
                 <div class="field hidden" id="speech-tts-voice-clone-file-field">
                   <label for="speech-tts-voice-clone-file">Reference audio</label>
-                  <input id="speech-tts-voice-clone-file" type="file" accept="audio/*,video/*">
+                  <input id="speech-tts-voice-clone-file" type="file" accept="audio/*,video/*" data-file-drop="Drop a voice sample or click to browse" data-file-drop-hint="Audio or video">
                 </div>
                 <div class="field hidden" id="speech-tts-reference-text-field">
                   <label for="speech-tts-reference-text">Reference Text <span class="label-soft">(Optional)</span></label>
@@ -2963,7 +2941,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             <div class="audio-studio-panel studio-component-form-section" id="audio-studio-panel-stt">
               <div class="field studio-step-card">
                 <label for="speech-stt-file">Speech to text</label>
-                <div class="hint">Upload audio or video and transcribe it through the moved STT workflow in <code>comfyui-workflows/audio/stt</code>.</div>
+                <div class="hint">Turn a recording or a video into text.</div>
                 <div class="audio-mic-capture-card">
                   <div class="audio-mic-capture-head">
                     <strong>Microphone</strong>
@@ -2976,7 +2954,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                   <div class="hint" id="speech-stt-mic-status">Mic idle.</div>
                 </div>
-                <input id="speech-stt-file" type="file" accept="audio/*,video/*">
+                <input id="speech-stt-file" type="file" accept="audio/*,video/*" data-file-drop="Drop a recording or click to browse" data-file-drop-hint="Audio or video">
                 <div class="field">
                   <label for="speech-stt-language">Recognition language</label>
                   <input id="speech-stt-language" list="speech-stt-language-options" value="auto" placeholder="auto">
@@ -3008,7 +2986,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             <div class="audio-studio-panel studio-component-form-section" id="audio-studio-panel-sts">
               <div class="field studio-step-card">
                 <label for="speech-sts-file">Speech to speech</label>
-                <div class="hint">Upload speech and transform it with the STS workflow now stored under <code>comfyui-workflows/audio/sts</code>.</div>
+                <div class="hint">Say it yourself and hear it in another voice.</div>
                 <div class="audio-mic-capture-card">
                   <div class="audio-mic-capture-head">
                     <strong>Microphone</strong>
@@ -3021,7 +2999,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   </div>
                   <div class="hint" id="speech-sts-mic-status">Mic idle.</div>
                 </div>
-                <input id="speech-sts-file" type="file" accept="audio/*,video/*">
+                <input id="speech-sts-file" type="file" accept="audio/*,video/*" data-file-drop="Drop a recording or click to browse" data-file-drop-hint="Audio or video">
                 <div class="row">
                   <label class="field">
                     <span>Speaker</span>
@@ -3279,14 +3257,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <!-- Start Image Source -->
                   <div class="field hidden" id="videogen-image-source-field" tabindex="0">
                     <label for="videogen-source-image-input">Start image</label>
-                    <input id="videogen-source-image-input" type="file" accept="image/*">
-                    <div class="video-source-preview hidden" id="videogen-source-image-preview">
-                      <img id="videogen-source-image-preview-image" alt="Selected Video Studio start image preview">
-                      <div class="video-source-preview-meta">
-                        <div class="video-source-preview-label">Current start image</div>
-                        <div class="video-source-preview-name" id="videogen-source-image-preview-name">No start image selected.</div>
-                      </div>
-                    </div>
+                    <input id="videogen-source-image-input" type="file" accept="image/*" data-file-drop="Drop, paste or click to browse" data-file-drop-hint="The video starts from this image">
                   </div>
 
                   <!-- Prompt Area -->

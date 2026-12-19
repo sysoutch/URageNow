@@ -96,7 +96,30 @@ function wireModelImagePicker(buttonId, fileInputId, targetInputId, label, paste
       setOutput((label || "Model source") + " upload failed: " + ((error && error.message) || "Unknown error"));
     }
   });
-  [buttonId, ...pasteTargetIds].forEach(targetId => {
+  ["dragenter", "dragover"].forEach(name => browseButton.addEventListener(name, event => {
+    event.preventDefault();
+    browseButton.classList.add("dragging");
+  }));
+  browseButton.addEventListener("dragleave", event => {
+    if (!browseButton.contains(event.relatedTarget)) browseButton.classList.remove("dragging");
+  });
+  browseButton.addEventListener("drop", async event => {
+    event.preventDefault();
+    event.stopPropagation();
+    browseButton.classList.remove("dragging");
+    const files = Array.from(event.dataTransfer?.files || []).filter(file => String(file.type || "").startsWith("image/"));
+    try {
+      if (files.length === 0) {
+        throw new Error("Drop a PNG or JPG image.");
+      }
+      await applyUploadedModelImageFiles(files, targetInputId, label, fileInput.multiple === true);
+      setOutput((label || "Model source") + " image" + (files.length === 1 ? "" : "s") + " added.");
+    } catch (error) {
+      setOutput((label || "Model source") + " drop failed: " + ((error && error.message) || "Unknown error"));
+    }
+  });
+  // The browse button can be listed as a paste target too; bind it once.
+  new Set([buttonId, ...pasteTargetIds]).forEach(targetId => {
     const targetNode = document.getElementById(targetId);
     if (!targetNode) {
       return;
@@ -177,7 +200,7 @@ function renderImageList(containerId, images, emptyText, removeImage) {
     } else {
       const fallback = document.createElement("div");
       fallback.className = "ai-image-fallback";
-      fallback.textContent = "🖼️";
+      fallback.innerHTML = "<i class='bi bi-image' aria-hidden='true'></i>";
       row.appendChild(fallback);
     }
     const meta = document.createElement("div");
@@ -191,8 +214,11 @@ function renderImageList(containerId, images, emptyText, removeImage) {
     meta.append(name, detail);
     row.appendChild(meta);
     const removeButton = document.createElement("button");
-    removeButton.className = "secondary mini-button";
-    removeButton.textContent = "Remove";
+    removeButton.type = "button";
+    removeButton.className = "file-remove-button";
+    removeButton.title = "Remove image";
+    removeButton.setAttribute("aria-label", "Remove " + name.textContent);
+    removeButton.innerHTML = "<i class='bi bi-x-lg' aria-hidden='true'></i>";
     removeButton.addEventListener("click", () => {
       removeImage(image.id);
     });

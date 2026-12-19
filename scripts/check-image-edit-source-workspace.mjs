@@ -92,16 +92,12 @@ function createNode(properties = {}) {
 
 const urlInput = createNode();
 const batchToggle = createNode();
-const previewEmpty = createNode();
-const previewName = createNode();
-const previewDetail = createNode();
+const clearButton = createNode();
 const batchControls = createNode();
 const elements = new Map([
   ["image-edit-source-url", urlInput],
   ["image-edit-batch-enabled", batchToggle],
-  ["image-edit-source-preview-empty", previewEmpty],
-  ["image-edit-source-preview-name", previewName],
-  ["image-edit-source-preview-detail", previewDetail],
+  ["image-edit-source-clear-button", clearButton],
   ["image-edit-batch-controls", batchControls]
 ]);
 let nextId = 0;
@@ -128,7 +124,7 @@ workspace.addSources([
 assert.equal(workspace.getActive().fileNameHint, "first.png");
 assert.equal(urlInput.value, "https://example.com/first.png");
 assert.equal(workspace.getExecutionSources().length, 1);
-assert.equal(previewName.textContent, "first.png");
+assert.equal(clearButton.classList.contains("hidden"), false);
 
 batchToggle.checked = true;
 workspace.setAllSelections(false);
@@ -142,6 +138,6 @@ assert.ok(previewSyncs >= 4);
 workspace.clear();
 assert.equal(workspace.getActive(), null);
 assert.equal(urlInput.value, "");
-assert.equal(previewEmpty.textContent, "No source image selected.");
+assert.equal(clearButton.classList.contains("hidden"), true);
 
 console.log("Image edit source workspace validation passed.");

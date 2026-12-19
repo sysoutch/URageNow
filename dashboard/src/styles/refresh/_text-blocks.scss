@@ -1,4 +1,16 @@
-// Code and text blocks: one calm frame with a copy button.
+// Code and text blocks: one calm frame with Copy, and Run where it applies.
+
+// `clip` keeps the rounded corners without becoming a scroll container, so the
+// header can stick to the top of the chat while a long block scrolls by.
+html body .markdown-code-block.markdown-code-block { overflow: clip !important; }
+
+// The message itself must not be a scroll container either; wide tables
+// scroll on their own.
+html body .chat-bubble-body.markdown-surface.markdown-surface {
+  overflow: visible !important;
+
+  > table { display: block; max-width: 100%; overflow-x: auto; }
+}
 
 body .markdown-code-block {
   border: 1px solid var(--rf-line) !important;
@@ -15,18 +27,31 @@ html body[class] .markdown-code-block.markdown-code-block > pre {
 }
 
 body .markdown-code-header {
-  min-height: 32px;
+  position: sticky !important;
+  z-index: 2;
+  top: 0;
+  gap: 2px !important;
+  min-height: 34px;
   padding: 3px 5px 3px 12px !important;
   border-bottom: 1px solid var(--rf-line) !important;
-  background: color-mix(in srgb, var(--rf-ink) 4%, transparent) !important;
-  color: var(--rf-ink-3) !important;
+  background: var(--rf-surface-raised, #1d2025) !important;
+  color: var(--rf-ink-2) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
+
+  > span { margin-right: auto; }
 }
 
-html body button.text-copy-button.text-copy-button {
+// The chat list's own top padding would leave a strip of code above the header.
+body #ask-chat-feed .markdown-code-header { top: calc(-1 * var(--rf-space-5)); }
+
+@media (max-width: 520px) {
+  .markdown-code-header [data-code-action="browser"] span { display: none; }
+}
+
+html body button:is(.text-copy-button, .code-action-button):is(.text-copy-button, .code-action-button) {
   display: inline-flex !important;
   align-items: center;
   gap: 6px;

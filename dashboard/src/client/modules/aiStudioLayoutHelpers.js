@@ -1002,10 +1002,12 @@ function createDashboardAiStudioLayoutHelpers(input) {
   function moveModel3dAdvancedStackToSourceCard() {
     const advancedButton = document.getElementById("model3d-advanced-settings-button");
     const advancedStack = document.getElementById("model3d-advanced-stack");
-    if (!advancedButton || !advancedStack || advancedStack.previousElementSibling === advancedButton) {
+    // Below the button row: inside it, the open panel squeezed the buttons.
+    const toolbar = advancedButton?.closest(".model3d-generate-actions") || advancedButton;
+    if (!toolbar || !advancedStack || advancedStack.previousElementSibling === toolbar) {
       return;
     }
-    advancedButton.insertAdjacentElement("afterend", advancedStack);
+    toolbar.insertAdjacentElement("afterend", advancedStack);
   }
 
   function moveImageAdvancedStackToSidebar() {
@@ -1093,11 +1095,11 @@ function createDashboardAiStudioLayoutHelpers(input) {
     if (hint) {
       hint.textContent = input.state.model3dGenerateWorkflow === "multiview"
         ? "MultiView uses the selected sources as Front, Back, Left, and Right. Front and Back are required, while Left and Right are optional."
-        : "Single Image uses the standard 3D model workflow.";
+        : "";
+      hint.hidden = !hint.textContent;
     }
-    if (typeof input.updateModel3dSourceHint === "function") {
-      input.updateModel3dSourceHint();
-    }
+    // Redraws the source rows: only MultiView asks for a direction per image.
+    document.getElementById("model3d-image-source")?.dispatchEvent(new Event("change"));
   }
 
   function switchImageStudioTab(tab) {

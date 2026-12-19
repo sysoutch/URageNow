@@ -158,20 +158,6 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-source
   border-radius: 8px !important;
 }
 
-body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-image-prompt-head {
-  justify-content: flex-start !important;
-  min-height: 28px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: color-mix(in srgb, var(--muted) 74%, white 26%) !important;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-}
-
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-source-field {
   min-height: 0 !important;
   display: grid !important;

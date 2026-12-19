@@ -18,6 +18,7 @@ const botsWorkspaceModules = [
   "./client/modules/clientState.js",
   "./client/modules/dashboard/shared/presentationHelpers.js",
   "./client/modules/dashboard/shared/copyTextBlocks.js",
+  "./client/modules/dashboard/shared/codeRunner.js",
   "./client/modules/automationRecipeHelpers.js",
   "./client/modules/scheduledModelPostOptions.js",
   "./client/modules/automationViewHelpers.js",

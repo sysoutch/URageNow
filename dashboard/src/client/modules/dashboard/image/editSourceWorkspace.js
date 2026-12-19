@@ -160,13 +160,7 @@ function createDashboardImageEditSourceWorkspace(input) {
 
   function renderSourceList(list) {
     input.clearChildren(list);
-    if (!state.items.length) {
-      const empty = document.createElement("div");
-      empty.className = "image-edit-source-selection-empty";
-      empty.textContent = "No uploaded or selected source images yet.";
-      list.appendChild(empty);
-      return;
-    }
+    list.classList.toggle("hidden", state.items.length === 0);
     for (const entry of state.items) {
       const item = document.createElement("div");
       item.className = "image-edit-source-selection-item" + (entry.id === state.activeId ? " active" : "");
@@ -194,13 +188,13 @@ function createDashboardImageEditSourceWorkspace(input) {
         + "<label class='image-edit-source-selection-checkbox'><input data-image-edit-source-selected='" + input.escapeHtml(entry.id) + "' type='checkbox'" + (batchState.selected !== false ? " checked" : "") + "><span>Run</span></label>"
         + "<span class='image-edit-source-selection-state" + stateClass + "'>" + stateLabel + "</span>"
         + "</div>"
-        + "<div class='image-edit-source-selection-name'>" + input.escapeHtml(entry.label || entry.fileNameHint || "Source image") + "</div>"
+        + "<div class='image-edit-source-selection-name' title='" + input.escapeHtml(entry.label || "") + "'>" + input.escapeHtml(entry.label || entry.fileNameHint || "Source image") + "</div>"
         + "<div class='image-edit-source-selection-detail'>" + input.escapeHtml(entry.detail || entry.value) + "</div>"
         + (batchState.runMessage ? "<div class='image-edit-source-selection-run-message'>" + input.escapeHtml(batchState.runMessage) + "</div>" : "")
         + "</div>"
         + "<div class='image-edit-source-selection-actions'>"
         + "<button class='secondary mini-button' data-image-edit-source-use='" + input.escapeHtml(entry.id) + "' type='button'>Use</button>"
-        + "<button class='secondary mini-button' data-image-edit-source-remove='" + input.escapeHtml(entry.id) + "' type='button'>Remove</button>"
+        + "<button class='file-remove-button' data-image-edit-source-remove='" + input.escapeHtml(entry.id) + "' type='button' title='Remove image' aria-label='Remove image'><i class='bi bi-x-lg' aria-hidden='true'></i></button>"
         + "</div>";
       list.appendChild(item);
     }
@@ -219,19 +213,9 @@ function createDashboardImageEditSourceWorkspace(input) {
   }
 
   function render() {
-    const active = getActive();
-    const hasSource = Boolean(active?.value);
-    const empty = getElementById("image-edit-source-preview-empty");
-    const name = getElementById("image-edit-source-preview-name");
-    const detail = getElementById("image-edit-source-preview-detail");
-    if (empty) {
-      empty.classList.toggle("hidden", hasSource);
-      empty.textContent = hasSource ? "This source is active in the main preview above." : "No source image selected.";
-    }
-    if (name) name.textContent = hasSource ? active.label || active.fileNameHint || "Selected source image" : "Waiting for source image.";
-    if (detail) detail.textContent = hasSource ? active.detail || active.value : "Pick a source from upload, paste, URL, or image pool.";
     const batchControls = getElementById("image-edit-batch-controls");
     if (batchControls) batchControls.classList.toggle("hidden", !isBatchEnabled() || state.items.length === 0);
+    getElementById("image-edit-source-clear-button")?.classList.toggle("hidden", state.items.length === 0);
     const list = getElementById("image-edit-source-selection-list");
     if (list) renderSourceList(list);
     input.syncPreviewTarget();
@@ -403,7 +387,6 @@ function createDashboardImageEditSourceWorkspace(input) {
     if (typeof bindEvent !== "function" || typeof bindDropzone !== "function" || typeof clickInput !== "function") {
       throw new Error("Image edit source workspace binding helpers are unavailable.");
     }
-    clickInput("image-edit-source-browse-button", "image-edit-source-file");
     bindEvent("image-edit-source-clear-button", "click", () => {
       clear();
       input.setOutput("Cleared Image Studio edit source.");

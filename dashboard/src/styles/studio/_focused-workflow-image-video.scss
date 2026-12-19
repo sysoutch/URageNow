@@ -1878,25 +1878,6 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-edit-c
   background: color-mix(in srgb, var(--editor-bg-deep) 58%, transparent);
 }
 
-body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-texture-image-dropzone {
-  min-height: 184px;
-  gap: 8px;
-  padding: 24px 18px;
-  border-color: color-mix(in srgb, var(--editor-accent) 55%, var(--editor-border));
-  border-radius: 12px;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--editor-bg-deep) 76%, transparent), color-mix(in srgb, var(--editor-panel-bg-soft) 82%, transparent));
-}
-
-body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-texture-image-dropzone .button-icon {
-  width: 36px;
-  height: 36px;
-  color: var(--editor-accent);
-}
-
-body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-texture-image-dropzone strong {
-  font-size: 14px;
-}
-
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-texture-submit {
   min-height: 52px;
   border: 0;

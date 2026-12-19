@@ -1,0 +1,614 @@
+@use "tokens" as *;
+
+// Source files in the studios. One drop area (empty, filled, dragging) for the
+// shared .file-drop component, the 3D source image and the Image Studio edit
+// sources, and one row style for the files below it. A loaded picture stands
+// alone in the drop area; names sit in the row, never over the picture.
+//
+// The doubled ids outrank older studio rules that use !important.
+
+$m3d: "html body.view-ai-active #model3d-studio-card#model3d-studio-card #model3d-studio-panel-generate";
+$m3d-rows: "html body.view-ai-active #model3d-studio-card#model3d-studio-card .model3d-action-panels";
+$img: "html body.view-ai-active #image-studio-card#image-studio-card #image-studio-panel-edit";
+$cards: "#ask-rod-card, #image-studio-card, #model3d-studio-card, #audio-studio-card, #music-studio-card, #video-studio-card";
+$studio: "html body.view-ai-active :is(#{$cards}):is(#{$cards})";
+
+@mixin drop-zone {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  place-content: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 108px !important;
+  margin: 0 !important;
+  padding: 14px !important;
+  overflow: hidden !important;
+  border: 1px dashed var(--rf-line-strong) !important;
+  border-radius: var(--rf-radius-bench) !important;
+  background: var(--rf-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  text-align: center !important;
+  cursor: pointer;
+
+  &:is(:hover, :focus-visible, .dragging, .is-dragging) {
+    border-color: var(--rf-workflow) !important;
+    background: var(--rf-workflow-soft) !important;
+  }
+
+  &:focus-visible { outline: 2px solid var(--rf-workflow) !important; outline-offset: 1px; }
+}
+
+@mixin drop-text {
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+
+@mixin drop-hint {
+  max-width: 30ch;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+  white-space: normal !important;
+}
+
+@mixin drop-picture {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: 168px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  object-fit: contain !important;
+}
+
+@mixin icon-button {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-control) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12px !important;
+
+  &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+}
+
+@mixin file-name {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  color: var(--rf-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+// ------------------------------------------------------------ shared component
+
+#{$studio} {
+  .file-drop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .file-drop-zone { @include drop-zone; }
+  .file-drop.is-dragging .file-drop-zone { border-color: var(--rf-workflow) !important; background: var(--rf-workflow-soft) !important; }
+
+  .file-drop-empty {
+    display: grid !important;
+    justify-items: center;
+    gap: 3px;
+
+    > i { margin-bottom: 4px; color: var(--rf-workflow); font-size: 20px; line-height: 1; }
+    > strong { @include drop-text; }
+    > small { @include drop-hint; }
+  }
+
+  .file-drop-preview:not([hidden]) { @include drop-picture; }
+  .file-drop.has-preview .file-drop-zone { padding: 8px !important; border-style: solid !important; }
+  .file-drop.has-preview .file-drop-empty { display: none !important; }
+
+  // Audio has no picture: the row says what is loaded, the area shrinks.
+  .file-drop.has-file:not(.has-preview) .file-drop-zone { min-height: 44px !important; padding: 8px !important; }
+  .file-drop.has-file:not(.has-preview) .file-drop-empty :is(i, small) { display: none !important; }
+
+  .file-drop-file:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    > i { color: var(--rf-workflow); font-size: 14px; }
+  }
+
+  .file-drop-name { @include file-name; }
+  .file-drop-size { color: var(--rf-ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .file-remove-button, .file-drop-remove { @include icon-button; }
+
+  .source-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 24px;
+
+    > label { display: block !important; margin: 0 !important; }
+  }
+
+  .source-field-head > button:not(.hidden) {
+    width: auto !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; color: var(--rf-ink) !important; }
+  }
+
+  .source-field-head > button.hidden { display: none !important; }
+
+  // One label style across the studios' forms.
+  .field > label, .field > span:first-child, .model3d-source-panel > label, .source-field-head > label { letter-spacing: 0 !important; }
+}
+
+// ------------------------------------------------------------ 3D source images
+
+// The panel starts where the Workflow field above it starts.
+#{$m3d-rows} > .model3d-generate-workflow-field { padding-right: 12px !important; }
+#{$m3d-rows} > :is(#model3d-studio-panel-generate, #model3d-studio-panel-edit):is(.model3d-studio-panel) { padding: 12px 2px 20px !important; }
+
+#{$m3d} {
+  .model3d-source-card.model3d-source-card { padding-block: 0 !important; gap: 16px !important; }
+
+  .model3d-source-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .model3d-image-upload-button.model3d-image-upload-button { @include drop-zone; }
+  .model3d-image-upload-button::before { display: none !important; }
+
+  .model3d-image-upload-content {
+    display: grid !important;
+    justify-items: center !important;
+    gap: 3px !important;
+
+    > .button-icon {
+      width: auto !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 0 4px !important;
+      color: var(--rf-workflow) !important;
+      font-size: 20px !important;
+      line-height: 1 !important;
+      filter: none !important;
+
+      i { color: inherit !important; font-size: inherit !important; }
+    }
+  }
+
+  .model3d-image-upload-title { @include drop-text; }
+  .model3d-image-upload-subtitle { @include drop-hint; }
+
+  .model3d-image-upload-button.has-preview { padding: 8px !important; border-style: solid !important; }
+  .model3d-image-upload-button.has-preview .model3d-image-upload-preview { @include drop-picture; }
+  .model3d-image-upload-button.has-preview .model3d-image-upload-content { display: none !important; }
+
+  // Several images: the list shows them all, the area only adds more.
+  .model3d-image-upload-button.has-several {
+    min-height: 44px !important;
+    border-style: dashed !important;
+
+    .model3d-image-upload-preview, .model3d-image-upload-subtitle { display: none !important; }
+    .model3d-image-upload-content { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; }
+    .model3d-image-upload-content > .button-icon { margin: 0 !important; font-size: 14px !important; }
+  }
+
+  // With one image the picture is the content; more are added by clicking it.
+  .model3d-source-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+
+    > button {
+      flex: 1 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      padding: 0 8px !important;
+    }
+  }
+
+  .model3d-multiview-slot-field {
+    display: block !important;
+    margin: 0 !important;
+
+    > select { width: 92px !important; min-width: 0 !important; height: 30px !important; min-height: 30px !important; padding-block: 0 !important; line-height: 28px !important; font-size: 12.5px !important; }
+  }
+
+  .model3d-source-list.is-single .model3d-source-item {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    padding: 0 !important;
+
+    &:hover { background: transparent !important; }
+    > .model3d-source-item-thumb-wrap { display: none !important; }
+  }
+
+  .model3d-pool-select-actions:not(:has(> button:not(.hidden))) { display: none !important; }
+  .model3d-pool-select-actions { display: flex !important; gap: 6px !important; margin: 0 !important; }
+
+  .model3d-generate-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 6px !important;
+    margin: 4px 0 0 !important;
+    scroll-margin-top: 10px;
+
+    > #generate-model3d-button {
+      grid-column: 1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 42px !important;
+      min-height: 42px !important;
+      background: var(--rf-primary) !important;
+      color: var(--rf-primary-ink) !important;
+
+      &:disabled { background: color-mix(in srgb, var(--rf-primary) 30%, var(--rf-surface)) !important; color: var(--rf-ink-2) !important; opacity: 1 !important; }
+    }
+    > #model3d-advanced-settings-button { grid-column: 2 !important; grid-row: 1 !important; width: auto !important; height: auto !important; min-height: 42px !important; border-radius: var(--rf-radius-bench) !important; }
+    > #model3d-advanced-settings-button[aria-expanded="true"] { border-color: var(--rf-workflow) !important; background: var(--rf-workflow-soft) !important; }
+    > #stop-model3d-generation-button:not(.hidden) { grid-column: 1 / -1 !important; width: 100% !important; }
+  }
+
+  // The options open in a row of their own below the buttons.
+  #model3d-advanced-stack.is-open { margin: 0 !important; min-width: 0 !important; }
+
+  .model3d-advanced-options {
+    margin: 0 !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: var(--rf-radius-bench) !important;
+    background: var(--rf-surface) !important;
+    box-shadow: none !important;
+
+    > summary::after {
+      content: "\F282" !important; // bootstrap-icons chevron-down
+      color: var(--rf-ink-2) !important;
+      font-family: bootstrap-icons !important;
+      font-size: 12px !important;
+      letter-spacing: 0 !important;
+    }
+
+    &[open] > summary::after { content: "\F286" !important; } // chevron-up
+    > summary { min-height: 42px !important; padding: 0 12px !important; border: 0 !important; background: transparent !important; font-size: 13px !important; font-weight: 600 !important; }
+    > .fold-content { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 2px 12px 12px !important; border: 0 !important; background: transparent !important; }
+    .toggle { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 13px !important; }
+    .field { margin: 0 !important; padding: 0 !important; }
+  }
+}
+
+#{$m3d-rows} {
+  .model3d-source-list {
+    display: grid !important;
+    gap: 4px !important;
+
+    &.hidden { display: none !important; }
+  }
+
+  .model3d-source-item {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 4px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+    &.active { border-color: var(--rf-workflow) !important; background: var(--rf-workflow-soft) !important; }
+  }
+
+  .model3d-source-item-thumb-wrap {
+    width: 44px !important;
+    height: 44px !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: var(--rf-surface-raised) !important;
+  }
+
+  .model3d-source-item-thumb { background: transparent !important; object-fit: contain !important; }
+  .model3d-source-item-body { display: block !important; }
+  .model3d-source-item-name { @include file-name; }
+  .model3d-source-item-meta { color: var(--rf-ink-2); font-size: 12px; }
+  .model3d-source-item.active [data-model3d-edit-upload-use] { display: none !important; }
+  .model3d-source-item-topline { display: flex !important; align-items: center !important; gap: 8px !important; font-size: 12px !important; }
+  .model3d-source-item-thumb-fallback { display: grid !important; place-items: center !important; height: 100% !important; color: var(--rf-ink-2) !important; font-size: 12px !important; font-weight: 600 !important; }
+
+  .model3d-source-item-actions {
+    grid-column: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+
+    > button:not(.file-remove-button) { width: auto !important; height: 28px !important; min-height: 28px !important; padding: 0 10px !important; }
+  }
+}
+
+#{$m3d} .model3d-image-upload-button.model3d-image-upload-button:is(:hover, :focus-visible) { border-color: var(--rf-workflow) !important; }
+
+// Run choice and progress only matter when the edit goes to every file.
+html body.view-ai-active #model3d-studio-card#model3d-studio-card:has(#model3d-edit-batch-enabled:not(:checked)) .model3d-action-panels :is(.model3d-source-item-topline, .model3d-edit-batch-controls) {
+  display: none !important;
+}
+
+#{$m3d-rows} .model3d-edit-batch-controls { margin-inline: 0 !important; }
+#{$img} .image-edit-batch-controls:not(.hidden) { display: flex !important; gap: 6px !important; }
+#{$m3d-rows} :is(#model3d-edit-upload-browse-button, #model3d-edit-upload-clear-button) { padding-inline: 8px !important; white-space: nowrap !important; }
+
+// Three tabs fit the narrowest sidebar without clipping the last one.
+html body.view-ai-active #model3d-studio-card#model3d-studio-card [data-model3d-action-tab] { flex: 1 1 auto !important; min-width: 0 !important; padding-inline: 8px !important; }
+
+// The 3D tab's other main actions match Generate.
+html body.view-ai-active #model3d-studio-card#model3d-studio-card #model3d-studio-panel-edit :is(.model3d-texture-submit, .model3d-edit-apply) {
+  border: 0 !important;
+  background: var(--rf-primary) !important;
+  box-shadow: none !important;
+  color: var(--rf-primary-ink) !important;
+
+  :is(i, span) { color: inherit !important; }
+}
+
+// -------------------------------------------------------- Image Studio sources
+
+#{$img} {
+  .image-edit-source-layout {
+    display: grid !important;
+    gap: 16px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .image-edit-source-main-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+
+  :is(.image-studio-edit-hint-panel, .image-edit-source-import-panel) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .image-edit-source-dropzone {
+    @include drop-zone;
+    gap: 3px !important;
+
+    > .button-icon { margin: 0 0 4px !important; color: var(--rf-workflow) !important; font-size: 20px !important; line-height: 1 !important; i { color: inherit !important; font-size: inherit !important; } }
+    .media-dropzone-title { @include drop-text; }
+    .media-dropzone-subtitle { @include drop-hint; }
+  }
+
+  .source-field-head > button.hidden { display: none !important; }
+
+  // Rows line up with the fields above and below them.
+  .row { margin: 0 !important; }
+  .image-edit-source-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; margin-top: 4px !important; }
+
+  .image-edit-source-grid > .field {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    > :is(label, #image-edit-source-pool-select) { grid-column: 1 / -1 !important; }
+    > :is(input, select) { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+    > .row { display: block !important; width: auto !important; }
+    > .row > button { width: auto !important; height: 100% !important; min-height: 36px !important; padding: 0 12px !important; }
+  }
+
+  .image-edit-source-selection-list:not(.hidden) { display: grid !important; gap: 4px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+
+  .image-edit-source-selection-item {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 4px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+    &.active { border-color: var(--rf-workflow) !important; background: var(--rf-workflow-soft) !important; }
+    &.active [data-image-edit-source-use] { display: none !important; }
+  }
+
+  .image-edit-source-selection-thumb {
+    width: 44px !important;
+    height: 44px !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: var(--rf-surface-raised) !important;
+    object-fit: contain !important;
+  }
+
+  .image-edit-source-selection-body { display: grid !important; gap: 1px !important; min-width: 0 !important; }
+  .image-edit-source-selection-name { @include file-name; }
+
+  .image-edit-source-selection-detail {
+    overflow: hidden;
+    color: var(--rf-ink-2) !important;
+    font-size: 12px !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Run choice and progress only matter when the edit goes to all sources.
+  .image-edit-source-selection-topline { order: 3; display: flex !important; align-items: center !important; gap: 8px !important; font-size: 12px !important; }
+
+  .image-edit-source-selection-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+
+    > [data-image-edit-source-use] { width: auto !important; height: 28px !important; min-height: 28px !important; padding: 0 10px !important; }
+  }
+}
+
+html body.view-ai-active #image-studio-card#image-studio-card:has(#image-edit-batch-enabled:not(:checked)) #image-studio-panel-edit .image-edit-source-selection-topline {
+  display: none !important;
+}
+
+// ---------------------------------------------------------------------- selects
+
+// The studios' selects had lost their arrow and read as text fields.
+#{$studio} select:not([multiple], [size]) {
+  padding-right: 28px !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238b8f98' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 9px center !important;
+  background-size: 12px 12px !important;
+  text-overflow: ellipsis;
+}
+
+// ------------------------------------------------------------ chat attachments
+
+#{$studio} {
+  .ai-dropzone.ai-dropzone {
+    @include drop-zone;
+    gap: 3px !important;
+
+    > .button-icon { margin: 0 0 4px !important; color: var(--rf-workflow) !important; font-size: 20px !important; line-height: 1 !important; i { color: inherit !important; font-size: inherit !important; } }
+    .ai-dropzone-title { @include drop-text; }
+    .panel-subtitle { @include drop-hint; }
+  }
+
+  #clear-ai-images-button:not(:is(.row:has(+ #ai-image-list .ai-image-entry) *)),
+  #ask-model-upload-clear-button:not(:is(.row:has(+ #ask-model-upload-list .ask-model-upload-entry) *)),
+  #ask-file-upload-clear-button:not(:is(.row:has(+ #ask-file-upload-list .ask-model-upload-entry) *)) { display: none !important; }
+
+  .ask-composer-attachment-card.ask-composer-attachment-card {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 5px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: var(--rf-radius-bench) !important;
+    background: var(--rf-surface) !important;
+    box-shadow: none !important;
+  }
+
+  :is(.ask-composer-attachment-thumb-wrap, .ask-composer-attachment-fallback, .ask-composer-attachment-thumb) {
+    width: 40px !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    object-fit: cover !important;
+  }
+
+  .ask-composer-attachment-fallback { display: grid !important; place-items: center !important; background: var(--rf-surface-raised) !important; color: var(--rf-ink-2) !important; font-size: 11px !important; font-weight: 600 !important; }
+  .ask-composer-attachment-meta { display: block !important; min-width: 0 !important; }
+  .ask-composer-attachment-kind { display: none !important; }
+  .ask-composer-attachment-detail { color: var(--rf-ink-2) !important; font-size: 12px !important; }
+
+  :is(.ask-composer-attachment-name, .ai-image-name, .ask-model-upload-name) { @include file-name; }
+
+  :is(.ai-image-entry, .ask-model-upload-entry) {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+  }
+
+  :is(.ai-image-preview, .ai-image-fallback, .ask-model-upload-icon) {
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: var(--rf-radius-control) !important;
+    object-fit: cover !important;
+  }
+
+  // Two short fields share a line.
+  #speech-sts-button { margin-top: 4px !important; }
+}
+
+html body.view-ai-active #audio-studio-card#audio-studio-card .row:has(> label.field + label.field) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+  gap: 12px !important;
+
+  > label.field { display: grid !important; gap: 6px !important; margin: 0 !important; }
+}
+
+// The start image needs no second frame around its drop area.
+html body.view-ai-active #video-studio-card#video-studio-card #videogen-image-source-field:not(.hidden) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}

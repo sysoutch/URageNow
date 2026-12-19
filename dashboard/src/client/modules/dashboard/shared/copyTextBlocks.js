@@ -44,14 +44,27 @@
     if (floating) floating.hidden = true;
   }
 
+  function findScroller(element) {
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight) return node;
+    }
+    return null;
+  }
+
   function place() {
+    floating.hidden = false;
     const area = block.getBoundingClientRect();
     floating.style.left = "0px";
     floating.style.top = "0px";
     // A transformed dialog moves the origin of fixed elements.
     const origin = floating.getBoundingClientRect();
     floating.style.left = Math.round(area.left + block.clientWidth - origin.width - 6 - origin.left) + "px";
-    floating.style.top = Math.round(Math.max(area.top, 0) + 6 - origin.top) + "px";
+    // Follow the visible top edge while a long block scrolls.
+    const scroller = findScroller(block.parentElement);
+    const visible = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    const top = Math.max(area.top, visible.top, 0) + 6;
+    floating.hidden = top + origin.height > Math.min(area.bottom, visible.bottom);
+    floating.style.top = Math.round(top - origin.top) + "px";
   }
 
   function show(next) {
@@ -64,7 +77,6 @@
     }
     block = next;
     (block.closest("dialog[open]") || document.body).append(floating);
-    floating.hidden = false;
     place();
   }
 
@@ -77,7 +89,11 @@
     if (!next || next.closest(".markdown-code-block") || !text || placeholder.test(text)) hide();
     else show(next);
   });
-  document.addEventListener("scroll", hide, true);
+  document.addEventListener("scroll", () => {
+    if (!block) return;
+    if (block.isConnected) place();
+    else hide();
+  }, true);
   window.addEventListener("resize", hide);
 
   document.addEventListener("click", event => {

@@ -1,26 +1,3 @@
-  .model3d-image-prompt-head {
-    min-height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: color-mix(in srgb, var(--muted) 74%, white 26%);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .model3d-image-prompt-head .button-icon {
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
-  }
-
   .model3d-source-panel.hidden {
     display: none !important;
   }
@@ -199,56 +176,9 @@
     min-height: 116px;
   }
 
-  .image-edit-source-preview-field {
-    gap: 10px;
-  }
-
-  .image-edit-source-preview-card {
-    display: grid;
-    gap: 8px;
-    align-items: start;
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid color-mix(in srgb, var(--line, rgba(173, 190, 255, 0.14)) 86%, transparent);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.01) 100%),
-      color-mix(in srgb, var(--panel-alt, rgba(11, 21, 40, 0.86)) 78%, black 22%);
-  }
-
-  .image-edit-source-preview-empty {
-    min-height: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    max-width: 100%;
-    padding: 6px 10px;
-    border-radius: 12px;
-    border: 1px dashed color-mix(in srgb, var(--line, rgba(173, 190, 255, 0.14)) 78%, transparent);
-    color: var(--muted);
-    text-align: center;
-    background: rgba(10, 14, 22, 0.5);
-    font-size: 12px;
-  }
-
-  .image-edit-source-preview-meta {
-    display: grid;
-    gap: 6px;
-    align-content: start;
-  }
-
   .image-edit-source-selection-list {
     display: grid;
     gap: 10px;
-  }
-
-  .image-edit-source-selection-empty {
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px dashed color-mix(in srgb, var(--line, rgba(173, 190, 255, 0.14)) 78%, transparent);
-    color: var(--muted);
-    text-align: center;
-    background: rgba(10, 14, 22, 0.38);
   }
 
   .image-edit-source-selection-item {
@@ -377,17 +307,6 @@
   .image-edit-source-selection-actions {
     display: grid;
     gap: 8px;
-  }
-
-  .image-edit-source-preview-name {
-    font-weight: 700;
-    color: var(--text-strong, #fff);
-  }
-
-  .image-edit-source-preview-detail {
-    color: var(--muted);
-    line-height: 1.5;
-    word-break: break-word;
   }
 
   @media (max-width: 760px) {

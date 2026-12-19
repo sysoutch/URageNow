@@ -505,7 +505,6 @@ function createDashboardAiMediaStudioHelpers(input) {
     unobserveMedia: unobserveSidebarMedia
   });
   let activeVideoPreviewUrl = "";
-  let activeVideoSourcePreviewUrl = "";
 
   function setGenerationStopVisible(kind, visible) {
     const stopButton = document.getElementById("stop-" + kind + "-generation-button");
@@ -593,34 +592,6 @@ function createDashboardAiMediaStudioHelpers(input) {
     setVideoWorkflowMode("image-text");
     setFileInputFiles(inputNode, [imageFiles[0]]);
     return true;
-  }
-  function clearVideoSourcePreviewUrl() {
-    if (!activeVideoSourcePreviewUrl || !activeVideoSourcePreviewUrl.startsWith("blob:")) {
-      activeVideoSourcePreviewUrl = "";
-      return;
-    }
-    URL.revokeObjectURL(activeVideoSourcePreviewUrl);
-    activeVideoSourcePreviewUrl = "";
-  }
-  function renderVideoSourceImagePreview(file) {
-    const previewWrap = document.getElementById("videogen-source-image-preview");
-    const previewImage = document.getElementById("videogen-source-image-preview-image");
-    const previewName = document.getElementById("videogen-source-image-preview-name");
-    if (!previewWrap || !previewImage || !previewName) {
-      return;
-    }
-    if (!file) {
-      clearVideoSourcePreviewUrl();
-      previewWrap.classList.add("hidden");
-      previewImage.removeAttribute("src");
-      previewName.textContent = "No start image selected.";
-      return;
-    }
-    clearVideoSourcePreviewUrl();
-    activeVideoSourcePreviewUrl = URL.createObjectURL(file);
-    previewImage.src = activeVideoSourcePreviewUrl;
-    previewName.textContent = String(file.name || "video-start-image").trim() || "video-start-image";
-    previewWrap.classList.remove("hidden");
   }
   function unobserveSidebarMedia(container) {
     if (!container) {
@@ -1638,7 +1609,7 @@ function createDashboardAiMediaStudioHelpers(input) {
         + "</div>"
         + "<div class='model3d-source-item-actions'>"
         + "<button class='secondary mini-button' data-model3d-edit-upload-use='" + input.escapeHtml(entry.id) + "' type='button'>Use</button>"
-        + "<button class='secondary mini-button' data-model3d-edit-upload-remove='" + input.escapeHtml(entry.id) + "' type='button'>Remove</button>"
+        + "<button class='file-remove-button' data-model3d-edit-upload-remove='" + input.escapeHtml(entry.id) + "' type='button' title='Remove model' aria-label='Remove model'><i class='bi bi-x-lg' aria-hidden='true'></i></button>"
         + "</div>";
       list.appendChild(item);
     }
@@ -3815,7 +3786,6 @@ function createDashboardAiMediaStudioHelpers(input) {
 
     bind("videogen-source-image-input", "change", event => {
       const file = event.target?.files && event.target.files[0] ? event.target.files[0] : null;
-      renderVideoSourceImagePreview(file);
       if (!file) {
         return;
       }
@@ -4945,46 +4915,8 @@ function createDashboardAiMediaStudioHelpers(input) {
     });
     let selectedModel3dTextureSourceImage = null;
     const textureImageInput = document.getElementById("model3d-texture-source-image-file");
-    const textureImageName = document.getElementById("model3d-texture-source-image-name");
-    const textureImageDropzone = document.getElementById("model3d-texture-source-image-dropzone");
-    const setTextureImageName = value => {
-      if (textureImageName) textureImageName.textContent = value || "PNG, JPG, or WebP";
-      textureImageDropzone?.classList.toggle("has-file", Boolean(value));
-    };
-    const selectTextureImage = file => {
-      selectedModel3dTextureSourceImage = file || null;
-      setTextureImageName(selectedModel3dTextureSourceImage?.name || "");
-    };
-    document.getElementById("model3d-texture-source-image-browse-button").addEventListener("click", () => textureImageInput?.click());
-    document.getElementById("model3d-texture-source-image-clear-button").addEventListener("click", () => {
-      selectTextureImage(null);
-      if (textureImageInput) textureImageInput.value = "";
-    });
     textureImageInput?.addEventListener("change", () => {
-      selectTextureImage(textureImageInput.files?.[0] || null);
-    });
-    textureImageDropzone?.addEventListener("click", () => textureImageInput?.click());
-    textureImageDropzone?.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        textureImageInput?.click();
-      }
-    });
-    ["dragenter", "dragover"].forEach(eventName => textureImageDropzone?.addEventListener(eventName, event => {
-      event.preventDefault();
-      textureImageDropzone.classList.add("dragging");
-    }));
-    ["dragleave", "drop"].forEach(eventName => textureImageDropzone?.addEventListener(eventName, event => {
-      event.preventDefault();
-      textureImageDropzone.classList.remove("dragging");
-    }));
-    textureImageDropzone?.addEventListener("drop", event => {
-      const file = event.dataTransfer?.files?.[0] || null;
-      if (!file || !/^image\/(png|jpeg|webp)$/i.test(file.type)) {
-        input.setOutput("Choose a PNG, JPG, or WebP source image.");
-        return;
-      }
-      selectTextureImage(file);
+      selectedModel3dTextureSourceImage = textureImageInput.files?.[0] || null;
     });
     document.getElementById("texture-model3d-button").addEventListener("click", async () => {
       const targetMode = document.querySelector("[data-model3d-edit-target].active")?.getAttribute("data-model3d-edit-target") === "upload" ? "upload" : "selected";

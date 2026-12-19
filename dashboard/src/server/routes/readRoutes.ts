@@ -18,6 +18,7 @@ import {
   saveDashboardThemePreference
 } from "@urage/server/services/dashboardThemePreference";
 import { parseJsonBody, sendBinary, sendJson } from "../http.js";
+import { openCodePreview } from "../codePreview.js";
 import { createDashboardRouteTable, dispatchDashboardRoute, getRoute, postRoute } from "../router.js";
 import { resolveMessengerRuntimeLaunch } from "@urage/server/runtime/messengerRuntimeLaunch";
 import {
@@ -1334,8 +1335,24 @@ const dashboardReadRouteTable = createDashboardRouteTable([
   getRoute("/api/join-automations", handleGetApiJoinAutomations),
   postRoute("/api/settings/urage-now/register-protocol", handlePostApiRegisterUriageNowProtocol),
   postRoute("/api/settings/urage-now/test-protocol", handlePostApiTestUriageNowProtocol),
-  postRoute("/api/explorer/open", handlePostApiExplorerOpen)
+  postRoute("/api/explorer/open", handlePostApiExplorerOpen),
+  postRoute("/api/code-preview/open", handlePostApiCodePreviewOpen)
 ]);
+
+async function handlePostApiCodePreviewOpen(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  // Opens a window on this machine, so other devices may not.
+  if (!isLoopbackRequest(request)) {
+    sendJson(response, 403, { error: "Code can only be opened from the dashboard on this computer." });
+    return;
+  }
+  const body = await parseJsonBody(request);
+  try {
+    await openCodePreview(typeof body.html === "string" ? body.html : "");
+    sendJson(response, 200, { ok: true });
+  } catch (error) {
+    sendJson(response, 400, { error: error instanceof Error ? error.message : "The browser could not be opened." });
+  }
+}
 
 async function handlePostApiExplorerOpen(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
   const body = await parseJsonBody(request);

@@ -546,11 +546,6 @@
     font-size: clamp(17px, 1.35vw, 21px);
   }
 
-  body.view-ai-active #model3d-studio-card .model3d-source-help {
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
   body.view-ai-active #model3d-studio-card .model3d-inline-folds .fold-card {
     overflow: hidden;
   }
@@ -1038,12 +1033,6 @@
     font-size: 13px;
     font-weight: 800;
   }
-  .model3d-source-item-meta {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.4;
-    word-break: break-word;
-  }
   .image-edit-batch-controls,
   .model3d-edit-batch-controls {
     margin-top: 8px;
@@ -1071,7 +1060,6 @@
   }
   .model3d-source-field.has-source-preview > label,
   .model3d-source-field.has-source-preview .model3d-image-source-hint,
-  .model3d-source-field.has-source-preview .model3d-source-help,
   .model3d-source-field.has-source-preview .model3d-image-upload-content {
     display: none;
   }
@@ -1424,45 +1412,6 @@
     gap: 10px;
   }
 
-  .model3d-texture-image-dropzone {
-    min-height: 132px;
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 6px;
-    padding: 18px;
-    border: 1px dashed color-mix(in srgb, var(--theme-preview-start, #ffb266) 44%, var(--line));
-    border-radius: 12px;
-    color: var(--muted);
-    cursor: pointer;
-    text-align: center;
-    transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
-  }
-
-  .model3d-texture-image-dropzone:hover,
-  .model3d-texture-image-dropzone:focus-visible,
-  .model3d-texture-image-dropzone.dragging {
-    border-color: var(--theme-preview-start, #ffb266);
-    background: color-mix(in srgb, var(--theme-preview-start, #ffb266) 12%, transparent);
-    outline: none;
-  }
-
-  .model3d-texture-image-dropzone.has-file {
-    border-style: solid;
-    border-color: color-mix(in srgb, var(--studio-accent-1, #74c7ff) 72%, var(--line));
-  }
-
-  .model3d-texture-image-dropzone .button-icon {
-    width: 26px;
-    height: 26px;
-    color: var(--theme-preview-start, #ffb266);
-  }
-
-  .model3d-texture-image-dropzone strong { color: color-mix(in srgb, white 88%, var(--muted)); }
-  .model3d-texture-image-dropzone span { color: var(--theme-preview-start, #ffb266); }
-  .model3d-texture-image-dropzone small { color: var(--muted); }
-
-  .model3d-texture-image-actions { justify-content: flex-end; }
   .model3d-texture-submit { width: 100%; min-height: 48px; }
 
   .model3d-edit-card .studio-details-panel,

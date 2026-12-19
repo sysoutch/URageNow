@@ -1,5 +1,22 @@
 function createDashboardPresentationHelpers() {
   const languageLabels = {
+    bash: "Bash",
+    cpp: "C++",
+    go: "Go",
+    java: "Java",
+    markdown: "Markdown",
+    md: "Markdown",
+    php: "PHP",
+    powershell: "PowerShell",
+    ps1: "PowerShell",
+    py: "Python",
+    python: "Python",
+    ruby: "Ruby",
+    rust: "Rust",
+    sh: "Shell",
+    shell: "Shell",
+    text: "Text",
+    txt: "Text",
     cs: "C#",
     csharp: "C#",
     css: "CSS",
@@ -18,6 +35,7 @@ function createDashboardPresentationHelpers() {
     htm: "html",
     javascript: "js",
     jsx: "js",
+    mjs: "js",
     sass: "scss",
     tsx: "ts",
     typescript: "ts",
@@ -91,9 +109,16 @@ function createDashboardPresentationHelpers() {
   function renderCodeBlockHtml(code, language) {
     const normalizedLanguage = normalizeCodeLanguage(language);
     const label = getCodeLanguageLabel(normalizedLanguage);
+    const rawLanguage = String(language || "").trim().toLowerCase().split(/\s+/)[0];
+    const isSvg = /^\s*(<\?xml[^>]*\?>\s*)?(<!doctype svg[^>]*>\s*)?<(?:svg)[\s>]/i.test(String(code ?? ""));
+    const runnable = isSvg || ["html", "htm", "js", "javascript", "mjs"].includes(rawLanguage);
+    const runButtons = runnable
+      ? "<button class=\"code-action-button\" type=\"button\" data-code-action=\"run\" title=\"Run this code\"><i class=\"bi bi-play-fill\" aria-hidden=\"true\"></i><span>Run</span></button>"
+        + "<button class=\"code-action-button\" type=\"button\" data-code-action=\"browser\" title=\"Open in your browser\"><i class=\"bi bi-box-arrow-up-right\" aria-hidden=\"true\"></i><span>Open in browser</span></button>"
+      : "";
     return [
       "<figure class=\"markdown-code-block\" data-language=\"" + escapeHtml(normalizedLanguage) + "\">",
-      "<figcaption class=\"markdown-code-header\"><span>" + escapeHtml(label) + "</span><button class=\"text-copy-button\" type=\"button\" title=\"Copy text\" aria-label=\"Copy text\"><i class=\"bi bi-clipboard\" aria-hidden=\"true\"></i><span>Copy</span></button></figcaption>",
+      "<figcaption class=\"markdown-code-header\"><span>" + escapeHtml(label) + "</span>" + runButtons + "<button class=\"text-copy-button\" type=\"button\" title=\"Copy text\" aria-label=\"Copy text\"><i class=\"bi bi-clipboard\" aria-hidden=\"true\"></i><span>Copy</span></button></figcaption>",
       "<pre><code class=\"language-" + escapeHtml(normalizedLanguage) + "\">" + renderHighlightedCode(code, normalizedLanguage) + "</code></pre>",
       "</figure>"
     ].join("");

@@ -96,7 +96,7 @@ $img-edit-card-radius: 8px;
 }
 
 // Flatten the boxes nested inside the merged card.
-#{$img-card}.image-studio-edit-mode #image-studio-panel-edit :is(.image-studio-edit-hint-panel, .image-edit-source-import-panel, .image-edit-source-preview-field, .image-edit-source-grid > .field) {
+#{$img-card}.image-studio-edit-mode #image-studio-panel-edit :is(.image-studio-edit-hint-panel, .image-edit-source-import-panel, .image-edit-source-grid > .field) {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -338,10 +338,6 @@ $img-edit-card-radius: 8px;
 // ---------------------------------------------------------------- edit panel
 
 // With no source the preview card only repeated the list's "no sources" message.
-#{$img-side} #image-studio-panel-edit .image-edit-source-preview-card:has(#image-edit-source-preview-empty:not(.hidden)) {
-  display: none !important;
-}
-
 #{$img-side} #image-studio-panel-edit .image-edit-source-dropzone {
   border: 1px dashed color-mix(in srgb, var(--studio-accent-1, var(--accent)) 45%, transparent) !important;
   border-radius: var(--dashboard-card-radius, 10px) !important;

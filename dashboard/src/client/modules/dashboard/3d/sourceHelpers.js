@@ -192,6 +192,8 @@ function createDashboardThreeDSourceHelpers(input) {
       return;
     }
     container.classList.remove("hidden");
+    // One image already shows large in the drop area, so its row needs no picture.
+    container.classList.toggle("is-single", containerId === "model3d-source-upload-list" && normalizedSources.length === 1);
     const multiViewAssignments = containerId === "model3d-source-upload-list" && state.model3dGenerateWorkflow === "multiview"
       ? syncModel3dMultiViewAssignments(normalizedSources)
       : null;
@@ -207,15 +209,13 @@ function createDashboardThreeDSourceHelpers(input) {
           : "<div class='model3d-source-item-thumb model3d-source-item-thumb-fallback'>No preview</div>")
         + "</div>"
         + "<div class='model3d-source-item-body'>"
-        + "<div class='model3d-source-item-name'>" + escapeHtml(name) + "</div>"
-        + "<div class='model3d-source-item-meta'>" + escapeHtml(source) + "</div>"
+        + "<div class='model3d-source-item-name' title='" + escapeHtml(name) + "'>" + escapeHtml(name) + "</div>"
         + "</div>";
       const actions = document.createElement("div");
       actions.className = "model3d-source-item-actions";
       if (multiViewAssignments) {
         const slotField = document.createElement("label");
         slotField.className = "model3d-multiview-slot-field";
-        slotField.textContent = "View";
         const slotSelect = document.createElement("select");
         slotSelect.setAttribute("aria-label", "Assign " + name + " to a MultiView direction");
         slotSelect.appendChild(new Option("Not used", ""));
@@ -245,8 +245,10 @@ function createDashboardThreeDSourceHelpers(input) {
       if (options?.removable === true) {
         const removeButton = document.createElement("button");
         removeButton.type = "button";
-        removeButton.className = "secondary mini-button";
-        removeButton.textContent = "Remove";
+        removeButton.className = "file-remove-button";
+        removeButton.title = "Remove image";
+        removeButton.setAttribute("aria-label", "Remove " + name);
+        removeButton.innerHTML = "<i class='bi bi-x-lg' aria-hidden='true'></i>";
         removeButton.addEventListener("click", () => {
           const nextSources = getModel3dUploadSources().filter(entry => entry !== source);
           const field = document.getElementById("model3d-image-source");
@@ -330,6 +332,12 @@ function createDashboardThreeDSourceHelpers(input) {
       return;
     }
     const sourceValue = typeof sourceInput.value === "string" ? sourceInput.value.trim() : "";
+    const uploadTitle = browseButton.querySelector(".model3d-image-upload-title");
+    browseButton.classList.toggle("has-several", splitLines(sourceValue).length > 1);
+    browseButton.title = sourceValue ? "Add more images" : "";
+    if (uploadTitle) {
+      uploadTitle.textContent = sourceValue ? "Add more images" : "Upload source image";
+    }
     if (!sourceValue) {
       sourceHint.textContent = "No source image selected yet.";
       browseButton.classList.remove("has-source");

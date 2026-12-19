@@ -198,10 +198,11 @@ function createDashboardThreeDStudioEventBindingHelpers(input) {
     function ensureModel3dAdvancedStackPlacement() {
       const stack = document.getElementById("model3d-advanced-stack");
       const button = document.getElementById("model3d-advanced-settings-button");
-      if (!stack || !button || stack.previousElementSibling === button) {
+      const toolbar = button?.closest(".model3d-generate-actions") || button;
+      if (!stack || !toolbar || stack.previousElementSibling === toolbar) {
         return stack;
       }
-      button.insertAdjacentElement("afterend", stack);
+      toolbar.insertAdjacentElement("afterend", stack);
       return stack;
     }
     function setModel3dAdvancedOptionsVisible(visible) {
@@ -218,11 +219,8 @@ function createDashboardThreeDStudioEventBindingHelpers(input) {
         button?.setAttribute("aria-expanded", visible === true ? "true" : "false");
       });
       if (visible === true) {
-        const scroller = stack.parentElement?.closest(".model3d-studio-main, #model3d-sidebar-panel");
-        if (scroller) {
-          scroller.scrollTop = Math.max(0, stack.offsetTop - 16);
-        }
-        stack.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        // Keep the button row in view so the same button closes the panel.
+        (stack.previousElementSibling || stack).scrollIntoView({ block: "start", behavior: "smooth" });
       }
     }
     document.getElementById("model3d-toggle-advanced-button")?.addEventListener("click", event => {
@@ -232,8 +230,13 @@ function createDashboardThreeDStudioEventBindingHelpers(input) {
     });
     document.getElementById("model3d-advanced-settings-button")?.addEventListener("click", event => {
       event.preventDefault();
-      setModel3dAdvancedOptionsVisible(true);
-      setModel3dStatus("Advanced 3D generation options opened.");
+      setModel3dAdvancedOptionsVisible(event.currentTarget.getAttribute("aria-expanded") !== "true");
+    });
+    // Collapsing the card by its own header closes the panel as well.
+    document.querySelector("#model3d-advanced-stack details")?.addEventListener("toggle", event => {
+      if (!event.currentTarget.open) {
+        setModel3dAdvancedOptionsVisible(false);
+      }
     });
     document.getElementById("model3d-rotate-button")?.addEventListener("click", event => {
       event.preventDefault();

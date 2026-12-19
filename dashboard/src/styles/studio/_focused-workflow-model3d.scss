@@ -373,11 +373,6 @@ body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-edit-c
   border-top: 1px solid color-mix(in srgb, var(--editor-border) 76%, transparent) !important;
 }
 
-body.view-ai-active.studio-workflow-focused #model3d-studio-card .model3d-texture-image-dropzone {
-  min-height: 156px !important;
-  padding: 18px !important;
-}
-
 body.view-ai-active.studio-workflow-focused #model3d-studio-card .studio-workflow-advanced > summary {
   min-height: 48px !important;
   padding-inline: 12px !important;

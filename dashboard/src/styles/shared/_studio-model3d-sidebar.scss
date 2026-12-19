@@ -233,65 +233,6 @@ $m3d-primary-height: 38px;
   gap: 8px !important;
 }
 
-#{$m3d-edit} .model3d-texture-image-dropzone {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 4px !important;
-  min-height: 92px !important;
-  padding: 14px 12px !important;
-  box-sizing: border-box !important;
-  border: 1px dashed color-mix(in srgb, var(--studio-accent-1, var(--accent)) 45%, transparent) !important;
-  border-radius: var(--dashboard-card-radius, 10px) !important;
-  background: color-mix(in srgb, var(--panel, #1a1a1a) 60%, black 40%) !important;
-  text-align: center !important;
-  cursor: pointer;
-}
-
-#{$m3d-edit} .model3d-texture-image-dropzone:is(:hover, :focus-visible) {
-  border-color: var(--studio-accent-1, var(--accent)) !important;
-  outline: none !important;
-}
-
-#{$m3d-edit} .model3d-texture-image-dropzone strong {
-  color: var(--ink) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-}
-
-#{$m3d-edit} .model3d-texture-image-dropzone small {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  color: var(--muted, var(--ink)) !important;
-  font-size: 11px !important;
-}
-
-#{$m3d-edit} .model3d-texture-image-dropzone.has-file {
-  border-style: solid !important;
-}
-
-#{$m3d-edit} .model3d-texture-image-dropzone.has-file small {
-  color: var(--ink) !important;
-  font-weight: 600 !important;
-}
-
-// The dropzone itself browses, so the Browse button stays hidden (its script
-// binding still needs the element); Remove appears only once there is a file.
-#{$m3d-edit} #model3d-texture-source-image-browse-button {
-  display: none !important;
-}
-
-#{$m3d-edit} .model3d-texture-image-actions {
-  display: flex !important;
-  justify-content: flex-end !important;
-  margin: -2px 0 0 !important;
-}
-
-#{$m3d-edit} .model3d-texture-image-dropzone:not(.has-file) + .model3d-texture-image-actions {
-  display: none !important;
-}
-
 // ---------------------------------------------------------------- primary actions
 
 #{$m3d-edit} :is(.model3d-texture-submit, .model3d-edit-apply),

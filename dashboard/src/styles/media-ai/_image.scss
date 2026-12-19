@@ -1684,50 +1684,6 @@
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-preview-start, #ffb266) 68%, transparent);
   }
 
-  .video-source-preview {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-    padding: 10px;
-    border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--line, rgba(173, 190, 255, 0.12)) 84%, transparent);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%),
-      color-mix(in srgb, var(--panel-alt, rgba(11, 21, 40, 0.86)) 84%, black 16%);
-  }
-
-  .video-source-preview img {
-    width: 88px;
-    height: 88px;
-    object-fit: cover;
-    border-radius: 10px;
-    background: rgba(5, 8, 14, 0.74);
-    border: 1px solid color-mix(in srgb, var(--line, rgba(173, 190, 255, 0.12)) 80%, transparent);
-  }
-
-  .video-source-preview-meta {
-    min-width: 0;
-    display: grid;
-    gap: 4px;
-  }
-
-  .video-source-preview-label {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 800;
-  }
-
-  .video-source-preview-name {
-    color: #f2f3f5;
-    font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   #image-studio-card .image-resolution-lock-toggle {
     grid-column: 1 / -1;
     margin: 0;
