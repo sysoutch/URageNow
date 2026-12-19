@@ -7,10 +7,10 @@ function createDashboardLlmModelSelectionHelpers(input) {
     readLlmConnectionSettingsFromUi
   } = input;
   function fillWorkflowModelSelect(id, providers, selectedValue) {
-    fillModelSelect(id, providers, selectedValue, "No LazyDev models found");
+    fillModelSelect(id, providers, selectedValue, "No models found");
   }
   async function loadOllamaModels() {
-    setRefreshStatus("ollama-models-refresh-status", "Loading LazyDev models... ", Date.now());
+    setRefreshStatus("ollama-models-refresh-status", "Loading models... ", Date.now());
     const payload = await request("/api/ollama-models");
     state.ollamaModelProviders = normalizeModelProviderCatalog(payload.providers);
     state.ollamaModels = Array.isArray(payload.available)
@@ -21,7 +21,7 @@ function createDashboardLlmModelSelectionHelpers(input) {
     syncLlmModelSelectionUi();
     syncWorkflowLlmModelSelectionUi(state.globalSettings || {});
     refreshMeta.ollamaModels = Date.now();
-    setRefreshStatus("ollama-models-refresh-status", "Rod models refreshed at ", refreshMeta.ollamaModels);
+    setRefreshStatus("ollama-models-refresh-status", "Models refreshed at ", refreshMeta.ollamaModels);
   }
   function syncWorkflowLlmModelSelectionUi(settings) {
     const configured = settings || {};

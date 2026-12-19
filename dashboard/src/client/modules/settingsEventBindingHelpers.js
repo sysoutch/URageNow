@@ -89,7 +89,7 @@ function createDashboardSettingsEventBindingHelpers(input) {
     });
     document.getElementById("refresh-ollama-models-button")?.addEventListener("click", async () => {
       await loadOllamaModels();
-      setOutput("Rod models refreshed.");
+      setOutput("Models refreshed.");
     });
     document.getElementById("save-ollama-models-button")?.addEventListener("click", async () => {
       if (refreshMeta.ollamaModels === 0) {

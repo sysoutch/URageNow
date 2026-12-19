@@ -153,3 +153,13 @@ const gameEngineLogoPaths: Record<GameEngineKey, string> = {
 export function renderGameEngineLogo(engine: GameEngineKey): string {
   return `<img class="game-engine-logo" src="${gameEngineLogoPaths[engine]}" alt="" width="18" height="18">`;
 }
+
+const suiteBootstrapIconNames = { "3ds-max": "badge-3d", "houdini": "tornado", "cinema-4d": "camera-reels" };
+
+// One mark per 3D suite, so 3ds Max and Cinema 4D are not the same cube.
+export function renderSuiteIcon(suiteKey: string): string {
+  const iconName = suiteBootstrapIconNames[suiteKey as keyof typeof suiteBootstrapIconNames];
+  return iconName
+    ? `<span class="button-icon" aria-hidden="true"><i class="bi bi-${iconName}"></i></span>`
+    : renderBlenderIconSvg();
+}

@@ -62,3 +62,37 @@ body[data-dashboard-theme="light"] {
   letter-spacing: 0;
   text-transform: none;
 }
+
+// Corner radii. The theme manager's radius settings default to 0, which made
+// every control that the refreshed views do not restyle square. Read them on
+// the body, then hand at least the standard radius down to the app.
+body {
+  --rf-min-button-radius: max(6px, var(--dashboard-buttons-radius, 0px));
+  --rf-min-selection-radius: max(6px, var(--dashboard-selections-radius, 0px));
+  --rf-min-input-radius: max(6px, var(--dashboard-inputs-radius, 0px));
+  --rf-min-textarea-radius: max(6px, var(--dashboard-textareas-radius, 0px));
+  --rf-min-select-radius: max(6px, var(--dashboard-selects-radius, 0px));
+  --rf-min-tab-radius: max(6px, var(--dashboard-tabs-radius, 0px));
+  --rf-min-card-radius: max(10px, var(--dashboard-cards-radius, 0px));
+
+  // Inline code uses the text colour, not Bootstrap's pink.
+  --bs-code-color: var(--rf-ink);
+}
+
+body > *, .app-shell, .runtime-overlay {
+  --dashboard-buttons-radius: var(--rf-min-button-radius);
+  --dashboard-selections-radius: var(--rf-min-selection-radius);
+  --dashboard-inputs-radius: var(--rf-min-input-radius);
+  --dashboard-textareas-radius: var(--rf-min-textarea-radius);
+  --dashboard-selects-radius: var(--rf-min-select-radius);
+  --dashboard-tabs-radius: var(--rf-min-tab-radius);
+  --dashboard-cards-radius: var(--rf-min-card-radius);
+  --dashboard-control-radius: var(--rf-min-button-radius);
+}
+
+// Window buttons stay square and as quiet as the title bar behind them.
+html body .desktop-window-controls.desktop-window-controls {
+  --dashboard-buttons-radius: 0px;
+
+  > .desktop-window-control:not(:hover) { background: transparent !important; }
+}

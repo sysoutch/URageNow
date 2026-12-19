@@ -537,13 +537,13 @@ function createDashboardSettingsRuntimeHelpers(input) {
       if (statusNode) {
         const capacitySummary = formatRemoteWorkerCapacity(payload.remoteWorkerCapacity);
         if (capacitySummary && statusNode.dataset.runtimeReadinessFormat === "legacy") {
-          statusNode.textContent += ` â€” ${capacitySummary}`;
+          statusNode.textContent += ` — ${capacitySummary}`;
         }
       }
       if (statusNode && payload.remoteWorkerCapacity) {
         const capacitySummary = formatRemoteWorkerCapacity(payload.remoteWorkerCapacity);
         if (capacitySummary) {
-          const readinessSummary = statusNode.textContent.split("Ã¢â‚¬â€")[0].trim();
+          const readinessSummary = statusNode.textContent.trim();
           statusNode.textContent = [readinessSummary, capacitySummary].filter(Boolean).join(" | ");
         }
       }

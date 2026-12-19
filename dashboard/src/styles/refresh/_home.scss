@@ -132,3 +132,117 @@ body.view-ai-active :is(.lazydev-home-activity-list, .lazydev-home-recent-list):
     }
   }
 }
+
+// URage Now home, one card style throughout. From 1180px: studios with the
+// four places below them on the left, current and recent work on the right.
+$urage-home: "html body.view-ai-active.studio-home-active .studio-view-shell.studio-view-shell";
+
+#{$urage-home} {
+  gap: 18px !important;
+  padding: 0 24px 24px !important;
+
+  > .studio-home-topbar {
+    margin: 0 -24px !important;
+    padding: 20px 24px !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+  }
+
+  .studio-home-topbar h2 { font-size: 26px !important; line-height: 1.2 !important; }
+
+  #studio-home-card,
+  .studio-home-workbench-panel,
+  .studio-home-feature-card {
+    padding: 18px !important;
+    border: 1px solid var(--rf-line) !important;
+    border-radius: 12px !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+  }
+
+  :is(.studio-workflow-quick-head, .studio-home-section-head) { align-items: center !important; }
+
+  :is(.studio-workflow-quick-head, .studio-home-section-head, .studio-home-feature-copy) h3 {
+    margin: 0 !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+  }
+
+  .studio-workflow-quick-head .panel-heading { gap: 2px !important; }
+  .studio-workflow-quick-head p { margin: 0 !important; font-size: 13px !important; }
+
+  :is(.studio-workflow-quick-open-all, .studio-home-section-head button, .studio-home-feature-button) {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--rf-ink) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+  }
+
+  .studio-workflow-quick-grid { gap: 12px !important; }
+
+  .studio-workflow-quick-tile.studio-workflow-quick-tile .panel-subtitle { min-height: 0 !important; height: auto !important; }
+
+  .studio-home-project-card {
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+
+    &:hover { background: var(--rf-surface-hover) !important; }
+  }
+
+  .studio-home-project-list { gap: 2px !important; }
+
+  .studio-home-feature-card {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: start !important;
+    min-height: 0 !important;
+  }
+
+  .studio-home-feature-copy { gap: 8px !important; justify-items: start !important; }
+  .studio-home-feature-copy p { margin: 0 0 4px !important; font-size: 13px !important; }
+  .studio-home-feature-copy > div { flex-wrap: wrap !important; }
+
+  .studio-home-feature-art {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--home-feature-accent, var(--rf-workflow)) 14%, transparent) !important;
+    box-shadow: none !important;
+    filter: none !important;
+
+    :is(svg, .bi) { width: 24px !important; height: 24px !important; font-size: 24px !important; line-height: 1 !important; filter: none !important; }
+  }
+}
+
+@media (min-width: 1180px) {
+  #{$urage-home} {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important;
+    grid-template-rows: max-content max-content max-content !important;
+    height: auto !important;
+    min-height: 100% !important;
+    align-content: start !important;
+
+    > .studio-home-topbar { grid-column: 1 / -1 !important; }
+    > .studio-home-command-grid { display: contents !important; }
+    #studio-home-card { grid-column: 1 !important; grid-row: 2 !important; }
+    .studio-home-workbench { grid-column: 2 !important; grid-row: 2 / span 2 !important; align-content: start !important; grid-template-rows: auto auto !important; grid-template-columns: minmax(0, 1fr) !important; gap: 18px !important; }
+    > .studio-home-feature-grid { grid-column: 1 !important; grid-row: 3 !important; align-content: start !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; }
+  }
+}
+
+@media (max-width: 760px) {
+  #{$urage-home} {
+    padding: 0 14px 18px !important;
+
+    > .studio-home-topbar { margin: 0 -14px !important; padding: 16px 14px !important; }
+  }
+}

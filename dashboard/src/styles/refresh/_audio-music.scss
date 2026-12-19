@@ -178,3 +178,14 @@ $scope: "body.view-ai-active :is(#audio-studio-card, #music-studio-card).ai-deta
   flex: 0 0 auto !important;
   resize: vertical !important;
 }
+
+// Speech modes: microphone picker and Record share one row.
+#{$scope} .audio-mic-capture-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+
+  > select { flex: 1 1 220px !important; width: auto !important; min-width: 0 !important; }
+  > button { flex: none !important; width: auto !important; }
+  > .hidden { display: none !important; }
+}

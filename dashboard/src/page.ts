@@ -9,7 +9,7 @@ import {
   renderWorkflowIcon,
   renderButtonIcon,
   renderBootstrapIcon,
-  renderBlenderIconSvg,
+  renderBlenderIconSvg, renderSuiteIcon,
   renderAssetsIcon,
   renderToolsIcon,
   renderGameEngineLogo,
@@ -231,9 +231,9 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
         </button>
         <div class="rail-resource-sections rail-3d-suites-sections" data-resource-rail-group="blender-addons">
           ${renderRailSectionButton("data-3d-suite", "blender", "Blender", renderBlenderIconSvg())}
-          ${renderRailSectionButton("data-3d-suite", "3ds-max", "3ds Max", renderButtonIcon("cube"))}
-          ${renderRailSectionButton("data-3d-suite", "houdini", "Houdini", renderButtonIcon("sparkle"))}
-          ${renderRailSectionButton("data-3d-suite", "cinema-4d", "Cinema 4D", renderButtonIcon("cube"))}
+          ${renderRailSectionButton("data-3d-suite", "3ds-max", "3ds Max", renderSuiteIcon("3ds-max"))}
+          ${renderRailSectionButton("data-3d-suite", "houdini", "Houdini", renderSuiteIcon("houdini"))}
+          ${renderRailSectionButton("data-3d-suite", "cinema-4d", "Cinema 4D", renderSuiteIcon("cinema-4d"))}
         </div>
         <button class="nav-link rail-nav-button rail-home rail-assets-button" data-rail-category="assets" data-view="assets" title="Game Engines" aria-label="Open Game Engines">
           <span class="rail-home-mark rail-assets-mark" aria-hidden="true">
@@ -678,11 +678,11 @@ ${renderDashboardMobileNav()}
               <div class="overlay-manager-card-body resources-image-pool-browser-body">
               <div class="field">
                 <label for="resources-image-pool-library-select">Pool</label>
+                <div class="row resources-pool-picker">
                 <select id="resources-image-pool-library-select"></select>
-              </div>
-              <div class="row">
                 <button class="secondary" id="resources-image-pool-library-new-button" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>New pool</span></button>
                 <button class="secondary danger" id="resources-image-pool-library-delete-button" type="button"><i class="bi bi-trash3" aria-hidden="true"></i><span>Delete pool</span></button>
+                </div>
               </div>
               <div class="hint">Saved entries, with a preview where the source can be loaded.</div>
               <div class="list medium-list resources-source-list" id="resources-image-pool-library-list"></div>
@@ -1358,7 +1358,7 @@ ${[["ask-rod-sidebar-panel", "Chat", "chat-dots"], ["image-sidebar-panel", "Imag
               </svg>
             </div>
             <h4 class="about-panel-title">Run local engines</h4>
-            <p class="about-panel-desc">Rod talks to the selected LLM and ComfyUI endpoint using your workflow paths.</p>
+            <p class="about-panel-desc">The app talks to the selected LLM and ComfyUI endpoint using your workflow paths.</p>
             <div class="about-panel-section">
               <span class="about-section-label">What happens</span>
               <ul class="about-list about-check-list">
@@ -1497,7 +1497,7 @@ ${[["ask-rod-sidebar-panel", "Chat", "chat-dots"], ["image-sidebar-panel", "Imag
               </div>
               <div class="field">
                 <label for="messenger-runtime-shared-path-input">Safe env file path</label>
-                <input id="messenger-runtime-shared-path-input" type="text" placeholder="C:\Safe\messenger-runtime.env">
+                <input id="messenger-runtime-shared-path-input" type="text" placeholder="C:\\Safe\\messenger-runtime.env">
               </div>
               <button class="secondary" id="messenger-runtime-save-shared-path-button" type="button">Save runtime settings</button>
             </div>

@@ -97,9 +97,12 @@ function createDashboardConsoleHelpers(input) {
     const responseNode = document.getElementById("console-response-output");
     const reasoningNode = document.getElementById("console-reasoning-output");
     const reasoningBlock = document.getElementById("console-reasoning-block");
+    document.querySelector(".console-detail-card")?.classList.toggle("is-empty", !entry);
     if (!entry) {
-      if (titleNode) titleNode.textContent = "Select an entry";
-      if (metaNode) metaNode.textContent = "No console entry selected.";
+      if (titleNode) titleNode.textContent = state.tab === "system" ? "No system logs yet" : "No LLM prompts yet";
+      if (metaNode) metaNode.textContent = state.tab === "system"
+        ? "Start a bot, a local server or a generation, then press Refresh."
+        : "Ask something in Chat or run a studio that uses the LLM, then press Refresh.";
       if (promptNode) promptNode.textContent = "No prompt selected.";
       if (responseNode) responseNode.textContent = "Select an LLM prompt or system log to inspect it.";
       if (reasoningNode) reasoningNode.textContent = "No reasoning captured.";

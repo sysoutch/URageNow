@@ -103,30 +103,30 @@ function renderWorkflowSettingsOverlay(): string {
             </div>
             <div class="settings-overlay-grid workflow-settings-overlay-grid">
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="ask-models">
-                <h4>Model + connection settings</h4>
+                <h4>Models</h4>
                 <div class="field">
-                  <label for="ollama-text-model-select">Rod text model</label>
+                  <label for="ollama-text-model-select">Text model</label>
                   <select id="ollama-text-model-select"></select>
                   <div class="row">
                     <button class="secondary" id="load-text-model-button">${renderButtonIcon("download")}<span>Load text model</span></button>
                   </div>
                 </div>
-                <div class="toggle">
+                <label class="toggle">
                   <span>Text model is also visual model</span>
                   <input id="ollama-text-model-visual" type="checkbox">
-                </div>
+                </label>
                 <div class="field" id="ollama-vision-model-field">
-                  <label for="ollama-vision-model-select">Rod vision model</label>
+                  <label for="ollama-vision-model-select">Vision model</label>
                   <select id="ollama-vision-model-select"></select>
                   <div class="row">
                     <button class="secondary" id="load-vision-model-button">${renderButtonIcon("download")}<span>Load vision model</span></button>
                   </div>
                 </div>
                 <div class="row">
-                  <button id="refresh-ollama-models-button">${renderButtonIcon("refresh")}<span>Refresh LazyDev models</span></button>
-                  <button class="secondary" id="save-ollama-models-button">${renderButtonIcon("save")}<span>Save LazyDev models</span></button>
+                  <button id="refresh-ollama-models-button">${renderButtonIcon("refresh")}<span>Refresh models</span></button>
+                  <button class="secondary" id="save-ollama-models-button">${renderButtonIcon("save")}<span>Save models</span></button>
                 </div>
-                <div class="hint" id="ollama-models-refresh-status">Rod models not loaded yet.</div>
+                <div class="hint" id="ollama-models-refresh-status">Models not loaded yet.</div>
                 <div class="field">
                   <label for="llm-provider-select">LLM provider</label>
                   <select id="llm-provider-select" data-llm-provider-select>
@@ -158,10 +158,10 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="lmstudio-context-length-input" type="number" min="0" step="1" placeholder="0 = LM Studio default">
                   <div class="hint">Used when loading models from the dashboard. Set 0 to keep LM Studio's default context length.</div>
                 </div>
-                <div class="toggle" data-llm-providers="lmstudio">
+                <label class="toggle" data-llm-providers="lmstudio">
                   <span>Enable LM Studio reasoning for text model requests</span>
                   <input id="lmstudio-text-reasoning-enabled" type="checkbox" checked>
-                </div>
+                </label>
                 <div class="row">
                   <button id="save-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save LLM connection</span></button>
                   <button class="secondary" id="reload-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload saved connection</span></button>
@@ -170,7 +170,7 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="llm-connection-settings-status">LLM connection settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="model3d-comfy">
-                <h4>3D ComfyUI Endpoint + Path Settings</h4>
+                <h4>ComfyUI server and workflow</h4>
                 <div class="field">
                   <label for="comfy-base-url-input">ComfyUI Default Base URL (fallback)</label>
                   <input id="comfy-base-url-input" placeholder="http://127.0.0.1:8188">
@@ -191,11 +191,11 @@ function renderWorkflowSettingsOverlay(): string {
                   <button id="save-comfy-model-path-settings-button">${renderButtonIcon("save")}<span>Save 3D Comfy settings</span></button>
                   <button class="secondary" id="reload-comfy-model-path-settings-button">${renderButtonIcon("refresh")}<span>Reload saved settings</span></button>
                 </div>
-                <div class="hint">This section applies to 3D only. Configure other media studios in their own cards.</div>
+                <div class="hint">Only used by 3D Model Studio. The other studios have their own settings.</div>
                 <div class="hint" id="comfy-model-path-settings-status">3D Comfy settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="model3d-llm">
-                <h4>3D LLM Connection Settings (Prompt + Filename)</h4>
+                <h4>Language model for prompts and file names</h4>
                 <div class="field">
                   <label for="model3d-llm-provider-select">3D LLM Provider</label>
                   <select id="model3d-llm-provider-select" data-llm-provider-select>
@@ -233,9 +233,8 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="model3d-llm-connection-settings-status">3D LLM connection settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="image-comfy">
-                <h4>Separate Setting: Image ComfyUI Workflow</h4>
-                <div class="studio-settings-eyebrow">ComfyUI workflow settings</div>
-                <div class="hint">These settings only choose the ComfyUI server and workflow JSON. They do not change prompt presets or generation fields above.</div>
+                <h4>ComfyUI server and workflows</h4>
+                <div class="hint">These settings only choose the ComfyUI server and workflow JSON. Prompts and generation options stay as they are.</div>
                 <div class="field">
                   <label for="comfy-image-base-url-input">Image ComfyUI base URL</label>
                   <input id="comfy-image-base-url-input" placeholder="http://127.0.0.1:8188">
@@ -266,7 +265,7 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="comfy-image-path-settings-status">Image Comfy settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="image-llm">
-                <h4>Image LLM connection settings (prompt + filename)</h4>
+                <h4>Language model for prompts and file names</h4>
                 <div class="field">
                   <label for="image-llm-provider-select">Image LLM provider</label>
                   <select id="image-llm-provider-select" data-llm-provider-select>
@@ -304,8 +303,7 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="image-llm-connection-settings-status">Image LLM connection settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="audio-comfy">
-                <h4>Separate Setting: Audio ComfyUI Workflow</h4>
-                <div class="studio-settings-eyebrow">ComfyUI workflow settings</div>
+                <h4>ComfyUI server and workflow</h4>
                 <div class="hint">These settings only choose the ComfyUI server and workflow JSON for audio generation.</div>
                 <div class="field">
                   <label for="comfy-audio-base-url-input">Audio ComfyUI base URL</label>
@@ -322,7 +320,7 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="comfy-audio-path-settings-status">Audio Comfy settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="music-comfy">
-                <h4>Music ComfyUI endpoint + path settings</h4>
+                <h4>ComfyUI server and workflow</h4>
                 <div class="field">
                   <label for="comfy-music-base-url-input">Music ComfyUI base URL</label>
                   <input id="comfy-music-base-url-input" placeholder="http://127.0.0.1:8188">
@@ -338,9 +336,8 @@ function renderWorkflowSettingsOverlay(): string {
                 <div class="hint" id="comfy-music-path-settings-status">Music Comfy settings not loaded yet.</div>
               </article>
               <article class="status-card settings-overlay-card workflow-settings-card hidden" data-workflow-settings-panel="video-comfy">
-                <h4>Separate Setting: Video ComfyUI Workflow</h4>
-                <div class="studio-settings-eyebrow">ComfyUI workflow settings</div>
-                <div class="hint">These settings only choose the ComfyUI server and workflow JSON. Use the presets below for width, height, frame length, FPS, and steps.</div>
+                <h4>ComfyUI server and workflows</h4>
+                <div class="hint">These settings only choose the ComfyUI server and workflow JSON. Size, length, FPS and steps stay in the studio.</div>
                 <div class="field">
                   <label for="comfy-video-base-url-input">Video ComfyUI base URL</label>
                   <input id="comfy-video-base-url-input" placeholder="http://127.0.0.1:8188">
@@ -802,7 +799,6 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <dialog class="ask-chat-settings-dialog" id="ask-chat-settings-dialog" aria-labelledby="ask-chat-settings-title">
                       <div class="ask-chat-settings-header">
                         <div>
-                          <div class="eyebrow">Chat Studio</div>
                           <h3 id="ask-chat-settings-title">Chat settings</h3>
                         </div>
                         <button class="secondary mini-button" id="ask-chat-settings-close-button" type="button" title="Close chat settings" aria-label="Close chat settings">${renderButtonIcon("close")}</button>
@@ -974,9 +970,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "ask-models",
-                title: "Model + connection settings",
+                title: "Chat models and connection",
                 kicker: "Ask LazyDev Settings",
-                label: "Model + connection settings"
+                label: "Model settings"
               }
             ])}
           </article>
@@ -991,7 +987,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               <div class="model3d-appbar-actions">
                 <span class="model3d-autosave-status">Local workspace</span>
                 <button class="secondary mini-button" data-ai-scroll-target="model3d-history-list" type="button" title="History" aria-label="History">${renderButtonIcon("history")}</button>
-                <button class="secondary mini-button" data-workflow-settings-open="model3d-comfy" data-workflow-settings-title="3D Model Settings" data-workflow-settings-kicker="3D Model Studio" type="button" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
+                <button class="secondary mini-button" data-workflow-settings-open="model3d-comfy model3d-llm" data-workflow-settings-title="3D Model Studio settings" data-workflow-settings-kicker="3D Model Studio" type="button" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
                 <button class="secondary mini-button model3d-share-button" id="model3d-share-button" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
                 <span class="model3d-user-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
               </div>
@@ -2059,13 +2055,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "model3d-comfy",
-                title: "3D ComfyUI Endpoint + Path Settings",
+                title: "3D Model Studio settings",
                 kicker: "3D Model Studio",
                 label: "3D ComfyUI + Paths"
               },
               {
                 panel: "model3d-llm",
-                title: "3D LLM Connection Settings (Prompt + Filename)",
+                title: "3D Model Studio settings",
                 kicker: "3D Model Studio",
                 label: "3D LLM Connection"
               }
@@ -2083,7 +2079,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <span class="image-autosave-status">Local workspace</span>
                 <button class="secondary mini-button" type="button" disabled data-studio-action="undo" title="Undo prompt edit" aria-label="Undo prompt edit"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
                 <button class="secondary mini-button" type="button" disabled data-studio-action="redo" title="Redo prompt edit" aria-label="Redo prompt edit"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
-                <button class="secondary mini-button" type="button" data-workflow-settings-open="image-comfy" data-workflow-settings-title="Image Studio settings" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
+                <button class="secondary mini-button" type="button" data-workflow-settings-open="image-comfy image-llm" data-workflow-settings-title="Image Studio settings" title="Settings" aria-label="Settings">${renderButtonIcon("settings")}</button>
                 <button class="secondary mini-button" type="button" data-studio-action="help" title="Help" aria-label="Help"><i class="bi bi-question-circle" aria-hidden="true"></i></button>
                 <button class="secondary mini-button image-share-button" data-studio-action="share" type="button">${renderButtonIcon("upload")}<span>Share</span></button>
                 <span class="image-user-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
@@ -2829,13 +2825,13 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "image-comfy",
-                title: "Separate Setting: Image ComfyUI Workflow",
+                title: "Image Studio settings",
                 kicker: "Image Studio",
                 label: "Image ComfyUI workflow"
               },
               {
                 panel: "image-llm",
-                title: "Image LLM connection settings (prompt + filename)",
+                title: "Image Studio settings",
                 kicker: "Image Studio",
                 label: "Image LLM connection"
               }
@@ -2853,10 +2849,10 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
               </div>
             </div>
             <div class="workspace-tabs-new" role="tablist" aria-label="Audio workflow mode">
-              <button class="dashboard-tab active" data-audio-studio-tab="sfx" type="button" role="tab" aria-selected="true">${renderButtonIcon("sparkle")}<span>SFX</span></button>
-              <button class="dashboard-tab" data-audio-studio-tab="tts" type="button" role="tab" aria-selected="false">${renderButtonIcon("file")}<span>TTS</span></button>
-              <button class="dashboard-tab" data-audio-studio-tab="stt" type="button" role="tab" aria-selected="false">${renderButtonIcon("file")}<span>STT</span></button>
-              <button class="dashboard-tab" data-audio-studio-tab="sts" type="button" role="tab" aria-selected="false">${renderButtonIcon("refresh")}<span>STS</span></button>
+              <button class="dashboard-tab active" data-audio-studio-tab="sfx" title="Sound effects" type="button" role="tab" aria-selected="true">${renderButtonIcon("sparkle")}<span>SFX</span></button>
+              <button class="dashboard-tab" data-audio-studio-tab="tts" title="Text to speech" type="button" role="tab" aria-selected="false"><i class="bi bi-megaphone" aria-hidden="true"></i><span>TTS</span></button>
+              <button class="dashboard-tab" data-audio-studio-tab="stt" title="Speech to text" type="button" role="tab" aria-selected="false"><i class="bi bi-card-text" aria-hidden="true"></i><span>STT</span></button>
+              <button class="dashboard-tab" data-audio-studio-tab="sts" title="Speech to speech" type="button" role="tab" aria-selected="false"><i class="bi bi-mic" aria-hidden="true"></i><span>STS</span></button>
             </div>
             <div class="studio-workflow-layout audio-studio-workspace" data-workflow-sidebar-workspace="audio">
               <div class="studio-workflow-main studio-component-form audio-studio-main">
@@ -2958,7 +2954,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <textarea id="speech-tts-instruct" placeholder="Describe the target voice, tone, and character."></textarea>
                 </div>
                 <div class="row">
-                  <button id="speech-tts-button" type="button">Generate TTS</button>
+                  <button id="speech-tts-button" type="button">${renderButtonIcon("audio")}<span>Generate speech</span></button>
                 </div>
                 <audio id="speech-tts-preview" controls style="width: 100%;"></audio>
                 <div class="output simulation-output" id="speech-tts-output">No TTS run yet.</div>
@@ -2971,12 +2967,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="audio-mic-capture-card">
                   <div class="audio-mic-capture-head">
                     <strong>Microphone</strong>
-                    <button class="secondary mini-button" id="speech-stt-refresh-mics-button" type="button">Refresh mics</button>
+                    <button class="secondary mini-button" id="speech-stt-refresh-mics-button" type="button">${renderButtonIcon("refresh")}<span>Refresh mics</span></button>
                   </div>
                   <div class="row audio-mic-capture-row">
                     <select id="speech-stt-mic-device" aria-label="Microphone"></select>
-                    <button class="secondary" id="speech-stt-record-button" type="button">Record mic</button>
-                    <button class="secondary hidden" id="speech-stt-stop-button" type="button">Stop</button>
+                    <button class="secondary" id="speech-stt-record-button" type="button"><i class="bi bi-mic" aria-hidden="true"></i><span>Record</span></button>
+                    <button class="secondary hidden" id="speech-stt-stop-button" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop</span></button>
                   </div>
                   <div class="hint" id="speech-stt-mic-status">Mic idle.</div>
                 </div>
@@ -3004,7 +3000,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                   <div class="hint">Use <code>auto</code> to detect the language, or enter any language label supported by this workflow's Apply Whisper node.</div>
                 </div>
                 <div class="row">
-                  <button id="speech-stt-button" type="button">Transcribe</button>
+                  <button id="speech-stt-button" type="button">${renderButtonIcon("file")}<span>Transcribe</span></button>
                 </div>
                 <div class="output simulation-output" id="speech-stt-output">No transcription yet.</div>
               </div>
@@ -3016,12 +3012,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                 <div class="audio-mic-capture-card">
                   <div class="audio-mic-capture-head">
                     <strong>Microphone</strong>
-                    <button class="secondary mini-button" id="speech-sts-refresh-mics-button" type="button">Refresh mics</button>
+                    <button class="secondary mini-button" id="speech-sts-refresh-mics-button" type="button">${renderButtonIcon("refresh")}<span>Refresh mics</span></button>
                   </div>
                   <div class="row audio-mic-capture-row">
                     <select id="speech-sts-mic-device" aria-label="Microphone"></select>
-                    <button class="secondary" id="speech-sts-record-button" type="button">Record mic</button>
-                    <button class="secondary hidden" id="speech-sts-stop-button" type="button">Stop</button>
+                    <button class="secondary" id="speech-sts-record-button" type="button"><i class="bi bi-mic" aria-hidden="true"></i><span>Record</span></button>
+                    <button class="secondary hidden" id="speech-sts-stop-button" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop</span></button>
                   </div>
                   <div class="hint" id="speech-sts-mic-status">Mic idle.</div>
                 </div>
@@ -3036,7 +3032,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <input id="speech-sts-speed" type="number" min="0.5" max="2" step="0.1" value="0.9" placeholder="0.9">
                   </label>
                 </div>
-                <button id="speech-sts-button" type="button">Generate STS</button>
+                <button id="speech-sts-button" type="button">${renderButtonIcon("audio")}<span>Convert speech</span></button>
                 <audio id="speech-sts-preview" controls style="width: 100%;"></audio>
                 <div class="output simulation-output" id="speech-sts-output">No speech-to-speech run yet.</div>
               </div>
@@ -3079,9 +3075,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "audio-comfy",
-                title: "Separate Setting: Audio ComfyUI Workflow",
+                title: "Audio Studio settings",
                 kicker: "Audio Studio",
-                label: "Audio ComfyUI workflow"
+                label: "Audio settings"
               }
             ])}
           </article>
@@ -3211,9 +3207,9 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "music-comfy",
-                title: "Music ComfyUI endpoint + path settings",
+                title: "Music Studio settings",
                 kicker: "Music Studio",
-                label: "Music ComfyUI + paths"
+                label: "Music settings"
               }
             ])}
           </article>
@@ -3508,7 +3504,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
             ${renderWorkflowSettingsFooter([
               {
                 panel: "video-comfy",
-                title: "Separate Setting: Video ComfyUI Workflow",
+                title: "Video Studio settings",
                 kicker: "Video Studio",
                 label: "Video ComfyUI workflow"
               }

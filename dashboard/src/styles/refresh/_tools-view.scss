@@ -523,3 +523,22 @@ $card: "#{$v} .tools-workspace-card";
   font-size: 13px !important;
   text-align: left !important;
 }
+
+// One page margin for the head and all three modes (they sat at 38, 32 and
+// 42px), so nothing shifts when the mode changes.
+html body .tools-view .tools-workspace-card.tools-workspace-card {
+  padding: 0 !important;
+
+  .tools-workspace-head { padding: 20px 24px 12px !important; }
+  .tools-workspace-home { padding: 0 24px 28px !important; }
+  :is(.tools-desktop-panel, .tools-mobile-panel) { padding: 12px 24px 28px !important; }
+  > .tool-import-panel, .resource-manager-panel.tool-import-panel { margin-inline: 24px !important; }
+}
+
+@media (max-width: 760px) {
+  html body .tools-view .tools-workspace-card.tools-workspace-card {
+    .tools-workspace-head { padding: 14px 14px 10px !important; }
+    .tools-workspace-home, .tools-desktop-panel, .tools-mobile-panel { padding-inline: 14px !important; }
+    > .tool-import-panel, .resource-manager-panel.tool-import-panel { margin-inline: 14px !important; }
+  }
+}

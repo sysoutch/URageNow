@@ -8,12 +8,12 @@
 
 // `#rf-modal` never exists; listing it gives every selector id specificity so
 // these rules outrank the older per-popup styles.
-$roots: "#rf-modal, .model3d-share-overlay, .dashboard-choice-overlay, .dashboard-webcam-overlay, .website-model-import-overlay, .tool-scaffold-overlay, .image-quick-action-modal, .model3d-quick-action-modal, .model3d-gif-export-modal, .pasted-image-overlay, .dashboard-popup-overlay, .tools-workspace-export-overlay";
-$panels: "#rf-modal, .model3d-share-overlay-panel, .dashboard-choice-overlay-panel, .dashboard-webcam-overlay-panel, .website-model-import-panel, .tool-scaffold-panel, .image-quick-action-dialog, .model3d-quick-action-panel, .model3d-gif-export-dialog, .studio-send-destination-panel, .pasted-image-panel, .dashboard-popup-panel, .tools-workspace-export-panel";
-$heads: "#rf-modal, .runtime-overlay-header, .image-quick-action-head, .model3d-quick-action-head, .model3d-gif-export-head, .studio-send-destination-header, .pasted-image-head, .dashboard-popup-head, .website-model-import-heading";
-$bodies: "#rf-modal, .model3d-share-overlay-body, .dashboard-choice-overlay-body, .tool-scaffold-body, .image-quick-action-body, .image-regenerate-mode-body, .image-change-prompt-body, .model3d-quick-action-body, .model3d-gif-export-body, .studio-send-destination-content, .pasted-image-body, .dashboard-popup-body, .tools-workspace-export-body";
-$feet: "#rf-modal, .model3d-share-overlay-actions, .dashboard-choice-overlay-actions, .dashboard-webcam-overlay-actions, .website-model-import-actions, .image-quick-action-foot, .model3d-quick-action-foot, .model3d-gif-export-foot, .pasted-image-foot, .dashboard-popup-actions, .tool-scaffold-panel > .runtime-overlay-actions, .tools-workspace-export-panel > .settings-overlay-footer";
-$closes: "#rf-modal, .runtime-overlay-header > button, .image-quick-action-head > button, .model3d-quick-action-head > button, .model3d-gif-export-head > button, .studio-send-destination-header > button, .pasted-image-head > .pasted-image-close, .dashboard-popup-head button";
+$roots: "#rf-modal, .model3d-share-overlay, .dashboard-choice-overlay, .dashboard-webcam-overlay, .website-model-import-overlay, .tool-scaffold-overlay, .image-quick-action-modal, .model3d-quick-action-modal, .model3d-gif-export-modal, .pasted-image-overlay, .dashboard-popup-overlay, .tools-workspace-export-overlay, .workflow-settings-overlay, .game-engine-send-overlay, .ask-chat-settings-dialog";
+$panels: "#rf-modal, .model3d-share-overlay-panel, .dashboard-choice-overlay-panel, .dashboard-webcam-overlay-panel, .website-model-import-panel, .tool-scaffold-panel, .image-quick-action-dialog, .model3d-quick-action-panel, .model3d-gif-export-dialog, .studio-send-destination-panel, .pasted-image-panel, .dashboard-popup-panel, .tools-workspace-export-panel, .workflow-settings-overlay-panel, .game-engine-send-panel, .ask-chat-settings-dialog";
+$heads: "#rf-modal, .runtime-overlay-header, .image-quick-action-head, .model3d-quick-action-head, .model3d-gif-export-head, .studio-send-destination-header, .pasted-image-head, .dashboard-popup-head, .website-model-import-heading, .ask-chat-settings-header";
+$bodies: "#rf-modal, .model3d-share-overlay-body, .dashboard-choice-overlay-body, .tool-scaffold-body, .image-quick-action-body, .image-regenerate-mode-body, .image-change-prompt-body, .model3d-quick-action-body, .model3d-gif-export-body, .studio-send-destination-content, .pasted-image-body, .dashboard-popup-body, .tools-workspace-export-body, .workflow-settings-overlay-grid, .game-engine-send-body, .ask-chat-settings-dialog > .ask-send-mode-row";
+$feet: "#rf-modal, .model3d-share-overlay-actions, .dashboard-choice-overlay-actions, .dashboard-webcam-overlay-actions, .website-model-import-actions, .image-quick-action-foot, .model3d-quick-action-foot, .model3d-gif-export-foot, .pasted-image-foot, .dashboard-popup-actions, .tool-scaffold-panel > .runtime-overlay-actions, .tools-workspace-export-panel > .settings-overlay-footer, .game-engine-send-panel > .settings-overlay-footer";
+$closes: "#rf-modal, .runtime-overlay-header > button, .image-quick-action-head > button, .model3d-quick-action-head > button, .model3d-gif-export-head > button, .studio-send-destination-header > button, .pasted-image-head > .pasted-image-close, .dashboard-popup-head button, .ask-chat-settings-header > button";
 $pad-x: 24px;
 
 // ------------------------------------------------------------------ backdrop
@@ -699,4 +699,176 @@ $pad-x: 24px;
 // main column cannot paint over it.
 #model3d-sidebar-panel:has(#model3d-gif-export-modal:not(.hidden)) {
   z-index: 3000 !important;
+}
+
+// ------------------------------- studio settings, engine export, chat settings
+
+:is(#{$panels}):is(.workflow-settings-overlay-panel, .ask-chat-settings-dialog) { width: min(720px, calc(100vw - 32px)) !important; }
+:is(#{$panels}).game-engine-send-panel { width: min(820px, calc(100vw - 32px)) !important; }
+:is(#{$panels}).ask-chat-settings-dialog:not([open]) { display: none !important; }
+:is(#{$roots}) .panel-kicker { display: none !important; }
+
+// The title row's close button and Escape close it; a second Close row only
+// took space.
+.workflow-settings-overlay-panel.workflow-settings-overlay-panel > .settings-overlay-footer { display: none !important; }
+
+:is(#{$bodies}).workflow-settings-overlay-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 24px !important;
+
+  > .workflow-settings-card:not(.hidden) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    > * { grid-column: 1 / -1; min-width: 0; margin: 0 !important; }
+    > h4 { font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; }
+    > h4 + .hint { margin-top: -10px !important; }
+    > .field { align-content: start; }
+    > .row { display: flex !important; flex-wrap: wrap; gap: 8px !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  }
+
+  // Two cards in one popup: a line between them.
+  > .workflow-settings-card:not(.hidden) ~ .workflow-settings-card:not(.hidden) {
+    padding-top: 22px !important;
+    border-top: 1px solid var(--rf-line) !important;
+    border-radius: 0 !important;
+  }
+
+  .field > .row { display: flex !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+}
+
+:is(#{$bodies}).game-engine-send-body {
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) !important;
+  gap: 24px !important;
+
+  > .status-card {
+    display: grid !important;
+    align-content: start;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  > .game-engine-send-source-card { padding: 14px !important; border-radius: 10px !important; background: var(--rf-surface-raised) !important; }
+  h4 { margin: 0 !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; }
+  strong { font-size: 13px !important; }
+  .game-engine-send-preview-card { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  .game-engine-send-preview-stage { border: 0 !important; border-radius: 8px !important; background: var(--rf-surface-panel) !important; }
+}
+
+:is(#{$bodies}).ask-send-mode-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px 24px !important;
+
+  > * { min-width: 0; width: auto !important; max-width: none !important; }
+  > .hint, > .ask-tts-voice-picker:first-child { grid-column: 1 / -1; }
+  > .ask-tts-voice-picker:first-child + .hint { margin-top: -8px !important; }
+
+  > .ask-tts-voice-picker {
+    display: grid !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--rf-ink-2) !important;
+    font-size: 13px !important;
+
+    > select { width: 100% !important; min-width: 0 !important; }
+  }
+
+  > .ask-send-shortcut-hint { text-align: left !important; }
+}
+
+@media (max-width: 760px) {
+  :is(#{$bodies}):is(.game-engine-send-body, .ask-send-mode-row),
+  :is(#{$bodies}).workflow-settings-overlay-grid > .workflow-settings-card:not(.hidden) { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+// These popups carry legacy rules with ids and !important, so the last layout
+// decisions repeat the id.
+body #workflow-settings-overlay#workflow-settings-overlay {
+  .workflow-settings-overlay-panel { height: auto !important; min-height: 0 !important; }
+  .settings-overlay-footer { display: none !important; }
+
+  .workflow-settings-overlay-grid { display: flex !important; flex-direction: column !important; }
+  .workflow-settings-card:not(.hidden) { flex: none !important; height: auto !important; max-height: none !important; backdrop-filter: none !important; }
+}
+
+body #game-engine-send-overlay#game-engine-send-overlay .settings-overlay-footer { justify-content: flex-end !important; }
+body #tools-workspace-export-overlay#tools-workspace-export-overlay .settings-overlay-footer { justify-content: flex-end !important; }
+
+body #ask-chat-settings-dialog#ask-chat-settings-dialog {
+  .ask-tts-voice-picker { grid-template-columns: minmax(0, 1fr) !important; }
+  .ask-tts-voice-picker > span { white-space: nowrap; }
+
+  label.toggle {
+    &::before, &::after { display: none !important; content: none !important; }
+    > span::before, > span::after { display: none !important; content: none !important; }
+  }
+
+  label.toggle > input[type="checkbox"] {
+    position: relative !important;
+    flex: 0 0 auto;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    border: 1px solid var(--rf-line-strong) !important;
+    border-radius: 999px !important;
+    background: var(--set-field-bg, transparent) !important;
+    background-image: none !important;
+    appearance: none !important;
+
+    &, &:checked { border-radius: 999px !important; }
+    &::after { display: none !important; }
+
+    &::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 2px !important;
+      left: 2px !important;
+      width: 14px !important;
+      height: 14px !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: var(--rf-ink-2) !important;
+      clip-path: none !important;
+      transform: none !important;
+      transition: transform .15s ease;
+    }
+
+    &:checked {
+      border-color: transparent !important;
+      background: var(--rf-primary) !important;
+
+      &::before { transform: translateX(16px) !important; background: var(--rf-primary-ink) !important; }
+    }
+  }
+}
+
+// Popups that open inside a view start beside the rail, so their width is a
+// share of that area, not of the whole window.
+.runtime-overlay > :is(#{$panels}) { max-width: calc(100% - 24px) !important; }
+.runtime-overlay:has(> :is(#{$panels})) { padding-inline: 12px !important; }
+
+@media (max-width: 760px) {
+  .runtime-overlay > :is(#{$panels}) { width: 100% !important; max-width: 100% !important; margin-inline: 0 !important; }
+
+  // Tool popup: title and close share the first row, the action goes below.
+  body #quick-tool-overlay#quick-tool-overlay .runtime-overlay-header { flex-wrap: wrap !important; gap: 10px !important; }
+}
+@media (max-width: 760px) {
+  body #quick-tool-overlay#quick-tool-overlay .quick-tool-overlay-actions { width: 100% !important; justify-content: space-between !important; }
 }

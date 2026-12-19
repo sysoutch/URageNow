@@ -799,3 +799,55 @@ body #about-overlay#about-overlay {
     .about-timeline { display: none !important; }
   }
 }
+
+// About: each step reads left to right, arrows sit level with the icons.
+body #about-overlay#about-overlay {
+  .about-timeline {
+    align-items: flex-start !important;
+    gap: 12px !important;
+
+    &::before { display: none !important; }
+  }
+
+  .about-timeline-step { flex: 1 1 0; }
+  .about-timeline-label { color: var(--rf-ink) !important; }
+  .about-timeline-desc { max-width: 160px !important; color: var(--rf-ink-3) !important; font-size: 12px !important; }
+  .about-timeline-icon { opacity: 1 !important; filter: none !important; font-size: 28px !important; }
+  .about-timeline-arrow { height: 40px !important; color: var(--rf-ink-3) !important; }
+
+  .about-panel {
+    padding-top: 24px !important;
+    border: 1px solid var(--rf-line) !important;
+    background: var(--rf-surface-raised) !important;
+    box-shadow: none !important;
+  }
+
+  .about-timeline { padding: 8px 0 12px !important; }
+  .about-panel-section { margin-top: auto; }
+  .about-check-list li > .bi:first-child { margin-left: 0 !important; }
+  .about-check-list li { justify-content: flex-start !important; }
+  .about-check-list li > .about-list-success { margin-left: auto !important; }
+  .about-example-run { border: 1px solid var(--rf-line) !important; background: var(--rf-surface-raised) !important; }
+}
+
+// Console with nothing captured: one message instead of empty boxes.
+html body #console-overlay#console-overlay .console-detail-card.is-empty {
+  align-content: center !important;
+  justify-items: center !important;
+  text-align: center;
+
+  .console-detail-block { display: none !important; }
+  .console-detail-head { display: grid !important; justify-items: center; gap: 6px; border: 0 !important; }
+  #console-detail-title { font-size: 16px !important; }
+  #console-detail-meta { max-width: 44ch; white-space: normal !important; font-family: inherit !important; font-weight: 400 !important; }
+}
+
+// Image pools: the pool and its two actions share one row.
+.resources-pool-picker.row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  > select { flex: 1 1 220px !important; width: auto !important; }
+  > button { flex: none !important; }
+}

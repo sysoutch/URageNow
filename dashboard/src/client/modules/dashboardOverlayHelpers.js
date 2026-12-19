@@ -270,8 +270,9 @@ function createDashboardOverlayHelpers(input) {
     if (!overlayNode) {
       return;
     }
-    const panelId = String(options.panel || "").trim();
-    const title = String(options.title || "Connection And Path Settings").trim() || "Connection And Path Settings";
+    // "image-comfy image-llm" opens both cards in one popup.
+    const panelIds = String(options.panel || "").split(/\s+/).filter(Boolean);
+    const title = String(options.title || "Studio settings").trim() || "Studio settings";
     const kicker = String(options.kicker || "Workflow Settings").trim() || "Workflow Settings";
     overlayNode.classList.toggle("hidden", !isOpen);
     overlayNode.setAttribute("aria-hidden", isOpen ? "false" : "true");
@@ -285,7 +286,7 @@ function createDashboardOverlayHelpers(input) {
       kickerNode.textContent = kicker;
     }
     document.querySelectorAll("[data-workflow-settings-panel]").forEach(panelNode => {
-      const isActive = isOpen && panelId && panelNode.getAttribute("data-workflow-settings-panel") === panelId;
+      const isActive = isOpen && panelIds.includes(panelNode.getAttribute("data-workflow-settings-panel"));
       panelNode.classList.toggle("hidden", !isActive);
     });
   }

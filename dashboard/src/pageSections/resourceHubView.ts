@@ -1,7 +1,7 @@
 ﻿import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { repoRoot } from "@urage/server/config/repositoryPaths";
-import { renderBlenderIconSvg, renderButtonIcon, renderBootstrapIcon } from "../shared/dashboardIcons.js";
+import { renderBlenderIconSvg, renderSuiteIcon, renderButtonIcon, renderBootstrapIcon } from "../shared/dashboardIcons.js";
 import { renderDashboardLayoutSwitcher } from "../shared/dashboardLayoutSwitcher.js";
 
 type ResourceKind = "blender" | "unity" | "godot" | "unreal";
@@ -435,7 +435,7 @@ function render3DSuiteDownloadButton(suite: typeof THREE_D_SUITE_INFO[0]): strin
 function render3DSuiteHome(): string {
   const suiteTiles = THREE_D_SUITE_INFO.map(suite => `
                   <article class="resource-hub-card resource-recommendation-card" data-3d-suite-section="${escapeHtml(suite.key)}">
-                    <div class="resource-hub-card-icon" aria-hidden="true">${suite.iconKey === "blender" ? renderBlenderIconSvg() : renderButtonIcon("cube")}</div>
+                    <div class="resource-hub-card-icon" aria-hidden="true">${renderSuiteIcon(suite.key)}</div>
                     <div class="resource-hub-card-copy">
                       <h4>${escapeHtml(suite.label)}</h4>
                       <p>Install, inspect, and manage ${escapeHtml(suite.label)} projects and assets.</p>
@@ -461,7 +461,7 @@ function render3DSuiteView(suiteKey: string): string {
   const suite = THREE_D_SUITE_INFO.find(s => s.key === suiteKey);
   if (!suite) return "";
   
-  const suiteIcon = suite.iconKey === "blender" ? renderBlenderIconSvg() : renderButtonIcon("cube");
+  const suiteIcon = renderSuiteIcon(suite.key);
   const downloadSection = render3DSuiteDownloadButton(suite);
 
   return `
@@ -525,7 +525,7 @@ ${otherSuiteSections}
 <div class="resource-hub-content-wrap global-addons-panel hidden" data-dashboard-layout-panel="3d-suites-addons">
 ${renderDashboardLayoutSwitcher("3d-suites-addons")}
             <header class="resource-hub-page-head"><div><h3 id="three-d-command-center-title">Addons</h3><p>Pick a suite and the installation to manage, then install addons from GitHub, recommendations or your own folders.</p></div></header>
-            <div class="resource-hub-suite-quick-grid" role="group" aria-label="Suite"><button type="button" class="active" data-3d-suite="blender">${renderBlenderIconSvg()}<span>Blender</span><small>Addons and scripts</small></button><button type="button" data-3d-suite="3ds-max">${renderButtonIcon("cube")}<span>3ds Max</span><small>Projects and setup</small></button><button type="button" data-3d-suite="houdini">${renderButtonIcon("sparkle")}<span>Houdini</span><small>Projects and setup</small></button><button type="button" data-3d-suite="cinema-4d">${renderButtonIcon("cube")}<span>Cinema 4D</span><small>Projects and setup</small></button></div><!-- The selected suite owns its executable choice; Blender reuses it for addon actions. -->
+            <div class="resource-hub-suite-quick-grid" role="group" aria-label="Suite"><button type="button" class="active" data-3d-suite="blender">${renderBlenderIconSvg()}<span>Blender</span><small>Addons and scripts</small></button><button type="button" data-3d-suite="3ds-max">${renderSuiteIcon("3ds-max")}<span>3ds Max</span><small>Projects and setup</small></button><button type="button" data-3d-suite="houdini">${renderSuiteIcon("houdini")}<span>Houdini</span><small>Projects and setup</small></button><button type="button" data-3d-suite="cinema-4d">${renderSuiteIcon("cinema-4d")}<span>Cinema 4D</span><small>Projects and setup</small></button></div><!-- The selected suite owns its executable choice; Blender reuses it for addon actions. -->
             <section class="resource-manager-toolbar" id="blender-toolbar">
               <label class="resource-manager-field">
                 <span id="suite-executable-label">Blender executable</span>
@@ -648,6 +648,7 @@ ${renderGameEngineProjects()}
             </div>
             <div class="resource-hub-content-wrap game-engine-workspace-panel hidden" data-game-engine-workspace-panel="assets" data-dashboard-layout-panel="game-engines-assets">
 ${renderDashboardLayoutSwitcher("game-engines-assets")}
+              <header class="resource-hub-page-head"><div><h3>Engine assets</h3><p>Download URage packages, or import a GitHub repository into the engine you picked.</p></div></header>
 ${renderAssetsHome()}
 ${renderAssetImportPanel("unity")}
 ${renderRemoteAssetCatalogPanel("unity")}

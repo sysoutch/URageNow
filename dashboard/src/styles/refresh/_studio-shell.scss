@@ -416,3 +416,71 @@ $plain: "body.view-ai-active :is(#ask-rod-card, #audio-studio-card, #music-studi
   padding: 0 4px !important;
   margin: 0 !important;
 }
+
+// Icon + label buttons: centred, with room between the two. Zero specificity,
+// so any button that sets its own layout keeps it.
+:where(button, a):where(:has(> .button-icon + span, > .bi + span)):where(:not([hidden], .hidden)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+// Bottom docks: the header lines up with the items, every item shows its
+// name and date, and the queue title has the same inset.
+#{$scope} :is(.image-dock-panel, .model3d-dock-panel, .video-dock-panel, .audio-dock-panel, .music-dock-panel) {
+  > .studio-tabs {
+    margin: 4px 0 0 6px !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .studio-generation-queue-title {
+    padding: 0 6px !important;
+    line-height: 30px !important;
+  }
+
+  .recent-media-options-button {
+    height: 30px !important;
+    min-height: 30px !important;
+  }
+
+  .studio-generation-queue-item.studio-component-empty-state {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+
+    > * { flex: 0 1 auto !important; width: auto !important; margin: 0 !important; text-align: left !important; }
+    > .studio-generation-queue-icon { flex: none !important; width: 32px !important; }
+    > .model3d-queue-thumb { display: none !important; }
+  }
+}
+
+// Audio and Music: docks and sidebar keep the page margin instead of
+// touching the rail and the window edge.
+#{$scope} :is(.audio-bottom-dock, .music-bottom-dock) { margin-inline: 16px !important; }
+#{$scope} :is(#audio-sidebar-panel, #music-sidebar-panel) { padding-right: 16px !important; }
+
+// Phones keep the studio settings button; it is the only way to them there.
+@media (max-width: 760px) {
+  html body.view-ai-active.studio-workflow-focused :is(#image-studio-card, #video-studio-card, #model3d-studio-card) :is(.image-appbar-actions, .video-appbar-actions, .model3d-appbar-actions) > .mini-button[data-workflow-settings-open] { display: inline-flex !important; }
+}
+@media (max-width: 760px) {
+  #{$scope} .studio-workflow-settings-footer,
+  #{$scope} .studio-workflow-settings-footer > * { flex-wrap: wrap !important; max-width: 100% !important; }
+}
+
+// Short labels side by side; the second button used to sit off-screen.
+@media (max-width: 760px) {
+  html #{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-copy { display: none !important; }
+
+  html #{$scope} > .studio-workflow-settings-footer .studio-workflow-settings-footer-actions {
+    flex-wrap: wrap !important;
+
+    > button { flex: 1 1 auto !important; width: auto !important; }
+  }
+}

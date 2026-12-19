@@ -630,7 +630,7 @@ ${renderMobileSuggestionCards()}
             </div>
             <div class="tool-scaffold-body">
               <section class="tool-scaffold-fields">
-                <div class="field tool-scaffold-wide"><label for="tool-category-existing">Existing category</label><select id="tool-category-existing"><option value="">New category</option>${catalogMetadata.categories.map(category => `<option value="${escapeHtml(category.id)}" data-label="${escapeHtml(category.label)}" data-icon="${escapeHtml(category.icon)}" data-description="${escapeHtml(category.description)}" data-hidden="${category.hidden}" data-preset="${category.preset}" data-count="${category.assignedToolCount}">${escapeHtml(category.label)} (${category.assignedToolCount})${category.hidden ? " â€” hidden" : ""}</option>`).join("")}</select></div>
+                <div class="field tool-scaffold-wide"><label for="tool-category-existing">Existing category</label><select id="tool-category-existing"><option value="">New category</option>${catalogMetadata.categories.map(category => `<option value="${escapeHtml(category.id)}" data-label="${escapeHtml(category.label)}" data-icon="${escapeHtml(category.icon)}" data-description="${escapeHtml(category.description)}" data-hidden="${category.hidden}" data-preset="${category.preset}" data-count="${category.assignedToolCount}">${escapeHtml(category.label)} (${category.assignedToolCount})${category.hidden ? " — hidden" : ""}</option>`).join("")}</select></div>
                 <div class="field"><label for="tool-category-id">Category id</label><input id="tool-category-id" placeholder="my-category"></div>
                 <div class="field"><label for="tool-category-label">Category label</label><input id="tool-category-label" placeholder="My Category"></div>
                 <div class="field"><label for="tool-category-icon">Bootstrap icon name</label><input id="tool-category-icon" value="grid" placeholder="controller"></div>
@@ -640,7 +640,7 @@ ${renderMobileSuggestionCards()}
                 <button class="secondary" id="tool-category-delete" type="button">Delete category</button>
               </section>
               <section class="tool-scaffold-fields">
-                <div class="field"><label for="tool-category-move-tool">Move tool</label><select id="tool-category-move-tool">${catalogEntries.map(entry => `<option value="${escapeHtml(entry.category + "/" + entry.toolSlug)}">${escapeHtml(entry.title)} â€” ${escapeHtml(entry.categoryLabel)}</option>`).join("")}</select></div>
+                <div class="field"><label for="tool-category-move-tool">Move tool</label><select id="tool-category-move-tool">${catalogEntries.map(entry => `<option value="${escapeHtml(entry.category + "/" + entry.toolSlug)}">${escapeHtml(entry.title)} — ${escapeHtml(entry.categoryLabel)}</option>`).join("")}</select></div>
                 <div class="field"><label for="tool-category-move-target">Destination category</label><select id="tool-category-move-target">${visibleCategories.map(category => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`).join("")}</select></div>
                 <button class="secondary" id="tool-category-move" type="button">Move transactionally</button>
               </section>
