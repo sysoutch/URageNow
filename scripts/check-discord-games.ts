@@ -1,18 +1,21 @@
 // Plays every Discord game from the menu to the final results on a fake
 // channel. Set GAME_TRANSCRIPT to a folder to keep all messages and pictures.
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { FakeChannel, type FakeMessage } from "./fakeDiscord.js";
 
 const scratch = await mkdtemp(path.join(tmpdir(), "urage-games-"));
 process.env.DASHBOARD_DATA_DIR = scratch;
-const { importGamePackage, setGameRuntimeEnabled } = await import("../server/src/services/games/gamePackageStore.js");
+const { importGamePackage, listGamePackages, setGameRuntimeEnabled } = await import("../server/src/services/games/gamePackageStore.js");
 const { createDiscordGameRuntime } = await import("../bots/discord-bot/src/runtime/discordGameRuntime.js");
 const { createRacingGameAdapter } = await import("../bots/discord-bot/src/runtime/games/racingGameAdapter.js");
 const { createTypingSpeedGameAdapter } = await import("../bots/discord-bot/src/runtime/games/typingSpeedGameAdapter.js");
 const { createUltimateTexasHoldemGameAdapter, UltimateTexasHoldemTable } = await import("../bots/discord-bot/src/runtime/games/ultimateTexasHoldemGameAdapter.js");
+
+const { createPlayersPokerGame } = await import("../bots/discord-bot/src/runtime/games/playersPokerGame.js");
+const { PlayersPokerTable } = await import("../bots/discord-bot/src/runtime/games/playersPokerTable.js");
 
 const transcriptFolder = process.env.GAME_TRANSCRIPT ?? "";
 const runtime = createDiscordGameRuntime();
@@ -228,11 +231,153 @@ async function checkPoker(): Promise<void> {
   assert.equal(model.publicDealer().length, 2);
 }
 
+const seatPlayer = (userId: string) => ({ userId, name: userId, avatarUrl: "" });
+const card = (text: string) => ({ rank: "23456789TJQKA".indexOf(text[0]!) + 2, suit: "cdhs".indexOf(text[1]!) });
+/** Five table cards first, then two cards per player in seat order. */
+const deckOf = (text: string) => text.split(" ").map(card);
+
+function checkPlayersPokerRules(): void {
+  const table = new PlayersPokerTable(10, 50);
+  table.sit(seatPlayer("a"));
+  assert.equal(table.deal(), false, "Nobody plays alone");
+  table.sit(seatPlayer("b"));
+  table.sit(seatPlayer("c"));
+  assert.ok(table.deal(deckOf("2c 7d 9h Js 3d As Ah Ks Kh Qs Qh")));
+  assert.deepEqual([table.pot, table.turnUserId, table.community().length], [30, "a", 0]);
+  assert.equal(table.act("b", "call"), false, "Only the player in turn can act");
+  table.act("a", "raise");
+  assert.deepEqual([table.pot, table.toCall("b")], [40, 10]);
+  table.act("b", "pot");
+  assert.deepEqual([table.currentBet, table.pot, table.toCall("a")], [60, 100, 50], "A pot raise adds the pot after the call");
+  table.act("c", "fold");
+  table.act("a", "call");
+  assert.deepEqual([table.street, table.community().length, table.turnUserId, table.currentBet], [1, 3, "a", 0]);
+  for (let round = 0; round < 3; round += 1) for (const player of ["a", "b"]) table.act(player, "call");
+  assert.ok(!table.isRunning && table.isShowdown);
+  assert.deepEqual(["a", "b", "c"].map(player => table.totals.get(player)), [80, -70, -10], "Aces win the pot");
+
+  // The first turn moves on every hand; a fold ends a duel without a showdown.
+  table.leave("c");
+  table.deal(deckOf("2c 7d 9h Js 3d As Ah Ks Kh"));
+  assert.equal(table.turnUserId, "b");
+  table.act("b", "fold");
+  assert.ok(!table.isRunning && !table.isShowdown);
+  assert.equal(table.seats.get("a")!.net, 10);
+
+  // Equal hands split the pot; raises stop at the cap.
+  table.deal(deckOf("Ac Kd Qh Js Td 2s 3h 2h 3s"));
+  for (const player of ["a", "b", "a"]) assert.ok(table.act(player, "raise"));
+  assert.ok(!table.canRaise() && !table.act("b", "pot"));
+  while (table.isRunning) table.act(table.turnUserId!, "call");
+  assert.deepEqual([table.seats.get("a")!.net, table.seats.get("b")!.net], [0, 0]);
+
+  // Random games: the pot is always paid out exactly, and every hand ends.
+  for (let game = 0; game < 400; game += 1) {
+    const random = new PlayersPokerTable(7, 20);
+    const count = 2 + game % 5;
+    for (let index = 0; index < count; index += 1) random.sit(seatPlayer(`p${index}`));
+    while (random.deal()) {
+      let steps = 0;
+      while (random.isRunning) {
+        assert.ok(++steps < 200, "A hand must end");
+        const action = (["call", "call", "raise", "pot", "fold"] as const)[Math.floor(Math.random() * 5)]!;
+        if (Math.random() < 0.03) random.leave(`p${Math.floor(Math.random() * count)}`);
+        else if (Math.random() < 0.03) random.skip(true);
+        else if (!random.act(random.turnUserId!, action)) random.act(random.turnUserId!, "call");
+      }
+      assert.equal([...random.totals.values()].reduce((sum, value) => sum + value, 0), 0);
+      for (let index = 0; index < count; index += 1) random.sit(seatPlayer(`p${index}`));
+    }
+    assert.equal(random.handNumber, 20);
+  }
+}
+
+async function checkPlayersPoker(): Promise<void> {
+  const channel = new FakeChannel();
+  const poker = createUltimateTexasHoldemGameAdapter(createPlayersPokerGame(60_000));
+  const { message: setup } = await openGame(channel, "1", "ultimate-texas-holdem");
+  const modal = (await send(poker, channel.select("1", setup, "ante-players", "25"))).modal;
+  await send(poker, channel.submit("1", setup, modal, { hands: "2" }));
+  const table = channel.publicMessages()[0]!;
+  assert.match(table.content, /Table open/);
+  assert.throws(() => channel.button("1", table, "p-deal"), /disabled/, "One player cannot start");
+  for (const player of ["2", "3"]) await send(poker, channel.button(player, table, "p-join"));
+  await send(poker, channel.button("2", table, "p-deal"));
+  assert.match(channel.privateMessage("2").content, /Only the player who opened/);
+  await send(poker, channel.button("1", table, "p-deal"));
+  assert.match(table.content, /pot \*\*75\*\*/);
+  assert.match(table.content, /<@1> can check for free/);
+  for (const player of ["1", "2", "3"]) await send(poker, channel.button(player, table, "p-cards"));
+  assert.equal(channel.privateMessage("2").files.length, 1);
+  await send(poker, channel.button("2", table, "p-call"));
+  assert.match(channel.privateMessage("2").content, /It is <@1>'s turn/);
+
+  // A button from before a raise never pays the higher price.
+  const outdated = channel.button("2", table, "p-call");
+  await send(poker, channel.button("1", table, "p-call"));
+  await send(poker, outdated);
+  assert.match(channel.privateMessage("2").content, /bet has changed/);
+  await send(poker, channel.button("2", table, "p-raise"));
+  assert.match(table.content, /<@3> pays \*\*25\*\* to stay in/);
+  await send(poker, channel.button("3", table, "p-fold"));
+  await send(poker, channel.button("1", table, "p-call"));
+  assert.match(table.content, /\*\*Flop\*\*, pot \*\*125\*\*/);
+  if (transcriptFolder) await saveTranscript("players-running", channel);
+  for (let round = 0; round < 3; round += 1) for (const player of ["1", "2"]) await send(poker, channel.button(player, table, "p-call"));
+  assert.match(table.content, /🏆 <@\d>/);
+  assert.equal(channel.publicMessages().length, 1, "A whole hand is one message");
+  for (const message of channel.publicMessages()) assert.doesNotMatch(message.content, /[♣♦♥♠]/, "No cards in the public text");
+
+  await send(poker, channel.button("3", table, "p-leave"));
+  await send(poker, channel.button("1", table, "p-deal"));
+  const second = channel.publicMessages()[1]!;
+  assert.deepEqual(openBoards(channel), [second]);
+  await send(poker, channel.button("4", second, "p-join"));
+  await send(poker, channel.button("4", second, "p-cards"));
+  assert.match(channel.privateMessage("4").content, /cards in the next hand/);
+  await send(poker, channel.button("2", second, "p-pot"));
+  await send(poker, channel.button("1", second, "p-leave"));
+  assert.match(second.content, /🏆 <@2> .*Everyone else folded/);
+  await send(poker, channel.button("1", second, "p-end"));
+  assert.match(channel.publicMessages().at(-1)!.content, /final standings/);
+  assert.deepEqual(openBoards(channel), []);
+  await saveTranscript("players", channel);
+
+  // A player who does not answer is skipped, so the table never hangs.
+  const quickChannel = new FakeChannel();
+  const quick = createUltimateTexasHoldemGameAdapter(createPlayersPokerGame(40));
+  const { message: quickSetup } = await openGame(quickChannel, "1", "ultimate-texas-holdem");
+  const quickModal = (await send(quick, quickChannel.select("1", quickSetup, "ante-players", "5"))).modal;
+  await send(quick, quickChannel.submit("1", quickSetup, quickModal, { hands: "1" }));
+  const quickTable = quickChannel.publicMessages()[0]!;
+  await send(quick, quickChannel.button("2", quickTable, "p-join"));
+  await send(quick, quickChannel.button("1", quickTable, "p-deal"));
+  for (let wait = 0; wait < 100 && !/🏆/.test(quickTable.content); wait += 1) await new Promise(resolve => setTimeout(resolve, 50));
+  assert.match(quickTable.content, /🏆/);
+}
+
 try {
   for (const gameId of ["derby-lab", "token-typing", "ultimate-texas-holdem"]) {
     await importGamePackage(gameId);
     await setGameRuntimeEnabled(gameId, "discord", true);
   }
+  // A poker copy installed before the cards moved into the channel shows the
+  // current text, while a description the owner wrote stays.
+  const bundledPoker = JSON.parse(await readFile("bots/discord-bot/game-packs/ultimate-texas-holdem.uragegame.json", "utf8")).manifest.description;
+  const catalogPath = path.join(scratch, "games", "catalog.json");
+  const currentCatalog = await readFile(catalogPath, "utf8");
+  const pokerTextFor = async (description: string) => {
+    const catalog = JSON.parse(currentCatalog);
+    catalog.games.find((game: any) => game.id === "ultimate-texas-holdem").description = description;
+    await writeFile(catalogPath, JSON.stringify(catalog));
+    const game = (await listGamePackages()).installed.find(entry => entry.id === "ultimate-texas-holdem")!;
+    assert.deepEqual(game.enabledRuntimes, ["discord"], "The game stays turned on");
+    return game.description;
+  };
+  assert.equal(await pokerTextFor("Seat at a casino table, get your hole cards in a private message, then Play, Call, or Fold before the flop and Bet or Check after it."), bundledPoker);
+  assert.equal(await pokerTextFor("Friday poker at our place."), "Friday poker at our place.");
+  await writeFile(catalogPath, currentCatalog);
+
   // Adapters must leave the start of another game type alone.
   const foreign = new FakeChannel();
   const start = (gameId: string) => foreign.submit("1", null, { custom_id: `urage-game:${gameId}:start` }, { rounds: "3", hands: "3" });
@@ -244,6 +389,8 @@ try {
   await checkDerby();
   await checkTyping();
   await checkPoker();
+  checkPlayersPokerRules();
+  await checkPlayersPoker();
   console.log("Discord games play through on one message per round.");
 } finally {
   await rm(scratch, { recursive: true, force: true });

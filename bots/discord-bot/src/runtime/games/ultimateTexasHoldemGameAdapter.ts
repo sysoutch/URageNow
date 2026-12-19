@@ -22,9 +22,11 @@ import {
   ultimateTexasHoldemBetMultiplier,
   type UltimateTexasHoldemPaytable
 } from "@urage/server/services/games/ultimateTexasHoldemConfig";
-import { formatCredits, placeMedals, playerFrom, renderPodium, signedCredits, type GamePlayer } from "./gameArt.js";
+import { formatCredits, playerFrom, signedCredits, type GamePlayer } from "./gameArt.js";
 import { renderHoldemHand, renderHoldemTable, type TableSeatView } from "./holdemArt.js";
 import { LiveGameMessage } from "./liveGameMessage.js";
+import { createPlayersPokerGame, playersPokerPrefix } from "./playersPokerGame.js";
+import { noMentions, postPokerStandings, replyEphemeral } from "./pokerShared.js";
 import {
   bestHandScore,
   buildDeck,
@@ -168,7 +170,6 @@ type TableSession = {
 const sessions = new Map<string, TableSession>();
 const SESSION_TTL_MS = 30 * 60 * 1000;
 const MAX_SESSIONS = 100;
-const noMentions = { parse: [] };
 
 function expireOldSessions(): void {
   for (const [id, session] of sessions) if (Date.now() - session.activeAt > SESSION_TTL_MS) sessions.delete(id);
@@ -242,7 +243,7 @@ function tableComponents(session: TableSession): ActionRowBuilder<ButtonBuilder>
     row(
       isLast
         ? button(session, "end-game", "Final standings (host)", "🏆", ButtonStyle.Primary)
-        : button(session, "deal", table.isDealt ? "Next hand (host)" : "Deal cards (host)", "🂠", ButtonStyle.Primary).setDisabled(!table.seats.size),
+        : button(session, "deal", table.isDealt ? "Next hand (host)" : "Deal cards (host)", "🃏", ButtonStyle.Primary).setDisabled(!table.seats.size),
       ...(isLast ? [] : [end])
     )
   ];
@@ -304,33 +305,28 @@ async function handPayload(session: TableSession, seat: PlayerSeat) {
   }
 }
 
-async function replyEphemeral(interaction: any, content: string): Promise<void> {
-  if (interaction.deferred || interaction.replied) await interaction.followUp({ content, flags: MessageFlags.Ephemeral });
-  else await interaction.reply({ content, flags: MessageFlags.Ephemeral });
-}
-
 // =========================================================
 // DISCORD ADAPTER
 // =========================================================
-export function createUltimateTexasHoldemGameAdapter() {
+export function createUltimateTexasHoldemGameAdapter(playersGame = createPlayersPokerGame()) {
   async function openSettings(interaction: any, game: GamePackage): Promise<void> {
     const config = resolveUltimateTexasHoldemConfig(game.configuration);
-    const menu = new StringSelectMenuBuilder()
-      .setCustomId(`urage-game:${game.packageInfo.id}:ante`)
-      .setPlaceholder("Choose the ante")
-      .addOptions(config.anteOptions.map(ante => ({
-        label: `Ante ${formatCredits(ante)}`,
-        description: `Play costs ${formatCredits(ante * ultimateTexasHoldemPlayMultiplier)}, a bet ${formatCredits(ante * ultimateTexasHoldemBetMultiplier)}`,
-        value: String(ante),
-        emoji: "🪙"
-      })));
+    const menu = (action: string, placeholder: string, emoji: string, describe: (ante: number) => string) => new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
+      new StringSelectMenuBuilder()
+        .setCustomId(`urage-game:${game.packageInfo.id}:${action}`)
+        .setPlaceholder(placeholder)
+        .addOptions(config.anteOptions.map(ante => ({ label: `Ante ${formatCredits(ante)}`, description: describe(ante), value: String(ante), emoji })))
+    );
     await interaction.update({
-      content: `## 🃏 ${game.packageInfo.name}\nHow much should a hand cost?`,
-      components: [new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu)]
+      content: `## 🃏 ${game.packageInfo.name}\nWho do you want to play against, and for how much?`,
+      components: [
+        menu("ante-players", "Against other players", "👥", ante => `Everyone pays ${formatCredits(ante)} into the pot, the best hand takes it`),
+        menu("ante", "Everyone against the dealer", "🎩", ante => `Play costs ${formatCredits(ante * ultimateTexasHoldemPlayMultiplier)}, a bet ${formatCredits(ante * ultimateTexasHoldemBetMultiplier)}`)
+      ]
     });
   }
 
-  async function openHandsModal(interaction: any, game: GamePackage): Promise<void> {
+  async function openHandsModal(interaction: any, game: GamePackage, mode: string): Promise<void> {
     const config = resolveUltimateTexasHoldemConfig(game.configuration);
     const ante = Number(interaction.values[0] ?? "");
     if (!validateUltimateTexasHoldemAnte(ante, config.anteOptions)) {
@@ -339,11 +335,11 @@ export function createUltimateTexasHoldemGameAdapter() {
     }
     const hands = new TextInputBuilder().setCustomId("hands").setLabel(`Hands to play (1-${ultimateTexasHoldemMaxHands})`)
       .setStyle(TextInputStyle.Short).setRequired(true).setMinLength(1).setMaxLength(2).setValue(String(config.hands));
-    await interaction.showModal(new ModalBuilder().setCustomId(`urage-game:${game.packageInfo.id}:start:${ante}`)
+    await interaction.showModal(new ModalBuilder().setCustomId(`urage-game:${game.packageInfo.id}:start:${ante}:${mode}`)
       .setTitle(`Ante ${formatCredits(ante)}`).addComponents(new ActionRowBuilder<TextInputBuilder>().addComponents(hands)));
   }
 
-  async function start(interaction: any, game: GamePackage, anteText?: string): Promise<void> {
+  async function start(interaction: any, game: GamePackage, anteText?: string, mode = "dealer"): Promise<void> {
     const config = resolveUltimateTexasHoldemConfig(game.configuration);
     const ante = anteText === undefined ? config.defaultAnte : Number(anteText);
     const hands = interaction.fields.getTextInputValue("hands");
@@ -355,8 +351,12 @@ export function createUltimateTexasHoldemGameAdapter() {
       await replyEphemeral(interaction, `Play between 1 and ${ultimateTexasHoldemMaxHands} hands.`);
       return;
     }
-    if (!interaction.guildId || !interaction.channel) {
+    if (!interaction.guildId) {
       await replyEphemeral(interaction, "Open the table in a Discord server text channel.");
+      return;
+    }
+    if (mode === "players") {
+      await playersGame.start(interaction, game.packageInfo.id, ante, Number(hands));
       return;
     }
     expireOldSessions();
@@ -375,29 +375,6 @@ export function createUltimateTexasHoldemGameAdapter() {
     session.board = new LiveGameMessage(await post(payload), interaction, () => tablePayload(session));
   }
 
-  async function postStandings(session: TableSession, interaction: any): Promise<void> {
-    const standings = session.table.standings();
-    const files: AttachmentBuilder[] = [];
-    if (standings.length) {
-      try {
-        const podium = standings.slice(0, 3).map(entry => ({ player: entry.player, score: `${signedCredits(entry.total)} credits` }));
-        files.push(new AttachmentBuilder(await renderPodium(session.gameName, podium, { top: "#0e4430", bottom: "#23835a" }), { name: "poker-podium.png" }));
-      } catch (error) {
-        console.warn(`Poker podium ${session.id} failed: ${error instanceof Error ? error.message : String(error)}`);
-      }
-    }
-    await interaction.followUp({
-      content: [
-        `## 🏆 ${session.gameName}: final standings`,
-        ...(standings.length
-          ? standings.slice(0, 25).map((entry, index) => `${placeMedals[index] ?? `${index + 1}.`} <@${entry.player.userId}> **${signedCredits(entry.total)}** credits`)
-          : ["No hand was played."])
-      ].join("\n"),
-      files,
-      allowedMentions: noMentions
-    });
-  }
-
   async function runHostAction(interaction: any, session: TableSession, action: string): Promise<void> {
     const { table } = session;
     if (interaction.user.id !== session.hostId) {
@@ -409,6 +386,7 @@ export function createUltimateTexasHoldemGameAdapter() {
       return;
     }
     await interaction.deferUpdate();
+    session.board?.useInteraction(interaction);
     if (action === "showdown") {
       // Players who do not answer fold, or check when they already played.
       for (const userId of table.seats.keys()) table.settle(userId);
@@ -428,7 +406,7 @@ export function createUltimateTexasHoldemGameAdapter() {
       for (const userId of table.seats.keys()) table.settle(userId);
       sessions.delete(session.id);
       await session.board?.close({ ...await tablePayload(session), components: [] });
-      await postStandings(session, interaction);
+      await postPokerStandings(session.gameName, table.standings(), interaction);
     }
   }
 
@@ -470,12 +448,12 @@ export function createUltimateTexasHoldemGameAdapter() {
 
   async function handleInteraction(interaction: Interaction | any): Promise<boolean> {
     if (!("customId" in interaction)) return false;
-    const [prefix, gameId, action, sessionId, handText] = String(interaction.customId || "").split(":");
+    const [prefix, gameId, action, sessionId, handText, turnText] = String(interaction.customId || "").split(":");
     if (prefix !== "urage-game" || !gameId || !action) return false;
     expireOldSessions();
     const game = await getInstalledGamePackage(gameId);
     const isPlayable = game?.packageInfo.enabledRuntimes.includes("discord");
-    const isSetup = (action === "ante" && interaction.isStringSelectMenu()) || (action === "start" && interaction.isModalSubmit());
+    const isSetup = ((action === "ante" || action === "ante-players") && interaction.isStringSelectMenu()) || (action === "start" && interaction.isModalSubmit());
     const session = sessionId ? sessions.get(sessionId) : undefined;
     // Only act on this adapter's package, never for another game.
     if (game ? game.packageInfo.gameType !== "ultimate-texas-holdem" : !session) return false;
@@ -485,8 +463,12 @@ export function createUltimateTexasHoldemGameAdapter() {
       return true;
     }
     if (isSetup) {
-      if (action === "ante") await openHandsModal(interaction, game);
-      else await start(interaction, game, sessionId);
+      if (action === "start") await start(interaction, game, sessionId, handText);
+      else await openHandsModal(interaction, game, action === "ante" ? "dealer" : "players");
+      return true;
+    }
+    if (action.startsWith(playersPokerPrefix)) {
+      await playersGame.handleInteraction(interaction, action.slice(playersPokerPrefix.length), sessionId ?? "", handText ?? "", turnText ?? "");
       return true;
     }
     if (!session || session.gameId !== gameId || session.guildId !== interaction.guildId || session.channelId !== interaction.channelId) {
@@ -505,7 +487,7 @@ export function createUltimateTexasHoldemGameAdapter() {
   }
 
   const renderCover = (game: GamePackage) => renderHoldemTable({
-    title: game.packageInfo.name, subtitle: "You against the dealer", dealer: [], dealerNote: "", dealt: true, seats: [],
+    title: game.packageInfo.name, subtitle: "Against players or the dealer", dealer: [], dealerNote: "", dealt: true, seats: [],
     community: [10, 11, 12, 13, 14].map(rank => ({ rank, suit: 2 }))
   });
 

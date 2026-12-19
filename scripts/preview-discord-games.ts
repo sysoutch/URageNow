@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderPodium } from "../bots/discord-bot/src/runtime/games/gameArt.js";
-import { renderHoldemHand, renderHoldemTable, type TableSeatView } from "../bots/discord-bot/src/runtime/games/holdemArt.js";
+import { renderHoldemHand, renderHoldemTable, renderPlayersTable, type TableSeatView } from "../bots/discord-bot/src/runtime/games/holdemArt.js";
 import { renderRacingBoard, renderRacingGif } from "../bots/discord-bot/src/runtime/games/racingArt.js";
 import { renderSpeedGauge, renderTypingGif } from "../bots/discord-bot/src/runtime/games/typingArt.js";
 import { resolveRacingRosterConfig } from "../server/src/services/games/racingRosterConfig.js";
@@ -30,6 +30,8 @@ const pictures: Record<string, () => Promise<Buffer>> = {
   "poker-open.png": () => renderHoldemTable({ title: "Ultimate Texas Hold'em", subtitle: "Ante 100", community: [], dealer: [], dealerNote: "", dealt: false, seats: [] }),
   "poker-running.png": () => renderHoldemTable({ title: "Ultimate Texas Hold'em", subtitle: "Hand 1 of 10, ante 100", community: [], dealer: [], dealerNote: "", dealt: true, seats: seats.slice(0, 2) }),
   "poker-showdown.png": () => renderHoldemTable({ title: "Ultimate Texas Hold'em", subtitle: "Hand 1 of 10, ante 100", community: board, dealer: [{ rank: 13, suit: 0 }, { rank: 4, suit: 2 }], dealerNote: "Two Pair", dealt: true, seats }),
+  "poker-players-6.png": () => renderPlayersTable({ title: "Texas Hold'em", subtitle: "Hand 1 of 10", pot: "12,450", community: board, dealt: true, seats: seats.slice(0, 6).map((seat, index) => ({ ...seat, total: seat.total || "0", status: ["Full House", "Three of a Kind", "Straight Flush", "Two Pair", "Folded", "Next hand"][index]!, cards: [[board[0]!, board[1]!], [board[2]!, board[3]!], [board[4]!, board[0]!], [board[1]!, board[2]!], "none" as const, "none" as const][index]! })) }),
+  "poker-players-3.png": () => renderPlayersTable({ title: "Texas Hold'em", subtitle: "Hand 1 of 10", pot: "12,450", community: board.slice(0, 3), dealt: true, seats: seats.slice(0, 3).map((seat, index) => ({ ...seat, total: seat.total || "0", status: ["Raised to 12,000", "Their turn", "Folded"][index]!, cards: ["hidden" as const, "hidden" as const, "none" as const][index]! })) }),
   "poker-hand.png": () => renderHoldemHand([{ rank: 14, suit: 3 }, { rank: 14, suit: 2 }], board, "Full House")
 };
 for (const species of ["horse", "penguin", "emu"] as const) {

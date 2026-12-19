@@ -298,7 +298,7 @@ export function createRacingGameAdapter(
       await replyEphemeral(interaction, "Enter a round count from 1 to 10.");
       return;
     }
-    if (!interaction.guildId || !interaction.channel) {
+    if (!interaction.guildId) {
       await replyEphemeral(interaction, "Start this derby in a Discord server text channel.");
       return;
     }

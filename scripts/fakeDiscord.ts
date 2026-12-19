@@ -26,6 +26,9 @@ function checkComponents(components: any[]): any[] {
   const ids = rows.flatMap(row => {
     assert.ok(row.components.length >= 1 && row.components.length <= 5, "A row holds one to five components");
     for (const component of row.components) {
+      for (const emoji of [component.emoji, ...(component.options ?? []).map((option: any) => option.emoji)]) {
+        if (emoji && !emoji.id) assert.match(emoji.name, new RegExp("^\\p{RGI_Emoji}$", "v"), `Discord does not know the emoji ${emoji.name}`);
+      }
       assert.ok(component.custom_id.length <= 100, `Custom id too long: ${component.custom_id}`);
       if (component.type === 2) assert.ok((component.label?.length ?? 0) <= 80 && (component.label || component.emoji), "A button needs a short label");
       for (const option of component.options ?? []) assert.ok(option.label.length <= 100 && (option.description?.length ?? 0) <= 100);

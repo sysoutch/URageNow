@@ -2,7 +2,7 @@
   "manifest": {
     "id": "ultimate-texas-holdem",
     "name": "Ultimate Texas Hold'em",
-    "description": "Take a seat against the dealer. Your cards stay private: Play, Call or Fold first, then Bet or Check when the table cards turn over.",
+    "description": "Play Texas Hold'em against each other for one pot, or take on the dealer together. Only you can see your cards.",
     "version": "1.0.0",
     "runtimes": ["discord"],
     "gameType": "ultimate-texas-holdem"

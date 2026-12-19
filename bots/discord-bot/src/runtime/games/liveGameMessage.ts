@@ -2,7 +2,7 @@
 // after the other, and actions that arrive during an edit share the next one.
 export class LiveGameMessage {
   #message: any;
-  #interaction: any;
+  #editThroughInteraction: (payload: any) => Promise<unknown>;
   #render: () => unknown | Promise<unknown>;
   #running: Promise<void> | null = null;
   #dirty = false;
@@ -10,8 +10,13 @@ export class LiveGameMessage {
 
   constructor(message: any, interaction: any, render: () => unknown | Promise<unknown>) {
     this.#message = message;
-    this.#interaction = interaction;
+    this.#editThroughInteraction = payload => interaction.webhook.editMessage(message.id, payload);
     this.#render = render;
+  }
+
+  /** A fresh button press on this message; its right to edit lasts 15 minutes. */
+  useInteraction(interaction: any): void {
+    this.#editThroughInteraction = payload => interaction.editReply(payload);
   }
 
   refresh(): Promise<void> {
@@ -41,7 +46,7 @@ export class LiveGameMessage {
     } catch {
       try {
         // Without access to the channel the interaction may still edit it.
-        await this.#interaction.webhook.editMessage(this.#message.id, payload);
+        await this.#editThroughInteraction(payload);
       } catch (error) {
         console.warn(`A game message could not be updated: ${error instanceof Error ? error.message : String(error)}`);
       }

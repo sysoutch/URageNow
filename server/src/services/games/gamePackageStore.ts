@@ -40,6 +40,15 @@ const gameDataRoot = path.resolve(appConfig.dataDirectory, "games");
 const gamePackagesRoot = path.join(gameDataRoot, "packages");
 const gameCatalogPath = path.join(gameDataRoot, "catalog.json");
 const bundledGamesRoot = path.resolve(repoRoot, "bots", "discord-bot", "game-packs");
+// Descriptions shipped earlier that no longer fit the game. An installed copy
+// that still has one shows the current text; a description the owner wrote in
+// an uploaded package never matches and stays.
+const supersededDescriptions = new Map([
+  [
+    "Seat at a casino table, get your hole cards in a private message, then Play, Call, or Fold before the flop and Bet or Check after it.",
+    "Play Texas Hold'em against each other for one pot, or take on the dealer together. Only you can see your cards."
+  ]
+]);
 let catalogQueue: Promise<unknown> = Promise.resolve();
 
 function isRuntime(value: unknown): value is GameRuntimeId {
@@ -116,7 +125,8 @@ async function readCatalog(): Promise<GameCatalog> {
       try {
         const manifest = validateManifest(game);
         const enabledRuntimes = Array.isArray(game.enabledRuntimes) ? [...new Set(game.enabledRuntimes.filter(isRuntime))] : [];
-        valid.push({ ...manifest, enabledRuntimes: enabledRuntimes.filter(runtime => manifest.runtimes.includes(runtime)) });
+        const description = supersededDescriptions.get(manifest.description) ?? manifest.description;
+        valid.push({ ...manifest, description, enabledRuntimes: enabledRuntimes.filter(runtime => manifest.runtimes.includes(runtime)) });
       } catch {
         // Invalid catalog entries are ignored and can be repaired through re-import.
       }

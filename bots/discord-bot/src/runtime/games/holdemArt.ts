@@ -72,3 +72,28 @@ export async function renderHoldemHand(hole: PlayingCard[], community: PlayingCa
     <path d="M386 60V290" stroke="#ffffff30" stroke-width="2"/>
     ${text(420, 48, 25, "Table", { weight: 700 })}${text(1062, 48, 24, label, { anchor: "end", weight: 700, fill: "#ffd36a" })}${rowSvg(community, 5, 741, 86, 0.99, true)}`));
 }
+
+export type PlayersSeatView = { player: GamePlayer; status: string; total: string; tone: "idle" | "active" | "win" | "lose"; cards: PlayingCard[] | "hidden" | "none" };
+
+/** The table of a game between players: pot, open cards and everyone's seat. */
+export async function renderPlayersTable(view: { title: string; subtitle: string; pot: string; community: PlayingCard[]; dealt: boolean; seats: PlayersSeatView[] }): Promise<Buffer> {
+  const avatars = await loadAvatars(view.seats.map(seat => seat.player));
+  const rows = view.seats.length > 3 ? 2 : 1;
+  const seats = view.seats.map((seat, index) => {
+    const row = Math.floor(index / 3);
+    const inRow = Math.min(3, view.seats.length - row * 3);
+    const x = 550 + (index % 3 - (inRow - 1) / 2) * 308 - 148;
+    const y = (rows === 2 ? 396 : 464) + row * 158;
+    const color = toneColors[seat.tone];
+    const cards = seat.cards === "none" ? "" : [0, 1].map(card => cardSvg(seat.cards === "hidden" ? undefined : seat.cards[card] as PlayingCard | undefined, x + 168 + card * 42, y + 22, 0.62)).join("");
+    return `<g${seat.cards === "none" && view.dealt ? ' opacity=".72"' : ""}><rect x="${x}" y="${y}" width="296" height="150" rx="24" fill="#06231a" opacity=".76"/><rect x="${x + 1.5}" y="${y + 1.5}" width="293" height="147" rx="22.5" fill="none" stroke="${color}" stroke-width="${seat.tone === "idle" ? 2 : 4}" opacity="${seat.tone === "idle" ? 0.35 : 1}"/>
+      ${avatarSvg(seat.player, avatars.get(seat.player.userId) ?? "", x + 37, y + 40, 22, color)}${text(x + 67, y + 48, 25, seat.player.name, { weight: 700, maxWidth: cards ? 98 : 214 })}
+      ${text(x + 16, y + 98, 23, seat.status, { fill: color, weight: 600, maxWidth: cards ? 146 : 264 })}${text(x + 16, y + 130, 21, `Total ${seat.total}`, { fill: "#ffffffc8", maxWidth: cards ? 146 : 264 })}${cards}</g>`;
+  }).join("");
+  return await renderPng(svgDocument(1100, 780, `${felt}<rect width="1100" height="780" fill="#1d120d"/>
+    <rect x="16" y="16" width="1068" height="748" rx="130" fill="#5b3420"/><rect x="38" y="38" width="1024" height="704" rx="112" fill="url(#felt)"/><rect x="56" y="56" width="988" height="668" rx="98" fill="none" stroke="#ffffff22" stroke-width="3"/>
+    ${text(112, 124, 28, view.title, { weight: 800, maxWidth: 300 })}${text(112, 154, 20, view.subtitle, { fill: "#ffffffb8", maxWidth: 300 })}
+    <rect x="440" y="82" width="220" height="82" rx="41" fill="#06231a" opacity=".72"/>${text(550, 112, 18, "Pot", { anchor: "middle", fill: "#ffd36a", weight: 600 })}${text(550, 147, 32, view.pot, { anchor: "middle", weight: 800, maxWidth: 180 })}
+    ${rowSvg(view.community, 5, 550, 184, 1.18, view.dealt)}
+    ${seats || text(550, 590, 28, "The table is open. Take a seat!", { anchor: "middle", fill: "#ffffffc8" })}`));
+}
