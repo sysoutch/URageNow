@@ -30,8 +30,16 @@ import traceback
 
 import bpy
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bake"))
-import bake_maps  # noqa: E402  (shared bake engines, see blender-scripts/bake)
+# Go up with dirname: ".." does not work in verbatim Windows paths (\\?\C:\...).
+SCRIPTS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(SCRIPTS_ROOT, "bake"))
+try:
+    import bake_maps  # noqa: E402  (shared bake engines, see blender-scripts/bake)
+except Exception as import_error:  # noqa: BLE001
+    traceback.print_exc()
+    print(f"REMESH_ERROR {import_error}", flush=True)
+    # A windowed Blender (Quad Remesher) would otherwise stay open with an empty scene.
+    os._exit(1)
 
 # --- Tunables -------------------------------------------------------------------------
 

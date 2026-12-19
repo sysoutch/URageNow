@@ -9,7 +9,7 @@ use tauri::{AppHandle, Manager};
 
 use crate::paths::{
     find_packaged_native_application_broker, find_packaged_sidecar, packaged_sidecar_candidates,
-    resolve_repo_root,
+    resolve_repo_root, without_verbatim_prefix,
 };
 use crate::window::{navigate_to_dashboard, show_startup_error};
 
@@ -82,7 +82,9 @@ fn spawn_packaged_runtime(
         .path()
         .resource_dir()
         .map_err(|error| format!("Could not resolve packaged resources: {error}"))?;
-    let runtime_root = resource_root.join("runtime-bundle");
+    // Scripts started by the runtime (Blender, Python) join paths with "..",
+    // which Windows does not resolve in verbatim paths.
+    let runtime_root = without_verbatim_prefix(resource_root.join("runtime-bundle"));
     // The runtime ships prebuilt as one file (scripts/bundle-dashboard-runtime.mjs):
     // it starts in about a second instead of compiling ~1,400 TypeScript files.
     let entrypoint = runtime_root.join(BUNDLED_RUNTIME_ENTRYPOINT);

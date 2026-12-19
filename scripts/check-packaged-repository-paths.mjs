@@ -53,6 +53,12 @@ try {
   assert.equal(overridden.dataRoot, appData, "User data must follow DASHBOARD_DATA_DIR");
   assert.equal(overridden.toolsRoot, path.join(appData, "tools"), "Tools must follow URAGE_TOOLS_ROOT");
   assert.equal(overridden.bundledToolsRoot, path.join(runtimeRoot, "tools"));
+
+  if (process.platform === "win32") {
+    // Tauri hands out verbatim paths; Blender scripts cannot use ".." in them.
+    const verbatim = resolvePaths({URAGE_RUNTIME_ROOT: `\\\\?\\${runtimeRoot}`});
+    assert.equal(verbatim.repoRoot, runtimeRoot, "The runtime root must not keep the verbatim prefix");
+  }
 } finally {
   rmSync(runtimeRoot, {recursive: true, force: true});
 }

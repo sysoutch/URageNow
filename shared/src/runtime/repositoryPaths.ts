@@ -15,7 +15,9 @@ const moduleRelativeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.u
 function resolveRuntimeRoot(): string {
   const explicitRoot = process.env.URAGE_RUNTIME_ROOT?.trim();
   if (explicitRoot) {
-    return path.resolve(explicitRoot);
+    // Scripts started with this root join paths with "..", which Windows does
+    // not resolve in verbatim paths (\\?\C:\...).
+    return path.resolve(explicitRoot.replace(/^\\\\\?\\(?=[a-z]:)/i, ""));
   }
 
   const scopeDirectory = moduleRelativeRoot;

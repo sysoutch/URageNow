@@ -58,7 +58,7 @@ fn packaged_binary_candidates(app: &AppHandle, base_name: &str) -> Vec<PathBuf> 
 /// Tauri's resource_dir() returns a Windows verbatim path (\\?\C:\...), while
 /// current_exe() does not. Strip the prefix from plain drive paths so the same
 /// folder is not listed twice and error messages stay readable.
-fn without_verbatim_prefix(path: PathBuf) -> PathBuf {
+pub(crate) fn without_verbatim_prefix(path: PathBuf) -> PathBuf {
     const VERBATIM_PREFIX: &str = r"\\?\";
 
     match path.to_str() {
