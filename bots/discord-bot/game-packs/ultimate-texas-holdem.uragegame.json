@@ -2,7 +2,7 @@
   "manifest": {
     "id": "ultimate-texas-holdem",
     "name": "Ultimate Texas Hold'em",
-    "description": "Seat at a casino table, get your hole cards in a private message, then Play, Call, or Fold before the flop and Bet or Check after it.",
+    "description": "Take a seat against the dealer. Your cards stay private: Play, Call or Fold first, then Bet or Check when the table cards turn over.",
     "version": "1.0.0",
     "runtimes": ["discord"],
     "gameType": "ultimate-texas-holdem"

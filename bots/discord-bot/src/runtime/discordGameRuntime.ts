@@ -1,5 +1,6 @@
 import {
   ActionRowBuilder,
+  AttachmentBuilder,
   ButtonBuilder,
   ButtonStyle,
   MessageFlags,
@@ -17,6 +18,7 @@ type DiscordGameAdapter = {
   openSettings: (interaction: any, game: { packageInfo: InstalledGamePackage; configuration: Record<string, unknown> }) => Promise<void>;
   start: (interaction: any, game: { packageInfo: InstalledGamePackage; configuration: Record<string, unknown> }) => Promise<void>;
   handleInteraction: (interaction: Interaction) => Promise<boolean>;
+  renderCover: (game: { packageInfo: InstalledGamePackage; configuration: Record<string, unknown> }) => Promise<Buffer>;
 };
 
 // Game adapters own their own replies, so a router-level failure notice has to
@@ -36,6 +38,8 @@ const gameAdapters: Record<string, DiscordGameAdapter> = {
   "ultimate-texas-holdem": createUltimateTexasHoldemGameAdapter()
 };
 
+const gameEmojis: Record<string, string> = { "typing-speed": "⌨️", "animal-racing": "🏇", "ultimate-texas-holdem": "🃏" };
+
 export function createDiscordGameRuntime() {
   async function handleGamesCommand(interaction: ChatInputCommandInteraction): Promise<void> {
     const { installed } = await listGamePackages();
@@ -54,10 +58,11 @@ export function createDiscordGameRuntime() {
       .addOptions(playable.map(game => ({
         label: game.name.slice(0, 100),
         description: (game.description || game.id).slice(0, 100),
-        value: game.id
+        value: game.id,
+        emoji: gameEmojis[game.gameType]!
       })));
     await interaction.reply({
-      content: "Choose a game to start. Each game package is loaded from the runtime catalog.",
+      content: "## 🎮 Game night\nWhat do you want to play?",
       components: [new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu)],
       flags: MessageFlags.Ephemeral
     });
@@ -76,10 +81,17 @@ export function createDiscordGameRuntime() {
         await interaction.reply({ content: "This package uses a game type that Discord does not support yet.", flags: MessageFlags.Ephemeral });
         return true;
       }
+      let files: AttachmentBuilder[] = [];
+      try {
+        files = [new AttachmentBuilder(await adapter.renderCover(game), { name: "game.png" })];
+      } catch (error) {
+        console.warn(`The cover of ${gameId} could not be drawn: ${error instanceof Error ? error.message : String(error)}`);
+      }
       await interaction.update({
-        content: `**${game.packageInfo.name}**\n${game.packageInfo.description || "Ready to play."}`,
+        content: `## ${gameEmojis[game.packageInfo.gameType]} ${game.packageInfo.name}\n${game.packageInfo.description || "Ready to play."}`,
+        files,
         components: [new ActionRowBuilder<ButtonBuilder>().addComponents(
-          new ButtonBuilder().setCustomId(`urage-game:${gameId}:open`).setLabel("Start game").setStyle(ButtonStyle.Primary)
+          new ButtonBuilder().setCustomId(`urage-game:${gameId}:open`).setLabel("Start game").setEmoji("▶️").setStyle(ButtonStyle.Success)
         )]
       });
       return true;
