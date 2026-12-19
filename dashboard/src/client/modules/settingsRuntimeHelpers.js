@@ -380,7 +380,6 @@ function createDashboardSettingsRuntimeHelpers(input) {
       comfyUiAudioBaseUrl: "Audio ComfyUI base URL",
       comfyUiMusicBaseUrl: "Music ComfyUI base URL",
       comfyUiVideoBaseUrl: "Video ComfyUI base URL",
-      comfyUiInputDir: "ComfyUI input directory",
       comfyUiModelWorkflowPath: "3D workflow path",
       comfyUiImageWorkflowPath: "Image workflow path",
       comfyUiImageEditWorkflowPath: "Image edit workflow path",

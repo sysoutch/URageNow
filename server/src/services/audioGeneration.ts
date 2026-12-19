@@ -1,3 +1,4 @@
+import { createComfyRequestError } from "./comfyRequestError.js";
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -250,7 +251,7 @@ async function comfyPostJson(pathname: string, payload: unknown, mode: Generated
     signal
   });
   if (!response.ok) {
-    throw new Error(`ComfyUI request failed (${response.status}) for ${pathname}.`);
+    throw await createComfyRequestError(response, pathname);
   }
   return response.json();
 }

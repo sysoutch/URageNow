@@ -1,3 +1,5 @@
+import { createComfyRequestError } from "./comfyRequestError.js";
+import { uploadComfyInputFile } from "./comfyInputUpload.js";
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -221,7 +223,7 @@ async function comfyPostJson(pathname: string, payload: unknown, signal?: AbortS
     signal
   });
   if (!response.ok) {
-    throw new Error(`ComfyUI request failed (${response.status}) for ${pathname}.`);
+    throw await createComfyRequestError(response, pathname);
   }
   return response.json();
 }
@@ -513,13 +515,7 @@ async function ensureVideoStartImageFile(dataUrl: string, requestedFileName: str
   const extension = path.extname(requestedFileName || "") || mimeToImageExtension(parsed.mimeType);
   const baseName = sanitizeFileName(requestedFileName || `video-start${extension}`, `video-start${extension}`);
   const fileName = path.extname(baseName) ? baseName : `${baseName}${extension}`;
-  const comfyInputDir = getComfyRuntimeSettings().comfyUiInputDir;
-  if (!comfyInputDir) {
-    throw new Error("ComfyUI input directory is not configured.");
-  }
-  await mkdir(comfyInputDir, { recursive: true });
-  await writeFile(path.join(comfyInputDir, fileName), parsed.data);
-  return fileName;
+  return uploadComfyInputFile({ target: "video", fileName, data: parsed.data });
 }
 function setVideoStartImageIfPresent(workflowRoot: Record<string, unknown>, inputFileName: string): void {
   const loadImageNodeId = findNodeIdByClassType(workflowRoot, "LoadImage");

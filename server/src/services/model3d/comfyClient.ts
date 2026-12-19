@@ -1,3 +1,4 @@
+import { createComfyRequestError } from "../comfyRequestError.js";
 import { appConfig } from "../../config/appConfig.js";
 import { getComfyRuntimeSettings } from "../comfyRuntimeSettings.js";
 import { asArray, asRecord, asString, sleep } from "./primitives.js";
@@ -136,7 +137,7 @@ export async function comfyPostJson(pathname: string, payload: unknown, signal?:
     signal
   });
   if (!response.ok) {
-    throw new Error(`ComfyUI request failed (${response.status}) for ${pathname}.`);
+    throw await createComfyRequestError(response, pathname);
   }
   return response.json();
 }

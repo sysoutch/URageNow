@@ -1,18 +1,24 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { stripImageMetadataToPng } from "../imageSanitizer.js";
 import { fetchRemoteImage } from "../safeRemoteImage.js";
 import type { GenerateModelInput } from "../model3d.js";
-import { getComfyRuntimeSettings } from "../comfyRuntimeSettings.js";
+import { uploadComfyInputFile, type ComfyInputTarget } from "../comfyInputUpload.js";
 import { resolveGeneratedImageApiSourceToFilePath } from "../internalGeneratedImageSource.js";
 import { extensionFromFileName, mimeToExtension, sanitizeFileName } from "./fileNaming.js";
-import { ensureUniqueFileName } from "./fsHelpers.js";
 import { createId } from "./primitives.js";
 export interface StageComfySourceImageInput {
   imageInput: string;
   imageFileNameHint?: string;
   stripMetadata?: boolean;
   fallbackPrefix?: string;
+  target?: ComfyInputTarget;
+}
+
+export interface StagedComfyInput {
+  /** The name ComfyUI knows the file by. */
+  fileName: string;
+  data: Buffer;
 }
 
 export interface StageComfyMeshInput {
@@ -36,13 +42,11 @@ function parseDataUrlImage(input: string): { mimeType: string; data: Buffer } | 
   };
 }
 
-export async function stageImageInputForComfy(input: StageComfySourceImageInput): Promise<{ fileName: string }> {
+export async function stageImageInputForComfy(input: StageComfySourceImageInput): Promise<StagedComfyInput> {
   const rawInput = input.imageInput.trim();
   if (!rawInput) {
     throw new Error("An image input is required.");
   }
-  const comfySettings = getComfyRuntimeSettings();
-  await mkdir(comfySettings.comfyUiInputDir, { recursive: true });
   const dataUrlPayload = parseDataUrlImage(rawInput);
   let imageData: Buffer;
   let extension = "";
@@ -78,9 +82,8 @@ export async function stageImageInputForComfy(input: StageComfySourceImageInput)
   const requestedName = input.imageFileNameHint
     ? sanitizeFileName(input.imageFileNameHint, fallbackName)
     : fallbackName;
-  const finalName = await ensureUniqueFileName(comfySettings.comfyUiInputDir, requestedName);
-  await writeFile(path.join(comfySettings.comfyUiInputDir, finalName), imageData);
-  return { fileName: finalName };
+  const fileName = await uploadComfyInputFile({ target: input.target ?? "model", fileName: requestedName, data: imageData });
+  return { fileName, data: imageData };
 }
 
 export async function stageMeshInputForComfy(input: StageComfyMeshInput): Promise<{ fileName: string }> {
@@ -92,14 +95,16 @@ export async function stageMeshInputForComfy(input: StageComfyMeshInput): Promis
   if (!/\.(obj|glb|gltf|stl|3mf|ply)$/i.test(extension)) {
     throw new Error("The texture workflow accepts OBJ, GLB, GLTF, STL, 3MF, or PLY mesh files.");
   }
-  const comfySettings = getComfyRuntimeSettings();
-  await mkdir(comfySettings.comfyUiInputDir, { recursive: true });
   const fallbackName = `texture_mesh_${createId()}${extension}`;
-  const finalName = await ensureUniqueFileName(comfySettings.comfyUiInputDir, sanitizeFileName(requestedName, fallbackName));
-  await writeFile(path.join(comfySettings.comfyUiInputDir, finalName), Buffer.from(match[2] || "", "base64"));
-  return { fileName: finalName };
+  const fileName = await uploadComfyInputFile({
+    target: "model",
+    fileName: sanitizeFileName(requestedName, fallbackName),
+    data: Buffer.from(match[2] || "", "base64")
+  });
+  return { fileName };
 }
-export async function stageSourceImage(input: GenerateModelInput): Promise<{ fileName: string }> {
+
+export async function stageSourceImage(input: GenerateModelInput): Promise<StagedComfyInput> {
   return stageImageInputForComfy({
     imageInput: input.imageInput,
     imageFileNameHint: input.imageFileNameHint,

@@ -100,8 +100,8 @@ export function updateComfyRuntimeSettings(input: Partial<ComfyRuntimeSettings>)
   if (nextMusicBaseUrl) comfyRuntimeSettings.comfyUiMusicBaseUrl = nextMusicBaseUrl;
   const nextVideoBaseUrl = normalizeString(input.comfyUiVideoBaseUrl);
   if (nextVideoBaseUrl) comfyRuntimeSettings.comfyUiVideoBaseUrl = nextVideoBaseUrl;
-  const nextInputDir = normalizeString(input.comfyUiInputDir);
-  if (nextInputDir) comfyRuntimeSettings.comfyUiInputDir = resolveComfyWorkspacePath(nextInputDir);
+  // Optional since files go through ComfyUI's upload API, so it can be cleared.
+  if (typeof input.comfyUiInputDir === "string") comfyRuntimeSettings.comfyUiInputDir = resolveComfyWorkspacePath(input.comfyUiInputDir);
   const nextModelWorkflow = normalizeString(input.comfyUiModelWorkflowPath);
   if (nextModelWorkflow) comfyRuntimeSettings.comfyUiModelWorkflowPath = resolveComfyWorkspacePath(nextModelWorkflow);
   const nextImageWorkflow = normalizeString(input.comfyUiImageWorkflowPath);

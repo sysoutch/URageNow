@@ -106,7 +106,7 @@ function createDashboardSettingsEventBindingHelpers(input) {
         saveStatusText: "Saved 3D Comfy endpoint + path settings.",
         saveOutputText: "3D Comfy settings saved.",
         reloadOutputText: "Reloaded saved 3D Comfy settings.",
-        requiredFields: ["comfyUiBaseUrl", "comfyUiInputDir", "comfyUiModelBaseUrl", "comfyUiModelWorkflowPath"]
+        requiredFields: ["comfyUiBaseUrl", "comfyUiModelBaseUrl", "comfyUiModelWorkflowPath"]
       },
       {
         saveButtonId: "save-comfy-image-path-settings-button",

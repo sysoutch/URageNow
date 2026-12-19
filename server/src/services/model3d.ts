@@ -42,7 +42,7 @@ import {
   type RealWorldDimensions,
   type RealWorldSizeTier
 } from "./model3d/realWorld.js";
-import { stageImageInputForComfy, stageMeshInputForComfy, stageSourceImage } from "./model3d/sourceImageStage.js";
+import { stageImageInputForComfy, stageMeshInputForComfy, stageSourceImage, type StagedComfyInput } from "./model3d/sourceImageStage.js";
 import type {
   AutoRigVerificationPreview,
   GeneratedModelLodArtifact,
@@ -319,7 +319,7 @@ function setModel3dWorkflowMesh(workflowRoot: Record<string, unknown>, nodeId: s
   meshNode.inputs = existingInputs;
 }
 
-async function stageAndApplyModel3dImages(workflowRoot: Record<string, unknown>, input: GenerateModelInput): Promise<{ fileName: string }> {
+async function stageAndApplyModel3dImages(workflowRoot: Record<string, unknown>, input: GenerateModelInput): Promise<StagedComfyInput> {
   const resolvedMultiViewInputs = resolveModel3dMultiViewInputs(input);
   if (!resolvedMultiViewInputs) {
     const stagedSourceImage = await stageSourceImage(input);
@@ -330,7 +330,7 @@ async function stageAndApplyModel3dImages(workflowRoot: Record<string, unknown>,
     }
     return stagedSourceImage;
   }
-  let frontImage: { fileName: string } | null = null;
+  let frontImage: StagedComfyInput | null = null;
   for (const [viewName, imageInput] of Object.entries(resolvedMultiViewInputs) as Array<[Model3dMultiViewName, string]>) {
     const staged = await stageImageInputForComfy({
       imageInput,
@@ -347,7 +347,10 @@ async function stageAndApplyModel3dImages(workflowRoot: Record<string, unknown>,
       frontImage = staged;
     }
   }
-  return frontImage || { fileName: "" };
+  if (!frontImage) {
+    throw new Error("MultiView needs a front image.");
+  }
+  return frontImage;
 }
 
 function resolveTargetFaceCountFromInputs(inputs: Record<string, unknown>): number | null {
@@ -2728,10 +2731,7 @@ export async function generate3dModelFromImage(input: GenerateModelInput): Promi
     const sourceNameFallback = `source-${createId()}${extensionFromFileName(stagedSourceImage.fileName) || ".png"}`;
     const desiredSourceName = sanitizeFileName(stagedSourceImage.fileName, sourceNameFallback);
     const finalSourceName = await ensureUniqueFileName(modelDirectory, desiredSourceName);
-    await copyFile(
-      path.join(comfySettings.comfyUiInputDir, stagedSourceImage.fileName),
-      path.join(modelDirectory, finalSourceName)
-    );
+    await writeFile(path.join(modelDirectory, finalSourceName), stagedSourceImage.data);
     sourceImageFileName = finalSourceName;
   } catch (error) {
     console.warn("Failed to persist source image inside model artifact.", error);

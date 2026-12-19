@@ -766,7 +766,6 @@ export class RuntimeState implements DashboardRuntimeState {
     const comfyUiAudioBaseUrl = typeof input.comfyUiAudioBaseUrl === "string" ? input.comfyUiAudioBaseUrl.trim() : "";
     const comfyUiMusicBaseUrl = typeof input.comfyUiMusicBaseUrl === "string" ? input.comfyUiMusicBaseUrl.trim() : "";
     const comfyUiVideoBaseUrl = typeof input.comfyUiVideoBaseUrl === "string" ? input.comfyUiVideoBaseUrl.trim() : "";
-    const comfyUiInputDir = typeof input.comfyUiInputDir === "string" ? input.comfyUiInputDir.trim() : "";
     const comfyUiModelWorkflowPath = typeof input.comfyUiModelWorkflowPath === "string" ? input.comfyUiModelWorkflowPath.trim() : "";
     const comfyUiImageWorkflowPath = typeof input.comfyUiImageWorkflowPath === "string" ? input.comfyUiImageWorkflowPath.trim() : "";
     const comfyUiImageEditWorkflowPath = typeof input.comfyUiImageEditWorkflowPath === "string" ? input.comfyUiImageEditWorkflowPath.trim() : "";
@@ -793,8 +792,8 @@ export class RuntimeState implements DashboardRuntimeState {
     if (comfyUiVideoBaseUrl) {
       this.globalSettings.comfyUiVideoBaseUrl = comfyUiVideoBaseUrl;
     }
-    if (comfyUiInputDir) {
-      this.globalSettings.comfyUiInputDir = comfyUiInputDir;
+    if (typeof input.comfyUiInputDir === "string") {
+      this.globalSettings.comfyUiInputDir = input.comfyUiInputDir.trim();
     }
     if (comfyUiModelWorkflowPath) {
       this.globalSettings.comfyUiModelWorkflowPath = comfyUiModelWorkflowPath;

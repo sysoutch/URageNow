@@ -242,7 +242,7 @@ export const appConfig = {
   comfyUiAudioBaseUrl: optionalString("COMFYUI_AUDIO_BASE_URL", defaultComfyUiBaseUrl),
   comfyUiMusicBaseUrl: optionalString("COMFYUI_MUSIC_BASE_URL", defaultComfyUiBaseUrl),
   comfyUiVideoBaseUrl: optionalString("COMFYUI_VIDEO_BASE_URL", defaultComfyUiBaseUrl),
-  comfyUiInputDir: optionalString("COMFYUI_INPUT_DIR", resolveRepoPath("data", "comfyui", "input")),
+  comfyUiInputDir: optionalString("COMFYUI_INPUT_DIR", ""),
   comfyUiModelWorkflowPath: optionalString("COMFYUI_3D_WORKFLOW_PATH", defaultRelativePath([
     "comfyui-workflows/3d/3dmodel_redone.json",
     "comfyui-workflows/3d/3d-model.json",

@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { appConfig } from "@urage/server/config/appConfig";
+import { uploadComfyInputFile } from "@urage/server/services/comfyInputUpload";
 import { getComfyRuntimeSettings } from "@urage/server/services/comfyRuntimeSettings";
 
 export interface GeneratedSpeechAudioPublicRecord {
@@ -121,12 +122,7 @@ async function ensureComfySpeechInputFile(dataUrl: string, requestedFileName: st
   await mkdir(comfyInputSpeechDirectory, { recursive: true });
   const inputFileName = createRandomFileName(path.basename(safeFileName, path.extname(safeFileName)) || "speech-input", path.extname(safeFileName) || extension);
   await writeFile(path.join(comfyInputSpeechDirectory, inputFileName), parsed.data);
-  const comfyInputDir = getComfyRuntimeSettings().comfyUiInputDir;
-  if (comfyInputDir) {
-    await mkdir(comfyInputDir, { recursive: true });
-    await writeFile(path.join(comfyInputDir, inputFileName), parsed.data);
-  }
-  return inputFileName;
+  return uploadComfyInputFile({ target: "audio", fileName: inputFileName, data: parsed.data });
 }
 
 async function loadWorkflowDocument(workflowPath: string): Promise<Record<string, unknown>> {

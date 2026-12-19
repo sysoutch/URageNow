@@ -180,8 +180,8 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="comfy-model-base-url-input" placeholder="http://127.0.0.1:8188">
                 </div>
                 <div class="field">
-                  <label for="comfy-input-dir-input">ComfyUI input directory</label>
-                  <input id="comfy-input-dir-input" placeholder="data/comfyui/input">
+                  <label for="comfy-input-dir-input">ComfyUI input folder (optional)</label>
+                  <input id="comfy-input-dir-input" placeholder="Not needed, files are uploaded">
                 </div>
                 <div class="field">
                   <label for="comfy-model-workflow-path-input">3D Workflow Path</label>

@@ -963,8 +963,8 @@ ${renderLocalModelServersSettingsPanel()}
             <h4>Workflow paths</h4>
             <div class="hint">Use relative paths from the workspace root, for example <code>${comfyWorkflowPaths.image.generate}</code>.</div>
             <div class="field">
-              <label for="quick-comfy-input-dir-input">ComfyUI input folder</label>
-              <input id="quick-comfy-input-dir-input" placeholder="data/comfyui/input">
+              <label for="quick-comfy-input-dir-input">ComfyUI input folder (optional)</label>
+              <input id="quick-comfy-input-dir-input" placeholder="Not needed, files are uploaded">
             </div>
             <div class="field">
               <label for="quick-comfy-model-workflow-path-input">3D model</label>
