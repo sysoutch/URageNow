@@ -563,8 +563,8 @@ ${renderMobileSuggestionCards()}
               </div>
               <div class="tools-workspace-footer-actions">
                 <button class="secondary tools-workspace-footer-button" id="tools-workspace-export-toggle" type="button">Send resource</button>
-                <button class="secondary tools-workspace-footer-button" id="tools-workspace-pools-toggle" type="button" aria-pressed="true">Image pools</button>
-                <button class="secondary tools-workspace-footer-button" id="tools-workspace-recent-toggle" type="button" aria-pressed="true">Recent media</button>
+                <button class="secondary tools-workspace-footer-button" id="tools-workspace-pools-toggle" type="button" aria-pressed="false">Image pools</button>
+                <button class="secondary tools-workspace-footer-button" id="tools-workspace-recent-toggle" type="button" aria-pressed="false">Recent media</button>
                 <button class="secondary tools-workspace-footer-button" id="tools-workspace-show-readme-button" type="button">Show README</button>
               </div>
             </footer>

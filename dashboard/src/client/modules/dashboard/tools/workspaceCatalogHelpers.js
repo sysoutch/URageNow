@@ -46,15 +46,14 @@ function isThreeModelViewerCompatibleModelFile(fileName) {
 }
 
 const artToolImagePoolBridgeRootId = "urage-art-tool-image-pool-bridge";
-const toolWorkspaceSendBridgeRootId = "urage-tool-send-bridge";
 const toolWorkspaceRecentBridgeRootId = "urage-tool-recent-media-bridge";
 const toolBackgroundFrameRootId = "urage-tool-background-frames";
 const defaultArtToolInputImageUrl = "/assets/dashboard-logo.png";
 const defaultArtToolInputImageFileName = "logo.png";
+// The boxes lie on top of the tool and catch its mouse wheel, so they stay closed until their footer button is used.
 const toolWorkspaceBridgeState = {
-  sendVisible: true,
-  poolsVisible: true,
-  recentVisible: true,
+  poolsVisible: false,
+  recentVisible: false,
   positions: {}
 };
 

@@ -1489,7 +1489,6 @@ function getToolQuickActionUi(kind) {
         frameNode.classList.add("hidden");
         removeArtToolImagePoolBridge(frameNode);
         removeToolWorkspaceRecentBridge(frameNode);
-        removeToolWorkspaceSendBridge(frameNode);
       }
       setToolsWorkspaceToolActive(false);
       setToolsCatalogHiddenForActiveTool(false);
@@ -1504,6 +1503,7 @@ function getToolQuickActionUi(kind) {
       clearExternalToolSidebar();
       if (titleNode) {
         titleNode.textContent = toolsWorkspaceState.activeFilter === "all" ? "Tools" : filterLabel;
+        titleNode.removeAttribute("title");
       }
       if (categoryNode) {
         // The title already names the filter; no second label above it.
@@ -1959,6 +1959,7 @@ function getToolQuickActionUi(kind) {
       }
       if (titleNode) {
         titleNode.textContent = "Tools";
+        titleNode.removeAttribute("title");
       }
       if (categoryNode) {
         categoryNode.textContent = "";
@@ -2010,6 +2011,7 @@ function getToolQuickActionUi(kind) {
       });
       if (titleNode) {
         titleNode.textContent = title;
+        titleNode.title = description;
       }
       if (categoryNode) {
         categoryNode.textContent = categoryLabel;
@@ -2037,7 +2039,6 @@ function getToolQuickActionUi(kind) {
         setStatus("No tool selected.");
         clearExternalToolSidebar();
         removeArtToolImagePoolBridge(frameNode);
-        removeToolWorkspaceSendBridge(frameNode);
         syncToolWorkspaceFooterState(null);
         return;
       }
@@ -2484,16 +2485,6 @@ function getToolQuickActionUi(kind) {
       }
     }, "*");
   }
-  function removeToolWorkspaceSendBridge(frameNode) {
-    const doc = frameNode && frameNode.contentDocument ? frameNode.contentDocument : null;
-    if (!doc) {
-      return;
-    }
-    const root = doc.getElementById(toolWorkspaceSendBridgeRootId);
-    if (root && root.parentElement) {
-      root.parentElement.removeChild(root);
-    }
-  }
   function setToolBridgeVisibility(frameNode, bridgeId, visible) {
     const doc = frameNode && frameNode.contentDocument ? frameNode.contentDocument : null;
     const root = doc ? doc.getElementById(bridgeId) : null;
@@ -2571,10 +2562,10 @@ function getToolQuickActionUi(kind) {
     });
   }
   function hideToolBridge(frameNode, bridgeId, key) {
-    if (key === "send") {
-      toolWorkspaceBridgeState.sendVisible = false;
-    } else if (key === "pools") {
+    if (key === "pools") {
       toolWorkspaceBridgeState.poolsVisible = false;
+    } else if (key === "recent") {
+      toolWorkspaceBridgeState.recentVisible = false;
     }
     setToolBridgeVisibility(frameNode, bridgeId, false);
     syncToolWorkspaceFooterState(getActiveToolWorkspaceEntry());
@@ -2919,104 +2910,6 @@ function getToolQuickActionUi(kind) {
       }, "*");
     });
   }
-  function mountToolWorkspaceSendBridge(frameNode, entry) {
-    const doc = frameNode && frameNode.contentDocument ? frameNode.contentDocument : null;
-    if (!frameNode || !doc || !doc.body || !entry) {
-      removeToolWorkspaceSendBridge(frameNode);
-      return;
-    }
-    const candidates = getToolWorkspaceSendCandidates(entry);
-    let root = doc.getElementById(toolWorkspaceSendBridgeRootId);
-    if (!root) {
-      root = doc.createElement("div");
-      root.id = toolWorkspaceSendBridgeRootId;
-      root.style.zIndex = "2147483601";
-      root.style.border = "1px solid var(--tool-line-strong, rgba(255,136,78,0.34))";
-      root.style.borderRadius = "14px";
-      root.style.background = "var(--tool-surface-strong, rgba(16,9,10,0.96))";
-      root.style.color = "var(--tool-text, #f5f5f5)";
-      root.style.padding = "12px";
-      root.style.boxShadow = "0 14px 28px rgba(0,0,0,0.35)";
-      root.style.fontFamily = "Inter, Segoe UI, sans-serif";
-      doc.body.appendChild(root);
-    }
-    applyToolBridgeShellStyle(root, "min(280px, calc(100vw - 24px))");
-    applyDashboardToolBridgeTheme(root);
-    applyToolBridgePosition(root, "send", { right: "14px", bottom: "14px" });
-    root.style.display = toolWorkspaceBridgeState.sendVisible === false ? "none" : "";
-    const defaultTargetId = getPreferredToolWorkspaceSendTargetId(entry, candidates);
-    root.innerHTML = ""
-      + "<div data-bridge-drag-handle='send' style='display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;'>"
-      + "<strong style='font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tool-muted, #cbb9ad);'>Send To Tool</strong>"
-      + "<span style='display:flex;align-items:center;gap:8px;'><span style='font-size:11px;color:var(--tool-muted, #cbb9ad);'>Processed image</span><button type='button' data-send-close='true' style='background:transparent;border:0;color:var(--tool-muted, #d7d7d7);cursor:pointer;font-size:16px;line-height:1;'>x</button></span>"
-      + "</div>"
-      + "<div style='display:grid;gap:8px;'>"
-      + "<select data-send-target='true' style='width:100%;background:rgba(8,10,16,0.86);color:var(--tool-text, #f5f5f5);border:1px solid var(--tool-line, rgba(255,136,78,0.35));border-radius:10px;padding:8px;'></select>"
-      + "<button type='button' data-send-action='true' style='width:100%;border:1px solid var(--tool-line-strong, rgba(255,136,78,0.45));background:linear-gradient(180deg, color-mix(in srgb, var(--tool-accent, #ff8a4d) 44%, transparent) 0%, color-mix(in srgb, var(--tool-accent-strong, #ff6136) 18%, rgba(255,255,255,0.02)) 100%);color:var(--tool-text, #fff);border-radius:10px;padding:9px;cursor:pointer;'>Send Current Result</button>"
-      + "<div data-send-status='true' style='font-size:11px;color:var(--tool-muted, #cbb9ad);'>Export the current processed image and open it in another tool.</div>"
-      + "</div>";
-    const targetSelect = root.querySelector("[data-send-target='true']");
-    const sendButton = root.querySelector("[data-send-action='true']");
-    const closeButton = root.querySelector("[data-send-close='true']");
-    const statusNode = root.querySelector("[data-send-status='true']");
-    bindToolBridgeDrag(root, root.querySelector("[data-bridge-drag-handle='send']"), "send");
-    const setStatus = text => {
-      if (statusNode) {
-        statusNode.textContent = text;
-      }
-    };
-    if (!targetSelect || !sendButton) {
-      return;
-    }
-    closeButton?.addEventListener("click", event => {
-      event.preventDefault();
-      hideToolBridge(frameNode, toolWorkspaceSendBridgeRootId, "send");
-    });
-    targetSelect.innerHTML = "";
-    if (candidates.length === 0) {
-      targetSelect.appendChild(new Option("No compatible target tools", ""));
-      targetSelect.disabled = true;
-      sendButton.disabled = true;
-      setStatus("No other image-capable tools are available right now.");
-      return;
-    }
-    candidates.forEach(candidate => {
-      targetSelect.appendChild(new Option(candidate.title + " (" + candidate.categoryLabel + ")", candidate.id));
-    });
-    targetSelect.value = defaultTargetId;
-    sendButton.disabled = false;
-    sendButton.addEventListener("click", async event => {
-      event.preventDefault();
-      const targetEntry = candidates.find(candidate => candidate.id === String(targetSelect.value || "").trim()) || null;
-      if (!targetEntry) {
-        setStatus("Select a target tool first.");
-        return;
-      }
-      try {
-        sendButton.disabled = true;
-        setStatus("Exporting current processed image...");
-        const exported = await requestProcessedImageFromTool(frameNode, entry, 5000);
-        if (!exported || !exported.dataUrl) {
-          throw new Error("This tool did not return an image to send.");
-        }
-        setStatus("Opening " + targetEntry.title + "...");
-        await sendAssetToToolWorkspace(targetEntry, {
-          kind: "image",
-          dataUrl: String(exported.dataUrl || "").trim(),
-          imageFileName: String(exported.fileName || "tool-output.png").trim() || "tool-output.png",
-          fileName: String(exported.fileName || "tool-output.png").trim() || "tool-output.png",
-          width: exported.width || undefined,
-          height: exported.height || undefined,
-          prompt: ""
-        }, { switchView: true });
-        setStatus("Sent current result to " + targetEntry.title + ".");
-      } catch (error) {
-        setStatus(error && error.message ? error.message : "Failed to send image to another tool.");
-      } finally {
-        sendButton.disabled = false;
-      }
-    });
-  }
   function removeArtToolImagePoolBridge(frameNode) {
     const doc = frameNode && frameNode.contentDocument ? frameNode.contentDocument : null;
     if (!doc) {
@@ -3331,8 +3224,7 @@ function getToolQuickActionUi(kind) {
     };
     closeButton?.addEventListener("click", event => {
       event.preventDefault();
-      toolWorkspaceBridgeState.recentVisible = false;
-      setToolBridgeVisibility(frameNode, toolWorkspaceRecentBridgeRootId, false);
+      hideToolBridge(frameNode, toolWorkspaceRecentBridgeRootId, "recent");
     });
     if (!itemSelect || !loadButton || !loadAllButton) {
       return;
@@ -3574,13 +3466,11 @@ function getToolQuickActionUi(kind) {
     if (!activeEntry) {
       removeArtToolImagePoolBridge(frameNode);
       removeToolWorkspaceRecentBridge(frameNode);
-      removeToolWorkspaceSendBridge(frameNode);
       syncToolWorkspaceFooterState(null);
       return;
     }
     syncToolWorkspaceFooterState(activeEntry);
     bindToolWorkspaceFileBridge(frameNode, activeEntry);
-    mountToolWorkspaceSendBridge(frameNode, activeEntry);
     mountToolWorkspaceRecentBridge(frameNode, activeEntry);
     sendToolWorkspaceTheme(frameNode.contentWindow);
     if (isPixelArtToolSourcePath(activeEntry.sourcePath)) {

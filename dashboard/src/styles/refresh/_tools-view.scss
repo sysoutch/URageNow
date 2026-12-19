@@ -542,3 +542,69 @@ html body .tools-view .tools-workspace-card.tools-workspace-card {
     > .tool-import-panel, .resource-manager-panel.tool-import-panel { margin-inline: 14px !important; }
   }
 }
+
+// An open tool gets the window: one slim bar above it, one below. The full description is the title's tooltip.
+html body .tools-view .tools-workspace-card.tools-workspace-card.is-tool-active {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+
+  .tools-workspace-head {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    padding: 8px 16px !important;
+  }
+
+  .tools-workspace-head .panel-heading { flex: 1 1 0 !important; min-width: 0 !important; gap: 0 !important; }
+  .tools-workspace-head .panel-kicker { display: none !important; }
+
+  .tools-workspace-head :is(h3, .panel-subtitle) {
+    overflow: hidden !important;
+    max-width: none !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .tools-workspace-head > :not(.panel-heading) { flex: 0 0 auto !important; margin: 0 !important; }
+
+  .tools-workspace-footer {
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 6px 16px !important;
+    border-radius: 0 !important;
+  }
+
+  // The bar's name and hint repeat the header.
+  .tools-workspace-footer-label { display: none !important; }
+
+  .tools-workspace-footer-actions {
+    flex: 1 1 auto !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    min-width: 0 !important;
+  }
+
+  .tools-workspace-footer-button { flex: 0 1 auto !important; min-width: 0 !important; white-space: nowrap !important; }
+
+  @media (max-width: 1000px) {
+    .tools-workspace-head .panel-subtitle { display: none !important; }
+  }
+
+  @media (max-width: 760px) {
+    .tools-workspace-head { flex-wrap: wrap !important; padding: 8px 12px !important; }
+    .tools-workspace-head .panel-heading { flex-basis: 100% !important; }
+    .tools-workspace-footer { padding: 6px 12px !important; }
+    .tools-workspace-footer-actions { justify-content: flex-start !important; overflow-x: auto !important; }
+    .tools-workspace-footer-button { flex: 0 0 auto !important; width: auto !important; }
+  }
+
+  // Arrow only, so actions and mode tabs share one row.
+  @media (max-width: 560px) {
+    .tools-workspace-head { gap: 4px 6px !important; }
+    .tools-workspace-head .tools-workspace-open-link { width: auto !important; min-width: 0 !important; padding-inline: 8px !important; font-size: 0 !important; }
+    .tools-workspace-head .tools-workspace-open-link::after { font-size: 14px !important; }
+    .tools-workspace-head .tools-workspace-actions { width: auto !important; }
+    .tools-workspace-head .dashboard-tab { padding-inline: 8px !important; }
+  }
+}
