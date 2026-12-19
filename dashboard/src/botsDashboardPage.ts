@@ -32,7 +32,7 @@ const botsWorkspaceModules = [
 
 function renderBotsWorkspaceScripts(): string {
   const modules = botsWorkspaceModules.map(path => inlineAsset(path)).join("\n;\n");
-  return `<script>${modules}</script><script>${inlineAsset("./botsDiscordWorkspaceClient.js")}</script>`;
+  return `<script>${modules}</script><script>${inlineAsset("./botsForumMoveClient.js")}</script><script>${inlineAsset("./botsDiscordWorkspaceClient.js")}</script>`;
 }
 
 /** The standalone host composes the same bot view functions used by Studio. */

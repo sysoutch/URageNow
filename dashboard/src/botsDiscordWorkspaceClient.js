@@ -245,6 +245,7 @@
     await Promise.allSettled([
       studio.loadAutomations(),
       loadChannelSettings(),
+      forumMove.load(guildId),
       loadInviteLink(),
       loadInvites(),
       loadCommands(),
@@ -476,6 +477,11 @@
     settingsUi.updateImageScanChannelChip();
     await settingsUi.saveModerationSettings();
     setOutput(`${channelName(channelId)} images are no longer scanned.`);
+  });
+
+  const forumMove = createBotsForumMove({
+    byId, request, requireGuild, setOutput, on,
+    onFinished: () => tellParent("urage:discord-channels-changed")
   });
 
   on("create-channel-button", async () => {

@@ -51,6 +51,28 @@ export function renderDashboardGuildChannelsPanels(): string {
             body: `${botsInput("create-post-title", "Title", "Post title")}
               ${botsTextArea("create-post-content", "Text", "Write the post")}
               <div class="bots-actions">${botsButton("create-post-button", "Publish post", "bi-send", "primary")}</div>`
+          }),
+          botsCard({
+            icon: "bi-collection",
+            title: "Move a category into a forum",
+            copy: "Creates a forum channel with one post for every text channel you pick. Nothing is deleted.",
+            id: "forum-move-card",
+            wide: true,
+            body: `<div class="bots-forum-move">
+              <div>
+                ${botsSelect("forum-move-category", "Category", [])}
+                ${botsInput("forum-move-name", "Forum name", "resources", { hint: "Use the name of an existing forum in this category to add to it." })}
+                ${botsSelect("forum-move-messages", "Copy messages", [["all", "All messages"], ["recent", "Last 100 per channel"], ["none", "None, topic only"]])}
+                ${botsSelect("forum-move-old-channels", "Old channels", [["keep", "Leave as they are"], ["link", "Post a link to the new post"], ["read-only", "Post a link, make read-only"]])}
+                <p class="bots-note" id="forum-move-hint"></p>
+                <div class="bots-actions">${botsButton("forum-move-start-button", "Create forum", "bi-collection", "primary")}${botsButton("forum-move-stop-button", "Stop", "bi-stop-fill", "danger", " hidden")}</div>
+                <div class="bots-forum-progress" id="forum-move-progress" role="status" hidden><progress></progress><p></p></div>
+              </div>
+              <div>
+                <div class="bots-forum-list-head"><span>Post title</span><span id="forum-move-count"></span>${botsButton("forum-move-all-button", "Select none", "bi-check2-square")}</div>
+                <div class="bots-forum-list" id="forum-move-list"></div>
+              </div>
+            </div>`
           })
         ].join("")}
         </div>

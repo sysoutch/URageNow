@@ -455,6 +455,20 @@ export function createGuildChannelService(dependencies: GuildChannelServiceDepen
   async function createPostInGuild(guildId: string, input: { channelId: string; title?: string; content: string; }): Promise<{ id: string }> {
     const guild = resolveGuild(dependencies, guildId);
     const channel = await guild.channels.fetch(input.channelId);
+    if (channel?.type === ChannelType.GuildForum) {
+      dependencies.ensureChannelPermission(await dependencies.requireGuildBotMember(guildId), channel, PermissionFlagsBits.SendMessages, "Send Messages");
+      const postTitle = input.title?.trim();
+      const postContent = input.content.trim();
+      if (!postTitle || !postContent) {
+        throw new Error("A forum post needs a title and text.");
+      }
+      const thread = await channel.threads.create({
+        name: postTitle,
+        message: { content: postContent },
+        reason: "Created from Discrod web UI"
+      });
+      return { id: thread.id };
+    }
     if (!channel || !channel.isTextBased() || !canSendMessages(channel)) {
       throw new Error("Select a sendable text channel first.");
     }

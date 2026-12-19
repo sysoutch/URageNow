@@ -774,6 +774,55 @@ async function handlePostApiPostsCreate(request: IncomingMessage, response: Serv
   return;
 }
 
+async function handleGetApiForumMigration(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
+  const guildId = url.searchParams.get("guildId")?.trim() || "";
+  if (!guildId) {
+    sendJson(response, 400, { error: "guildId is required." });
+    return;
+  }
+  sendJson(response, 200, {
+    plan: await dependencies.getForumMigrationPlan(guildId),
+    job: dependencies.getForumMigrationJob(guildId)
+  });
+}
+
+async function handleGetApiForumMigrationJob(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
+  const guildId = url.searchParams.get("guildId")?.trim() || "";
+  sendJson(response, 200, { job: guildId ? dependencies.getForumMigrationJob(guildId) : null });
+}
+
+async function handlePostApiForumMigrationStart(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
+  const body = await parseJsonBody(request);
+  const guildId = typeof body.guildId === "string" ? body.guildId.trim() : "";
+  const categoryId = typeof body.categoryId === "string" ? body.categoryId.trim() : "";
+  const forumName = typeof body.forumName === "string" ? body.forumName.trim().slice(0, 100) : "";
+  const channels = (Array.isArray(body.channels) ? body.channels : [])
+    .filter((channel: unknown): channel is { id: string; title?: unknown } => typeof (channel as { id?: unknown } | null)?.id === "string")
+    .map(channel => ({ id: channel.id, title: typeof channel.title === "string" ? channel.title : undefined }));
+  if (!guildId || !categoryId || !forumName || !channels.length) {
+    sendJson(response, 400, { error: "Choose a category, a forum name and at least one channel." });
+    return;
+  }
+  try {
+    const job = await dependencies.startForumMigration(guildId, {
+      categoryId,
+      forumName,
+      channels,
+      messages: body.messages === "none" || body.messages === "recent" ? body.messages : "all",
+      oldChannels: body.oldChannels === "link" || body.oldChannels === "read-only" ? body.oldChannels : "keep"
+    });
+    sendJson(response, 200, { job });
+  } catch (error) {
+    sendJson(response, 400, { error: error instanceof Error ? error.message : String(error) });
+  }
+}
+
+async function handlePostApiForumMigrationStop(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
+  const body = await parseJsonBody(request);
+  const guildId = typeof body.guildId === "string" ? body.guildId.trim() : "";
+  sendJson(response, 200, { job: guildId ? dependencies.stopForumMigration(guildId) : null });
+}
+
 async function handlePostApiGuildInvitesCreate(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: DashboardDependencies): Promise<void> {
   const body = await parseJsonBody(request);
   const guildId = typeof body.guildId === "string" ? body.guildId.trim() : "";
@@ -911,6 +960,10 @@ const dashboardSettingsAndGuildRouteTable = createDashboardRouteTable([
   postRoute("/api/channels/create", handlePostApiChannelsCreate),
   postRoute("/api/threads/create", handlePostApiThreadsCreate),
   postRoute("/api/posts/create", handlePostApiPostsCreate),
+  getRoute("/api/forum-migration", handleGetApiForumMigration),
+  getRoute("/api/forum-migration/job", handleGetApiForumMigrationJob),
+  postRoute("/api/forum-migration/start", handlePostApiForumMigrationStart),
+  postRoute("/api/forum-migration/stop", handlePostApiForumMigrationStop),
   postRoute("/api/guild-invites/create", handlePostApiGuildInvitesCreate),
   postRoute("/api/guild-invites/replace", handlePostApiGuildInvitesReplace),
   postRoute("/api/guild-invites/delete", handlePostApiGuildInvitesDelete),

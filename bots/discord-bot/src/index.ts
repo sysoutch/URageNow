@@ -212,6 +212,7 @@ import { createGuildFactAndSafetyHelpers } from "./services/guildFactAndSafetyHe
 import { createCommandSyncService } from "./services/commandSyncService.js";
 import { createDiscordTextOpsService } from "./services/discordTextOpsService.js";
 import { createGuildChannelService } from "./services/guildChannelService.js";
+import { createForumMigrationService } from "./services/forumMigrationService.js";
 import { createGuildRodPlanningService } from "./services/guildRodPlanningService.js";
 import { createGuildMemberService } from "./services/guildMemberService.js";
 import { createGuildVoiceService } from "./services/guildVoiceService.js";
@@ -593,6 +594,16 @@ const guildChannelService = createGuildChannelService({
   ensureGuildPermission,
   ensureChannelPermission,
   getConnectedVoiceChannelId: guildId => voiceManager.getConnectedChannelId(guildId)
+});
+const forumMigrationService = createForumMigrationService({
+  client,
+  dataDirectory: appConfig.dataDirectory,
+  requireGuildBotMember,
+  ensureGuildPermission,
+  onFinished: (guildId, job) => {
+    const done = job.items.filter(item => item.status === "done").length;
+    runtimeState.recordAction("dashboard:forum-move", `Forum move ${job.status} in ${guildId}: ${done} of ${job.items.length} channel(s) moved into ${job.forumName}.`);
+  }
 });
 const listGuilds = guildChannelService.listGuilds;
 const buildBotInviteUrl = guildChannelService.buildBotInviteUrl;
@@ -1583,6 +1594,10 @@ const dashboardServer = startDashboardServer({
     runtimeState.recordAction("dashboard:create-post", `Created post in ${input.channelId}.`);
     return created;
   },
+  getForumMigrationPlan: forumMigrationService.getPlan,
+  startForumMigration: forumMigrationService.start,
+  getForumMigrationJob: forumMigrationService.getJob,
+  stopForumMigration: forumMigrationService.stop,
   listGuildInvites: async guildId => listGuildInvitesForGuild(guildId),
   createGuildInvite: async (guildId, input) => {
     const invite = await createGuildInviteForGuild(guildId, input);

@@ -296,6 +296,47 @@ export interface DashboardModelRealWorldHeightDecision {
   action: "scaled" | "skipped";
 }
 
+export interface ForumMigrationPlan {
+  categories: Array<{
+    id: string;
+    name: string;
+    channels: Array<{ id: string; name: string; title: string; readable: boolean; private: boolean }>;
+  }>;
+  canManageChannels: boolean;
+  /** Without "Manage Webhooks" the bot posts copies itself, with the author's name on top. */
+  canUseAuthorNames: boolean;
+}
+
+export interface ForumMigrationInput {
+  categoryId: string;
+  forumName: string;
+  channels: Array<{ id: string; title?: string }>;
+  messages: "none" | "recent" | "all";
+  oldChannels: "keep" | "link" | "read-only";
+}
+
+export interface ForumMigrationItem {
+  channelId: string;
+  name: string;
+  title: string;
+  status: "waiting" | "running" | "done" | "stopped" | "failed";
+  threadId: string | null;
+  /** The post existed from an earlier run and was continued. */
+  reused: boolean;
+  copied: number;
+  /** Messages whose files were too large to copy and are linked instead. */
+  linkedFiles: number;
+  error: string | null;
+}
+
+export interface ForumMigrationJob {
+  status: "running" | "done" | "stopped" | "failed";
+  forumId: string | null;
+  forumName: string;
+  items: ForumMigrationItem[];
+  error: string | null;
+}
+
 export interface DashboardDependencies {
   dashboardScope?: "full" | "discord" | "bots";
   port: number;
@@ -426,6 +467,10 @@ export interface DashboardDependencies {
       content: string;
     }
   ) => Promise<{ id: string }>;
+  getForumMigrationPlan: (guildId: string) => Promise<ForumMigrationPlan>;
+  startForumMigration: (guildId: string, input: ForumMigrationInput) => Promise<ForumMigrationJob>;
+  getForumMigrationJob: (guildId: string) => ForumMigrationJob | null;
+  stopForumMigration: (guildId: string) => ForumMigrationJob | null;
   listGuildInvites: (guildId: string) => Promise<DashboardGuildInviteSummary[]>;
   createGuildInvite: (
     guildId: string,
