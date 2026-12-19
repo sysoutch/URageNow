@@ -39,6 +39,8 @@ async function copyRuntimeSource(relativePath, filter = () => true) {
         // Messenger bots install their own dependencies on first start
         // (server/src/runtime/messengerBotDependencies.ts), saving ~55 MB.
         && !(relativePath === "bots" && /\/bots\/(?!discord-bot\/)[^/]+\/node_modules(?:\/|$)/.test(normalized))
+        // The app runs the bundled runtime; a local bot build is only an old copy.
+        && !(relativePath === "bots" && /\/bots\/[^/]+\/dist(?:\/|$)/.test(normalized))
         // Never ship real credentials: bots keep tokens in .env files next to
         // their code. Only the committed *.example templates belong in a build.
         && !isPrivateEnvironmentFile(normalized)
