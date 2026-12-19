@@ -15,7 +15,10 @@ export function createDashboardAbortError(message = "Dashboard request was stopp
 }
 
 export function isDashboardAbortError(error: unknown): boolean {
-  return error instanceof Error && (error.name === "AbortError" || /aborted|stopped|cancelled|canceled/i.test(error.message));
+  if (!(error instanceof Error)) return false;
+  // Later lines can quote tool output, where "stopped" says nothing about the user's request.
+  const headline = error.message.split("\n", 1)[0] ?? "";
+  return error.name === "AbortError" || /aborted|stopped|cancelled|canceled/i.test(headline);
 }
 
 export function registerDashboardRequest(input: {

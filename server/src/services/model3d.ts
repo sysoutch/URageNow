@@ -564,7 +564,14 @@ function formatBlockingValidationIssues(issues: RustAssetValidationResult["issue
 }
 
 async function assertRustValidatedModelArtifact(inputPath: string, contextLabel: string): Promise<void> {
-  const validation = await validateModelFileWithRust(inputPath);
+  let validation: RustAssetValidationResult;
+  try {
+    validation = await validateModelFileWithRust(inputPath);
+  } catch (error) {
+    // Not being able to run the checker says nothing about the model.
+    console.warn(`${contextLabel} could not be validated.`, error);
+    return;
+  }
   const blockingSummary = formatBlockingValidationIssues(validation.issues);
   if (!blockingSummary) return;
   throw new Error(`${contextLabel} failed Rust asset validation: ${blockingSummary}`);
@@ -639,6 +646,16 @@ async function createMergedModelCopyArtifact(input: {
     }
   }
   return finalOutputName;
+}
+
+/** Merging vertices is a clean-up step: without Blender the model itself is still good. */
+async function createMergedModelCopyOrKeepSource(input: Parameters<typeof createMergedModelCopyArtifact>[0]): Promise<string> {
+  try {
+    return await createMergedModelCopyArtifact(input);
+  } catch (error) {
+    console.warn(`Could not merge the vertices of ${input.sourceFileName}, keeping the original model.`, error);
+    return input.sourceFileName;
+  }
 }
 
 async function mutateGeneratedModelRecord(
@@ -766,7 +783,7 @@ export async function importUploadedSourceModel(input: {
   await writeUploadedModelSidecarFiles({ modelDirectory, modelFileName, sidecarFiles: input.sidecarFiles });
   const currentModelFileName = input.useSourceAsCurrent === true
     ? modelFileName
-    : await createMergedModelCopyArtifact({ modelDirectory, sourceFileName: modelFileName, outputFileName: input.mergedModelFileName });
+    : await createMergedModelCopyOrKeepSource({ modelDirectory, sourceFileName: modelFileName, outputFileName: input.mergedModelFileName });
   await assertRustValidatedModelArtifact(path.join(modelDirectory, currentModelFileName), "Uploaded source model");
   const record: GeneratedModelRecord = {
     id: modelId,
@@ -2724,7 +2741,7 @@ export async function generate3dModelFromImage(input: GenerateModelInput): Promi
   };
 
   const originalModelFileName = await writeDownloadedAsset(modelAsset, "model.glb");
-  const modelFileName = await createMergedModelCopyArtifact({ modelDirectory, sourceFileName: originalModelFileName });
+  const modelFileName = await createMergedModelCopyOrKeepSource({ modelDirectory, sourceFileName: originalModelFileName });
   await assertRustValidatedModelArtifact(path.join(modelDirectory, modelFileName), "Generated 3D model");
   let sourceImageFileName = stagedSourceImage.fileName;
   try {

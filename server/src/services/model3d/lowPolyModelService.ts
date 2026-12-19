@@ -439,7 +439,12 @@ interface BlenderProcessOptions {
   showWindow?: boolean;
 }
 
-function runBlenderProcess(args: string[], timeoutMs: number, options: BlenderProcessOptions = {}): Promise<ProcessResult> {
+async function runBlenderProcess(args: string[], timeoutMs: number, options: BlenderProcessOptions = {}): Promise<ProcessResult> {
+  // Blender only prints a line and exits cleanly when the script is missing.
+  const scriptPath = args[args.indexOf("--python") + 1];
+  if (args.includes("--python") && scriptPath && !(await fileExists(scriptPath))) {
+    throw new Error(`The Blender script ${scriptPath} is missing from this installation.`);
+  }
   return new Promise((resolve, reject) => {
     const child = spawn(appConfig.blenderExecutablePath, args, {
       windowsHide: options.showWindow !== true,

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { cp, copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -177,6 +177,23 @@ for (const relativePath of [
 }
 await copyRuntimeSource("node_modules", shouldCopyProductionDependency);
 
+// Helper scripts the server runs or offers: Blender actions, 3D suite addons,
+// the FFmpeg installer and the urage:// link setup. Tracked files only, so no
+// Python caches or local experiments end up in a release.
+const helperFiles = spawnSync("git", ["ls-files", "-z", "--",
+  "blender-scripts", "addons", "3dsmax-scripts", "cinema4d-scripts", "houdini-scripts", "maya-scripts",
+  "scripts/_install/install-ffmpeg.ps1", "scripts/register-urage-now-protocol.cmd",
+  "scripts/register-urage-now-protocol.ps1", "scripts/test-urage-now-link.ps1"
+], {cwd: workspaceRoot, encoding: "utf8"});
+if (helperFiles.status !== 0) {
+  throw new Error(helperFiles.stderr || "Could not list the helper scripts to package.");
+}
+for (const relativePath of helperFiles.stdout.split("\0").filter(Boolean)) {
+  const destination = path.join(runtimeBundle, relativePath);
+  await mkdir(path.dirname(destination), {recursive: true});
+  await copyFile(path.join(workspaceRoot, relativePath), destination);
+}
+
 for (const relativePath of ["package.json", "package-lock.json", ".env.public.example"]) {
   await copyFile(path.join(workspaceRoot, relativePath), path.join(runtimeBundle, relativePath));
 }
@@ -259,6 +276,43 @@ await copyFileIfChanged(
   brokerExecutablePath,
   path.join(binariesRoot, packagedBrokerName)
 );
+
+// The server checks and inspects models and media with these tools. Users have
+// no Rust toolchain, so they ship prebuilt where the server looks for them.
+const rustTools = ["asset-validator", "model-inspector", "asset-indexer", "media-probe"];
+const rustToolsBuild = spawnSync(
+  "cargo",
+  ["build", "--locked", "--release", ...rustTools.flatMap(name => ["-p", name])],
+  {cwd: rustWorkersRoot, stdio: "inherit", shell: process.platform === "win32"}
+);
+if (rustToolsBuild.status !== 0) {
+  throw new Error("Failed to build the Rust model tools.");
+}
+const packagedRustTools = path.join(runtimeBundle, "workers", "rust", "target", "release");
+await mkdir(packagedRustTools, {recursive: true});
+for (const name of rustTools) {
+  await copyFile(
+    path.join(rustWorkersRoot, "target", "release", `${name}${extension}`),
+    path.join(packagedRustTools, `${name}${extension}`)
+  );
+}
+
+// Every file the server config and routes expect next to the app must be in
+// the bundle: a missing one only shows up when a user clicks the feature.
+const missingRuntimeFiles = [];
+for (const sourceFile of ["server/src/config/appConfig.ts", "dashboard/src/server/routes/readRoutes.ts"]) {
+  const source = readFileSync(path.join(workspaceRoot, sourceFile), "utf8");
+  for (const match of source.matchAll(/(?:resolveRepoPath\(|path\.join\(repoRoot, )((?:"[^"]+"(?:, )?)+)\)/g)) {
+    const relativePath = [...match[1].matchAll(/"([^"]+)"/g)].map(part => part[1]).join("/");
+    // data/ is created at runtime.
+    if (!relativePath.startsWith("data") && !existsSync(path.join(runtimeBundle, relativePath))) {
+      missingRuntimeFiles.push(`${relativePath} (${sourceFile})`);
+    }
+  }
+}
+if (missingRuntimeFiles.length > 0) {
+  throw new Error(`The desktop runtime is missing files the server uses:\n${missingRuntimeFiles.join("\n")}`);
+}
 
 const manifest = {
   builtAt: new Date().toISOString(),
