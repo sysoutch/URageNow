@@ -153,7 +153,7 @@ function generatedButtonCode(input: Record<string, unknown>): { html: string; cs
   const text = input.text === undefined ? "Click Me" : boundedText(input, "text");
   const colorType = oneOf(input, "colorType", ["solid", "gradient"], "solid");
   const size = oneOf(input, "size", ["small", "medium", "large"], "medium");
-  const animation = oneOf(input, "animation", ["none", "pulse", "bounce", "glow"], "none");
+  const animation = oneOf(input, "animation", ["none", "pulse", "bounce", "shake", "glow"], "none");
   const shape = oneOf(input, "shape", ["rounded", "square", "pill"], "rounded");
   const shadow = oneOf(input, "shadow", ["none", "small", "medium", "large"], "medium");
   const borderStyle = oneOf(input, "borderStyle", ["none", "solid", "dashed", "dotted"], "none");
@@ -174,8 +174,16 @@ function generatedButtonCode(input: Record<string, unknown>): { html: string; cs
   const radii: Record<string, string> = { rounded: "8px", square: "0px", pill: "50px" };
   const shadows: Record<string, string> = { none: "none", small: "0 2px 5px rgba(0,0,0,0.2)", medium: "0 4px 15px rgba(0,0,0,0.2)", large: "0 8px 25px rgba(0,0,0,0.3)" };
   const background = glass ? "rgba(255, 255, 255, 0.2)" : colorType === "gradient" ? (gradientDirection === "circle" ? `radial-gradient(circle, ${gradientColors.join(", ")})` : `linear-gradient(${gradientDirection}, ${gradientColors.join(", ")})`) : color;
+  // The same movements as the HTML Button Generator tool.
+  const glowColor = glass ? "#ffffff" : colorType === "gradient" ? gradientColors[0] : color;
+  const animations: Record<string, { time: string; frames: string }> = {
+    pulse: { time: "1.5s", frames: "    0%, 100% { transform: scale(1); }\n    50% { transform: scale(1.05); }" },
+    bounce: { time: "1s", frames: "    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }\n    40% { transform: translateY(-10px); }\n    60% { transform: translateY(-5px); }" },
+    shake: { time: "0.5s", frames: "    0%, 100% { transform: translateX(0); }\n    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }\n    20%, 40%, 60%, 80% { transform: translateX(5px); }" },
+    glow: { time: "2s", frames: `    0%, 100% { box-shadow: 0 0 5px ${glowColor}80; }\n    50% { box-shadow: 0 0 24px ${glowColor}; }` }
+  };
   const animationClass = animation === "none" ? "" : ` btn-anim-${animation}`;
-  const css = `.generated-button {\n    display: inline-block;\n    padding: ${paddings[size]};\n    font-size: ${fontSizes[size]};\n    font-weight: 600;\n    font-family: sans-serif;\n    text-align: center;\n    text-decoration: none;\n    cursor: pointer;\n    background: ${background};\n    color: white;\n    border-radius: ${radii[shape]};\n    border: ${borderStyle === "none" ? "none" : `${borderWidth}px ${borderStyle} ${borderColor}`};\n    box-shadow: ${shadows[shadow]};\n    text-shadow: ${textShadow ? "1px 1px 3px rgba(0,0,0,0.3)" : "none"};\n    transition: all 0.3s ease;\n}\n\n.generated-button:hover {\n    transform: translateY(-2px);\n    filter: brightness(1.1);\n    box-shadow: 0 6px 20px rgba(0,0,0,0.25);\n}\n\n.generated-button:active {\n    transform: translateY(0);\n}${animation === "none" ? "" : `\n\n@keyframes ${animation} {\n    0%, 100% { transform: scale(1); }\n    50% { transform: scale(1.05); }\n}\n.btn-anim-${animation} {\n    animation: ${animation} 1.5s infinite;\n}`}`;
+  const css = `.generated-button {\n    display: inline-block;\n    padding: ${paddings[size]};\n    font-size: ${fontSizes[size]};\n    font-weight: 600;\n    font-family: sans-serif;\n    text-align: center;\n    text-decoration: none;\n    cursor: pointer;\n    background: ${background};\n    color: white;\n    border-radius: ${radii[shape]};\n    border: ${borderStyle === "none" ? "none" : `${borderWidth}px ${borderStyle} ${borderColor}`};\n    box-shadow: ${shadows[shadow]};\n    text-shadow: ${textShadow ? "1px 1px 3px rgba(0,0,0,0.3)" : "none"};\n    transition: all 0.3s ease;\n}\n\n.generated-button:hover {\n    transform: translateY(-2px);\n    filter: brightness(1.1);\n    box-shadow: 0 6px 20px rgba(0,0,0,0.25);\n}\n\n.generated-button:active {\n    transform: translateY(0);\n}${animation === "none" ? "" : `\n\n@keyframes btn-anim-${animation} {\n${animations[animation]?.frames}\n}\n.btn-anim-${animation} {\n    animation: btn-anim-${animation} ${animations[animation]?.time} infinite;\n}`}`;
   return { html: `<button class="generated-button${animationClass}">${escapedHtml(text)}</button>`, css };
 }
 function generatedBackgroundCss(input: Record<string, unknown>): string {

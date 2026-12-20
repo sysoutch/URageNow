@@ -30,6 +30,7 @@ assert.deepEqual(Object.keys(files).sort(), ["README.md", "app.js", "index.html"
 assert.match(files["index.html"], /data-dashboard-theme="fire"/);
 assert.match(files["index.html"], /dashboard-current-output-autodescribe\.js/);
 assert.match(files["index.html"], /dashboard-tool-bridge\.js/);
+assert.match(files["index.html"], /<html[^>]* data-tool-ui[\s\S]*shared\/css\/tool-ui\.css/);
 assert.match(files["app.js"], /__urageToolDescribeCurrentAsset/);
 assert.match(files["app.js"], /__urageToolLoadAssetPayload/);
 assert.equal(auditToolScaffoldFiles(files).every(item => item.passed), true);

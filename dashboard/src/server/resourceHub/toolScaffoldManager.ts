@@ -126,6 +126,9 @@ export function buildToolScaffoldImplementationPrompt(specInput: unknown, userRe
     "Preserve these exact dashboard integration contracts:",
     "- index.html keeps data-dashboard-theme and loads ../../shared/dashboard-theme.js, ../../shared/dashboard-current-output-autodescribe.js, ../../shared/dashboard-tool-bridge.js, and app.js.",
     "- app.js keeps window.__urageToolDescribeCurrentAsset and window.__urageToolLoadAssetPayload.",
+    "- index.html keeps data-tool-ui on <html> and loads ../../shared/css/tool-ui.css before style.css. Build the page from its classes: tool-app, tool-head, tool-title, tool-actions, tool-editor with tool-side (tool-side-scroll, tool-section, tool-side-foot) and tool-stage (tool-stage-bar, tool-canvas), tool-field, tool-check, tool-switch, tool-grid, tool-row, tool-segments, tool-drop, tool-empty, tool-hint, tool-status, tool-code, and button classes primary, ghost, danger, small, icon.",
+    "- style.css only holds what is special about this tool. Use the --ui-* colour variables, never fixed colours, and make it work from 360px to 2300px wide.",
+    "- Icons are Bootstrap Icons (<i class=\"bi bi-download\" aria-hidden=\"true\"></i>), never emojis. Labels are plain sentence case.",
     "- Use accessible native controls and keep the tool fully local/offline.",
     "- Implement the requested workflow; do not leave placeholder text or TODO-only behavior.",
     `Specification: ${JSON.stringify(spec)}`,
@@ -172,36 +175,42 @@ export function renderToolScaffoldFiles(specInput: unknown): Record<string, stri
   const outputMarkup = spec.outputKind === "image"
     ? '<canvas id="tool-output" width="900" height="560" aria-label="Generated output"></canvas>'
     : spec.outputKind === "json"
-      ? '<pre id="tool-output" class="tool-output" aria-live="polite">{}</pre>'
-      : '<textarea id="tool-output" class="tool-output" aria-label="Tool output" readonly></textarea>';
+      ? '<pre id="tool-output" class="tool-code tool-fill" aria-live="polite">{}</pre>'
+      : '<textarea id="tool-output" class="tool-code tool-fill" aria-label="Tool output" readonly></textarea>';
+  const stageMarkup = spec.outputKind === "image" ? `<div class="tool-canvas tool-checker">${outputMarkup}</div>` : outputMarkup;
   const fileMarkup = spec.acceptsFiles
-    ? '<label class="field"><span>Input file</span><input id="tool-file-input" type="file"></label>'
+    ? '<label class="tool-drop compact" for="tool-file-input"><input id="tool-file-input" class="visually-hidden" type="file"><i class="bi bi-folder2-open" aria-hidden="true"></i><strong>Choose a file</strong></label>'
     : "";
-  const sidebarOpen = spec.includeSidebar ? '<aside class="tool-sidebar" data-dashboard-tool-sidebar>' : '<section class="tool-sidebar">';
+  const sidebarOpen = spec.includeSidebar ? '<aside class="tool-side" data-dashboard-tool-sidebar>' : '<section class="tool-side" aria-label="Settings">';
   const sidebarClose = spec.includeSidebar ? "</aside>" : "</section>";
   const indexHtml = `<!doctype html>
-<html lang="en" data-dashboard-theme="fire">
+<html lang="en" data-tool-ui data-dashboard-theme="fire">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapedDescription}">
   <title>${escapedTitle}</title>
+  <script src="../../shared/dashboard-theme.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tool-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-dashboard-theme="fire">
-  <main class="tool-shell">
-    <header class="tool-header"><div><h1>${escapedTitle}</h1><p>${escapedDescription}</p></div></header>
-    <div class="tool-workspace">
+  <div class="tool-app">
+    <header class="tool-head"><div class="tool-title"><h1>${escapedTitle}</h1><p>${escapedDescription}</p></div></header>
+    <div class="tool-editor">
       ${sidebarOpen}
-        <label class="field"><span>Input</span><textarea id="tool-input" placeholder="${escapeHtml(spec.purpose)}"></textarea></label>
-        ${fileMarkup}
-        <button id="tool-run-button" type="button">Run</button>
-        <p id="tool-status" class="tool-status" aria-live="polite">Ready.</p>
+        <div class="tool-side-scroll">
+          <section class="tool-section">
+            ${fileMarkup}
+            <label class="tool-field"><span>Input</span><textarea id="tool-input" placeholder="${escapeHtml(spec.purpose)}"></textarea></label>
+            <p id="tool-status" class="tool-status" role="status">Ready.</p>
+          </section>
+        </div>
+        <div class="tool-side-foot"><button id="tool-run-button" class="primary" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i>Run</button></div>
       ${sidebarClose}
-      <section class="tool-stage" aria-label="Tool result">${outputMarkup}</section>
+      <main class="tool-stage" aria-label="Result">${stageMarkup}</main>
     </div>
-  </main>
-  <script src="../../shared/dashboard-theme.js"></script>
+  </div>
   <script src="../../shared/dashboard-current-output-autodescribe.js"></script>
   <script src="../../shared/dashboard-tool-bridge.js"></script>
   <script src="app.js"></script>
@@ -261,23 +270,9 @@ export function renderToolScaffoldFiles(specInput: unknown): Record<string, stri
   };
 }());
 `;
-  const styleCss = `* { box-sizing: border-box; }
-body { margin: 0; min-width: 0; background: var(--urage-bg, #0d1018); color: var(--urage-text, #f6edf8); font-family: Inter, system-ui, sans-serif; }
-button, textarea, input { font: inherit; }
-.tool-shell { min-height: 100vh; padding: 1rem; }
-.tool-header, .tool-sidebar, .tool-stage { border: 1px solid var(--urage-border, #56326c); border-radius: .75rem; background: var(--urage-panel, #171b26); padding: 1rem; }
-.tool-header h1, .tool-header p { margin: 0; }
-.tool-header p, .tool-status { color: var(--urage-text-muted, #c7b8ca); }
-.tool-workspace { display: grid; grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
-.tool-sidebar { align-self: start; display: grid; gap: .8rem; }
-.field { display: grid; gap: .35rem; }
-textarea { width: 100%; min-height: 8rem; resize: vertical; }
-button, textarea, input { border: 1px solid var(--urage-border, #56326c); border-radius: .45rem; background: var(--urage-surface, #11151f); color: inherit; padding: .65rem; }
-button { cursor: pointer; border-color: var(--urage-accent, #d46cff); }
-.tool-stage { min-width: 0; overflow: auto; }
-.tool-output { width: 100%; min-height: 26rem; margin: 0; white-space: pre-wrap; }
-canvas { display: block; max-width: 100%; height: auto; }
-@media (max-width: 720px) { .tool-workspace { grid-template-columns: 1fr; } }
+  const styleCss = `/* Layout and controls come from shared/css/tool-ui.css, see shared/TOOL_UI.md. */
+#tool-input { min-height: 160px; }
+.tool-stage > .tool-code { border: 0; border-radius: 0; white-space: pre-wrap; }
 `;
   const readme = `# ${spec.title}
 
@@ -324,6 +319,7 @@ export function auditToolScaffoldFiles(files: Record<string, string>): ToolScaff
   const app = files["app.js"] || "";
   return [
     {id: "entry", label: "Runnable index.html", passed: /<html[\s>]/i.test(html), detail: "A catalog tool requires index.html."},
+    {id: "look", label: "Shared design", passed: html.includes("data-tool-ui") && html.includes("shared/css/tool-ui.css"), detail: "The tool needs data-tool-ui and shared/css/tool-ui.css to look like the others."},
     {id: "theme", label: "Dashboard theme", passed: html.includes("data-dashboard-theme") && html.includes("dashboard-theme.js"), detail: "Theme host and bridge are required."},
     {id: "output", label: "Current output contract", passed: html.includes("dashboard-current-output-autodescribe.js") && app.includes("__urageToolDescribeCurrentAsset"), detail: "Send Resource needs a current-output descriptor."},
     {id: "bridge", label: "Dashboard tool bridge", passed: html.includes("dashboard-tool-bridge.js") && app.includes("__urageToolLoadAssetPayload"), detail: "Tool-to-dashboard and dashboard-to-tool handoff must be wired."},
