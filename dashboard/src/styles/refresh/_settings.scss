@@ -155,7 +155,7 @@ $settings: "body #settings-overlay#settings-overlay";
 
   // Buttons: sized to their label. `.secondary` is quiet, a plain button is the
   // view's primary action.
-  :is(button, a.secondary):not([role="tab"]):not([class*="backdrop"]):not(:is(#{$popup-closes})):not(.settings-tool-tile):not([data-model3d-background-color]):not(.studio-tool-picker-menu *):not(.image-quick-action-preview-gallery *):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *):not(.dialog-list-row) {
+  :is(button, a.secondary):not([role="tab"]):not([class*="backdrop"]):not(:is(#{$popup-closes})):not(.settings-tool-tile):not([data-model3d-background-color]):not(.studio-tool-picker-menu *):not(.image-quick-action-preview-gallery *):not(.theme-manager-card-button):not(.overlay-manager-card *):not(details > summary *):not(.dialog-list-row):not(.tool-update-choice-segments > button) {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;

@@ -2,6 +2,7 @@ use std::io::Write;
 use tauri::{AppHandle, Manager, Url, WebviewWindow};
 use crate::runtime::DashboardRuntimeState;
 
+const URAGE_RELEASES_URL: &str = "https://github.com/sysoutch/URageNow/releases/latest";
 const DASHBOARD_URL: &str = "http://127.0.0.1:4782/?desktopShell=tauri";
 
 // Percent-encoded startup error page, split around the error text so the
@@ -103,6 +104,17 @@ const URAGE_DISCORD_URL: &str = "https://discord.gg/n3jkrtN";
 
 #[tauri::command]
 pub(crate) fn desktop_open_discord() -> Result<(), String> {
+    open_in_system_browser(URAGE_DISCORD_URL)
+}
+
+/// Opens the download page of the newest URage NOW release. The address is
+/// fixed here, so the page cannot ask the shell to open anything else.
+#[tauri::command]
+pub(crate) fn desktop_open_release_page() -> Result<(), String> {
+    open_in_system_browser(URAGE_RELEASES_URL)
+}
+
+fn open_in_system_browser(url: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     let mut command = std::process::Command::new("explorer");
     #[cfg(target_os = "macos")]
@@ -113,7 +125,7 @@ pub(crate) fn desktop_open_discord() -> Result<(), String> {
     // explorer.exe exits non-zero even when it opens the URL, so only a spawn
     // failure counts as an error.
     command
-        .arg(URAGE_DISCORD_URL)
+        .arg(url)
         .spawn()
         .map(|_| ())
         .map_err(|error| error.to_string())

@@ -398,7 +398,9 @@ ${entries.map(entry => renderToolsCatalogButton(entry, false)).join("\n")}
                 <div class="panel-subtitle" id="tools-active-description">Your workspace for practical creative tools.</div>
               </div>
               <div class="tools-workspace-actions" aria-label="Tool catalogue actions">
-                <button class="secondary tools-workspace-action" id="tools-download-catalog-button" type="button" data-tools-catalog-download title="Download or update the URage tool catalog" aria-label="Download or update the URage tool catalog">${renderButtonIcon("download")}<span class="tools-workspace-action-label" data-tools-catalog-download-label>Get Tools</span></button>
+                ${catalogEntries.length
+                  ? `<button class="secondary tools-workspace-action" id="tools-download-catalog-button" type="button" data-tools-catalog-check title="Check GitHub for tool updates" aria-label="Check for tool updates"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span class="tools-workspace-action-label" data-tools-catalog-check-label>Check for updates</span></button>`
+                  : `<button class="secondary tools-workspace-action" id="tools-download-catalog-button" type="button" data-tools-catalog-download title="Download the URage tool catalog" aria-label="Download the URage tool catalog">${renderButtonIcon("download")}<span class="tools-workspace-action-label" data-tools-catalog-download-label>Get tools</span></button>`}
                 <button class="secondary tools-workspace-action" id="tools-add-tool-button" type="button" title="Add tool" aria-label="Add tool">${renderButtonIcon("plus")}<span class="tools-workspace-action-label">Add tool</span></button>
                 <button class="secondary tools-workspace-action" id="tools-edit-tool-button" type="button" title="Edit tool" aria-label="Edit tool">${renderButtonIcon("settings")}<span class="tools-workspace-action-label">Edit tool</span></button>
                 <button class="secondary tools-workspace-action" id="tools-manage-metadata-button" type="button" title="Categories and tags" aria-label="Categories and tags">${renderButtonIcon("tags")}<span class="tools-workspace-action-label">Categories and tags</span></button>
@@ -410,6 +412,19 @@ ${entries.map(entry => renderToolsCatalogButton(entry, false)).join("\n")}
                 <button class="dashboard-tab" data-tools-mode-tab="mobile" type="button" role="tab" aria-selected="false">Mobile</button>
               </div>
             </div>
+            <section class="tools-update-bar" id="tools-update-bar" data-tools-update-bar aria-live="polite" hidden>
+              <span class="tools-update-bar-icon" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
+              <div class="tools-update-bar-copy">
+                <strong class="tools-update-bar-title" data-tools-update-title></strong>
+                <span class="tools-update-bar-names" data-tools-update-names></span>
+              </div>
+              <div class="tools-update-bar-actions">
+                <button class="ghost compact tools-update-bar-toggle" type="button" data-tools-update-toggle aria-expanded="false" aria-controls="tools-update-list"><span>Show list</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                <button class="secondary compact tools-update-bar-app" type="button" data-app-release-open hidden><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span data-tools-update-app-label>Get the new app</span></button>
+                <button class="primary compact tools-update-bar-update" type="button" data-tools-catalog-download data-tools-update-button title="Download and install the tool updates"><i class="bi bi-download" aria-hidden="true"></i><span data-tools-catalog-download-label>Update tools</span></button>
+              </div>
+              <div class="tools-update-list" id="tools-update-list" data-tools-update-list hidden></div>
+            </section>
             <div class="tools-dashboard-toolbar" role="search">
               <label class="tools-search-field" for="tools-search-input">
                 <span class="tools-search-icon" aria-hidden="true">${renderToolsSearchIcon()}</span>
@@ -461,7 +476,7 @@ ${catalogEntries.length > 0 ? Array.from(groups.entries()).map(([groupLabel, ent
                     <div class="tools-catalog-table-header" aria-hidden="true"><span></span><span>Tool</span><span>Description</span><span>Open</span></div>
 ${entries.map(entry => renderToolsCatalogButton(entry, false)).join("\n")}
                   </div>
-                </section>`).join("\n") : '              <div class="tools-catalog-hint">No tools installed yet. <button class="secondary compact tools-catalog-download-inline" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download URage Tools</span></button></div>'}
+                </section>`).join("\n") : '              <div class="tools-catalog-hint">No tools installed yet. <button class="secondary compact tools-catalog-download-inline" type="button" data-tools-catalog-download title="Download the URage tool catalog"><span data-tools-catalog-download-label>Download URage tools</span></button></div>'}
             </div>
             <!-- Hidden workspace frame (shown when a tool is selected) -->
             <div class="tools-workspace-frame-wrap hidden" data-tools-mode-panel="browser">

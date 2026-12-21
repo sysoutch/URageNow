@@ -120,6 +120,9 @@ fn spawn_packaged_runtime(
         // bundle, so they cannot find the runtime root from their own path.
         .env("URAGE_RUNTIME_ROOT", &runtime_root)
         .env("URAGE_TOOLS_ROOT", tools_root)
+        // The dashboard compares this with the newest release and with each
+        // tool's minimum app version.
+        .env("URAGE_APP_VERSION", app.package_info().version.to_string())
         .env("URAGE_CONFIG_ROOT", &config_root)
         .current_dir(runtime_root)
         .env("DASHBOARD_DATA_DIR", &data_root)

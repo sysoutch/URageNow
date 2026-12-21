@@ -7,6 +7,7 @@ import { repositoryRootCandidates, toolsRoot } from "@urage/server/config/reposi
 import { createRequestId, redactLogText } from "@urage/server/security/logRedaction";
 import { resolveContainedStaticFilePath } from "@urage/server/security/staticFilePath";
 import { seedBundledToolCatalog } from "./server/resourceHub/toolCatalogDownloadManager.js";
+import { scheduleUpdateChecks } from "./server/updateCheckScheduler.js";
 import { recordRuntimeFailure } from "@urage/server/services/failureLogStore";
 import type { GlobalDashboardSettings } from "@urage/shared/dashboard/runtimeContracts";
 import { appConfig, applyDashboardNetworkRuntimeConfig, type DashboardDependencies } from "./server/runtime/botBridge.js";
@@ -889,6 +890,7 @@ export function startDashboardServer(dependencies: DashboardDependencies, option
     if (!scopedBotDashboard) {
       void startLanDiscovery();
       void seedBundledToolCatalog();
+      scheduleUpdateChecks();
       void startComfyUiRuntimeWhenConfigured().catch(error => {
         console.error(`Configured ComfyUI startup failed: ${error instanceof Error ? error.message : String(error)}`);
       });

@@ -12,6 +12,7 @@
     "allow-desktop-start-dragging",
     "allow-desktop-toggle-maximize",
     "allow-desktop-hide",
-    "allow-desktop-open-discord"
+    "allow-desktop-open-discord",
+    "allow-desktop-open-release-page"
   ]
 }

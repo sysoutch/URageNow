@@ -102,6 +102,11 @@ function createDashboardPopupHelpers() {
     titleNode.textContent = getPopupText(options.title, titleFallback);
     messageNode.textContent = getPopupText(options.message, kind === "confirm" ? "Are you sure?" : "");
     appendPopupDetails(bodyNode, options.details);
+    // Callers may add their own controls (a list of choices, for example).
+    if (typeof Element !== "undefined" && options.content instanceof Element) {
+      bodyNode.appendChild(options.content);
+      overlay.classList.add("has-popup-content");
+    }
     if (kind === "confirm") {
       const cancelButton = document.createElement("button");
       cancelButton.className = "secondary dashboard-popup-cancel";
@@ -109,7 +114,7 @@ function createDashboardPopupHelpers() {
       cancelButton.textContent = getPopupText(options.cancelLabel, "Cancel");
       cancelButton.addEventListener("click", () => closeActivePopup(false));
       const confirmButton = document.createElement("button");
-      confirmButton.className = "dashboard-popup-confirm" + (variant === "error" || variant === "warning" ? " danger" : "");
+      confirmButton.className = "dashboard-popup-confirm" + ((variant === "error" || variant === "warning") && options.danger !== false ? " danger" : "");
       confirmButton.type = "button";
       confirmButton.textContent = getPopupText(options.confirmLabel, "Confirm");
       confirmButton.addEventListener("click", () => closeActivePopup(true));

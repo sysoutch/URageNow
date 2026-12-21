@@ -189,6 +189,17 @@ export function renderDashboardHtml(port: number, clientScript: string): string 
       <button class="desktop-window-control is-close" id="desktop-window-close" type="button" title="Hide to tray" aria-label="Hide window to tray"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
   </header>
+  <aside class="app-update-notice" id="app-update-notice" role="status" aria-live="polite" hidden>
+    <span class="app-update-notice-icon" aria-hidden="true"><i class="bi bi-arrow-up-circle"></i></span>
+    <div class="app-update-notice-copy">
+      <strong data-app-update-title>A new URage Now is available</strong>
+      <span data-app-update-detail></span>
+    </div>
+    <div class="app-update-notice-actions">
+      <button class="ghost compact" type="button" data-app-update-later>Later</button>
+      <button class="primary compact" type="button" data-app-release-open><i class="bi bi-download" aria-hidden="true"></i><span>Download</span></button>
+    </div>
+  </aside>
   <a class="skip-link" href="#dashboard-app">Skip to dashboard content</a>
   <main class="app-shell" id="dashboard-app" tabindex="-1">
     <div class="shell-scrim" id="workspace-scrim"></div>

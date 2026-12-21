@@ -9,6 +9,7 @@ const DESKTOP_WINDOW_COMMANDS: &[&str] = &[
     "desktop_toggle_maximize",
     "desktop_hide",
     "desktop_open_discord",
+    "desktop_open_release_page",
 ];
 
 fn main() {

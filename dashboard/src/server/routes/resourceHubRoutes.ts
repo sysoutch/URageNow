@@ -56,7 +56,15 @@ import {
   upsertToolCategory
 } from "../resourceHub/toolCatalogMetadataStore.js";
 import {moveToolToCategory} from "../resourceHub/toolCategoryMoveTransaction.js";
-import {getToolCatalogStatus, startToolCatalogDownload} from "../resourceHub/toolCatalogDownloadManager.js";
+import {
+  applyToolCatalogDecisions,
+  cancelToolCatalogUpdate,
+  checkForToolUpdates,
+  getToolCatalogStatus,
+  getToolUpdateCheck,
+  startToolCatalogDownload
+} from "../resourceHub/toolCatalogDownloadManager.js";
+import {checkForAppUpdate, getAppUpdateStatus} from "../appUpdateCheck.js";
 import {
   downloadImportedAssetRelease,
   importAssetRepositoryFromGithub,
@@ -183,6 +191,35 @@ async function handleGetApiToolCatalogStatus(_request: IncomingMessage, response
 
 async function handlePostApiToolCatalogDownload(_request: IncomingMessage, response: ServerResponse): Promise<void> {
   sendJson(response, 202, await startToolCatalogDownload());
+}
+
+async function handlePostApiToolCatalogDecisions(request: IncomingMessage, response: ServerResponse): Promise<void> {
+  const body = await parseJsonBody(request) as {decisions?: Record<string, unknown>};
+  try {
+    sendJson(response, 202, await applyToolCatalogDecisions(body?.decisions && typeof body.decisions === "object" ? body.decisions : {}));
+  } catch (error) {
+    sendJson(response, 409, {error: error instanceof Error ? error.message : "No tool update is waiting."});
+  }
+}
+
+async function handlePostApiToolCatalogCancel(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 200, await cancelToolCatalogUpdate());
+}
+
+async function handleGetApiToolCatalogUpdates(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 200, await getToolUpdateCheck());
+}
+
+async function handlePostApiToolCatalogUpdatesCheck(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 200, await checkForToolUpdates());
+}
+
+async function handleGetApiAppUpdate(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 200, getAppUpdateStatus());
+}
+
+async function handlePostApiAppUpdateCheck(_request: IncomingMessage, response: ServerResponse): Promise<void> {
+  sendJson(response, 200, await checkForAppUpdate());
 }
 
 async function handleGetApiToolCatalogMetadata(_request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -756,6 +793,12 @@ const dashboardResourceHubRouteTable = createDashboardRouteTable([
   getRoute("/api/tools/catalog/metadata", handleGetApiToolCatalogMetadata),
   getRoute("/api/tools/catalog/status", handleGetApiToolCatalogStatus),
   postRoute("/api/tools/catalog/download", handlePostApiToolCatalogDownload),
+  postRoute("/api/tools/catalog/decisions", handlePostApiToolCatalogDecisions),
+  postRoute("/api/tools/catalog/cancel", handlePostApiToolCatalogCancel),
+  getRoute("/api/tools/catalog/updates", handleGetApiToolCatalogUpdates),
+  postRoute("/api/tools/catalog/updates/check", handlePostApiToolCatalogUpdatesCheck),
+  getRoute("/api/app/update", handleGetApiAppUpdate),
+  postRoute("/api/app/update/check", handlePostApiAppUpdateCheck),
   postRoute("/api/tools/categories/save", handlePostApiToolCategory),
   postRoute("/api/tools/categories/visibility", handlePostApiToolCategoryVisibility),
   postRoute("/api/tools/categories/delete", handlePostApiToolCategoryDelete),

@@ -1,0 +1,412 @@
+// Update notices: the dot on the Tools rail button, the update bar at the top
+// of the Tools view, the per-tool choices in the update popup, and the
+// "new URage Now" notice. Neutral hairlines and surfaces; the theme's primary
+// colour only for the one Update or Download action.
+
+// Rail dot ------------------------------------------------------------------
+.server-rail .rail-tools-button.has-update {
+  position: relative;
+}
+
+.server-rail .rail-tools-button .rail-update-dot {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 9px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rf-primary);
+  box-shadow: 0 0 0 2px var(--rail, #0d0b09);
+  pointer-events: none;
+  animation: rf-update-dot-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+
+@keyframes rf-update-dot-in {
+  from { transform: scale(0.4); opacity: 0; }
+}
+
+// Tools view bar --------------------------------------------------------------
+.tools-view .tools-update-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 24px 14px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: var(--rf-min-card-radius, 10px);
+  background: var(--rf-surface-raised);
+  color: var(--rf-ink);
+}
+
+.tools-view .tools-update-bar[hidden],
+.tools-view .tools-workspace-card.is-tool-active .tools-update-bar { display: none; }
+
+.tools-view .tools-update-bar-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rf-primary) 18%, transparent);
+  color: var(--rf-primary);
+  font-size: 16px;
+}
+
+.tools-view .tools-update-bar.is-waiting-only .tools-update-bar-icon {
+  background: var(--rf-surface-hover);
+  color: var(--rf-ink-2);
+}
+
+.tools-view .tools-update-bar-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tools-view .tools-update-bar-title {
+  overflow: hidden;
+  font-size: var(--rf-font-size-section, 14px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tools-view .tools-update-bar-names {
+  overflow: hidden;
+  color: var(--rf-ink-2);
+  font-size: var(--rf-font-size-body, 13px);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tools-view .tools-update-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tools-view .tools-update-bar-actions > button[hidden] { display: none !important; }
+
+.tools-view .tools-update-bar-toggle i {
+  transition: transform 160ms ease;
+}
+
+.tools-view .tools-update-bar.is-expanded .tools-update-bar-toggle i {
+  transform: rotate(180deg);
+}
+
+.tools-view .tools-update-list {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rf-line);
+}
+
+.tools-view .tools-update-list[hidden] { display: none; }
+
+.tools-view .tools-update-group {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+
+.tools-view .tools-update-group-label {
+  padding-top: 3px;
+  color: var(--rf-ink-3);
+  font-size: var(--rf-font-size-meta, 11.5px);
+  font-weight: 500;
+}
+
+.tools-view .tools-update-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools-view .tools-update-chip {
+  padding: 3px 9px;
+  border: 1px solid var(--rf-line);
+  border-radius: 999px;
+  background: var(--rf-surface-panel);
+  color: var(--rf-ink);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.tools-view .tools-update-chip.is-removed {
+  color: var(--rf-ink-2);
+  text-decoration: line-through;
+  text-decoration-color: var(--rf-ink-3);
+}
+
+.tools-view .tools-update-chip.is-waiting {
+  border-style: dashed;
+  color: var(--rf-ink-2);
+}
+
+.tools-view .tools-update-shared-note {
+  margin: 0;
+  color: var(--rf-ink-3);
+  font-size: 12.5px;
+}
+
+@container (max-width: 760px) {
+  .tools-view .tools-update-bar { grid-template-columns: auto minmax(0, 1fr); }
+  .tools-view .tools-update-bar-actions { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: wrap; }
+  .tools-view .tools-update-list { grid-column: 1 / -1; }
+  .tools-view .tools-update-group { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+@media (max-width: 760px) {
+  .tools-view .tools-update-bar { grid-template-columns: auto minmax(0, 1fr); margin-inline: 14px; }
+  .tools-view .tools-update-bar-actions { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: wrap; }
+  .tools-view .tools-update-list { grid-column: 1 / -1; }
+  .tools-view .tools-update-group { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tools-view .tools-update-bar-names { white-space: normal; }
+}
+
+// Choices in the update popup ---------------------------------------------------
+.dashboard-popup-overlay.has-popup-content .dashboard-popup-panel {
+  width: min(600px, 100%);
+}
+
+.tool-update-choices {
+  display: grid;
+  max-height: min(52vh, 420px);
+  margin-top: 14px;
+  overflow-y: auto;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-bench, 10px);
+  overscroll-behavior: contain;
+}
+
+.tool-update-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 12px;
+}
+
+.tool-update-choice + .tool-update-choice {
+  border-top: 1px solid var(--rf-line);
+}
+
+.tool-update-choice-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tool-update-choice-copy strong {
+  overflow: hidden;
+  color: var(--rf-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-update-choice-copy span {
+  color: var(--rf-ink-2);
+  font-size: 12.5px;
+}
+
+.tool-update-choice-segments {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-min-tab-radius, 8px);
+  background: var(--rf-surface);
+}
+
+.dashboard-popup-overlay .tool-update-choice-segments > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: calc(var(--rf-min-tab-radius, 8px) - 2px) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+
+.dashboard-popup-overlay .tool-update-choice-segments > button:hover {
+  background: var(--rf-surface-hover) !important;
+  color: var(--rf-ink) !important;
+}
+
+.dashboard-popup-overlay .tool-update-choice-segments > button.is-active i { color: var(--rf-primary) !important; }
+
+.dashboard-popup-overlay .tool-update-choice-segments > button.is-active {
+  background: color-mix(in srgb, var(--rf-primary) 16%, var(--rf-surface-raised)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rf-primary) 55%, transparent) !important;
+  color: var(--rf-ink) !important;
+}
+
+.dashboard-popup-overlay .tool-update-choice-segments > button:focus-visible {
+  outline: 2px solid var(--rf-workflow) !important;
+  outline-offset: 1px !important;
+}
+
+@media (max-width: 560px) {
+  .tool-update-choice { flex-direction: column; align-items: stretch; }
+  .dashboard-popup-overlay .tool-update-choice-segments > button { flex: 1 !important; justify-content: center !important; }
+}
+
+// New app version notice -------------------------------------------------------
+.app-update-notice {
+  // Bottom right, where it covers the least: page headers and their
+  // actions stay reachable.
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 230;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 12px;
+  width: min(390px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: var(--rf-min-card-radius, 10px);
+  // Panels are translucent in some themes; a floating card must not let the
+  // page show through.
+  background: linear-gradient(var(--rf-surface-raised), var(--rf-surface-raised)), var(--bg-2, var(--bg, #14110d));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+  color: var(--rf-ink);
+  animation: rf-update-notice-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.app-update-notice[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .app-update-notice {
+    right: 12px;
+    bottom: calc(var(--dashboard-mobile-nav-clearance, 88px) + 8px);
+    width: calc(100vw - 24px);
+  }
+}
+
+@keyframes rf-update-notice-in {
+  from { transform: translateY(8px); opacity: 0; }
+}
+
+.app-update-notice-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rf-primary) 18%, transparent);
+  color: var(--rf-primary);
+  font-size: 17px;
+}
+
+.app-update-notice-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.app-update-notice-copy strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.app-update-notice-copy span {
+  color: var(--rf-ink-2);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.app-update-notice-actions {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+// Shared button for the notice, the bar and its actions: one quiet size.
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: var(--rf-min-button-radius, 6px) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--rf-ink) !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+}
+
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button:hover {
+  background: var(--rf-surface-hover) !important;
+}
+
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button.primary {
+  border-color: transparent !important;
+  background: var(--rf-primary) !important;
+  color: var(--rf-primary-ink) !important;
+}
+
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button.primary:hover {
+  background: color-mix(in srgb, var(--rf-primary) 88%, white 12%) !important;
+}
+
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button.ghost {
+  border-color: transparent !important;
+  color: var(--rf-ink-2) !important;
+}
+
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button:focus-visible {
+  outline: 2px solid var(--rf-workflow) !important;
+  outline-offset: 2px !important;
+}
+
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button[disabled] {
+  opacity: 0.6 !important;
+  cursor: progress !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-update-notice,
+  .server-rail .rail-tools-button .rail-update-dot { animation: none; }
+}
+
+// Shared buttons paint their fill and glow on pseudo layers; the segments and
+// the notice buttons are flat.
+.dashboard-popup-overlay .tool-update-choice-segments > button::before,
+.dashboard-popup-overlay .tool-update-choice-segments > button::after,
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button::before,
+:is(.app-update-notice-actions, .tools-view .tools-update-bar-actions) > button::after {
+  content: none !important;
+  display: none !important;
+}
