@@ -558,7 +558,7 @@ function createDashboardThreeDStudioActionHelpers(input) {
         prompt: "Create a low poly version of this generated model: " + selected.modelFileName,
         context: selected.modelFileName
       });
-      await loadModel3dHistory(selected.id);
+      await loadModel3dHistory(selected.id, { showVariant: "lowpoly" });
       const targetFaceCount = typeof result?.targetFaceCount === "number" && Number.isFinite(result.targetFaceCount)
         ? Math.max(1, Math.round(result.targetFaceCount))
         : lowPolyOptions.lowPolyTargetFaceCount;

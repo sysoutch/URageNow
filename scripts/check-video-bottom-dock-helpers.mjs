@@ -20,7 +20,7 @@ function createNode(tagName = "div") {
     tagName,
     children: [],
     attributes: new Map(),
-    classList: {contains: () => false},
+    classList: {contains: value => value === "is-running"},
     dataset: {},
     listeners,
     append(...children) { this.children.push(...children); },

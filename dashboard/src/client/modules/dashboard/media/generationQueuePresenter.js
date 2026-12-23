@@ -11,7 +11,8 @@ function createDashboardGenerationQueuePresenter(input) {
     }
     const message = String(documentRef.getElementById(config.statusKey + "-status")?.textContent || "").trim();
     const stateNode = documentRef.getElementById(config.statusKey + "-status-state");
-    const isActive = Boolean(message && stateNode && !stateNode.classList.contains("is-idle"));
+    // A finished or failed job keeps its last message in the status panel, but it no longer runs.
+    const isActive = Boolean(message && stateNode && stateNode.classList.contains("is-running"));
     const item = documentRef.createElement("div");
     item.className = [
       "studio-generation-queue-item",

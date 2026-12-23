@@ -442,6 +442,7 @@ function createDashboardStudioRoutingMediaBootstrapHelpers(input) {
         setOutput,
         setModel3dStatus,
         loadImageHistory: aiMediaStudioRuntime.loadImageHistory,
+        loadModel3dHistory: (...args) => loadModel3dHistory(...args),
         refreshState: (...args) => refreshState(...args),
         openAiSection,
         getSelectedGeneratedModel,

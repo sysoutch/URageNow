@@ -6,6 +6,7 @@ function createDashboardThreeDQuickActionModalHelpers(input) {
   const setOutput = typeof input?.setOutput === "function" ? input.setOutput : function setOutputFallback() {};
   const setModel3dStatus = typeof input?.setModel3dStatus === "function" ? input.setModel3dStatus : function setModel3dStatusFallback() {};
   const loadImageHistory = typeof input?.loadImageHistory === "function" ? input.loadImageHistory : async function loadImageHistoryFallback() {};
+  const loadModel3dHistory = typeof input?.loadModel3dHistory === "function" ? input.loadModel3dHistory : async function loadModel3dHistoryFallback() {};
   const refreshState = typeof input?.refreshState === "function" ? input.refreshState : async function refreshStateFallback() {};
   const openAiSection = typeof input?.openAiSection === "function" ? input.openAiSection : function openAiSectionFallback() {};
   const getSelectedGeneratedModel = typeof input?.getSelectedGeneratedModel === "function" ? input.getSelectedGeneratedModel : function getSelectedGeneratedModelFallback() {
@@ -523,8 +524,7 @@ function createDashboardThreeDQuickActionModalHelpers(input) {
     if (!generated?.id) {
       throw new Error("Albedo-to-geometry finished without an updated model.");
     }
-    state.model3dThreeVariant = "albedo";
-    await refreshState();
+    await loadModel3dHistory(generated.id, { showVariant: "albedo" });
     setModel3dStatus("Albedo-to-geometry finished.");
     setOutput("Generated surface geometry from the albedo texture for " + (generated.modelFileName || selected.modelFileName || "the selected model") + ".");
   }

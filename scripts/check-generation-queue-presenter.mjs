@@ -24,12 +24,12 @@ class TestElement {
   setAttribute(name, value) { this.attributes[name] = value; }
 }
 
-function createDocument({message = "", idle = true} = {}) {
+function createDocument({message = "", idle = true, stateClass = idle ? "is-idle" : "is-running"} = {}) {
   const container = new TestElement("queue");
   const status = new TestElement("image-status");
   status.textContent = message;
   const state = new TestElement("image-status-state");
-  state.className = idle ? "is-idle" : "is-running";
+  state.className = stateClass;
   const elements = new Map([[container.id, container], [status.id, status], [state.id, state]]);
   return {
     container,
@@ -70,5 +70,29 @@ assert.equal(activeResult.isActive, true);
 assert.match(activeResult.item.className, /active/);
 assert.equal(activeResult.item.children[1].textContent, "Generating 42%");
 assert.equal(activeResult.item.children[2].textContent, "Cancel");
+
+for (const [stateClass, message] of [["is-success", "Albedo-to-geometry finished."], ["is-error", "3D quick action failed."]]) {
+  const endedFixture = createDocument({message, stateClass});
+  const endedResult = context.createPresenter({document: endedFixture.document}).render({
+    containerId: "queue",
+    statusKey: "image",
+    noun: "image",
+    studioLabel: "Image Studio",
+    createActiveAction: () => new TestElement()
+  });
+  assert.equal(endedResult.isActive, false, `${stateClass} is not a running job`);
+  assert.equal(endedResult.item.children.length, 2, `${stateClass} offers no Cancel`);
+}
+
+const commonSource = await readFile(path.join(repoRoot, "dashboard", "src", "client", "modules", "commonHelpers.js"), "utf8");
+const phaseSource = commonSource.slice(commonSource.indexOf("function resolveStudioStatusPhase"), commonSource.indexOf("function getStudioStatusCurrentText"));
+const phaseContext = vm.createContext({});
+vm.runInContext(`${phaseSource}\nthis.phase = resolveStudioStatusPhase;`, phaseContext);
+for (const message of ["Remeshed castle.glb \u2014 500 faces.", "Combined 2 objects of castle.glb.", "Baked castle.glb.", "Separated castle.glb by loose parts.", "Scaled castle.glb.", "Albedo-to-geometry finished."]) {
+  assert.equal(phaseContext.phase(message).stateClass, "is-success", message);
+}
+for (const message of ["Remeshing castle.glb with Voxel...", "Combining castle.glb...", "Baking castle.glb...", "Separating castle.glb by loose parts...", "Generating geometry from the selected model albedo..."]) {
+  assert.equal(phaseContext.phase(message).stateClass, "is-running", message);
+}
 
 console.log("Shared Studio generation queue presenter validation passed.");

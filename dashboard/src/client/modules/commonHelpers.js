@@ -378,6 +378,14 @@ function resolveStudioStatusPhase(text) {
       progress: 100
     };
   }
+  // "Remeshed castle.glb - 500 faces." is finished, whatever words the file name contains.
+  if (/^(baked|combined|opened|prepared|remeshed|scaled|separated)\b|\b(drafted|expanded|rendered|opened for)\b/.test(normalized)) {
+    return {
+      stateLabel: "Done",
+      stateClass: "is-success",
+      progress: 100
+    };
+  }
   if (/(waiting|queued|queue|pending)/.test(normalized)) {
     return {
       stateLabel: "Waiting",

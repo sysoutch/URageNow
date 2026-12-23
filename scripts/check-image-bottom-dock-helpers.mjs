@@ -20,7 +20,7 @@ function createNode(tagName = "div") {
     tagName,
     children: [],
     attributes: new Map(),
-    classList: {contains: value => value === "is-idle" ? false : false},
+    classList: {contains: value => value === "is-running"},
     listeners,
     append(...children) { this.children.push(...children); },
     appendChild(child) { this.children.push(child); return child; },

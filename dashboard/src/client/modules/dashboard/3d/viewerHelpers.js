@@ -2256,8 +2256,8 @@ function createDashboardThreeDViewerHelpers(input) {
     setModel3dPreviewStatus("Previewing " + resolved.fileName + (resolved.variantLabel === "low poly" ? " (low poly)." : "."));
   }
 
-  /** Make `record` the only selected model, on its default variant, without rendering. */
-  function selectModel3dRecordForPreview(record) {
+  /** Make `record` the only selected model, on `variantKey` or its default variant, without rendering. */
+  function selectModel3dRecordForPreview(record, variantKey) {
     const modelId = String(record?.id || "").trim();
     if (!modelId) {
       return;
@@ -2265,7 +2265,7 @@ function createDashboardThreeDViewerHelpers(input) {
     ensureModel3dHistoryEntryVisible(modelId);
     state.selectedGeneratedModelId = modelId;
     state.selectedGeneratedModelIds = [modelId];
-    state.model3dThreeVariant = normalizeModel3dThreeVariant(resolveDefaultModel3dThreeVariantForRecord(record));
+    state.model3dThreeVariant = normalizeModel3dThreeVariant(variantKey || resolveDefaultModel3dThreeVariantForRecord(record));
     const variant = getModel3dRecordVariants(record).find(item => item.key === state.model3dThreeVariant);
     state.selectedGeneratedModelVariantRefs = [getModel3dVariantRef(modelId, state.model3dThreeVariant, variant?.fileName || "")];
     state.model3dVariantSelectionAnchorRef = state.selectedGeneratedModelVariantRefs[0];
@@ -2274,9 +2274,18 @@ function createDashboardThreeDViewerHelpers(input) {
     scrollSelectedModel3dHistoryIntoView(modelId, state.model3dThreeVariant);
   }
 
-  async function loadModel3dHistory(preferredModelId) {
-    const previouslySelectedId = String(state.selectedGeneratedModelId || "");
+  /**
+   * Reload Recent 3D Models. `options.showVariant` is for actions that add a version to the
+   * selected model (Albedo relief, Low poly): the new version is selected and opened in the
+   * viewer, unless the user picked another model while the action ran.
+   */
+  async function loadModel3dHistory(preferredModelId, options) {
     const history = await request("/api/model3d-history");
+    const previouslySelectedId = String(state.selectedGeneratedModelId || "");
+    const showVariant = String(options?.showVariant || "");
+    if (showVariant && previouslySelectedId && previouslySelectedId !== String(preferredModelId || "")) {
+      preferredModelId = "";
+    }
     const dedupedHistory = dedupeModel3dHistory(history);
     state.generatedModels = dedupedHistory;
     const allHistory = Array.isArray(history) ? history : [];
@@ -2305,6 +2314,13 @@ function createDashboardThreeDViewerHelpers(input) {
       // keeps variant refs, and rendering re-syncs the selected id from them, so point those
       // at the new model too; otherwise the old (source) model wins and stays in the viewer.
       selectModel3dRecordForPreview(preferredRecord);
+    }
+    const shownRecord = showVariant && candidateIdFromPreferred
+      ? state.generatedModels.find(item => item.id === candidateIdFromPreferred)
+      : null;
+    if (shownRecord && getModel3dRecordVariants(shownRecord).some(item => item.key === showVariant && item.fileName)) {
+      selectModel3dRecordForPreview(shownRecord, showVariant);
+      model3dViewer.previewActive = true;
     }
     mediaMultiSelectionHelpers.pruneSelection("selectedGeneratedModelIds", "selectedGeneratedModelId", state.generatedModels);
     renderModel3dHistory();
