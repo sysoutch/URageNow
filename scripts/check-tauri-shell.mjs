@@ -87,7 +87,10 @@ assert.equal(config.bundle?.windows?.nsis?.installerHooks, "windows/installer-ho
   assert.match(hooks, /!macro NSIS_HOOK_PREINSTALL/);
   assert.match(hooks, /\$APPDATA\\com\.uragestudio\.dashboard/);
   assert.ok(hooks.includes(`"\\${config.identifier}"`) || hooks.includes(config.identifier), "The hook must use the app identifier");
-  assert.match(hooks, /RMDir \/r "\$UrageOldRuntime"/);
+  assert.match(hooks, /RMDir \/r "\$UrageOldRuntime\.old"/);
+  // Closing the app comes before the old files go; check-installer-update.ts runs it.
+  assert.match(hooks, /!macro NSIS_HOOK_PREINSTALL\s+!insertmacro URAGE_CLOSE_APP/);
+  assert.match(hooks, /!macro NSIS_HOOK_PREUNINSTALL\s+!insertmacro URAGE_CLOSE_APP/);
 }
 // No console windows: the shell is a GUI app and hides its console children.
 assert.match(rustSource, /windows_subsystem = "windows"/);
