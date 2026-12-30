@@ -45,7 +45,8 @@ const submission = runtime.createExportSubmission({
   inferMimeType: (fileName, fallback) => fileName?.endsWith(".txt") ? "text/plain" : fallback,
   buildAbsoluteUrl: value => new URL(value, "https://dashboard.test/").href,
   getGeneratedImageFileUrl: (id, fileName) => `/generated/${id}/${fileName}`,
-  readBlobSourceAsDataUrl: async () => "data:application/octet-stream;base64,blob"
+  readBlobSourceAsDataUrl: async () => "data:application/octet-stream;base64,blob",
+  adoptBlobSource: async url => `${url}-adopted`
 });
 
 state.context = {
@@ -61,6 +62,21 @@ assert.equal(calls.toolAssets.length, 1);
 assert.equal(calls.toolAssets[0].asset.fileName, "result.png");
 assert.deepEqual({...calls.toolAssets[0].options}, {switchView: true});
 assert.match(calls.outputs.at(-1), /Target Tool/);
+
+// A browser-local video skips the resource inbox and gets an address that outlives its tool.
+const requestsBefore = calls.requests.length;
+state.context = {
+  resourceKind: "video",
+  sourceName: "trailer.mp4",
+  exportedAsset: {kind: "video", dataUrl: "", sourceUrl: "blob:https://dashboard.test/one", mimeType: "video/mp4", fileName: "trailer.mp4"},
+  toolCandidates: [{id: "target", title: "Target Tool"}],
+  sendToToolSupported: true
+};
+await submission.submit();
+assert.equal(calls.requests.length, requestsBefore);
+assert.equal(calls.toolAssets.at(-1).asset.sourceUrl, "blob:https://dashboard.test/one-adopted");
+assert.equal(calls.toolAssets.at(-1).asset.mimeType, "video/mp4");
+assert.equal(calls.toolAssets.at(-1).asset.resourceId, undefined);
 
 state.activeTab = "lazydev";
 getNode("tools-workspace-export-lazydev-target").value = "model3d";

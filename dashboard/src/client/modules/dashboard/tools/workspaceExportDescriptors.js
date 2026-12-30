@@ -362,7 +362,15 @@ function createDashboardToolExportDescriptors(input) {
         sourceUrl,
         fileName: fileName || "tool-output.gif"
       }
-      : null);
+      : (resourceKind === "video" || resourceKind === "audio" || resourceKind === "music") && (dataUrl || sourceUrl)
+        ? {
+          kind: resourceKind,
+          dataUrl,
+          sourceUrl,
+          mimeType,
+          fileName: fileName || title
+        }
+        : null);
     const canQueueToEngine = resourceKind === "text" ? !!textContent : !!(dataUrl || sourceUrl);
     const canSendToTool = !!exportedAsset;
     const toolCandidates = canSendToTool ? getToolWorkspaceSendCandidates(entry, resourceKind) : [];

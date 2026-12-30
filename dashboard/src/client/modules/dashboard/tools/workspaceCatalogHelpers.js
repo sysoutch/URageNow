@@ -30,6 +30,13 @@ function isFloatingMediaTrayToolSourcePath(value) {
 function isImageToolTargetSourcePath(value) {
   return isArtToolSourcePath(value) || isInteractiveBookToolSourcePath(value) || isTilemapCreatorToolSourcePath(value);
 }
+function isMediaConverterToolSourcePath(value) {
+  return normalizeToolSourcePath(value).includes("/tools/video/media-converter/");
+}
+// Clip Maker puts any video, sound or image on its timeline.
+function isClipMakerToolSourcePath(value) {
+  return normalizeToolSourcePath(value).includes("/tools/video/clip-maker/");
+}
 function isThreeModelViewerToolSourcePath(value) {
   return normalizeToolSourcePath(value).includes("/tools/art/3d-model-viewer/");
 }

@@ -18,7 +18,7 @@ let activeTab = "tool";
 const compatibleTarget = {id: "normal-map", title: "Normal Map"};
 const descriptors = context.createExportDescriptors({
   buildAbsoluteUrl: value => new URL(value, "https://dashboard.test/").href,
-  getSendCandidates: (_entry, kind) => kind === "image" ? [compatibleTarget] : [],
+  getSendCandidates: (_entry, kind) => kind === "image" || kind === "video" ? [compatibleTarget] : [],
   getActiveTab: () => activeTab
 });
 
@@ -81,6 +81,15 @@ assert.deepEqual({...normalized.exportedImage}, {
   width: 512,
   height: 256
 });
+
+const video = descriptors.normalizeCurrentAssetDescriptor({
+  kind: "video",
+  fileName: "trailer.mp4",
+  sourceUrl: "blob:https://dashboard.test/one"
+}, {id: "converter", title: "Converter"});
+assert.equal(video.exportedAsset.kind, "video");
+assert.equal(video.exportedAsset.mimeType, "video/mp4");
+assert.equal(video.sendToToolSupported, true);
 
 const engineOnly = {
   resourceKind: "text",

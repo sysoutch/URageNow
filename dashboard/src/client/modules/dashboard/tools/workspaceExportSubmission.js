@@ -22,8 +22,11 @@ function createDashboardToolExportSubmission(input) {
       throw new Error(context.sendToToolReason || "Select a target tool first.");
     }
     setOverlayStatus("Opening " + targetEntry.title + "...");
-    const asset = context.exportedAsset;
-    const queued = await input.request("/api/tool-resources", {
+    const asset = {...context.exportedAsset};
+    // Browser-local files go straight to the tool: they can be far too big for a JSON request.
+    const isBrowserLocal = !asset.dataUrl && /^blob:/i.test(String(asset.sourceUrl || ""));
+    if (isBrowserLocal) asset.sourceUrl = await input.adoptBlobSource(asset.sourceUrl);
+    const queued = isBrowserLocal ? null : await input.request("/api/tool-resources", {
       targetToolId: targetEntry.id,
       sourceToolId: String(context.entry?.id || "").trim(),
       resourceKind: asset.kind || context.resourceKind,
@@ -33,11 +36,12 @@ function createDashboardToolExportSubmission(input) {
       dataUrl: String(asset.dataUrl || "").trim() || undefined
     });
     await input.sendAssetToTool(targetEntry, {
-      resourceId: queued.id,
+      resourceId: queued?.id,
       kind: asset.kind || context.resourceKind,
       dataUrl: String(asset.dataUrl || "").trim() || undefined,
       sourceUrl: String(asset.sourceUrl || "").trim() || undefined,
       url: String(asset.sourceUrl || "").trim() || undefined,
+      mimeType: asset.mimeType || undefined,
       imageFileName: String(asset.fileName || "tool-output").trim() || "tool-output",
       fileName: String(asset.fileName || "tool-output").trim() || "tool-output",
       width: asset.width || undefined,

@@ -122,6 +122,16 @@ assert.equal(getNode("tools-workspace-export-tool-target").value, "target-tool")
 assert.equal(getNode("tools-workspace-export-engine-target").value, "godot");
 assert.equal(getNode("tools-workspace-export-submit-button").disabled, false);
 
+// Submitting redraws the dialog: a target the user picked must not fall back to the preferred one.
+const pickedTarget = getNode("tools-workspace-export-tool-target");
+state.context.toolCandidates = [...imageContext.toolCandidates, {id: "other-tool", title: "Other Tool", categoryLabel: "Video"}];
+pickedTarget.value = "other-tool";
+overlay.updateUi();
+assert.equal(pickedTarget.value, "other-tool");
+state.context.toolCandidates = imageContext.toolCandidates;
+overlay.updateUi();
+assert.equal(pickedTarget.value, "target-tool");
+
 overlay.setSelectedResource("text");
 assert.equal(state.context.sourceName, "notes.txt");
 assert.equal(state.selectedResourceId, "text");

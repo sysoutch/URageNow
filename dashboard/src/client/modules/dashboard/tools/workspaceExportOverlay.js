@@ -138,6 +138,8 @@ function createDashboardToolExportOverlay(input) {
     if (previewLabel) previewLabel.textContent = context?.preview?.label || "No preview available";
     if (previewMeta) previewMeta.textContent = context?.resourceKind ? String(context.resourceKind).toUpperCase() : "";
     if (toolTargetSelect) {
+      // Submitting redraws the dialog, so the chosen target has to survive a redraw.
+      const chosenTargetId = String(toolTargetSelect.value || "").trim();
       clearChildren(toolTargetSelect);
       const candidates = Array.isArray(context?.toolCandidates) ? context.toolCandidates : [];
       if (candidates.length === 0) {
@@ -146,7 +148,9 @@ function createDashboardToolExportOverlay(input) {
       } else {
         candidates.forEach(candidate => toolTargetSelect.appendChild(new Option(candidate.title + " (" + candidate.categoryLabel + ")", candidate.id)));
         toolTargetSelect.disabled = false;
-        toolTargetSelect.value = getPreferredSendTargetId(context.entry, candidates);
+        toolTargetSelect.value = candidates.some(candidate => candidate.id === chosenTargetId)
+          ? chosenTargetId
+          : getPreferredSendTargetId(context.entry, candidates);
       }
     }
     if (toolHint) {

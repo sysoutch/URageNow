@@ -43,7 +43,7 @@ function getToolQuickActionUi(kind) {
   function getPreferredToolEntryForKind(entries, kind) {
     const normalizedKind = normalizeToolQuickActionKind(kind);
     const list = Array.isArray(entries) ? entries : [];
-    if (normalizedKind === "video") return list.find(entry => normalizeToolSourcePath(entry.sourcePath).includes("/tools/video/media-converter/")) || null;
+    if (normalizedKind === "video") return list.find(entry => isMediaConverterToolSourcePath(entry.sourcePath)) || list[0] || null;
     if (normalizedKind === "model3d") return list.find(entry => isThreeModelViewerToolSourcePath(entry.sourcePath)) || list.find(entry => isImageToolTargetSourcePath(entry.sourcePath)) || null;
     return getPreferredDefaultToolEntry(list);
   }
@@ -51,8 +51,9 @@ function getToolQuickActionUi(kind) {
     const sourcePath = String(entry?.sourcePath || "").trim();
     const normalizedKind = normalizeToolQuickActionKind(kind);
     if (!sourcePath) return false;
-    if (normalizedKind === "video") return normalizeToolSourcePath(sourcePath).includes("/tools/video/media-converter/");
+    if (normalizedKind === "video") return isMediaConverterToolSourcePath(sourcePath) || isClipMakerToolSourcePath(sourcePath);
     if (normalizedKind === "model3d") return isThreeModelViewerToolSourcePath(sourcePath) || isImageToolTargetSourcePath(sourcePath);
+    if (isClipMakerToolSourcePath(sourcePath)) return true;
     return isImageToolTargetSourcePath(sourcePath) && !isThreeModelViewerToolSourcePath(sourcePath) && !isGifViewerToolSourcePath(sourcePath);
   }
   function getCompatibleToolQuickActionEntries(kind, entries) {
@@ -872,7 +873,7 @@ function getToolQuickActionUi(kind) {
         requestId,
         payload: normalizedPayload
       }, "*");
-      const noun = normalizedPayload.kind === "model3d" ? "3D model" : normalizedPayload.kind === "video" ? "video" : "image";
+      const noun = normalizedPayload.kind === "model3d" ? "3D model" : ["video", "audio", "music"].includes(normalizedPayload.kind) ? normalizedPayload.kind : "image";
       setOutput("Sent " + noun + " payload to " + entry.title + ".");
     } finally {
       frameNode.removeAttribute("data-suppress-default-art-image");
@@ -2764,6 +2765,17 @@ function getToolQuickActionUi(kind) {
     }
     return await readBlobAsDataUrl(await response.blob());
   }
+  // A blob: address ends with the frame that made it, and opening the target tool replaces that frame.
+  // The copy made here belongs to the dashboard and stays until the target has read it.
+  async function adoptToolWorkspaceBlobSource(sourceUrl) {
+    const response = await fetch(sourceUrl, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error("Failed to read browser-local tool output (" + response.status + ").");
+    }
+    const adoptedUrl = URL.createObjectURL(await response.blob());
+    window.setTimeout(() => URL.revokeObjectURL(adoptedUrl), 10 * 60_000);
+    return adoptedUrl;
+  }
   async function importToolWorkspaceImageForLazyDev(context) {
     const exportedImage = context?.exportedImage || null;
     const descriptor = context?.assetDescriptor || null;
@@ -2848,7 +2860,8 @@ function getToolQuickActionUi(kind) {
     inferMimeType: inferToolWorkspaceMimeType,
     buildAbsoluteUrl: buildAbsoluteDashboardUrl,
     getGeneratedImageFileUrl,
-    readBlobSourceAsDataUrl: readToolWorkspaceBlobSourceAsDataUrl
+    readBlobSourceAsDataUrl: readToolWorkspaceBlobSourceAsDataUrl,
+    adoptBlobSource: adoptToolWorkspaceBlobSource
   });
   const {submit: submitToolsWorkspaceExport} = toolWorkspaceExportSubmission;
   function getToolWorkspaceSendCandidates(currentEntry, resourceKind = "image") {
@@ -2858,7 +2871,13 @@ function getToolQuickActionUi(kind) {
       if (entry.id === currentId) {
         return false;
       }
-      return kind === "gif" ? isGifViewerToolSourcePath(entry.sourcePath) : isImageToolTargetSourcePath(entry.sourcePath);
+      if (kind === "video" || kind === "audio" || kind === "music") {
+        return isClipMakerToolSourcePath(entry.sourcePath) || (kind === "video" && isMediaConverterToolSourcePath(entry.sourcePath));
+      }
+      if (kind === "gif") {
+        return isGifViewerToolSourcePath(entry.sourcePath);
+      }
+      return isImageToolTargetSourcePath(entry.sourcePath) || (kind === "image" && isClipMakerToolSourcePath(entry.sourcePath));
     });
   }
   function getPreferredToolWorkspaceSendTargetId(currentEntry, candidates) {
