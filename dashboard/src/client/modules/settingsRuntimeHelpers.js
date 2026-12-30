@@ -18,7 +18,7 @@ function createDashboardSettingsRuntimeHelpers(input) {
     return value ? new Date(value).toLocaleTimeString() : "Never";
   }
   function normalizeLlmProvider(value) {
-    return value === "lmstudio" || value === "llamacpp" || value === "strata" ? value : "ollama";
+    return ["lmstudio", "llamacpp", "strata", "basalt", "basaltampere"].includes(value) ? value : "ollama";
   }
   // Show only the connection fields that belong to the provider chosen in
   // the same settings panel (fields carry data-llm-providers="a b").
@@ -156,6 +156,8 @@ function createDashboardSettingsRuntimeHelpers(input) {
     setTextInputValue("ollama-url-input", settings.ollamaUrl || "");
     setTextInputValue("lmstudio-base-url-input", settings.lmStudioBaseUrl || "");
     setTextInputValue("strata-base-url-input", settings.strataBaseUrl || "");
+    setTextInputValue("basalt-base-url-input", settings.basaltBaseUrl || "");
+    setTextInputValue("basalt-ampere-base-url-input", settings.basaltAmpereBaseUrl || "");
     setTextInputValue("lmstudio-api-key-input", settings.lmStudioApiKey || "");
     setTextInputValue("lmstudio-context-length-input", settings.lmStudioContextLength || "");
     setElementChecked("lmstudio-text-reasoning-enabled", settings.lmStudioTextModelReasoningEnabled !== false);
@@ -255,6 +257,8 @@ function createDashboardSettingsRuntimeHelpers(input) {
       ollamaUrl: readTextInputValue("ollama-url-input"),
       lmStudioBaseUrl: readTextInputValue("lmstudio-base-url-input"),
       strataBaseUrl: readTextInputValue("strata-base-url-input"),
+      basaltBaseUrl: readTextInputValue("basalt-base-url-input"),
+      basaltAmpereBaseUrl: readTextInputValue("basalt-ampere-base-url-input"),
       lmStudioApiKey: readTextInputValue("lmstudio-api-key-input"),
       lmStudioContextLength: lmStudioContextLengthValue ? Math.max(0, Number.parseInt(lmStudioContextLengthValue, 10) || 0) : 0,
       lmStudioTextModelReasoningEnabled: document.getElementById("lmstudio-text-reasoning-enabled")?.checked !== false
@@ -268,7 +272,13 @@ function createDashboardSettingsRuntimeHelpers(input) {
     if (payload.llmProvider === "strata" && !payload.strataBaseUrl) {
       throw new Error("Fill the Strata Base URL before saving.");
     }
-    if (payload.llmProvider !== "ollama" && payload.llmProvider !== "strata" && !payload.lmStudioBaseUrl) {
+    if (payload.llmProvider === "basalt" && !payload.basaltBaseUrl) {
+      throw new Error("Fill the Basalt base URL before saving.");
+    }
+    if (payload.llmProvider === "basaltampere" && !payload.basaltAmpereBaseUrl) {
+      throw new Error("Fill the Basalt Ampere base URL before saving.");
+    }
+    if ((payload.llmProvider === "lmstudio" || payload.llmProvider === "llamacpp") && !payload.lmStudioBaseUrl) {
       throw new Error("Fill the OpenAI-compatible Base URL before saving.");
     }
     const requestPayload = {
@@ -287,6 +297,12 @@ function createDashboardSettingsRuntimeHelpers(input) {
     }
     if (payload.strataBaseUrl) {
       requestPayload.strataBaseUrl = payload.strataBaseUrl;
+    }
+    if (payload.basaltBaseUrl) {
+      requestPayload.basaltBaseUrl = payload.basaltBaseUrl;
+    }
+    if (payload.basaltAmpereBaseUrl) {
+      requestPayload.basaltAmpereBaseUrl = payload.basaltAmpereBaseUrl;
     }
     const saved = await request("/api/settings", requestPayload);
     applyGlobalSettingsToUi(saved);

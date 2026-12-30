@@ -134,6 +134,8 @@ function renderWorkflowSettingsOverlay(): string {
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
                     <option value="strata">Strata</option>
+                    <option value="basalt">Basalt</option>
+                    <option value="basaltampere">Basalt Ampere</option>
                   </select>
                 </div>
                 <div class="field" data-llm-providers="ollama">
@@ -148,6 +150,16 @@ function renderWorkflowSettingsOverlay(): string {
                   <label for="strata-base-url-input">Strata base URL</label>
                   <input id="strata-base-url-input" placeholder="http://127.0.0.1:8080/v1">
                   <div class="hint">Strata runs its own local server (START-HERE.bat). Its models appear in the model lists while it runs.</div>
+                </div>
+                <div class="field" data-llm-providers="basalt">
+                  <label for="basalt-base-url-input">Basalt base URL</label>
+                  <input id="basalt-base-url-input" placeholder="http://127.0.0.1:8080/v1">
+                  <div class="hint">Basalt is for NVIDIA RTX 50 cards. Start it in Setup > Local AI. Its models appear in the model lists while it runs.</div>
+                </div>
+                <div class="field" data-llm-providers="basaltampere">
+                  <label for="basalt-ampere-base-url-input">Basalt Ampere base URL</label>
+                  <input id="basalt-ampere-base-url-input" placeholder="http://127.0.0.1:8080/v1">
+                  <div class="hint">Basalt Ampere is for NVIDIA RTX 30 and 40 cards. Start it in Setup > Local AI. Its models appear in the model lists while it runs.</div>
                 </div>
                 <div class="field" data-llm-providers="lmstudio llamacpp">
                   <label for="lmstudio-api-key-input">OpenAI-compatible API key</label>
@@ -203,6 +215,8 @@ function renderWorkflowSettingsOverlay(): string {
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
                     <option value="strata">Strata</option>
+                    <option value="basalt">Basalt</option>
+                    <option value="basaltampere">Basalt Ampere</option>
                   </select>
                 </div>
                 <div class="field">
@@ -226,6 +240,8 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="model3d-lmstudio-api-key-input" placeholder="Leave empty to use Ask LazyDev global API key">
                 </div>
                 <div class="hint" data-llm-providers="strata">Strata uses the Strata Base URL from Model + Connection Settings.</div>
+                <div class="hint" data-llm-providers="basalt">Basalt uses the Basalt base URL from Model + Connection Settings.</div>
+                <div class="hint" data-llm-providers="basaltampere">Basalt Ampere uses the Basalt Ampere base URL from Model + Connection Settings.</div>
                 <div class="row">
                   <button id="save-model3d-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save 3D LLM connection</span></button>
                   <button class="secondary" id="reload-model3d-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload saved 3D LLM connection</span></button>
@@ -273,6 +289,8 @@ function renderWorkflowSettingsOverlay(): string {
                     <option value="lmstudio">LM Studio</option>
                     <option value="llamacpp">llama.cpp</option>
                     <option value="strata">Strata</option>
+                    <option value="basalt">Basalt</option>
+                    <option value="basaltampere">Basalt Ampere</option>
                   </select>
                 </div>
                 <div class="field">
@@ -296,6 +314,8 @@ function renderWorkflowSettingsOverlay(): string {
                   <input id="image-lmstudio-api-key-input" placeholder="Leave empty to use Ask LazyDev global API key">
                 </div>
                 <div class="hint" data-llm-providers="strata">Strata uses the Strata Base URL from Model + Connection Settings.</div>
+                <div class="hint" data-llm-providers="basalt">Basalt uses the Basalt base URL from Model + Connection Settings.</div>
+                <div class="hint" data-llm-providers="basaltampere">Basalt Ampere uses the Basalt Ampere base URL from Model + Connection Settings.</div>
                 <div class="row">
                   <button id="save-image-llm-connection-settings-button">${renderButtonIcon("save")}<span>Save image LLM connection</span></button>
                   <button class="secondary" id="reload-image-llm-connection-settings-button">${renderButtonIcon("refresh")}<span>Reload saved image LLM connection</span></button>

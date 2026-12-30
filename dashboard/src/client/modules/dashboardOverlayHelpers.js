@@ -1457,7 +1457,7 @@ function createDashboardOverlayHelpers(input) {
     bindClick("comfy-runtime-stop-button", () => void request("/api/comfyui/runtime/stop", {}).then(runtime => { setComfyRuntimeStatus(runtime); setOutput("Stopped ComfyUI."); }).catch(error => setComfyRuntimeStatus({error: describeClientError(error, "Failed to stop ComfyUI.")})));
     void loadComfyRuntime().catch(() => {});
     window.setInterval(() => void loadComfyRuntime(false).catch(() => {}), 1500);
-    // Settings > Setup > Local AI: Ollama, LM Studio, llama.cpp and Strata.
+    // Settings > Setup > Local AI: Ollama, LM Studio, llama.cpp, Strata and the Basalts.
     const localServerCards = () => [...document.querySelectorAll("[data-local-server]")];
     const localServerCard = id => document.querySelector(`[data-local-server="${id}"]`);
     const renderLocalServer = (server, syncFields) => {

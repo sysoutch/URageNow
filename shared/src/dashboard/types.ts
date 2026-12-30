@@ -1,3 +1,4 @@
+import type { LlmProviderId } from "./llmProviders.js";
 import type { TextSourcePreview, TextSourceSummary } from "../automation/textSources.js";
 import type {
   AutomationPreset,
@@ -220,7 +221,7 @@ export interface DashboardCommandSettings {
   guildDisabledInheritedCommands: string[];
 }
 
-export type DashboardLlmProvider = "ollama" | "lmstudio" | "llamacpp" | "strata";
+export type DashboardLlmProvider = LlmProviderId;
 
 export interface DashboardLlmModelProviderCatalog {
   provider: DashboardLlmProvider;
@@ -361,6 +362,8 @@ export interface DashboardDependencies {
     lmStudioContextLength?: number;
     lmStudioTextModelReasoningEnabled?: boolean;
     strataBaseUrl?: string;
+    basaltBaseUrl?: string;
+    basaltAmpereBaseUrl?: string;
   }) => void;
   getMessengerRuntimeSnapshot: () => {
     runtimes: DashboardMessengerRuntimeRecord[];

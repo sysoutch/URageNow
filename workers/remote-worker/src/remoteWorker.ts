@@ -46,6 +46,7 @@ import {
   ejectActiveOllamaModels,
   loadActiveOllamaModels
 } from "@urage/server/services/llm/ollama";
+import { resolveLlmConnectionSettings, resolveOpenAiCompatibleSettings } from "@urage/server/services/llm/runtime";
 import { suggestModelMetallicDecision } from "@urage/server/services/model3d/modelMetallicDecision";
 import { suggestModelRealWorldHeight } from "@urage/server/services/model3d/modelRealWorldHeightDecision";
 
@@ -99,6 +100,7 @@ function resolveWorkerAutoRigLlmSettings(): {
   lmStudioBaseUrl?: string;
   lmStudioApiKey?: string;
 } {
+  const openAiSettings = resolveOpenAiCompatibleSettings(appConfig.llmProvider, resolveLlmConnectionSettings());
   const preferredProvider = appConfig.llmProvider === "ollama" ? "ollama" : "lmstudio";
   const lmStudioModel = appConfig.lmStudioVisionModel.trim() || appConfig.lmStudioModel.trim();
   const ollamaModel = appConfig.ollamaVisionModel.trim() || appConfig.ollamaModel.trim();
@@ -106,8 +108,8 @@ function resolveWorkerAutoRigLlmSettings(): {
     return {
       llmProvider: "lmstudio",
       llmModel: lmStudioModel,
-      lmStudioBaseUrl: appConfig.lmStudioBaseUrl,
-      lmStudioApiKey: appConfig.lmStudioApiKey
+      lmStudioBaseUrl: openAiSettings.lmStudioBaseUrl,
+      lmStudioApiKey: openAiSettings.lmStudioApiKey
     };
   }
   if (preferredProvider === "ollama" && ollamaModel) {
@@ -121,8 +123,8 @@ function resolveWorkerAutoRigLlmSettings(): {
     return {
       llmProvider: "lmstudio",
       llmModel: lmStudioModel,
-      lmStudioBaseUrl: appConfig.lmStudioBaseUrl,
-      lmStudioApiKey: appConfig.lmStudioApiKey
+      lmStudioBaseUrl: openAiSettings.lmStudioBaseUrl,
+      lmStudioApiKey: openAiSettings.lmStudioApiKey
     };
   }
   if (ollamaModel) {
@@ -476,8 +478,9 @@ function getActiveLlmReadiness(): Promise<DependencyReadiness> {
     const baseUrl = appConfig.ollamaUrl.trim().replace(/\/api\/generate\/?$/, "").replace(/\/+$/, "");
     return getHttpReadiness(`${baseUrl}/api/tags`);
   }
-  const baseUrl = appConfig.lmStudioBaseUrl.trim().replace(/\/+$/, "");
-  const headers = appConfig.lmStudioApiKey ? {authorization: `Bearer ${appConfig.lmStudioApiKey}`} : undefined;
+  const settings = resolveOpenAiCompatibleSettings(appConfig.llmProvider, resolveLlmConnectionSettings());
+  const baseUrl = settings.lmStudioBaseUrl.trim().replace(/\/+$/, "");
+  const headers = settings.lmStudioApiKey ? {authorization: `Bearer ${settings.lmStudioApiKey}`} : undefined;
   return getHttpReadiness(`${baseUrl}/models`, headers);
 }
 

@@ -1,17 +1,19 @@
 import {spawn, type ChildProcess} from "node:child_process";
-import {existsSync, readdirSync} from "node:fs";
+import {existsSync, readdirSync, readFileSync} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {appConfig} from "@urage/server/config/appConfig";
-import {buildLmStudioUrl, buildOllamaUrl, getStrataBaseUrl, resolveLlmConnectionSettings} from "@urage/server/services/llm/runtime";
+import {isBasaltServerRunning, isModelOwnedByProvider, type BasaltProvider} from "@urage/server/services/llm/basalt";
+import {buildLmStudioUrl, buildOllamaUrl, getOwnServerBaseUrl, resolveLlmConnectionSettings} from "@urage/server/services/llm/runtime";
+import {llmProviderIds, llmProviderLabels, type LlmProviderId} from "@urage/shared/dashboard/llmProviders";
 import {readJsonFile, writeJsonFile} from "@urage/shared/runtime/jsonFileStore";
 
 // Starts the local model servers the LLM providers talk to: Ollama, LM Studio,
-// llama.cpp and Strata. Each runs in its own console window so its output
+// llama.cpp, Strata and the Basalts. Each runs in its own console window so its output
 // stays visible; the dashboard knows it is up when its URL answers.
 
-export const localModelServerIds = ["ollama", "lmstudio", "llamacpp", "strata"] as const;
-export type LocalModelServerId = typeof localModelServerIds[number];
+export const localModelServerIds = llmProviderIds;
+export type LocalModelServerId = LlmProviderId;
 
 type ServerConfiguration = {
   command: string;
@@ -32,10 +34,13 @@ export type LocalModelServerStatus = ServerConfiguration & {
 
 type Definition = {
   label: string;
-  defaultArgs: string;
+  defaultArgs: string | ((command: string) => string);
   argsHint: string;
   candidates: () => string[];
   statusUrl: (config: ServerConfiguration) => string;
+  // Whether the answer comes from this server and not another one that uses
+  // the same port. Any OK answer counts when this is left out.
+  answers?: (url: string) => Promise<boolean>;
   // LM Studio's `lms server start` returns once its server is up; stopping
   // is a second command rather than ending a process.
   stopArgs?: string;
@@ -58,12 +63,28 @@ function childFolders(folder: string): string[] {
   }
 }
 
-// Strata has no installer; it is an unpacked folder wherever it was
-// downloaded. Look for a folder named like "strata" holding START-HERE.bat
-// up to three levels below the usual places, once per run.
-let strataStartScript: string | undefined;
-function findStrataStartScript(): string {
-  if (strataStartScript !== undefined) return strataStartScript;
+// Strata and Basalt have no installer; each is an unpacked folder wherever
+// it was downloaded. Look for folders named after them up to four levels
+// below the usual places, once per run.
+type FoundPrograms = {strata: string; basalt: string; basaltampere: string};
+let foundPrograms: FoundPrograms | undefined;
+const skippedFolders = /^(windows|program files.*|programdata|appdata|node_modules|site-packages|__pycache__|system volume information)$/i;
+
+function firstExisting(candidates: string[]): string {
+  return candidates.find(candidate => existsSync(candidate)) || "";
+}
+
+function basaltProgramIn(folder: string): string {
+  return firstExisting([
+    path.join(folder, "bin", "basalt.exe"),
+    path.join(folder, "basalt.exe"),
+    ...childFolders(folder).map(child => path.join(child, "bin", "basalt.exe"))
+  ]);
+}
+
+function findUnpackedPrograms(): FoundPrograms {
+  if (foundPrograms) return foundPrograms;
+  const found: FoundPrograms = {strata: "", basalt: "", basaltampere: ""};
   const roots = [
     home,
     path.join(home, "Downloads"),
@@ -72,26 +93,68 @@ function findStrataStartScript(): string {
     path.join(localAppData, "Programs"),
     ...["C", "D", "E"].map(drive => `${drive}:\\`)
   ].filter(root => existsSync(root));
-  const scriptIn = (folder: string): string => {
-    const direct = path.join(folder, "START-HERE.bat");
-    if (existsSync(direct)) return direct;
-    return childFolders(folder).map(child => path.join(child, "START-HERE.bat")).find(candidate => existsSync(candidate)) || "";
-  };
   let level = roots;
-  for (let depth = 0; depth < 3 && level.length > 0; depth += 1) {
+  for (let depth = 0; depth < 4 && level.length > 0; depth += 1) {
     const next: string[] = [];
     for (const folder of level) {
       for (const child of childFolders(folder)) {
-        if (/strata/i.test(path.basename(child))) {
-          const script = scriptIn(child);
-          if (script) return strataStartScript = script;
+        const name = path.basename(child);
+        if (skippedFolders.test(name)) continue;
+        if (!found.strata && /strata/i.test(name)) {
+          found.strata = firstExisting([child, ...childFolders(child)].map(place => path.join(place, "START-HERE.bat")));
+        }
+        if (/basalt/i.test(name)) {
+          const id = /ampere/i.test(name) ? "basaltampere" : "basalt";
+          found[id] ||= basaltProgramIn(child);
+          // Its many build and source folders hold no other server.
+          continue;
         }
         next.push(child);
       }
     }
     level = next.slice(0, 4000);
   }
-  return strataStartScript = "";
+  return foundPrograms = found;
+}
+
+// "basalt serve" needs a config file that names the model. Use the one in the
+// Basalt folder: basalt_config.json, or another .json there or in models.
+function findBasaltConfig(command: string): string {
+  const folder = path.dirname(command);
+  const root = path.basename(folder).toLowerCase() === "bin" ? path.dirname(folder) : folder;
+  const configs = [root, path.join(root, "models")].flatMap(place => {
+    try {
+      return readdirSync(place).filter(name => /\.json$/i.test(name)).map(name => path.join(place, name));
+    } catch {
+      return [];
+    }
+  }).sort((left, right) => Number(path.basename(right) === "basalt_config.json") - Number(path.basename(left) === "basalt_config.json"));
+  return configs.find(file => {
+    try {
+      const config = JSON.parse(readFileSync(file, "utf8")) as {models?: Array<{model?: unknown}>};
+      return Array.isArray(config.models) && config.models.some(entry => typeof entry?.model === "string");
+    } catch {
+      return false;
+    }
+  }) || "";
+}
+
+const basaltExampleArgs = "serve --config basalt_config.json";
+function basaltArgs(command: string): string {
+  if (/\.(bat|cmd)$/i.test(command)) return "";
+  const config = command ? findBasaltConfig(command) : "";
+  return config ? `serve --config "${config}"` : basaltExampleArgs;
+}
+
+function basaltDefinition(id: BasaltProvider): Definition {
+  return {
+    label: llmProviderLabels[id],
+    defaultArgs: basaltArgs,
+    argsHint: basaltExampleArgs,
+    candidates: () => [findUnpackedPrograms()[id]].filter(Boolean),
+    statusUrl: () => onThisPc(getOwnServerBaseUrl(id) ?? "", "http://127.0.0.1:8080/v1").replace(/\/+$/, "").replace(/\/v1$/i, "") + "/health",
+    answers: url => isBasaltServerRunning(id, url.replace(/\/health$/, ""))
+  };
 }
 
 function portFromArgs(args: string): number | null {
@@ -151,9 +214,20 @@ const definitions: Record<LocalModelServerId, Definition> = {
     label: "Strata",
     defaultArgs: "--yes --no-browser",
     argsHint: "--yes --no-browser",
-    candidates: () => [findStrataStartScript()].filter(Boolean),
-    statusUrl: () => onThisPc(openAiModelsUrl(getStrataBaseUrl(resolveLlmConnectionSettings())), "http://127.0.0.1:8080/v1/models")
-  }
+    candidates: () => [findUnpackedPrograms().strata].filter(Boolean),
+    statusUrl: () => onThisPc(openAiModelsUrl(getOwnServerBaseUrl("strata") ?? ""), "http://127.0.0.1:8080/v1/models"),
+    answers: async url => {
+      try {
+        const response = await fetch(url, {signal: AbortSignal.timeout(1_500)});
+        const payload = await response.json() as {data?: Array<{owned_by?: unknown}>};
+        return response.ok && (payload.data ?? []).every(model => isModelOwnedByProvider("strata", model.owned_by));
+      } catch {
+        return false;
+      }
+    }
+  },
+  basalt: basaltDefinition("basalt"),
+  basaltampere: basaltDefinition("basaltampere")
 };
 
 const configPath = path.join(path.resolve(appConfig.dataDirectory), "local-model-servers.json");
@@ -172,11 +246,17 @@ async function readConfigs(): Promise<Partial<Record<LocalModelServerId, Partial
   return readJsonFile(configPath, () => ({}));
 }
 
+function defaultArgs(id: LocalModelServerId, command: string): string {
+  const args = definitions[id].defaultArgs;
+  return typeof args === "function" ? args(command) : args;
+}
+
 async function readConfig(id: LocalModelServerId): Promise<ServerConfiguration> {
   const saved = (await readConfigs())[id] ?? {};
+  const command = typeof saved.command === "string" && saved.command.trim() ? saved.command.trim() : detectCommand(id);
   return {
-    command: typeof saved.command === "string" && saved.command.trim() ? saved.command.trim() : detectCommand(id),
-    args: typeof saved.args === "string" ? saved.args.trim() : definitions[id].defaultArgs,
+    command,
+    args: typeof saved.args === "string" ? saved.args.trim() : defaultArgs(id, command),
     workingDirectory: typeof saved.workingDirectory === "string" ? saved.workingDirectory.trim() : ""
   };
 }
@@ -190,6 +270,21 @@ async function isReachable(url: string): Promise<boolean> {
   }
 }
 
+function isRunning(id: LocalModelServerId, config: ServerConfiguration): Promise<boolean> {
+  const {answers, statusUrl} = definitions[id];
+  return (answers ?? isReachable)(statusUrl(config));
+}
+
+// Any answer, even an error, means another program holds the port.
+async function isPortTaken(url: string): Promise<boolean> {
+  try {
+    await fetch(url, {signal: AbortSignal.timeout(1_500)});
+    return true;
+  } catch (error) {
+    return error instanceof Error && error.name === "TimeoutError";
+  }
+}
+
 function runningHere(id: LocalModelServerId): ChildProcess | null {
   const child = processes.get(id);
   return child?.pid && child.exitCode === null ? child : null;
@@ -199,7 +294,7 @@ export async function getLocalModelServerStatus(id: LocalModelServerId): Promise
   const config = await readConfig(id);
   const statusUrl = definitions[id].statusUrl(config);
   const child = runningHere(id);
-  const reachable = await isReachable(statusUrl);
+  const reachable = await isRunning(id, config);
   if (reachable && messages.get(id)?.startsWith("Starting")) {
     messages.set(id, `${definitions[id].label} is running.`);
   }
@@ -230,6 +325,10 @@ export async function saveLocalModelServer(id: LocalModelServerId, input: Partia
     args: typeof input.args === "string" ? input.args.trim() : previous.args,
     workingDirectory: typeof input.workingDirectory === "string" ? input.workingDirectory.trim() : previous.workingDirectory
   };
+  // A newly chosen program brings its own config file.
+  if (next.command !== previous.command && [previous.args, definitions[id].argsHint, ""].includes(next.args) && typeof definitions[id].defaultArgs === "function") {
+    next.args = defaultArgs(id, next.command);
+  }
   if (next.command && !existsSync(next.command)) {
     throw new Error(`${definitions[id].label}: "${next.command}" does not exist.`);
   }
@@ -278,7 +377,7 @@ export async function startLocalModelServer(id: LocalModelServerId): Promise<Loc
     return getLocalModelServerStatus(id);
   }
   const config = await readConfig(id);
-  if (await isReachable(definition.statusUrl(config))) {
+  if (await isRunning(id, config)) {
     messages.set(id, `${definition.label} is already running.`);
     return getLocalModelServerStatus(id);
   }
@@ -287,6 +386,10 @@ export async function startLocalModelServer(id: LocalModelServerId): Promise<Loc
   }
   if (!existsSync(config.command)) {
     throw new Error(`${definition.label}: "${config.command}" does not exist.`);
+  }
+  if (definition.answers && await isPortTaken(definition.statusUrl(config))) {
+    const {port} = new URL(definition.statusUrl(config));
+    throw new Error(`Another server already uses port ${port}. Stop it first, or give ${definition.label} its own port and base URL.`);
   }
   const child = launch(id, config, config.args);
   processes.set(id, child);

@@ -1,7 +1,9 @@
+import type {LlmProviderId} from "./llmProviders.js";
+
 export interface GlobalDashboardSettings {
   requireConfirmationForLlmSend: boolean;
   ffmpegExecutablePath: string;
-  llmProvider: "ollama" | "lmstudio" | "llamacpp" | "strata";
+  llmProvider: LlmProviderId;
   ollamaUrl: string;
   lmStudioBaseUrl: string;
   lmStudioApiKey: string;
@@ -9,13 +11,16 @@ export interface GlobalDashboardSettings {
   lmStudioTextModelReasoningEnabled: boolean;
   /** Strata local LLM server (OpenAI-compatible), e.g. http://127.0.0.1:8080/v1. */
   strataBaseUrl: string;
-  imageLlmProvider: "ollama" | "lmstudio" | "llamacpp" | "strata";
+  /** Basalt (NVIDIA Blackwell) and its Ampere port, both OpenAI-compatible. */
+  basaltBaseUrl: string;
+  basaltAmpereBaseUrl: string;
+  imageLlmProvider: LlmProviderId;
   imageOllamaUrl: string;
   imageLmStudioBaseUrl: string;
   imageLmStudioApiKey: string;
   imageLlmTextModel: string;
   imageLlmVisionModel: string;
-  model3dLlmProvider: "ollama" | "lmstudio" | "llamacpp" | "strata";
+  model3dLlmProvider: LlmProviderId;
   model3dOllamaUrl: string;
   model3dLmStudioBaseUrl: string;
   model3dLmStudioApiKey: string;
@@ -223,16 +228,18 @@ export interface DashboardRuntimeState {
   setRequireConfirmationForLlmSend(enabled: boolean): GlobalDashboardSettings;
   updateFfmpegSettings(input: { ffmpegExecutablePath?: string }): GlobalDashboardSettings;
   updateLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
+    llmProvider?: LlmProviderId;
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
     lmStudioContextLength?: number;
     lmStudioTextModelReasoningEnabled?: boolean;
     strataBaseUrl?: string;
+    basaltBaseUrl?: string;
+    basaltAmpereBaseUrl?: string;
   }): GlobalDashboardSettings;
   updateImageLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
+    llmProvider?: LlmProviderId;
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;
@@ -240,7 +247,7 @@ export interface DashboardRuntimeState {
     visionModel?: string;
   }): GlobalDashboardSettings;
   updateModel3dLlmConnectionSettings(input: {
-    llmProvider?: "ollama" | "lmstudio" | "llamacpp" | "strata";
+    llmProvider?: LlmProviderId;
     ollamaUrl?: string;
     lmStudioBaseUrl?: string;
     lmStudioApiKey?: string;

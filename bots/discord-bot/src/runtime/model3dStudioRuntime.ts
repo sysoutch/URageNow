@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Buffer } from "node:buffer";
 import type { GeneratedModelPublicRecord } from "@urage/server/services/model3d";
+import { resolveLlmConnectionSettings, resolveOpenAiCompatibleSettings, resolveVisionSelectionForRequest } from "@urage/server/services/llm/runtime";
 import type { ModelRealWorldHeightDecision } from "@urage/server/services/model3d/modelRealWorldHeightDecision";
 
 type Model3dStudioRuntimeInput = {
@@ -410,15 +411,23 @@ export function createModel3dStudioRuntime(input: Model3dStudioRuntimeInput) {
     return generated;
   }
 
+  // AutoRig talks to Ollama or to an OpenAI-compatible server. Strata and the
+  // Basalts are the latter, each at its own URL.
+  function resolveAutoRigLlm(useVision: boolean) {
+    const connection = input.resolveModel3dLlmConnectionSettingsFromState();
+    const selection = resolveVisionSelectionForRequest(connection);
+    const settings = resolveOpenAiCompatibleSettings(selection.provider, resolveLlmConnectionSettings(connection));
+    const provider: "ollama" | "lmstudio" | "none" = !useVision ? "none" : selection.provider === "ollama" ? "ollama" : "lmstudio";
+    return {provider, model: selection.model, settings: {...settings, ollamaUrl: connection.ollamaUrl ?? settings.ollamaUrl}};
+  }
+
   async function applyAutoRigToGeneratedModel(inputArgs: {
     modelId: string;
     rigProfile?: string;
     useVision?: boolean;
     landmarks?: Record<string, [number, number, number]> | null;
   }): Promise<GeneratedModelPublicRecord> {
-    const settings = input.resolveModel3dLlmConnectionSettingsFromState();
-    const provider = inputArgs.useVision === false ? "none" : (settings.llmProvider === "ollama" ? "ollama" : "lmstudio");
-    const model = settings.visionModel || settings.textModel;
+    const {provider, model, settings} = resolveAutoRigLlm(inputArgs.useVision !== false);
     if (provider !== "none" && !model) {
       throw new Error("No 3D vision LLM model is configured for AutoRig.");
     }
@@ -441,9 +450,7 @@ export function createModel3dStudioRuntime(input: Model3dStudioRuntimeInput) {
     useVision?: boolean;
     landmarks?: Record<string, [number, number, number]> | null;
   }) {
-    const settings = input.resolveModel3dLlmConnectionSettingsFromState();
-    const provider = inputArgs.useVision === false ? "none" : (settings.llmProvider === "ollama" ? "ollama" : "lmstudio");
-    const model = settings.visionModel || settings.textModel;
+    const {provider, model, settings} = resolveAutoRigLlm(inputArgs.useVision !== false);
     if (provider !== "none" && !model) {
       throw new Error("No 3D vision LLM model is configured for AutoRig.");
     }

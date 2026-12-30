@@ -33,6 +33,7 @@ import {
 import { startLanDiscoveryService, type LanDiscoveryHandle } from "./server/companion/lanDiscoveryService.js";
 import {androidCompanionGithubReleasesUrl, readLatestAndroidCompanionRelease} from "./server/companion/androidReleaseDistribution.js";
 import {renderRemoteBrowserLoginPage} from "./server/remoteBrowserLoginPage.js";
+import {getOwnServerBaseUrl, parseModelSelectionValue, resolveLlmConnectionSettings} from "@urage/server/services/llm/runtime";
 import {startComfyUiRuntimeWhenConfigured} from "./server/comfyUi/comfyUiRuntimeManager.js";
 
 function getStaticMimeType(filePath: string): string {
@@ -380,7 +381,7 @@ async function getRemoteWorkerReadiness(): Promise<{status: DependencyReadiness;
 function getConfiguredTextModel(settings: GlobalDashboardSettings): string {
   const selectedModel = settings.ollamaTextModel.trim();
   if (selectedModel && selectedModel !== "unset") {
-    return selectedModel;
+    return parseModelSelectionValue(selectedModel, settings.llmProvider).model;
   }
   return settings.llmProvider === "ollama" ? appConfig.ollamaModel.trim() : appConfig.lmStudioModel.trim();
 }
@@ -408,9 +409,10 @@ async function getActiveLlmReadiness(settings: GlobalDashboardSettings): Promise
       model: result.status !== "ready" ? "unavailable" : configuredModel ? hasConfiguredModel(models, configuredModel) ? "ready" : "unavailable" : "not-configured"
     };
   }
-  // Strata has its own server; it accepts any API key.
-  const baseUrl = (settings.llmProvider === "strata" ? settings.strataBaseUrl : settings.lmStudioBaseUrl).trim().replace(/\/+$/, "");
-  const headers = settings.llmProvider === "strata"
+  // Strata and the Basalts have their own server; they accept any API key.
+  const ownBaseUrl = getOwnServerBaseUrl(settings.llmProvider, resolveLlmConnectionSettings(settings));
+  const baseUrl = (ownBaseUrl ?? settings.lmStudioBaseUrl).trim().replace(/\/+$/, "");
+  const headers = ownBaseUrl
     ? undefined
     : settings.lmStudioApiKey ? {authorization: `Bearer ${settings.lmStudioApiKey}`} : undefined;
   const result = await getJsonReadiness(`${baseUrl}/models`, headers);

@@ -19,13 +19,25 @@ const servers = [
     id: "llamacpp",
     label: "llama.cpp",
     placeholder: "llama-server.exe",
-    hint: "Point <code>-m</code> at a .gguf file. Give it its own <code>--port</code> (Strata uses 8080), and the status follows that port."
+    hint: "Point <code>-m</code> at a .gguf file. Give it its own <code>--port</code> (Strata and Basalt use 8080), and the status follows that port."
   },
   {
     id: "strata",
     label: "Strata",
     placeholder: "Strata-main\\START-HERE.bat",
     hint: "Choose <code>START-HERE.bat</code> (or one of your <code>run-*.bat</code> files) in the Strata folder."
+  },
+  {
+    id: "basalt",
+    label: "Basalt",
+    placeholder: "basalt\\bin\\basalt.exe",
+    hint: "For NVIDIA RTX 50 cards. <code>--config</code> names the model file. If the config has its own port, set the same one in the Basalt base URL."
+  },
+  {
+    id: "basaltampere",
+    label: "Basalt Ampere",
+    placeholder: "basalt-ampere\\bin\\basalt.exe",
+    hint: "For NVIDIA RTX 30 and 40 cards. <code>--config</code> names the model file. If the config has its own port, set the same one in the Basalt Ampere base URL."
   }
 ] as const;
 

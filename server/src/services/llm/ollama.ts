@@ -68,7 +68,9 @@ import {
   setLlmConnectionSettings,
   trimLmStudioSessionCache
 } from "./runtime.js";
+import { controlBasaltModel, isBasaltProvider, isModelOwnedByProvider, resolveSharedBasaltProvider } from "./basalt.js";
 import { resolveImageInputForProvider } from "./imageInputs.js";
+import { llmProviderIds } from "@urage/shared/dashboard/llmProviders";
 import { recordDashboardLlmConsoleEvent } from "../dashboardConsoleLogger.js";
 
 export { getActiveOllamaModels, setActiveOllamaModels, setLlmConnectionSettings } from "./runtime.js";
@@ -1280,6 +1282,7 @@ async function listProviderModels(provider: LlmProvider): Promise<string[]> {
 
     const payload = (await response.json()) as LmStudioModelListResponse;
     const names = (payload.data ?? [])
+      .filter(model => isModelOwnedByProvider(provider, model.owned_by))
       .map(model => model.id ?? "")
       .map(name => name.trim())
       .filter(name => name.length > 0);
@@ -1547,6 +1550,8 @@ export async function ejectActiveOllamaModels(): Promise<LlmEjectResult> {
     try {
       if (target.provider === "lmstudio") {
         await unloadLmStudioModel(target.model);
+      } else if (isBasaltProvider(target.provider)) {
+        await controlBasaltModel(target.provider, "unload", target.model);
       } else if (target.provider === "llamacpp" || target.provider === "strata") {
         throw new Error(`${getProviderLabel(target.provider)} model lifecycle is controlled by its own server process.`);
       } else {
@@ -1577,6 +1582,8 @@ export async function loadActiveOllamaModels(
     try {
       if (target.provider === "lmstudio") {
         await loadLmStudioModel(target.model, resolvedConnectionSettings);
+      } else if (isBasaltProvider(target.provider)) {
+        await controlBasaltModel(target.provider, "load", target.model);
       } else if (target.provider === "llamacpp" || target.provider === "strata") {
         // llama.cpp and Strata load their model when their server starts.
       } else {
@@ -1625,28 +1632,11 @@ function resolvePreferredSelection(
 }
 
 function toCatalog(providers: Record<LlmProvider, string[]>): LlmModelCatalog {
-  const providerEntries: LlmModelProviderCatalog[] = [
-    {
-      provider: "ollama",
-      label: getProviderLabel("ollama"),
-      models: providers.ollama
-    },
-    {
-      provider: "lmstudio",
-      label: getProviderLabel("lmstudio"),
-      models: providers.lmstudio
-    },
-    {
-      provider: "llamacpp",
-      label: getProviderLabel("llamacpp"),
-      models: providers.llamacpp
-    },
-    {
-      provider: "strata",
-      label: getProviderLabel("strata"),
-      models: providers.strata
-    }
-  ];
+  const providerEntries: LlmModelProviderCatalog[] = llmProviderIds.map(provider => ({
+    provider,
+    label: getProviderLabel(provider),
+    models: providers[provider]
+  }));
   return {
     available: providerEntries.flatMap(entry => entry.models.map(model => encodeModelSelectionValue(entry.provider, model))),
     providers: providerEntries,
@@ -1654,37 +1644,28 @@ function toCatalog(providers: Record<LlmProvider, string[]>): LlmModelCatalog {
   };
 }
 
-export async function listOllamaModels(): Promise<LlmModelCatalog> {
-  const openAiProvider: LlmProvider = getActiveLlmProvider() === "llamacpp" ? "llamacpp" : "lmstudio";
-  const [ollamaModels, openAiModels, strataModels] = await Promise.all([
-    listProviderModelsSafely("ollama"),
-    listProviderModelsSafely(openAiProvider),
-    listProviderModelsSafely("strata")
+// LM Studio and llama.cpp share one URL, so only the selected one is asked.
+// Two Basalt providers on one address are one server, listed once.
+async function listModelsByProvider(): Promise<Record<LlmProvider, string[]>> {
+  const unusedOpenAiProvider: LlmProvider = getActiveLlmProvider() === "llamacpp" ? "lmstudio" : "llamacpp";
+  const [sharedBasalt, ...lists] = await Promise.all([
+    resolveSharedBasaltProvider(),
+    ...llmProviderIds.map(provider => provider === unusedOpenAiProvider ? [] : listProviderModelsSafely(provider))
   ]);
-  const providers: Record<LlmProvider, string[]> = {
-    ollama: ollamaModels,
-    lmstudio: openAiProvider === "lmstudio" ? openAiModels : [],
-    llamacpp: openAiProvider === "llamacpp" ? openAiModels : [],
-    strata: strataModels
-  };
-  return toCatalog(providers);
+  return Object.fromEntries(llmProviderIds.map((provider, index) => {
+    const isOtherBasalt = sharedBasalt !== null && isBasaltProvider(provider) && provider !== sharedBasalt;
+    return [provider, isOtherBasalt ? [] : lists[index] ?? []];
+  })) as Record<LlmProvider, string[]>;
+}
+
+export async function listOllamaModels(): Promise<LlmModelCatalog> {
+  return toCatalog(await listModelsByProvider());
 }
 
 export async function ensureAvailableOllamaModels(shouldApply: () => boolean = () => true): Promise<ActiveOllamaModels> {
-  const openAiProvider: LlmProvider = getActiveLlmProvider() === "llamacpp" ? "llamacpp" : "lmstudio";
-  const [ollamaModels, openAiModels, strataModels] = await Promise.all([
-    listProviderModelsSafely("ollama"),
-    listProviderModelsSafely(openAiProvider),
-    listProviderModelsSafely("strata")
-  ]);
+  const providers = await listModelsByProvider();
   if (!shouldApply()) return getActiveOllamaModels();
-  const providers: Record<LlmProvider, string[]> = {
-    ollama: ollamaModels,
-    lmstudio: openAiProvider === "lmstudio" ? openAiModels : [],
-    llamacpp: openAiProvider === "llamacpp" ? openAiModels : [],
-    strata: strataModels
-  };
-  if (providers.ollama.length === 0 && providers.lmstudio.length === 0 && providers.llamacpp.length === 0 && providers.strata.length === 0) {
+  if (llmProviderIds.every(provider => providers[provider].length === 0)) {
     return getActiveOllamaModels();
   }
   const activeTextSelection = resolveTextSelectionForRequest();

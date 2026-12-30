@@ -1,6 +1,7 @@
 export interface LmStudioModelListResponse {
   data?: Array<{
     id?: string;
+    owned_by?: string;
   }>;
 }
 

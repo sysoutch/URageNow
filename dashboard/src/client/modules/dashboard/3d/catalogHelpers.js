@@ -29,7 +29,7 @@ function formatModelSelectionLabel(value) {
   if (parts.length !== 2) {
     return raw;
   }
-  const providerLabels = { lmstudio: "LM Studio", ollama: "Ollama", llamacpp: "llama.cpp", strata: "Strata" };
+  const providerLabels = { lmstudio: "LM Studio", ollama: "Ollama", llamacpp: "llama.cpp", strata: "Strata", basalt: "Basalt", basaltampere: "Basalt Ampere" };
   const provider = providerLabels[parts[0]] || parts[0];
   const model = parts[1] || "";
   return model ? provider + " | " + model : provider;

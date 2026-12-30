@@ -85,6 +85,8 @@ llama.cpp owns model loading and context size when its server process starts. Da
 
 Strata ([niko1221/strata](https://github.com/niko1221/strata)) is a local OpenAI-compatible server with its own URL, so it can run next to LM Studio or llama.cpp. Start it with `START-HERE.bat`, then pick **Strata** as the provider or choose one of its models (listed as `strata::<model>`). The URL is `STRATA_BASE_URL`, default `http://127.0.0.1:8080/v1`, also editable in AI settings. Strata accepts any API key and loads its model itself, so load/unload actions are not sent to it.
 
+Basalt ([jesdga95/basalt](https://github.com/jesdga95/basalt), NVIDIA RTX 50 cards) and Basalt Ampere ([dunkman/Basalt-Ampere](https://github.com/dunkman/Basalt-Ampere), RTX 30 and 40 cards) work the same way. Start one with `basalt.exe serve --config <file>` or in Settings > Setup > Local AI, then pick **Basalt** or **Basalt Ampere**. Their models are listed as `basalt::<model>` and `basaltampere::<model>`, and the URLs are `BASALT_BASE_URL` and `BASALT_AMPERE_BASE_URL`, both `http://127.0.0.1:8080/v1` by default. Start the server without `--api-key`. Load and unload actions are sent to Basalt, so its model can free the graphics card before 3D generation. If both URLs are the same, the server is listed once, under the provider that is selected or that fits its graphics card.
+
 Example (root `.env.main.local`):
 
 ```env

@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { isLlmProviderId } from "@urage/shared/dashboard/llmProviders";
 import { appConfig, type DashboardDependencies, type DashboardGuildSettings } from "../../../../server/runtime/botBridge.js";
 import { parseJsonBody, sendJson } from "../../../../server/http.js";
 import { createDashboardRouteTable, dispatchDashboardRoute, getRoute, postRoute } from "../../../../server/router.js";
@@ -70,11 +71,11 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
     || "lmStudioContextLength" in body
     || "lmStudioTextModelReasoningEnabled" in body
     || "strataBaseUrl" in body
+    || "basaltBaseUrl" in body
+    || "basaltAmpereBaseUrl" in body
   ) {
     try {
-      const llmProvider = body.llmProvider === "lmstudio" || body.llmProvider === "llamacpp" || body.llmProvider === "strata"
-        ? body.llmProvider
-        : body.llmProvider === "ollama" ? "ollama" : settings.llmProvider;
+      const llmProvider = isLlmProviderId(body.llmProvider) ? body.llmProvider : settings.llmProvider;
       const ollamaUrl = typeof body.ollamaUrl === "string"
         ? normalizeHttpUrl(body.ollamaUrl, "Ollama URL")
         : settings.ollamaUrl;
@@ -97,6 +98,12 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
       const strataBaseUrl = typeof body.strataBaseUrl === "string" && body.strataBaseUrl.trim()
         ? normalizeHttpUrl(body.strataBaseUrl, "Strata Base URL")
         : settings.strataBaseUrl;
+      const basaltBaseUrl = typeof body.basaltBaseUrl === "string" && body.basaltBaseUrl.trim()
+        ? normalizeHttpUrl(body.basaltBaseUrl, "Basalt Base URL")
+        : settings.basaltBaseUrl;
+      const basaltAmpereBaseUrl = typeof body.basaltAmpereBaseUrl === "string" && body.basaltAmpereBaseUrl.trim()
+        ? normalizeHttpUrl(body.basaltAmpereBaseUrl, "Basalt Ampere Base URL")
+        : settings.basaltAmpereBaseUrl;
       dependencies.setLlmConnectionSettings({
         llmProvider,
         ollamaUrl,
@@ -104,7 +111,9 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         lmStudioApiKey,
         lmStudioContextLength,
         lmStudioTextModelReasoningEnabled,
-        strataBaseUrl
+        strataBaseUrl,
+        basaltBaseUrl,
+        basaltAmpereBaseUrl
       });
       settings = dependencies.runtimeState.updateLlmConnectionSettings({
         llmProvider,
@@ -113,7 +122,9 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         lmStudioApiKey,
         lmStudioContextLength,
         lmStudioTextModelReasoningEnabled,
-        strataBaseUrl
+        strataBaseUrl,
+        basaltBaseUrl,
+        basaltAmpereBaseUrl
       });
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
@@ -137,11 +148,7 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         setNativeSecret(imageOpenAiCompatibleApiKeySecretName, submittedImageLmStudioApiKey);
       }
       settings = dependencies.runtimeState.updateImageLlmConnectionSettings({
-        llmProvider: body.imageLlmProvider === "lmstudio" || body.imageLlmProvider === "llamacpp" || body.imageLlmProvider === "strata"
-          ? body.imageLlmProvider
-          : body.imageLlmProvider === "ollama"
-            ? "ollama"
-            : settings.imageLlmProvider,
+        llmProvider: isLlmProviderId(body.imageLlmProvider) ? body.imageLlmProvider : settings.imageLlmProvider,
         ollamaUrl: typeof body.imageOllamaUrl === "string"
           ? normalizeOptionalHttpUrl(body.imageOllamaUrl, "Image Ollama URL")
           : settings.imageOllamaUrl,
@@ -178,11 +185,7 @@ async function handlePostApiSettings(request: IncomingMessage, response: ServerR
         setNativeSecret(model3dOpenAiCompatibleApiKeySecretName, submittedModel3dLmStudioApiKey);
       }
       settings = dependencies.runtimeState.updateModel3dLlmConnectionSettings({
-        llmProvider: body.model3dLlmProvider === "lmstudio" || body.model3dLlmProvider === "llamacpp" || body.model3dLlmProvider === "strata"
-          ? body.model3dLlmProvider
-          : body.model3dLlmProvider === "ollama"
-            ? "ollama"
-            : settings.model3dLlmProvider,
+        llmProvider: isLlmProviderId(body.model3dLlmProvider) ? body.model3dLlmProvider : settings.model3dLlmProvider,
         ollamaUrl: typeof body.model3dOllamaUrl === "string"
           ? normalizeOptionalHttpUrl(body.model3dOllamaUrl, "3D Ollama URL")
           : settings.model3dOllamaUrl,

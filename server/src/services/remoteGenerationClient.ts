@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isLlmProviderId, type LlmProviderId } from "@urage/shared/dashboard/llmProviders";
 import { appConfig } from "../config/appConfig.js";
 import type { ComfyRuntimeSettings } from "./comfyRuntimeSettings.js";
 import { resolveGeneratedImageApiSourceToFilePath } from "./internalGeneratedImageSource.js";
@@ -896,26 +897,26 @@ export async function suggestModelRealWorldHeightViaRemoteWorker(input: {
 }
 
 export async function ejectActiveLlmModelsViaRemoteWorker(): Promise<{
-  attempted: Array<{ provider: "ollama" | "lmstudio"; model: string }>;
-  unloaded: Array<{ provider: "ollama" | "lmstudio"; model: string }>;
-  failed: Array<{ provider: "ollama" | "lmstudio"; model: string; error: string }>;
+  attempted: Array<{ provider: LlmProviderId; model: string }>;
+  unloaded: Array<{ provider: LlmProviderId; model: string }>;
+  failed: Array<{ provider: LlmProviderId; model: string; error: string }>;
 }> {
   const response = await fetchRemoteJson<{
-    attempted?: Array<{ provider?: "ollama" | "lmstudio"; model?: string }>;
-    unloaded?: Array<{ provider?: "ollama" | "lmstudio"; model?: string }>;
-    failed?: Array<{ provider?: "ollama" | "lmstudio"; model?: string; error?: string }>;
+    attempted?: Array<{ provider?: LlmProviderId; model?: string }>;
+    unloaded?: Array<{ provider?: LlmProviderId; model?: string }>;
+    failed?: Array<{ provider?: LlmProviderId; model?: string; error?: string }>;
   }>("/api/llm-eject-active", {
     executionTarget: "local"
   });
-  const normalizeEntry = (entry: { provider?: "ollama" | "lmstudio"; model?: string }): { provider: "ollama" | "lmstudio"; model: string } | null => {
-    const provider = entry.provider === "lmstudio" ? "lmstudio" : entry.provider === "ollama" ? "ollama" : null;
+  const normalizeEntry = (entry: { provider?: LlmProviderId; model?: string }): { provider: LlmProviderId; model: string } | null => {
+    const provider = isLlmProviderId(entry.provider) ? entry.provider : null;
     const model = typeof entry.model === "string" ? entry.model.trim() : "";
     if (!provider || !model) {
       return null;
     }
     return { provider, model };
   };
-  const normalizeFailedEntry = (entry: { provider?: "ollama" | "lmstudio"; model?: string; error?: string }): { provider: "ollama" | "lmstudio"; model: string; error: string } | null => {
+  const normalizeFailedEntry = (entry: { provider?: LlmProviderId; model?: string; error?: string }): { provider: LlmProviderId; model: string; error: string } | null => {
     const base = normalizeEntry(entry);
     const error = typeof entry.error === "string" ? entry.error.trim() : "";
     if (!base || !error) {
@@ -928,13 +929,13 @@ export async function ejectActiveLlmModelsViaRemoteWorker(): Promise<{
   };
   return {
     attempted: Array.isArray(response.attempted)
-      ? response.attempted.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: "ollama" | "lmstudio"; model: string } => entry !== null)
+      ? response.attempted.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: LlmProviderId; model: string } => entry !== null)
       : [],
     unloaded: Array.isArray(response.unloaded)
-      ? response.unloaded.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: "ollama" | "lmstudio"; model: string } => entry !== null)
+      ? response.unloaded.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: LlmProviderId; model: string } => entry !== null)
       : [],
     failed: Array.isArray(response.failed)
-      ? response.failed.map(entry => normalizeFailedEntry(entry)).filter((entry): entry is { provider: "ollama" | "lmstudio"; model: string; error: string } => entry !== null)
+      ? response.failed.map(entry => normalizeFailedEntry(entry)).filter((entry): entry is { provider: LlmProviderId; model: string; error: string } => entry !== null)
       : []
   };
 }
@@ -943,14 +944,14 @@ export async function loadActiveLlmModelsViaRemoteWorker(
   contextLength?: number,
   selection?: { textModel?: string; visionModel?: string }
 ): Promise<{
-  attempted: Array<{ provider: "ollama" | "lmstudio"; model: string }>;
-  loaded: Array<{ provider: "ollama" | "lmstudio"; model: string }>;
-  failed: Array<{ provider: "ollama" | "lmstudio"; model: string; error: string }>;
+  attempted: Array<{ provider: LlmProviderId; model: string }>;
+  loaded: Array<{ provider: LlmProviderId; model: string }>;
+  failed: Array<{ provider: LlmProviderId; model: string; error: string }>;
 }> {
   const response = await fetchRemoteJson<{
-    attempted?: Array<{ provider?: "ollama" | "lmstudio"; model?: string }>;
-    loaded?: Array<{ provider?: "ollama" | "lmstudio"; model?: string }>;
-    failed?: Array<{ provider?: "ollama" | "lmstudio"; model?: string; error?: string }>;
+    attempted?: Array<{ provider?: LlmProviderId; model?: string }>;
+    loaded?: Array<{ provider?: LlmProviderId; model?: string }>;
+    failed?: Array<{ provider?: LlmProviderId; model?: string; error?: string }>;
   }>("/api/llm-load-active", {
     executionTarget: "local",
     scope,
@@ -960,15 +961,15 @@ export async function loadActiveLlmModelsViaRemoteWorker(
       ? Math.max(0, Math.round(contextLength))
       : undefined
   });
-  const normalizeEntry = (entry: { provider?: "ollama" | "lmstudio"; model?: string }): { provider: "ollama" | "lmstudio"; model: string } | null => {
-    const provider = entry.provider === "lmstudio" ? "lmstudio" : entry.provider === "ollama" ? "ollama" : null;
+  const normalizeEntry = (entry: { provider?: LlmProviderId; model?: string }): { provider: LlmProviderId; model: string } | null => {
+    const provider = isLlmProviderId(entry.provider) ? entry.provider : null;
     const model = typeof entry.model === "string" ? entry.model.trim() : "";
     if (!provider || !model) {
       return null;
     }
     return { provider, model };
   };
-  const normalizeFailedEntry = (entry: { provider?: "ollama" | "lmstudio"; model?: string; error?: string }): { provider: "ollama" | "lmstudio"; model: string; error: string } | null => {
+  const normalizeFailedEntry = (entry: { provider?: LlmProviderId; model?: string; error?: string }): { provider: LlmProviderId; model: string; error: string } | null => {
     const base = normalizeEntry(entry);
     const error = typeof entry.error === "string" ? entry.error.trim() : "";
     if (!base || !error) {
@@ -981,13 +982,13 @@ export async function loadActiveLlmModelsViaRemoteWorker(
   };
   return {
     attempted: Array.isArray(response.attempted)
-      ? response.attempted.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: "ollama" | "lmstudio"; model: string } => entry !== null)
+      ? response.attempted.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: LlmProviderId; model: string } => entry !== null)
       : [],
     loaded: Array.isArray(response.loaded)
-      ? response.loaded.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: "ollama" | "lmstudio"; model: string } => entry !== null)
+      ? response.loaded.map(entry => normalizeEntry(entry)).filter((entry): entry is { provider: LlmProviderId; model: string } => entry !== null)
       : [],
     failed: Array.isArray(response.failed)
-      ? response.failed.map(entry => normalizeFailedEntry(entry)).filter((entry): entry is { provider: "ollama" | "lmstudio"; model: string; error: string } => entry !== null)
+      ? response.failed.map(entry => normalizeFailedEntry(entry)).filter((entry): entry is { provider: LlmProviderId; model: string; error: string } => entry !== null)
       : []
   };
 }

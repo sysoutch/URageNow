@@ -193,7 +193,7 @@ export function describeChatFailure(detail: string): string {
   if (!text) {
     return "The chat model did not answer.";
   }
-  const provider = /^(LM Studio|Ollama|llama\.cpp|Strata)\b/i.exec(text)?.[1] || "The model server";
+  const provider = /^(LM Studio|Ollama|llama\.cpp|Strata|Basalt Ampere|Basalt)\b/i.exec(text)?.[1] || "The model server";
   if (/no models? loaded/i.test(text)) {
     return `${provider} has no model loaded. Load a chat model there, or pick one in Settings > Local AI.`;
   }
