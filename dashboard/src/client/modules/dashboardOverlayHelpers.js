@@ -332,7 +332,7 @@ function createDashboardOverlayHelpers(input) {
   }
 
   function switchSettingsSubtab(tab) {
-    const allowedTabs = new Set(["install", "comfyui", "local-ai", "ffmpeg", "workflows", "messengers"]);
+    const allowedTabs = new Set(["install", "generators", "local-ai", "ffmpeg", "workflows", "messengers"]);
     const nextTab = allowedTabs.has(tab) ? tab : "install";
     document.querySelectorAll("[data-settings-subtab]").forEach(button => {
       button.classList.toggle("active", button.getAttribute("data-settings-subtab") === nextTab);

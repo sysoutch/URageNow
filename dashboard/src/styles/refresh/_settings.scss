@@ -529,7 +529,7 @@ $settings: "body #settings-overlay#settings-overlay";
   // The scrolling column.
   :is(.settings-overlay-subpanel, .network-settings-subpanel) > :is(article, .settings-overlay-card),
   [data-settings-panel="ui"] > article,
-  .settings-overlay-subpanel.active[data-settings-subpanel="local-ai"] {
+  .settings-overlay-subpanel.active:is([data-settings-subpanel="local-ai"], [data-settings-subpanel="generators"]) {
     display: grid !important;
     align-content: start !important;
     gap: var(--set-gap) !important;
@@ -569,6 +569,9 @@ $settings: "body #settings-overlay#settings-overlay";
 
   // Run actions first, then the quieter setup actions after a gap.
   .settings-actions .settings-actions-gap { flex: 1 1 12px; }
+
+  // In a card the setup actions get their own line.
+  .local-model-server-card .settings-actions .settings-actions-gap { flex: 0 0 100%; height: 0; margin: 0; }
 
   // ---- Install: tool tiles
   .settings-install-grid {
@@ -1005,7 +1008,7 @@ $settings: "body #settings-overlay#settings-overlay";
     }
   }
 
-  // ---- Local AI: one card per server, two side by side when there is room.
+  // ---- Local AI and Generators: one card per server, two side by side when there is room.
   .local-model-servers-intro { margin: 0 !important; }
 
   .local-model-servers-grid {
@@ -1017,6 +1020,7 @@ $settings: "body #settings-overlay#settings-overlay";
 
   .local-model-server-card {
     display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 12px !important;
     margin: 0 !important;
     padding: 18px !important;
@@ -1054,6 +1058,7 @@ $settings: "body #settings-overlay#settings-overlay";
     &.has-error { border-color: color-mix(in srgb, #f85149 45%, transparent); color: #ff7b72; }
   }
 
+  .local-model-server-card .hint { min-width: 0; overflow-wrap: anywhere; }
   .local-model-server-card [data-local-server-message]:empty { display: none; }
 }
 
@@ -1120,7 +1125,7 @@ $settings: "body #settings-overlay#settings-overlay";
     .settings-overlay-tab-panel:is([data-settings-panel="ui"], [data-settings-panel="themes"]).active { margin: 0 16px !important; }
 
     :is(.settings-overlay-subpanel, .network-settings-subpanel) > :is(article, .settings-overlay-card),
-    .settings-overlay-subpanel.active[data-settings-subpanel="local-ai"] { padding: 18px 16px 32px !important; }
+    .settings-overlay-subpanel.active:is([data-settings-subpanel="local-ai"], [data-settings-subpanel="generators"]) { padding: 18px 16px 32px !important; }
 
     // Only the selected tab keeps its name; the others show their icon, so
     // every strip fits without cutting a label off.
@@ -1165,8 +1170,8 @@ $settings: "body #settings-overlay#settings-overlay";
   }
 }
 
-// Local AI: the intro keeps its full height above the cards.
-html body .settings-overlay-subpanel.active[data-settings-subpanel="local-ai"] {
+// Local AI and Generators: the intro keeps its full height above the cards.
+html body .settings-overlay-subpanel.active:is([data-settings-subpanel="local-ai"], [data-settings-subpanel="generators"]) {
   grid-template-rows: max-content !important;
   grid-auto-rows: max-content !important;
 

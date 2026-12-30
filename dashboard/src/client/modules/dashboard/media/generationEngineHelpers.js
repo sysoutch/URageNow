@@ -1,5 +1,5 @@
 // The engine choice (ComfyUI or A Real Generator) in Image Studio, 3D Studio
-// and Settings > Setup > Local AI. All three show the same saved settings.
+// and Settings > Setup > Generators. All three show the same saved settings.
 function createDashboardGenerationEngineHelpers(input) {
   const { describeClientError, request, setOutput } = input;
   const generatorId = "a-real-generator";
@@ -154,8 +154,12 @@ function createDashboardGenerationEngineHelpers(input) {
   function openSettings() {
     document.getElementById("rail-settings-button")?.click();
     document.querySelector('[data-settings-tab="setup"]')?.click();
-    document.querySelector('[data-settings-subtab="local-ai"]')?.click();
-    card()?.scrollIntoView({ block: "start" });
+    document.querySelector('[data-settings-subtab="generators"]')?.click();
+    // Beside ComfyUI the card is in view from the top; below it, on a narrow window, scroll to it.
+    const panel = card()?.closest("[data-settings-subpanel]");
+    if (!panel) return;
+    panel.scrollTop = 0;
+    if (card().getBoundingClientRect().top > panel.getBoundingClientRect().top + panel.clientHeight / 2) card().scrollIntoView({ block: "start" });
   }
 
   function bind() {

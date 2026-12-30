@@ -78,7 +78,7 @@ async function requireInstall(kind: "image" | "model3d"): Promise<GeneratorInsta
   const { folder } = await readGeneratorSettings();
   const install = await locateInstall(folder);
   if (!install) {
-    throw new Error("A Real Generator was not found on this PC. Choose its folder in Settings > Setup > Local AI.");
+    throw new Error("A Real Generator was not found on this PC. Choose its folder in Settings > Setup > Generators.");
   }
   const missing = install.missing[kind];
   if (missing.length > 0) {

@@ -26,6 +26,7 @@ import {
 } from "@urage/shared/model3d.postText";
 import { renderDashboardAiView } from "./pageSections/aiView.js";
 import { renderDashboardAutomationView } from "./pageSections/automationView.js";
+import { renderGeneratorsSettingsPanel } from "./pageSections/generatorsSettings.js";
 import { renderLocalModelServersSettingsPanel } from "./pageSections/localModelServersSettings.js";
 import { renderDashboardProfileView } from "./pageSections/profileView.js";
 import { renderBotsDashboardHostView } from "./botsDashboardPage.js";
@@ -884,7 +885,7 @@ ${renderDashboardMobileNav()}
         <section class="settings-overlay-tab-panel active" data-settings-panel="setup">
         <div class="dashboard-tabs settings-overlay-subtabs" role="tablist" aria-label="Setup sections">
           <button role="tab" title="Install" class="ghost active" data-settings-subtab="install" type="button"><i class="bi bi-download" aria-hidden="true"></i><span>Install</span></button>
-          <button role="tab" title="ComfyUI" class="ghost" data-settings-subtab="comfyui" type="button"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>ComfyUI</span></button>
+          <button role="tab" title="Generators" class="ghost" data-settings-subtab="generators" type="button"><i class="bi bi-stars" aria-hidden="true"></i><span>Generators</span></button>
           <button role="tab" title="Local AI" class="ghost" data-settings-subtab="local-ai" type="button"><i class="bi bi-cpu" aria-hidden="true"></i><span>Local AI</span></button>
           <button role="tab" title="FFmpeg" class="ghost" data-settings-subtab="ffmpeg" type="button"><i class="bi bi-film" aria-hidden="true"></i><span>FFmpeg</span></button>
           <button role="tab" title="Workflows" class="ghost" data-settings-subtab="workflows" type="button"><i class="bi bi-bezier2" aria-hidden="true"></i><span>Workflows</span></button>
@@ -960,18 +961,7 @@ ${renderLocalModelServersSettingsPanel()}
             <div class="hint" id="quick-ffmpeg-settings-status">FFmpeg path not loaded yet.</div>
           </article>
         </div>
-        <div class="settings-overlay-subpanel" data-settings-subpanel="comfyui">
-          <article class="status-card settings-overlay-card settings-subtab-card">
-            <div class="settings-card-head"><h4>ComfyUI runtime</h4><span class="settings-state-pill" id="comfy-runtime-state" role="status">Checking...</span></div>
-            <div class="hint">The dashboard starts only the batch file you select. Keep <code>--listen 127.0.0.1</code> for a ComfyUI instance used only by this PC’s dashboard.</div>
-            <div class="field"><label for="comfy-runtime-root-input">ComfyUI launcher folder</label><div class="row"><input id="comfy-runtime-root-input" placeholder="Choose the folder containing venv and ComfyUI"><button class="secondary" id="comfy-runtime-browse-folder-button" type="button">Browse</button></div></div>
-            <div class="field"><label for="comfy-runtime-launcher-input">Launcher batch file</label><div class="row"><input id="comfy-runtime-launcher-input" value="scripts/comfyui/run-comfyui.bat" placeholder="scripts/comfyui/run-comfyui.bat"><button class="secondary" id="comfy-runtime-browse-launcher-button" type="button">Browse</button></div><div class="hint">Default: bundled launcher. Choose a custom <code>.bat</code> or <code>.cmd</code> file to override it.</div></div>
-            <label class="check-row" for="comfy-runtime-autostart-checkbox"><input id="comfy-runtime-autostart-checkbox" type="checkbox"><span>Start ComfyUI automatically with the dashboard</span></label>
-            <div class="row settings-actions"><button id="comfy-runtime-start-button" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Start ComfyUI</span></button><button class="secondary" id="comfy-runtime-stop-button" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop</span></button><button class="secondary" id="comfy-runtime-refresh-button" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button><span class="settings-actions-gap" aria-hidden="true"></span><button class="secondary" id="comfy-runtime-save-button" type="button">Save settings</button><button class="secondary" id="comfy-runtime-create-launchers-button" type="button">Create URage launchers</button></div>
-            <div class="comfy-runtime-progress" id="comfy-runtime-progress" aria-live="polite"><div class="comfy-runtime-progress-bar"><span id="comfy-runtime-progress-fill"></span></div><strong id="comfy-runtime-progress-label">Waiting to start.</strong><pre id="comfy-runtime-output">No ComfyUI output yet.</pre></div>
-            <div class="hint" id="comfy-runtime-status">ComfyUI runtime not loaded yet.</div>
-          </article>
-        </div>
+${renderGeneratorsSettingsPanel()}
         <div class="settings-overlay-subpanel" data-settings-subpanel="workflows">
           <article class="status-card settings-overlay-card settings-subtab-card">
             <h4>Workflow paths</h4>

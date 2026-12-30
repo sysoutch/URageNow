@@ -323,7 +323,7 @@ body.view-ai-active :is(.toggle, .compact-toggle)>input[type="checkbox"] {
 body.view-ai-active :is(.toggle, .compact-toggle):has(> input[type="checkbox"]:checked)::before {
   border-color: color-mix(in srgb, var(--studio-control-accent) 68%, white 10%) !important;
   background: linear-gradient(180deg, var(--studio-button-start, rgba(255, 151, 85, 0.72)) 0%, var(--studio-button-end, rgba(255, 90, 48, 0.58)) 100%) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--studio-control-accent) 18%, transparent), 0 8px 18px color-mix(in srgb, var(--theme-preview-end, #ff5a30) 18%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--studio-control-accent) 18%, transparent), 0 8px 18px color-mix(in srgb, var(--studio-control-accent) 18%, transparent) !important;
 }
 
 body.view-ai-active :is(.toggle, .compact-toggle):has(> input[type="checkbox"]:checked)::after {

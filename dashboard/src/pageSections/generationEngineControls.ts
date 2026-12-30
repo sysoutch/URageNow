@@ -1,6 +1,6 @@
 // Which engine makes pictures and 3D models, and the options of A Real
-// Generator. The studios and Settings > Setup > Local AI show the same saved
-// settings; dashboard/media/generationEngineHelpers.js keeps them in step.
+// Generator. The studios and Settings > Setup > Generators show the same
+// saved settings; dashboard/media/generationEngineHelpers.js keeps them in step.
 import { renderButtonIcon } from "../shared/dashboardIcons.js";
 import {
   aRealGeneratorLimits,
@@ -65,6 +65,21 @@ export function renderGenerationEngineField(kind: EngineKind): string {
             </div>`;
 }
 
+/** What makes pictures and 3D models, on top of Settings > Setup > Generators. */
+export function renderGenerationEngineChoices(): string {
+  return `
+          <div class="generation-engine-choices">
+            <div class="field">
+              <label for="settings-image-engine"><i class="bi bi-image" aria-hidden="true"></i>Make pictures with</label>
+              ${renderEngineSelect("image", "settings-image-engine")}
+            </div>
+            <div class="field">
+              <label for="settings-model3d-engine"><i class="bi bi-box" aria-hidden="true"></i>Make 3D models with</label>
+              ${renderEngineSelect("model3d", "settings-model3d-engine")}
+            </div>
+          </div>`;
+}
+
 export function renderGeneratorSettingsCard(): string {
   return `
           <article class="status-card settings-overlay-card local-model-server-card generator-settings-card" id="a-real-generator-card">
@@ -80,25 +95,14 @@ export function renderGeneratorSettingsCard(): string {
                 <button class="secondary" data-generator-browse type="button"><i class="bi bi-folder2-open" aria-hidden="true"></i><span>Browse</span></button>
               </div>
             </div>
-            <div class="generator-settings-columns">
-              <fieldset>
-                <legend><i class="bi bi-image" aria-hidden="true"></i>Pictures</legend>
-                <div class="field">
-                  <label for="a-real-generator-image-engine">Make pictures with</label>
-                  ${renderEngineSelect("image", "a-real-generator-image-engine")}
-                </div>${renderFrameToggle("a-real-generator-frame")}
-              </fieldset>
-              <fieldset>
-                <legend><i class="bi bi-box" aria-hidden="true"></i>3D models</legend>
-                <div class="field">
-                  <label for="a-real-generator-model3d-engine">Make 3D models with</label>
-                  ${renderEngineSelect("model3d", "a-real-generator-model3d-engine")}
-                </div>
-                <div class="generator-settings-options">${renderModelOptions("a-real-generator")}
-                </div>
-              </fieldset>
-            </div>
-            <div class="hint">The engines chosen here are also used by the bots, chat and automation. Picture edits, MultiView and texturing always run in ComfyUI.</div>
+            <fieldset>
+              <legend><i class="bi bi-image" aria-hidden="true"></i>Pictures</legend>${renderFrameToggle("a-real-generator-frame")}
+            </fieldset>
+            <fieldset>
+              <legend><i class="bi bi-box" aria-hidden="true"></i>3D models</legend>
+              <div class="generator-settings-options">${renderModelOptions("a-real-generator")}
+              </div>
+            </fieldset>
             <div class="row">
               <button class="secondary" data-generator-open type="button"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Open the app</span></button>
               <button class="secondary" data-generator-search type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Check again</span></button>

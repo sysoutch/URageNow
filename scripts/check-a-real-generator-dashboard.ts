@@ -1,6 +1,6 @@
 // The A Real Generator controls in the real dashboard, with stand-ins for its
 // engine programs: the engine choice in Image Studio and 3D Studio, progress,
-// stopping, and the card in Settings > Setup > Local AI.
+// stopping, and Settings > Setup > Generators.
 // Set URAGE_GENERATOR_SHOTS to a folder to keep screenshots.
 import assert from "node:assert/strict";
 import {mkdirSync, rmSync} from "node:fs";
@@ -183,9 +183,22 @@ try {
   const card = page.locator("#a-real-generator-card");
   await card.locator(".is-running").waitFor();
   assert.equal(await card.locator("[data-generator-setting=versions]").inputValue(), "2", "the card shows what the studio saved");
+  // ComfyUI and A Real Generator share one tab, with the choice between them on top.
+  const panel = '[data-settings-subpanel="generators"]';
+  assert.equal(await page.locator(panel).evaluate(element => element.scrollTop), 0, "the tab opens from its heading");
+  assert.equal(await page.locator("[data-settings-subtab].active").textContent(), "Generators");
+  assert.equal(await page.locator(`${panel} #comfy-runtime-start-button`).isVisible(), true);
+  assert.equal(await page.locator('[data-settings-subpanel="local-ai"] [data-generation-engine], [data-settings-subpanel="local-ai"] #a-real-generator-card').count(), 0);
+  assert.equal(await page.locator("#settings-model3d-engine").inputValue(), "a-real-generator");
+  await page.locator("#settings-image-engine").selectOption("comfyui");
+  await saved(settings => settings.imageEngine === "comfyui", "the picture engine from the settings");
   for (const [name, width, height] of sizes) {
     await page.setViewportSize({width, height});
     await page.waitForTimeout(250);
+    await page.locator(panel).evaluate(element => element.scrollTo(0, 0));
+    assert.deepEqual(await spills(panel), [], `the Generators tab fits at ${name}`);
+    assert.deepEqual(await page.locator(`${panel} .hint, ${panel} article`).evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.id || node.textContent)), [], `no text is cut off at ${name}`);
+    await shot(`generators-${name}`);
     await card.evaluate(element => element.scrollIntoView({block: "start"}));
     assert.deepEqual(await spills("#a-real-generator-card"), [], `the settings card fits at ${name}`);
     await shot(`settings-${name}`);
@@ -230,6 +243,9 @@ try {
   await field("image").locator("[data-generation-engine-settings]").click();
   await page.waitForTimeout(400);
   await shot("settings-light");
+  await page.locator('[data-settings-subtab="local-ai"]').click();
+  await page.waitForTimeout(300);
+  await shot("local-ai-light");
   assert.deepEqual(pageErrors, []);
 } catch (error) {
   failure = error;
