@@ -1514,6 +1514,8 @@ function createDashboardOverlayHelpers(input) {
         .then(result => { if (!result.canceled) card.querySelector("[data-local-server-command]").value = result.command || ""; })
         .catch(error => showLocalServerError(id, error, "Failed to open the file picker.")));
     }
+    globalThis.dashboardGenerationEngines = createDashboardGenerationEngineHelpers({request, describeClientError, setOutput});
+    globalThis.dashboardGenerationEngines.bind();
     if (localServerCards().length > 0) {
       void loadLocalServers().catch(() => {});
       // Refresh the status while the Local AI tab is open.

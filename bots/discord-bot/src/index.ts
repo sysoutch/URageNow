@@ -2263,6 +2263,7 @@ const dashboardServer = startDashboardServer({
       plannedMetadataPromise = runModelMetadataSuggestion();
     }
     let generated = toGeneratedModelPublicRecord(await generate3dModelWithExecution({
+      engine: input.engine,
       imageInput: input.imageInput,
       multiViewImageInputs: input.multiViewImageInputs,
       imageFileNameHint: input.imageFileNameHint,

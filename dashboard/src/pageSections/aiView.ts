@@ -1,4 +1,5 @@
 import { comfyWorkflowPaths } from "../shared/comfyWorkflowPaths.js";
+import { renderGenerationEngineField } from "./generationEngineControls.js";
 import {
   type ButtonIconKey,
   type DashboardWorkflowIconKey,
@@ -1052,6 +1053,7 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     <div class="hint" id="model3d-generate-workflow-hint" hidden></div>
                   </div>
                   <div class="model3d-studio-panel studio-component-form-section active" id="model3d-studio-panel-generate">
+                    ${renderGenerationEngineField("model3d")}
                     <div class="model3d-generation-grid model3d-generate-overview">
                       <div class="model3d-source-input-stack">
                         <div class="field studio-step-card model3d-source-card">
@@ -2515,6 +2517,8 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                     </div>
                   </div>
                   <div class="image-creative-control-stack">
+                    <div class="image-control-section studio-control-section">${renderGenerationEngineField("image")}
+                    </div>
                     <div class="image-creative-group image-control-section studio-control-section">
                       <label>Presets</label>
                       <div class="image-creative-subgroup">
@@ -2593,6 +2597,12 @@ export function renderDashboardAiView(input: DashboardAiViewInput): string {
                         <option value="432x768">432 x 768</option>
                         <option value="512x640">512 x 640</option>
                         <option value="768x512">768 x 512</option>
+                        <option value="1024x1024">1024 x 1024</option>
+                        <option value="1536x1536">1536 x 1536</option>
+                        <option value="1536x864">1536 x 864</option>
+                        <option value="864x1536">864 x 1536</option>
+                        <option value="1024x1280">1024 x 1280</option>
+                        <option value="1536x1024">1536 x 1024</option>
                         <option value="custom">Custom</option>
                       </select>
                     </div>

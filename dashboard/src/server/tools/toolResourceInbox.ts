@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { generationEngineIds } from "@urage/shared/media/generationEngines";
 import { appConfig } from "../runtime/botBridge.js";
 import { listToolCapabilities } from "./toolCapabilityRegistry.js";
 
@@ -140,6 +141,12 @@ export async function readToolResourceFile(id: string, requestedFileName: string
   return { contentType: record.mimeType || "application/octet-stream", data: await readFile(path.join(filesDirectory, record.id, record.fileName)) };
 }
 
+const engineParameter = {
+  type: "string",
+  enum: generationEngineIds,
+  description: "Leave out to use the engine chosen in the settings."
+};
+
 export function buildToolApiSchema(): object {
   return {
     version: "v1",
@@ -164,12 +171,12 @@ export function buildToolApiSchema(): object {
       {
         name: "urage_generate_image", description: "Generate one or more images in URage NOW Studio. This completes an image request; do not invoke model generation unless the user explicitly requests a 3D model.",
         http: { method: "POST", path: "/api/image-generate" },
-        parameters: { type: "object", required: ["prompt"], properties: { prompt: { type: "string" }, width: { type: "number" }, height: { type: "number" }, count: { type: "number" } } }
+        parameters: { type: "object", required: ["prompt"], properties: { prompt: { type: "string" }, width: { type: "number" }, height: { type: "number" }, count: { type: "number" }, engine: engineParameter } }
       },
       {
         name: "urage_generate_model3d", description: "Generate a 3D model only when the user explicitly requests one. It requires an image; for an explicit text-to-3D request, first call urage_generate_image and use its imageUrl or data URL as imageInput.",
         http: { method: "POST", path: "/api/model3d-generate" },
-        parameters: { type: "object", required: ["imageInput"], properties: { imageInput: { type: "string" }, imageFileNameHint: { type: "string" }, prompt: { type: "string" }, autoPrompt: { type: "boolean" } } }
+        parameters: { type: "object", required: ["imageInput"], properties: { imageInput: { type: "string" }, imageFileNameHint: { type: "string" }, prompt: { type: "string" }, autoPrompt: { type: "boolean" }, engine: engineParameter } }
       },
       {
         name: "urage_generate_audio", description: "Generate a sound effect or other non-musical audio asset.",

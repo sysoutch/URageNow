@@ -364,9 +364,33 @@ const studioStatusState = {};
 
 function resolveStudioStatusPhase(text) {
   const normalized = String(text || "").trim().toLowerCase();
+  // "Generating 3D model: building the shape, 41%" shows its real share.
+  const share = normalized.match(/, (\d{1,3})%$/);
+  if (share) {
+    return {
+      countsUp: true,
+      stateLabel: "Working",
+      stateClass: "is-running",
+      progress: Math.min(100, Number(share[1]))
+    };
+  }
   if (!normalized || normalized.startsWith("no ") || normalized.startsWith("ready ")) {
     return {
       stateLabel: "Idle",
+      stateClass: "is-idle",
+      progress: 0
+    };
+  }
+  if (normalized.startsWith("3d model ready.")) {
+    return {
+      stateLabel: "Working",
+      stateClass: "is-running",
+      progress: 98
+    };
+  }
+  if (/ stopped\.$/.test(normalized)) {
+    return {
+      stateLabel: "Stopped",
       stateClass: "is-idle",
       progress: 0
     };
@@ -437,6 +461,12 @@ function setStudioStatusPanel(input) {
   entry.currentText = message;
   if (isNewMessage) {
     const timestamp = new Date().toLocaleTimeString();
+    // A step that only moves on keeps one line in the history.
+    const step = phase.countsUp ? message.slice(0, message.lastIndexOf(",")) : "";
+    if (step && entry.step === step) {
+      entry.history.pop();
+    }
+    entry.step = step;
     entry.history.push(`[${timestamp}] ${message}`);
     if (entry.history.length > 120) {
       entry.history = entry.history.slice(entry.history.length - 120);

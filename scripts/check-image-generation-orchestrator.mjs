@@ -30,11 +30,13 @@ assert.doesNotMatch(generationDelegate, /const generatedPayloads = \[\]/);
 assert.match(generationDelegate, /return imageGenerationOrchestrator\.generate\(options\)/);
 
 const calls = [];
+let failWith = "";
 const orchestrator = runtime.createOrchestrator({
   app: {
     state: {imageStudioTab: "generate"},
     request: async (route, payload) => {
       calls.push(["request", route, payload]);
+      if (failWith) throw new Error(failWith);
       return {id: "image-1", imageFileName: "result.png", prompt: payload.prompt};
     },
     setOutput: message => calls.push(["output", message]),
@@ -70,4 +72,10 @@ assert.equal(calls.find(call => call[0] === "request")[2].prompt, "A test image"
 assert.equal(calls.find(call => call[0] === "request")[2].autoDescription, true);
 assert.deepEqual(calls.filter(call => call[0] === "loading").map(call => call[1]), [true, false]);
 assert.ok(calls.some(call => call[0] === "output" && call[1] === "Generated image in Image Studio."));
+for (const [message, status] of [["Out of memory", "Image generation failed: Out of memory"], ["Generation was stopped.", "Image generation stopped."]]) {
+  failWith = message;
+  await assert.rejects(orchestrator.generate(), {message});
+  assert.equal(calls.filter(call => call[0] === "status").at(-1)[1], status, "a job that ends early says so");
+  assert.equal(calls.at(-1)[0], "finish");
+}
 console.log("Image generation orchestrator validation passed.");

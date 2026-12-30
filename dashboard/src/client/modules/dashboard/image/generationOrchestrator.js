@@ -88,7 +88,13 @@ function createDashboardImageGenerationOrchestrator(dependencies) {
           if (isEditMode && source?.id) {
             editSources.updateRunState(source.id, "running", "Applying edit " + (repeatIndex + 1) + "/" + generationCount + "...");
           }
+          const stopProgress = globalThis.dashboardGenerationEngines?.followProgress(
+            "image",
+            totalRuns > 1 ? "Generating image " + runIndex + "/" + totalRuns : "Generating image",
+            generation.setStatus
+          );
           const payload = await app.request("/api/image-generate", {
+            engine: globalThis.dashboardGenerationEngines?.readEngine("image"),
             prompt: prompt || undefined,
             promptTextFile: promptTextFile || undefined,
             promptTextSelectionMode,
@@ -108,7 +114,7 @@ function createDashboardImageGenerationOrchestrator(dependencies) {
             overwriteImageId: overwriteImageId || undefined,
             channelId: discordChannelId || undefined,
             dashboardRequestId
-          });
+          }).finally(() => stopProgress?.());
           generatedPayloads.push(payload);
           const generatedEntries = history.getBatchEntries(payload);
           totalCreatedImages += Math.max(1, generatedEntries.length || 0);
@@ -137,6 +143,10 @@ function createDashboardImageGenerationOrchestrator(dependencies) {
           editSources.updateRunState(failedSource.id, "error", (error && error.message) || "Edit failed.");
         }
       }
+      const detail = (error && error.message) || "Unknown error";
+      const stopped = /stopped|aborted/i.test(detail);
+      generation.setStatus(stopped ? "Image generation stopped." : "Image generation failed: " + detail);
+      app.setOutput(stopped ? "Stopped image generation." : "Failed to generate the image: " + detail);
       throw error;
     } finally {
       preview.setLoading(false);

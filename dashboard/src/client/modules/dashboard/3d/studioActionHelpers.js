@@ -215,7 +215,7 @@ function createDashboardThreeDStudioActionHelpers(input) {
         const model = eventPayload.model;
         state.selectedGeneratedModelId = model.id || state.selectedGeneratedModelId;
         state.model3dThreeVariant = model.originalModelFileName ? "original" : "current";
-        setModel3dStatus("Untextured 3D mesh ready. Loading Three.js preview...");
+        setModel3dStatus(model.uvMapFileName ? "3D model ready. Rendering its preview..." : "Untextured 3D mesh ready. Loading Three.js preview...");
         await loadModel3dHistory(model.id);
         await renderModel3dViewer();
         return;
@@ -226,6 +226,9 @@ function createDashboardThreeDStudioActionHelpers(input) {
       }
       if (eventPayload.type === "error") {
         throw new Error(eventPayload.message || "3D model generation failed.");
+      }
+      if (eventPayload.type === "stopped") {
+        throw new Error(eventPayload.message || "3D model generation stopped.");
       }
     };
     while (true) {
@@ -319,7 +322,13 @@ function createDashboardThreeDStudioActionHelpers(input) {
           if (totalModelRuns > 1) {
             setModel3dStatus("Generating 3D model " + runIndex + " of " + totalModelRuns + "...");
           }
+          const stopProgress = globalThis.dashboardGenerationEngines?.followProgress(
+            "model3d",
+            totalModelRuns > 1 ? "Generating 3D model " + runIndex + " of " + totalModelRuns : "Generating 3D model",
+            setModel3dStatus
+          );
           const generated = await requestModel3dGenerationWithPreviewStream({
+            engine: globalThis.dashboardGenerationEngines?.readEngine("model3d"),
             imageInput: currentSource,
             imageFileNameHint: imageFileNameHint || undefined,
             workflowPathOverride: workflowPathOverride || undefined,
@@ -366,7 +375,7 @@ function createDashboardThreeDStudioActionHelpers(input) {
             lowPolyLlmDecisionSource: postOptions.lowPolyLlmDecisionSource,
             lowPolyTargetFaceCount: postOptions.lowPolyTargetFaceCount,
             dashboardRequestId
-          });
+          }).finally(() => stopProgress?.());
           generatedModels.push(generated);
           applySeedControlAfterGenerate("model3d-seed", "model3d-seed-control", seed);
           if (postToTelegram || postToWhatsApp) {
@@ -445,7 +454,7 @@ function createDashboardThreeDStudioActionHelpers(input) {
     } catch (error) {
       const detail = error && error.message ? error.message : "Unknown error";
       const stopped = /stopped|aborted/i.test(detail);
-      setModel3dStatus(stopped ? "3D model generation stopped." : "3D model generation failed.");
+      setModel3dStatus(stopped ? "3D model generation stopped." : "3D model generation failed: " + detail);
       setOutput(stopped ? "Stopped 3D model generation." : "Failed to generate 3D model: " + detail);
     } finally {
       finishModel3dGenerationRequest(dashboardRequestId);

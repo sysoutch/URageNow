@@ -46,6 +46,7 @@ export const dashboardClientScriptParts: DashboardClientScriptPart[] = [
   { relativePath: "client/modules/guildRuntimeProxyHelpers.js", required: false },
   { relativePath: "client/modules/guildChannelRuntimeHelpers.js" },
   { relativePath: "client/modules/guildChannelWorkspaceHelpers.js", required: false },
+  { relativePath: "client/modules/dashboard/media/generationEngineHelpers.js", required: false },
   { relativePath: "client/modules/dashboardOverlayHelpers.js", required: false },
   { relativePath: "client/modules/dashboardConsoleHelpers.js", required: false },
   { relativePath: "client/modules/dashboardQuickActionsHelpers.js", required: false },

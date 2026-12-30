@@ -1847,7 +1847,11 @@ function createDashboardAiMediaStudioHelpers(input) {
     document.querySelectorAll("[data-image-aspect-ratio]").forEach(button => {
       button.addEventListener("click", event => {
         document.querySelectorAll("[data-image-aspect-ratio]").forEach(item => item.classList.toggle("active", item === event.currentTarget));
-        setImageEditorDimensions(event.currentTarget.getAttribute("data-image-aspect-width"), event.currentTarget.getAttribute("data-image-aspect-height"));
+        const scale = globalThis.dashboardGenerationEngines?.pictureScale() || 1;
+        setImageEditorDimensions(
+          event.currentTarget.getAttribute("data-image-aspect-width") * scale,
+          event.currentTarget.getAttribute("data-image-aspect-height") * scale
+        );
       });
     });
     const resolutionSelect = document.getElementById("image-editor-resolution-select");
@@ -3982,7 +3986,8 @@ function createDashboardAiMediaStudioHelpers(input) {
         await generateIdentifiedImageObjectsFromUi();
         return;
       }
-      await generateImageFromUi();
+      // The status panel already says what went wrong.
+      await generateImageFromUi().catch(() => {});
     });
     document.getElementById("model3d-prepare-source-split-combine-button")?.addEventListener("click", async event => {
       event.preventDefault();
@@ -3998,7 +4003,8 @@ function createDashboardAiMediaStudioHelpers(input) {
     });
     document.getElementById("image-generate-from-prompt-button")?.addEventListener("click", async event => {
       event.preventDefault();
-      await generateImageFromUi({ promptTextFileOverride: "", autoPromptOverride: false });
+      // The status panel already says what went wrong.
+      await generateImageFromUi({ promptTextFileOverride: "", autoPromptOverride: false }).catch(() => {});
     });
     const imageImprovePromptButton = document.getElementById("image-improve-prompt-button");
     if (imageImprovePromptButton) {

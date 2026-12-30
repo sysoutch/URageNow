@@ -21,6 +21,7 @@ import {
 import { stripImageMetadataToPng } from "./imageSanitizer.js";
 import { stageImageInputForComfy } from "./model3d/sourceImageStage.js";
 import type { GeneratedImagePublicRecord, GeneratedImageRecord } from "@urage/shared/media/generatedRecords";
+import type { GenerationEngineId } from "@urage/shared/media/generationEngines";
 
 interface ComfyImageAsset {
   filename: string;
@@ -31,6 +32,8 @@ interface ComfyImageAsset {
 export type { GeneratedImagePublicRecord, GeneratedImageRecord } from "@urage/shared/media/generatedRecords";
 
 export interface GenerateImageInput {
+  /** Left out: the engine chosen in the settings. */
+  engine?: GenerationEngineId;
   prompt?: string;
   negativePrompt?: string;
   imageInput?: string;

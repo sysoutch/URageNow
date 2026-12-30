@@ -2,6 +2,7 @@ import path from "node:path";
 import { ChannelType, Client, Message } from "discord.js";
 import type { LlmConnectionSettings } from "@urage/server/services/llm/ollama";
 import type { GeneratedImagePublicRecord } from "@urage/server/services/imageGeneration";
+import type { GenerationEngineId } from "@urage/shared/media/generationEngines";
 
 type GeneratedImageRuntimeInput = {
   client: Client;
@@ -272,6 +273,8 @@ export function createGeneratedImageRuntime(input: GeneratedImageRuntimeInput) {
   };
 
   const generateImageFromPrompt = async (runtimeInput: {
+    engine?: GenerationEngineId;
+    signal?: AbortSignal;
     prompt?: string;
     negativePrompt?: string;
     autoPrompt?: boolean;
@@ -349,6 +352,8 @@ export function createGeneratedImageRuntime(input: GeneratedImageRuntimeInput) {
       });
     }
     const generatedRecord = await input.generateImageWithExecution({
+      engine: runtimeInput.engine,
+      signal: runtimeInput.signal,
       prompt,
       negativePrompt: runtimeInput.negativePrompt,
       imageInput: sourceImageInput || undefined,

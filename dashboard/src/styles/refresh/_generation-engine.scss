@@ -1,0 +1,82 @@
+// The engine choice in Image Studio and 3D Studio, and the A Real Generator
+// card in Settings > Setup > Local AI.
+
+html body .generation-engine-field.generation-engine-field {
+  &[hidden], [hidden] { display: none !important; }
+
+  .generation-engine-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+
+    > select { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+    > button { width: 38px !important; min-width: 38px !important; min-height: 34px !important; margin: 0 !important; padding: 0 !important; }
+  }
+
+  .generation-engine-options:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 8px !important;
+    margin-top: 10px !important;
+
+    > .field { min-width: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+    > .toggle { grid-column: 1 / -1 !important; margin: 0 !important; }
+    :is(input:not([type="checkbox"]), select) { width: 100% !important; min-width: 0 !important; }
+  }
+
+  [data-generation-engine-hint] { margin-top: 8px !important; }
+}
+
+html body #model3d-studio-card .generation-engine-field { margin: 4px 0 18px !important; }
+
+html body.view-ai-active :is(#image-studio-card, #model3d-studio-card):is(.ai-detail-card, .panel-card) .generation-engine-field .hint.is-problem.is-problem { color: #e3b341 !important; }
+
+// Image edits have no engine choice, so its section goes too.
+html body .image-control-section:has(> .generation-engine-field[hidden]) { display: none !important; }
+
+// Settings the chosen engine ignores look switched off.
+html body.view-ai-active #image-studio-card :is(#image-editor-steps, #image-editor-cfg, #imagegen-steps, #imagegen-cfg, #imagegen-negative-prompt):disabled {
+  opacity: .45 !important;
+  cursor: not-allowed !important;
+}
+
+html body .settings-overlay-subpanel .generator-settings-card {
+  grid-column: 1 / -1;
+
+  .generator-settings-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 20px 28px;
+    margin-top: 6px;
+  }
+
+  fieldset {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 12px;
+    color: var(--rf-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .generator-settings-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  [data-generator-message]:empty { display: none; }
+}

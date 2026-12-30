@@ -15,6 +15,9 @@ import { channelMessagingRouteDefinitions } from "./channelMessagingRoutes.js";
 import { chatSkillRouteDefinitions } from "./chatSkillRoutes.js";
 import { messengerAdminRouteDefinitions } from "./messengerAdminRoutes.js";
 import { speechRouteDefinitions } from "./speechRoutes.js";
+import { aRealGeneratorRouteDefinitions } from "./aRealGeneratorRoutes.js";
+import { resolveImageEngine, resolveModel3dEngine } from "@urage/server/services/generationEngines";
+import { isGenerationEngineId } from "@urage/shared/media/generationEngines";
 import {
   createGameEngineExport,
   updateGameEngineExportStatus,
@@ -322,7 +325,10 @@ async function handlePostApiModel3dGenerate(request: IncomingMessage, response: 
     sendJson(response, 400, { error: "channelId is required when postToChannel is true." });
     return;
   }
-  const dashboardRequest = registerDashboardRequest({ requestId: body.dashboardRequestId, workflow: "model3d" });
+  const engine = isGenerationEngineId(body.engine) ? body.engine : undefined;
+  // Stopping a job of another engine must not interrupt ComfyUI.
+  const usesComfyUi = await resolveModel3dEngine({ engine, workflowPathOverride, multiViewImageInputs }, executionTarget) === "comfyui";
+  const dashboardRequest = registerDashboardRequest({ requestId: body.dashboardRequestId, workflow: usesComfyUi ? "model3d" : null });
   const generationJob = await createGenerationJob({kind: "model3d", executionTarget, requestId: dashboardRequest.requestId});
   await updateGenerationJob(generationJob.id, {status: "running"});
   const writeStreamEvent = (type: string, payload: unknown): void => {
@@ -341,6 +347,7 @@ async function handlePostApiModel3dGenerate(request: IncomingMessage, response: 
   }
   try {
     const generated = await dependencies.generate3dModelFromImage({
+      engine,
       imageInput,
       imageFileNameHint: imageFileNameHint || undefined,
       workflowPathOverride: workflowPathOverride || undefined,
@@ -1346,7 +1353,15 @@ async function handlePostApiImageGenerate(request: IncomingMessage, response: Se
   let generationJobId = "";
   try {
     const body = await parseJsonBody(request, {maxBytes: 128 * 1024 * 1024});
-    dashboardRequest = registerDashboardRequest({ requestId: body.dashboardRequestId, workflow: "image" });
+    const engine = isGenerationEngineId(body.engine) ? body.engine : undefined;
+    const usesComfyUi = await resolveImageEngine({
+      engine,
+      imageInput: typeof body.imageInput === "string" ? body.imageInput : undefined,
+      workflowPathOverride: typeof body.workflowPathOverride === "string" ? body.workflowPathOverride : undefined,
+      workflowInputOverrides: parseWorkflowInputOverrides(body.workflowInputOverrides)
+    }) === "comfyui";
+    // Stopping a job of another engine must not interrupt ComfyUI.
+    dashboardRequest = registerDashboardRequest({ requestId: body.dashboardRequestId, workflow: usesComfyUi ? "image" : null });
     const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
     const promptTextFile = typeof body.promptTextFile === "string" ? body.promptTextFile.trim() : "";
     const promptTextSelectionMode = parseTextSourceSelectionMode(body.promptTextSelectionMode);
@@ -1407,6 +1422,7 @@ async function handlePostApiImageGenerate(request: IncomingMessage, response: Se
     generationJobId = generationJob.id;
     await updateGenerationJob(generationJobId, {status: "running"});
     const generated = await dependencies.generateImageFromPrompt({
+      engine,
       prompt: resolvedPrompt || undefined,
       negativePrompt: negativePrompt || undefined,
       autoPrompt,
@@ -2377,6 +2393,7 @@ const dashboardMessagingAndModelRouteTable = createDashboardRouteTable([
   ...chatSkillRouteDefinitions,
   ...messengerAdminRouteDefinitions,
   ...speechRouteDefinitions,
+  ...aRealGeneratorRouteDefinitions,
   postRoute("/api/model-image-upload", handlePostApiModelImageUpload),
   postRoute("/api/model3d-start-notice", handlePostApiModel3dStartNotice),
   getRoute("/api/image-workflow-metadata", handleGetApiImageWorkflowMetadata),

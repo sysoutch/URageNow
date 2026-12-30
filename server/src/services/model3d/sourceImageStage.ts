@@ -42,8 +42,9 @@ function parseDataUrlImage(input: string): { mimeType: string; data: Buffer } | 
   };
 }
 
-export async function stageImageInputForComfy(input: StageComfySourceImageInput): Promise<StagedComfyInput> {
-  const rawInput = input.imageInput.trim();
+/** Reads a picture given as a data URL, web address, dashboard address or file path. */
+export async function readImageInput(imageInput: string): Promise<{ data: Buffer; extension: string }> {
+  const rawInput = imageInput.trim();
   if (!rawInput) {
     throw new Error("An image input is required.");
   }
@@ -69,6 +70,11 @@ export async function stageImageInputForComfy(input: StageComfySourceImageInput)
   if (!extension) {
     extension = ".png";
   }
+  return { data: imageData, extension };
+}
+
+export async function stageImageInputForComfy(input: StageComfySourceImageInput): Promise<StagedComfyInput> {
+  let { data: imageData, extension } = await readImageInput(input.imageInput);
   const fallbackPrefix = sanitizeFileName(input.fallbackPrefix?.trim() || "source_input", "source_input").replace(path.extname(input.fallbackPrefix?.trim() || ""), "") || "source_input";
   if (input.stripMetadata) {
     try {

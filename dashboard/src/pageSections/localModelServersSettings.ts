@@ -2,6 +2,8 @@
 // LLM providers talk to. The client fills the fields from
 // /api/local-model-servers (dashboardOverlayHelpers.js).
 
+import { renderGeneratorSettingsCard } from "./generationEngineControls.js";
+
 const servers = [
   {
     id: "ollama",
@@ -76,5 +78,9 @@ export function renderLocalModelServersSettingsPanel(): string {
           </header>
           <div class="local-model-servers-grid">${cards}
           </div>
+          <header class="local-model-servers-intro">
+            <h4>Pictures and 3D models</h4>
+            <p>ComfyUI makes them unless you choose A Real Generator.</p>
+          </header>${renderGeneratorSettingsCard()}
         </div>`;
 }

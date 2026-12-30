@@ -50,6 +50,7 @@ import type {
   GeneratedModelRecord,
   SeparateByLoosePartsResult
 } from "@urage/shared/model3d/contracts";
+import type { GenerationEngineId } from "@urage/shared/media/generationEngines";
 export type {
   RustAssetIndexResult,
   RustIndexedDirectoryFile,
@@ -70,6 +71,8 @@ export type {
 } from "@urage/shared/model3d/contracts";
 
 export interface GenerateModelInput {
+  /** Left out: the engine chosen in the settings. */
+  engine?: GenerationEngineId;
   imageInput: string;
   imageFileNameHint?: string;
   meshInput?: string;

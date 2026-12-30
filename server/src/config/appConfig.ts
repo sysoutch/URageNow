@@ -266,6 +266,7 @@ export const appConfig = {
   comfyUiModelTargetFaceInputKey: optionalString("COMFYUI_3D_TARGET_FACE_INPUT_KEY", ""),
   comfyUiModelPollMs: optionalNumber("COMFYUI_3D_POLL_MS", 7_500),
   comfyUiModelTimeoutMs: optionalNumber("COMFYUI_3D_TIMEOUT_MS", 15 * 60_000),
+  aRealGeneratorDirectory: optionalString("A_REAL_GENERATOR_DIR", ""),
   blenderExecutablePath: optionalString("BLENDER_EXECUTABLE_PATH", resolveNewestInstalledBlender()),
   bambuStudioExecutablePath: optionalString("BAMBU_STUDIO_EXECUTABLE_PATH", ""),
   cargoExecutablePath: optionalString("CARGO_EXECUTABLE_PATH", "cargo"),

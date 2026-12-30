@@ -1,4 +1,5 @@
 import type { LlmProviderId } from "./llmProviders.js";
+import type { GenerationEngineId } from "../media/generationEngines.js";
 import type { TextSourcePreview, TextSourceSummary } from "../automation/textSources.js";
 import type {
   AutomationPreset,
@@ -843,6 +844,8 @@ export interface DashboardDependencies {
     failed: Array<{ provider: DashboardLlmProvider; model: string; error: string }>;
   }>;
   generate3dModelFromImage: (input: {
+    /** Left out: the engine chosen in the settings. */
+    engine?: GenerationEngineId;
     imageInput: string;
     imageFileNameHint?: string;
     meshInput?: string;
@@ -921,6 +924,8 @@ export interface DashboardDependencies {
   listGeneratedAudios: () => Promise<GeneratedAudioPublicRecord[]>;
   listGeneratedVideos: () => Promise<GeneratedVideoPublicRecord[]>;
   generateImageFromPrompt: (input: {
+    /** Left out: the engine chosen in the settings. */
+    engine?: GenerationEngineId;
     prompt?: string;
     negativePrompt?: string;
     autoPrompt?: boolean;

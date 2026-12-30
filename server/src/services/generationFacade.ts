@@ -1,4 +1,6 @@
 import { appConfig } from "../config/appConfig.js";
+import { generateImageWithGenerator, generateModelWithGenerator } from "./aRealGenerator/generator.js";
+import { resolveImageEngine, resolveModel3dEngine } from "./generationEngines.js";
 import { askOllama, askVisionOllama, type LlmConnectionSettings } from "./llm/ollama.js";
 import {
   generateAudioFromPrompt as generateAudioFromPromptLocal,
@@ -223,6 +225,9 @@ export async function resolveModelPrompt(input: { prompt?: string; autoPrompt?: 
 
 export async function generate3dModelWithExecution(input: GenerateModelInput, executionTarget?: "local" | "remote"): Promise<GeneratedModelRecord> {
   const target = executionTarget ?? appConfig.model3dExecutionMode;
+  if (await resolveModel3dEngine(input, target) === "a-real-generator") {
+    return generateModelWithGenerator(input);
+  }
   return target === "remote" ? generate3dModelViaRemoteWorker(input) : generate3dModelFromImageLocal(input);
 }
 
@@ -248,6 +253,9 @@ export async function applyModelScaleToHeightWithExecution(input: { modelId: str
 }
 
 export async function generateImageWithExecution(input: GenerateImageInput): Promise<GeneratedImageRecord> {
+  if (await resolveImageEngine(input) === "a-real-generator") {
+    return generateImageWithGenerator(input);
+  }
   return appConfig.imageExecutionMode === "remote" ? generateImageViaRemoteWorker(input) : generateImageFromPromptLocal(input);
 }
 

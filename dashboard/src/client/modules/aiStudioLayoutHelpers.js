@@ -1098,6 +1098,7 @@ function createDashboardAiStudioLayoutHelpers(input) {
         : "";
       hint.hidden = !hint.textContent;
     }
+    globalThis.dashboardGenerationEngines?.refresh();
     // Redraws the source rows: only MultiView asks for a direction per image.
     document.getElementById("model3d-image-source")?.dispatchEvent(new Event("change"));
   }
@@ -1135,6 +1136,7 @@ function createDashboardAiStudioLayoutHelpers(input) {
         : "Describe the image you want.";
     }
     updateGenerateImageButtonLabel();
+    globalThis.dashboardGenerationEngines?.refresh();
     const sidebarAdvancedStack = document.getElementById("image-sidebar-advanced-stack");
     if (sidebarAdvancedStack) {
       sidebarAdvancedStack.classList.toggle("hidden", input.state.imageStudioTab !== "generate");
